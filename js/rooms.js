@@ -22,6 +22,7 @@ export const ROOMS = [
     scene: SCENES.dantooine,
     puzzle: dantooine,
     item: 'map_dantooine',
+    rewardDelay: 1600, // long enough to see the floor channels light up
     caption: 'A chamber under the hills that has been sealed for longer than anyone can say. Something down here still has power.',
     hotspots: [
       { x: 26, y: 46, w: 50, h: 26, label: 'Examine the consoles', action: 'puzzle' },

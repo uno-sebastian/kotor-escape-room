@@ -100,7 +100,7 @@ export function paint() {
 
 function paintScene(room) {
   const st = S.get();
-  $('#scene').innerHTML = room.scene();
+  $('#scene').innerHTML = room.scene(st);
   $('#scene-caption').textContent = room.caption;
 
   const layer = $('#hotspots');
@@ -143,6 +143,7 @@ function openPuzzle(room) {
     sfx: A.sfx,
     say: (m) => toast(m),
     load: () => S.puzzleState(room.id),
+    hintsTaken: () => S.get().hintTier[room.id] || 0,
     save: (patch) => S.puzzleState(room.id, patch),
     wrong: () => A.sfx.wrong(),
     solve: () => { closeOverlay(); solveRoom(room); },
@@ -171,7 +172,7 @@ function solveRoom(room) {
 
   if (room.id === 'ritual') { finish('escaped'); return; }
 
-  setTimeout(() => showReward(room), 420);
+  setTimeout(() => showReward(room), room.rewardDelay ?? 420);
 }
 
 function showReward(room) {

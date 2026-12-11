@@ -1,44 +1,30 @@
 /**
  * Room 1 — Dantooine, the ancient ruins.
  *
- * Stage 1: five consoles, three survey datapads. Each datapad rules some
- * consoles out; only all three together leave one standing (console 2).
- *   - only consoles over a live floor conduit respond  -> 2, 3, 5
- *   - the cracked screen gave a shock                   -> not 3
- *   - the droid guards the one farthest from the door   -> not 5
+ * Two consoles, in either order. The left one asks which worlds the builders
+ * brought life to; the right one asks which they brought death to. A correct
+ * console closes and lights the floor channel under it. Both lit solves the
+ * room. Any wrong answer resets BOTH consoles.
  *
- * Stage 2: the live console asks which worlds the builders would bring life
- * to and which death. Its inscription gives the rule: water and growing
- * things live; ash, sand and bare stone die.
- *
- * A wrong answer at either stage sends the player back to the start of stage 1.
+ * Only the world names show by default; the first hint reveals the pictures.
  */
 
 import { el } from '../ui.js';
 
-export const LIVE_CONSOLE = 2;
-
-/* consoles: index 1..5, left (door side) to right */
-const CONSOLES = [
-  { n: 1, conduit: false, cracked: false },
-  { n: 2, conduit: true, cracked: false },
-  { n: 3, conduit: true, cracked: true },
-  { n: 4, conduit: false, cracked: false },
-  { n: 5, conduit: true, cracked: false },
-];
-
-const DATAPADS = [
+export const CONSOLES = [
   {
-    head: 'SURVEY LOG 14',
-    body: 'Whatever powers this chamber runs through channels in the floor. Only the consoles that sit over a lit channel respond at all. The rest are just stone.',
+    side: 'left', fate: 'life', label: 'Left console',
+    lines: [
+      'We went out to the worlds and judged them. Where water runs and green things grow, we brought life.',
+      'Visitor: choose the worlds we gave life.',
+    ],
   },
   {
-    head: 'SURVEY LOG 16',
-    body: 'Tried the console with the cracked screen. It answered with a warning tone and a jolt that numbed my arm to the elbow. Not that one.',
-  },
-  {
-    head: 'SURVEY LOG 19',
-    body: 'The droid paces circles round the console farthest from the door, day and night. I watched it for hours before I understood: it is guarding a dead one. A decoy.',
+    side: 'right', fate: 'death', label: 'Right console',
+    lines: [
+      'We went out to the worlds and judged them. Where the ground is ash, sand or bare stone, we brought an ending.',
+      'Visitor: choose the worlds we ended.',
+    ],
   },
 ];
 
@@ -57,37 +43,21 @@ export const WORLDS = [
     art: { sea: '#2a1c1a', land: '#4a2a22', cap: '#e0602a', pattern: 'lava' } },
 ];
 
+/** The ids a console wants, sorted. */
+const answerFor = (fate) => WORLDS.filter((w) => w.fate === fate).map((w) => w.id).sort();
+
 /* --- art ------------------------------------------------------------------ */
 
-const consoleSvg = (c) => `
+const consoleSvg = ({ lit, closed }) => `
   <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect x="2" y="108" width="76" height="10" rx="2" fill="#24221f"/>
-    <rect x="10" y="111" width="60" height="4" rx="2" fill="${c.conduit ? '#5fd6c4' : '#151412'}"/>
-    ${c.conduit ? '<rect x="6" y="109" width="68" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ''}
+    <rect x="10" y="111" width="60" height="4" rx="2" fill="${lit ? '#5fd6c4' : '#151412'}"/>
+    ${lit ? '<rect x="6" y="109" width="68" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ''}
     <path d="M22 108 L26 56 H54 L58 108 Z" fill="#6d665c" stroke="#3b3731" stroke-width="1.5"/>
     <path d="M30 64 H50 M29 78 H51 M28 92 H52" stroke="#4d4840" stroke-width="1.2"/>
     <path d="M12 56 L18 18 H62 L68 56 Z" fill="#5b554c" stroke="#3b3731" stroke-width="1.5"/>
-    <path d="M21 50 L25 24 H55 L59 50 Z" fill="#161c1b" stroke="#2c2a26" stroke-width="1.2"/>
-    ${c.cracked ? '<path d="M33 25 L39 36 L35 41 L44 49 M39 36 L48 31 L53 38" fill="none" stroke="#c9d6d2" stroke-width="1.1" opacity=".75"/>' : ''}
-  </svg>`;
-
-const doorSvg = `
-  <svg viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="2" y="108" width="56" height="10" rx="2" fill="#24221f"/>
-    <path d="M8 108 V30 Q30 8 52 30 V108 Z" fill="#3a3632" stroke="#6d665c" stroke-width="2"/>
-    <path d="M16 108 V36 Q30 20 44 36 V108 Z" fill="#0c0d0c"/>
-    <text x="30" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#8a8478">DOOR</text>
-  </svg>`;
-
-const droidSvg = `
-  <svg viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="2" y="108" width="56" height="10" rx="2" fill="#24221f"/>
-    <rect x="16" y="98" width="10" height="10" fill="#4a463f"/><rect x="34" y="98" width="10" height="10" fill="#4a463f"/>
-    <path d="M12 98 V58 L20 46 H40 L48 58 V98 Z" fill="#6a6156" stroke="#2e2a25" stroke-width="1.5"/>
-    <rect x="18" y="62" width="24" height="14" fill="#3d3832"/>
-    <path d="M22 46 V36 H38 V46" fill="#5a5248" stroke="#2e2a25" stroke-width="1.2"/>
-    <circle cx="30" cy="41" r="2.6" fill="#e0602a"/>
-    <path d="M12 66 H4 V84 M48 66 H56 V84" stroke="#4a463f" stroke-width="3" fill="none"/>
+    <path d="M21 50 L25 24 H55 L59 50 Z" fill="${closed ? '#0b0d0c' : '#123a34'}" stroke="#2c2a26" stroke-width="1.2"/>
+    ${closed ? '' : '<path d="M27 31 H50 M27 37 H46 M27 43 H48" stroke="#5fd6c4" stroke-width="1.4" opacity=".75"/>'}
   </svg>`;
 
 const PATTERNS = {
@@ -118,120 +88,146 @@ export default {
   id: 'dantooine',
   title: 'The Ancient Ruins',
   hotspotLabel: 'Examine the consoles',
-  brief: 'A sealed chamber under the Dantooine ruins. Five consoles, a droid that has not stopped pacing in a very long time, and three datapads left by the last survey team to come down here.',
+  brief: 'A sealed chamber under the Dantooine ruins. Two consoles face each other across the floor, and the channels cut into the stone between them are dark.',
   hints: [
-    'Read the three datapads together. Each one rules out some of the consoles, and none of them is enough on its own.',
-    'Look at the floor under each console, and remember the door is on the left. Once a console wakes, its inscription splits the worlds: water and growing things on one side; ash, sand and bare stone on the other.',
-    'Console 2. Life: grassland, oceanic, arboreal. Death: barren, desert, volcanic.',
+    'The names are hard enough on their own. Open a console again: it will show you the worlds themselves now.',
+    'Each console wants only its half of the judgement. Life where water runs and things grow; death where there is ash, sand or bare stone. One wrong answer on either console resets both.',
+    'Left console, life: grassland, oceanic, arboreal. Right console, death: barren, desert, volcanic.',
   ],
 
   render(api) {
     const saved = api.load();
-    let stage = saved.stage === 2 ? 2 : 1;
-    let fates = { ...(saved.fates || {}) };
+    let done = { life: false, death: false, ...(saved.done || {}) };
+    let open = CONSOLES.some((c) => c.fate === saved.open) ? saved.open : null;
+    let picks = Array.isArray(saved.picks) ? [...saved.picks] : [];
+    const showArt = (api.hintsTaken?.() || 0) >= 1;
 
     const root = el('div', { class: 'puzzle-grid ruins' });
-    const verdict = el('p', { class: 'verdict' }, ' ');
+    const verdict = el('p', { class: 'verdict' }, ' ');
     const stageHost = el('div');
 
-    const fail = (message) => {
-      stage = 1;
-      fates = {};
-      api.save({ stage, fates });
-      verdict.className = 'verdict is-no';
+    const persist = () => api.save({ done, open, picks });
+    const say = (ok, message) => {
+      verdict.className = `verdict ${ok ? 'is-ok' : 'is-no'}`;
       verdict.textContent = message;
+    };
+
+    const fail = () => {
+      done = { life: false, death: false };
+      open = null;
+      picks = [];
+      persist();
+      say(false, 'Error. The screen flares red and both consoles shut down. The channels in the floor drain dark. You will have to start again on both.');
       root.classList.add('shake');
       setTimeout(() => root.classList.remove('shake'), 450);
       api.wrong();
       draw();
     };
 
-    function drawStage1() {
-      const pads = el('div', { class: 'datapads' }, ...DATAPADS.map((d) =>
-        el('div', { class: 'datapad' },
-          el('div', { class: 'datapad-head' }, d.head),
-          el('p', {}, d.body))));
+    let solving = false;
+    const finishIfDone = () => {
+      if (!done.life || !done.death || solving) return;
+      solving = true;
+      say(true, 'Both channels blaze. Light runs out across the floor and meets in the middle, and the whole chamber hums.');
+      setTimeout(() => api.solve(), 1100);
+    };
 
-      const row = el('div', { class: 'console-row' });
-      row.append(el('div', { class: 'console-prop', html: doorSvg }));
-      for (const c of CONSOLES) {
+    function drawChamber() {
+      const row = el('div', { class: 'console-pair' });
+      CONSOLES.forEach((c, i) => {
+        const lit = done[c.fate];
         const btn = el('button', {
-          class: 'console',
+          class: `console${lit ? ' is-done' : ''}`,
           type: 'button',
-          'aria-label': `Console ${c.n}${c.cracked ? ', cracked screen' : ''}${c.conduit ? ', over a lit floor channel' : ', over a dark floor channel'}`,
-          html: `${consoleSvg(c)}<span class="console-label">${c.n}</span>`,
+          disabled: lit,
+          'data-side': c.side,
+          'aria-label': `${c.label}${lit ? ', done' : ''}`,
+          html: `${consoleSvg({ lit, closed: lit })}<span class="console-label">${c.label}${lit ? ' · closed' : ''}</span>`,
         });
         btn.addEventListener('click', () => {
           api.sfx.click();
-          if (c.n === LIVE_CONSOLE) {
-            stage = 2;
-            api.save({ stage, fates });
-            verdict.className = 'verdict is-ok';
-            verdict.textContent = 'The screen wakes with a low hum. Text scrolls up in a script older than the Republic, then settles into something you can read.';
-            api.sfx.place();
-            draw();
-          } else {
-            fail(c.cracked
-              ? 'A warning tone and a jolt up your arm. The survey team did try to tell you.'
-              : 'Nothing. Cold stone. Behind you the droid stops pacing, turns, and goes back to it.');
-          }
+          open = c.fate;
+          picks = [];
+          persist();
+          say(true, ' ');
+          draw();
         });
+        if (i === 1) row.append(el('div', { class: `floor-seam${done.life && done.death ? ' is-lit' : ''}` }));
         row.append(btn);
-      }
-      row.append(el('div', { class: 'console-prop', html: droidSvg }));
+      });
 
       stageHost.replaceChildren(
-        pads,
-        el('p', { class: 'muted-note' }, 'The chamber, door on the left. Choose a console to wake.'),
-        el('div', { class: 'console-scroll' }, row),
+        el('p', { class: 'muted-note' }, done.life || done.death
+          ? 'One channel is lit. Now the other console.'
+          : 'Two consoles, either order. Choose one to wake.'),
+        row,
       );
+      finishIfDone();
     }
 
-    function drawStage2() {
-      const inscription = el('div', { class: 'datapad datapad-console' },
-        el('div', { class: 'datapad-head' }, 'CONSOLE 2 — TRANSLATED'),
-        el('p', {}, 'We went out to the worlds and judged them. Where water runs and green things grow, we brought life. Where the ground is ash, sand or bare stone, we brought an ending.'),
-        el('p', {}, 'Visitor: judge as we judged.'));
+    function drawConsole() {
+      const c = CONSOLES.find((x) => x.fate === open);
 
-      const grid = el('div', { class: 'world-grid' });
+      const inscription = el('div', { class: 'datapad datapad-console' },
+        el('div', { class: 'datapad-head' }, `${c.label.toUpperCase()} — TRANSLATED`),
+        ...c.lines.map((l) => el('p', {}, l)));
+
+      const grid = el('div', { class: `world-grid${showArt ? '' : ' names-only'}` });
       for (const w of WORLDS) {
-        const choose = (fate) => {
-          fates[w.id] = fates[w.id] === fate ? undefined : fate;
-          if (!fates[w.id]) delete fates[w.id];
-          api.save({ fates });
+        const on = picks.includes(w.id);
+        const card = el('button', {
+          class: `world-card world-pick${on ? ` is-on is-${c.fate}` : ''}`,
+          type: 'button',
+          'data-world': w.id,
+          'aria-pressed': String(on),
+        },
+        showArt ? el('div', { class: 'world-art', html: worldSvg(w) }) : null,
+        el('div', { class: 'world-name' }, w.name),
+        showArt ? el('div', { class: 'world-note' }, w.note) : null);
+        card.addEventListener('click', () => {
+          picks = on ? picks.filter((id) => id !== w.id) : [...picks, w.id];
+          persist();
           api.sfx.pick();
-          drawStage2();
-        };
-        const lifeBtn = el('button', { class: `fate-btn${fates[w.id] === 'life' ? ' is-on' : ''}`, type: 'button', 'aria-pressed': String(fates[w.id] === 'life'), 'data-fate': 'life' }, 'Life');
-        const deathBtn = el('button', { class: `fate-btn is-death${fates[w.id] === 'death' ? ' is-on' : ''}`, type: 'button', 'aria-pressed': String(fates[w.id] === 'death'), 'data-fate': 'death' }, 'Death');
-        lifeBtn.addEventListener('click', () => choose('life'));
-        deathBtn.addEventListener('click', () => choose('death'));
-        grid.append(el('div', { class: `world-card${fates[w.id] ? ` is-${fates[w.id]}` : ''}`, 'data-world': w.id },
-          el('div', { class: 'world-art', html: worldSvg(w) }),
-          el('div', { class: 'world-name' }, w.name),
-          el('div', { class: 'world-note' }, w.note),
-          el('div', { class: 'fate-row' }, lifeBtn, deathBtn)));
+          drawConsole();
+        });
+        grid.append(card);
       }
 
-      const submit = el('button', { class: 'btn btn-primary', type: 'button' }, 'Enter the judgement');
-      submit.addEventListener('click', () => {
-        if (WORLDS.some((w) => !fates[w.id])) {
-          verdict.className = 'verdict is-no';
-          verdict.textContent = 'The console waits. Every world needs a judgement.';
+      const enter = el('button', { class: 'btn btn-primary', type: 'button' }, 'Enter');
+      enter.addEventListener('click', () => {
+        if (!picks.length) {
+          say(false, 'The console waits. Choose at least one world.');
           return;
         }
-        if (WORLDS.every((w) => fates[w.id] === w.fate)) {
-          api.solve();
+        const want = answerFor(c.fate);
+        const got = [...picks].sort();
+        if (got.length === want.length && got.every((id, i) => id === want[i])) {
+          done = { ...done, [c.fate]: true };
+          open = null;
+          picks = [];
+          persist();
+          api.sfx.place();
+          say(true, 'Accepted. The screen dims and shuts, and the channel beneath the console fills with light.');
+          draw();
         } else {
-          fail('The screen flares red and goes dark. Somewhere below, the power drops out of the floor channels and slowly comes back. You will have to wake it again.');
+          fail();
         }
       });
 
-      stageHost.replaceChildren(inscription, grid, el('div', { class: 'stack' }, submit));
+      const back = el('button', { class: 'btn', type: 'button' }, 'Step back');
+      back.addEventListener('click', () => {
+        open = null;
+        picks = [];
+        persist();
+        say(true, ' ');
+        draw();
+      });
+
+      stageHost.replaceChildren(inscription, grid, el('div', { class: 'stack' }, enter, back));
     }
 
     function draw() {
-      if (stage === 2) drawStage2(); else drawStage1();
+      if (open && !done[open]) drawConsole(); else drawChamber();
     }
 
     draw();

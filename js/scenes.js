@@ -74,7 +74,7 @@ const bust = (w, h, hair) => `
 
 export const SCENES = {
 
-  dantooine: () => `<svg ${VB}>
+  dantooine: (st) => { const lit = !!st?.solved?.includes('dantooine'); return `<svg ${VB}>
     <defs>
       <linearGradient id="ruin-wall" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#2b2925"/><stop offset="1" stop-color="#171614"/>
@@ -101,25 +101,23 @@ export const SCENES = {
       <path d="M${x - 70} 430 V170 Q${x} 90 ${x + 70} 170 V430" fill="none" stroke="#3d3a34" stroke-width="18"/>
       <path d="M${x - 50} 430 V180 Q${x} 115 ${x + 50} 180 V430 Z" fill="#0c0c0b"/>`).join('')}
 
-    <!-- floor channels: lit under consoles 2, 3, 5 -->
-    ${[0, 1, 2, 3, 4].map((i) => {
-      const lit = [1, 2, 4].includes(i);
-      const x = 300 + i * 100;
-      return `<path d="M${x} 430 L${x - 40 + i * 4} 620" stroke="${lit ? '#5fd6c4' : '#141311'}" stroke-width="6" opacity="${lit ? 0.75 : 1}"/>`;
-    }).join('')}
+    <!-- floor channels: one from each console to the seam in the middle; lit once the room is solved -->
+    ${[[330, 1], [670, -1]].map(([x, dir]) => `
+      <path d="M${x} 438 Q${x + dir * 40} 540 500 572" fill="none" stroke="#141311" stroke-width="8"/>
+      ${lit ? `<path class="ruin-channel" d="M${x} 438 Q${x + dir * 40} 540 500 572" fill="none" stroke="#5fd6c4" stroke-width="6" pathLength="1"/>` : ''}`).join('')}
+    <ellipse cx="500" cy="574" rx="70" ry="12" fill="${lit ? '#5fd6c4' : '#0d0c0b'}" opacity="${lit ? 0.35 : 1}" stroke="#2b2824" stroke-width="2"/>
+    <path d="M440 574 H560" stroke="${lit ? '#bff3ea' : '#1c1a17'}" stroke-width="2"/>
+    ${lit ? '<ellipse class="ruin-bloom" cx="500" cy="520" rx="320" ry="120" fill="url(#ruin-glow)"/>' : ''}
 
-    <!-- five consoles -->
-    ${[0, 1, 2, 3, 4].map((i) => {
-      const x = 300 + i * 100;
-      return `<g transform="translate(${x} 430)">
+    <!-- two consoles, facing each other across the floor -->
+    ${[330, 670].map((x) => `<g transform="translate(${x} 438) scale(1.3)">
         <path d="M-18 0 L-14 -60 H14 L18 0 Z" fill="#4e4941" stroke="#2b2824" stroke-width="2"/>
         <path d="M-32 -60 L-26 -110 H26 L32 -60 Z" fill="#433e37" stroke="#2b2824" stroke-width="2"/>
-        <path d="M-22 -66 L-18 -102 H18 L22 -66 Z" fill="#101413"/>
-        ${i === 2 ? '<path d="M-6 -100 L0 -86 L-4 -80 L6 -70 M0 -86 L10 -92" stroke="#b9c6c2" stroke-width="1.4" fill="none" opacity=".7"/>' : ''}
-      </g>`;
-    }).join('')}
+        <path d="M-22 -66 L-18 -102 H18 L22 -66 Z" fill="${lit ? '#0b0d0c' : '#123a34'}"/>
+        ${lit ? '' : '<path d="M-14 -94 H10 M-14 -86 H6 M-14 -78 H8" stroke="#5fd6c4" stroke-width="1.6" opacity=".7"/>'}
+      </g>`).join('')}
 
-    <!-- the droid, near the far console -->
+    <!-- the droid, keeping its own counsel -->
     <g transform="translate(870 430)">
       <rect x="-22" y="-14" width="14" height="14" fill="#3a3630"/><rect x="8" y="-14" width="14" height="14" fill="#3a3630"/>
       <path d="M-30 -14 V-80 L-18 -98 H18 L30 -80 V-14 Z" fill="#585046" stroke="#26231f" stroke-width="2"/>
@@ -128,16 +126,8 @@ export const SCENES = {
       <circle cx="0" cy="-106" r="4" fill="#e0602a"><animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
     </g>
 
-    <!-- scattered datapads -->
-    ${[[250, 520, -12], [470, 560, 8], [700, 530, -4]].map(([x, y, r]) => `
-      <g transform="translate(${x} ${y}) rotate(${r})">
-        <rect x="-22" y="-14" width="44" height="28" rx="3" fill="#2a2a26" stroke="#56524a" stroke-width="1.5"/>
-        <rect x="-16" y="-9" width="32" height="18" fill="#123a34"/>
-        <path d="M-12 -4 H10 M-12 1 H6 M-12 6 H8" stroke="#5fd6c4" stroke-width="1.2" opacity=".8"/>
-      </g>`).join('')}
-
     <text x="500" y="70" text-anchor="middle" fill="#6d665c" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE · THE RUINS</text>
-  </svg>`,
+  </svg>`; },
 
   lab: () => `<svg ${VB}>${DEFS}${backdrop(450)}
     <rect x="60" y="150" width="380" height="10" fill="url(#wood)"/>

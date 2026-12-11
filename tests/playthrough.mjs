@@ -57,17 +57,21 @@ async function dismissReward() {
 /* ---------------- room 1: Dantooine ruins ---------------- */
 console.log('\n— dantooine —');
 await openPuzzleHere();
-check('three datapads', $$('#overlay-body .datapad').length === 3);
-check('five consoles', $$('#overlay-body .console').length === 5);
-click($$('#overlay-body .console')[1]); await sleep(10);
-check('console 2 wakes the world quiz', $$('#overlay-body .world-card').length === 6);
-const FATES = { grassland: 'life', oceanic: 'life', arboreal: 'life', barren: 'death', desert: 'death', volcanic: 'death' };
-for (const [world, fate] of Object.entries(FATES)) {
-  click($(`#overlay-body .world-card[data-world="${world}"] .fate-btn[data-fate="${fate}"]`)); await sleep(3);
-}
-click(findByText('#overlay-body button', 'Enter the judgement'));
-await sleep(30);
+check('two consoles', $$('#overlay-body .console').length === 2);
+const answer = async (side, worlds) => {
+  click($(`#overlay-body .console[data-side="${side}"]`)); await sleep(10);
+  for (const w of worlds) { click($(`#overlay-body .world-pick[data-world="${w}"]`)); await sleep(3); }
+  click(findByText('#overlay-body button', 'Enter')); await sleep(10);
+};
+// right (death) first, to show either order works
+await answer('right', ['barren', 'desert', 'volcanic']);
+check('the death console closes once answered', $('#overlay-body .console[data-side="right"]').disabled === true);
+await answer('left', ['grassland', 'oceanic', 'arboreal']);
+check('both channels lit in the chamber', $('#overlay-body .floor-seam.is-lit') !== null);
+await sleep(1200);
 check('dantooine solved', $$('.inv-slot.is-held').length === 1);
+check('the main room shows the channels lit', $$('#scene .ruin-channel').length === 2);
+await sleep(1100);
 check('the Star Map is the reward', (await rewardText()).includes('Star Map'));
 await dismissReward();
 check('moved to the laboratory', txt($('#hud-room')) === "Pugsley's Laboratory");

@@ -343,8 +343,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --- puzzle: Dantooine ruins --------------------------------------------- */
 
-.datapads { display: grid; gap: .8rem; }
-@media (min-width: 52rem) { .datapads { grid-template-columns: repeat(3, 1fr); } }
 .datapad {
   background: linear-gradient(180deg, #0f2421, #0a1716); color: #bff3ea;
   border: 2px solid #4a4740; border-radius: 6px; padding: .8rem 1rem;
@@ -356,18 +354,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 .datapad-head { color: #5fd6c4; letter-spacing: .12em; font-size: .7rem; border-bottom: 1px solid #24433f; padding-bottom: .35rem; margin-bottom: .5rem; }
 .datapad-console { max-width: 40rem; margin: 0 auto; }
 
-.console-scroll { overflow-x: auto; padding-bottom: .3rem; }
-.console-row {
-  display: grid; grid-template-columns: .75fr repeat(5, 1fr) .75fr; gap: .35rem; align-items: end;
-  min-width: 34rem; padding: .6rem .6rem 0; background: linear-gradient(180deg, #1c1b18, #2a2824);
-  border: 1px solid #3a3730;
+.console-pair {
+  display: grid; grid-template-columns: 1fr .7fr 1fr; gap: .5rem; align-items: end;
+  max-width: 30rem; margin: .4rem auto 0; padding: .8rem .8rem .4rem;
+  background: linear-gradient(180deg, #1c1b18, #2a2824); border: 1px solid #3a3730;
 }
-.console-prop svg, .console svg { width: 100%; height: auto; display: block; }
+.console svg { width: 100%; height: auto; display: block; }
 .console {
   background: none; border: 0; padding: 0 0 .3rem; cursor: pointer; color: inherit; font: inherit;
   transition: transform .18s var(--ease), filter .18s var(--ease);
 }
-.console:hover, .console:focus-visible { transform: translateY(-4px); filter: drop-shadow(0 0 8px rgba(95,214,196,.45)); }
+.console:not(:disabled):hover, .console:not(:disabled):focus-visible { transform: translateY(-4px); filter: drop-shadow(0 0 8px rgba(95,214,196,.45)); }
+.console.is-done { cursor: default; }
+.console.is-done .console-label { color: #5fd6c4; }
+.floor-seam { height: .5rem; margin-bottom: 1.6rem; border-radius: 50%; background: #0d0c0b; border: 1px solid #2b2824; transition: background .4s var(--ease), box-shadow .4s var(--ease); }
+.floor-seam.is-lit { background: #5fd6c4; box-shadow: 0 0 18px rgba(95,214,196,.8); }
 .console-label { display: block; text-align: center; font-family: Consolas, monospace; font-size: .75rem; color: #8a8478; }
 
 .world-grid { display: grid; gap: .8rem; grid-template-columns: repeat(2, 1fr); margin: 1rem 0; }
@@ -376,19 +377,21 @@ ul { margin: 0; padding: 0; list-style: none; }
   border: 1px solid #3a3730; background: #12110f; padding: .7rem; text-align: center;
   transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
 }
+.world-pick { cursor: pointer; font: inherit; color: inherit; }
+.world-pick:hover, .world-pick:focus-visible { border-color: #5e5a52; }
+.world-grid.names-only .world-pick { padding: 1.1rem .7rem; }
 .world-card.is-life { border-color: #5fd6c4; box-shadow: 0 0 14px rgba(95,214,196,.25); }
 .world-card.is-death { border-color: var(--oxblood); box-shadow: 0 0 14px rgba(141,34,48,.35); }
 .world-art svg { width: 5rem; height: 5rem; display: block; margin: 0 auto .3rem; }
 .world-name { font-family: 'Cinzel', serif; font-size: .8rem; color: var(--bone); letter-spacing: .04em; }
 .world-note { font-size: .72rem; color: var(--bone-dim); min-height: 2.2rem; margin: .2rem 0 .5rem; }
-.fate-row { display: flex; gap: .4rem; justify-content: center; }
-.fate-btn {
-  flex: 1; padding: .3rem .4rem; font: inherit; font-size: .72rem; cursor: pointer;
-  background: transparent; color: #8fcfc4; border: 1px solid #2f4e49;
-}
-.fate-btn.is-death { color: #c98a92; border-color: #4e2f33; }
-.fate-btn.is-on { background: #1d4a44; color: #e6fffb; border-color: #5fd6c4; }
-.fate-btn.is-death.is-on { background: #5a1a24; color: #ffe8eb; border-color: var(--oxblood); }
+
+/* the main room lights up once both consoles are done */
+.ruin-channel { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ruin-flow 1.1s var(--ease) forwards; filter: drop-shadow(0 0 6px rgba(95,214,196,.9)); }
+.ruin-bloom { opacity: 0; animation: ruin-bloom 1.4s .6s var(--ease) forwards; }
+@keyframes ruin-flow { to { stroke-dashoffset: 0; } }
+@keyframes ruin-bloom { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ruin-channel, .ruin-bloom { animation: none; stroke-dashoffset: 0; opacity: 1; } }
 
 /* --- puzzle: laboratory --------------------------------------------------- */
 
@@ -1069,7 +1072,9 @@ ul { margin: 0; padding: 0; list-style: none; }
     ${[0.35, 0.6, 0.85].map((k) => `<path d="M${r * k} 0 Q${r * k * 0.8} ${r * k * 0.8} 0 ${r * k}"/>`).join("")}
   </g>`;
   var SCENES = {
-    dantooine: () => `<svg ${VB}>
+    dantooine: (st) => {
+      const lit = !!st?.solved?.includes("dantooine");
+      return `<svg ${VB}>
     <defs>
       <linearGradient id="ruin-wall" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#2b2925"/><stop offset="1" stop-color="#171614"/>
@@ -1096,25 +1101,23 @@ ul { margin: 0; padding: 0; list-style: none; }
       <path d="M${x - 70} 430 V170 Q${x} 90 ${x + 70} 170 V430" fill="none" stroke="#3d3a34" stroke-width="18"/>
       <path d="M${x - 50} 430 V180 Q${x} 115 ${x + 50} 180 V430 Z" fill="#0c0c0b"/>`).join("")}
 
-    <!-- floor channels: lit under consoles 2, 3, 5 -->
-    ${[0, 1, 2, 3, 4].map((i) => {
-      const lit = [1, 2, 4].includes(i);
-      const x = 300 + i * 100;
-      return `<path d="M${x} 430 L${x - 40 + i * 4} 620" stroke="${lit ? "#5fd6c4" : "#141311"}" stroke-width="6" opacity="${lit ? 0.75 : 1}"/>`;
-    }).join("")}
+    <!-- floor channels: one from each console to the seam in the middle; lit once the room is solved -->
+    ${[[330, 1], [670, -1]].map(([x, dir]) => `
+      <path d="M${x} 438 Q${x + dir * 40} 540 500 572" fill="none" stroke="#141311" stroke-width="8"/>
+      ${lit ? `<path class="ruin-channel" d="M${x} 438 Q${x + dir * 40} 540 500 572" fill="none" stroke="#5fd6c4" stroke-width="6" pathLength="1"/>` : ""}`).join("")}
+    <ellipse cx="500" cy="574" rx="70" ry="12" fill="${lit ? "#5fd6c4" : "#0d0c0b"}" opacity="${lit ? 0.35 : 1}" stroke="#2b2824" stroke-width="2"/>
+    <path d="M440 574 H560" stroke="${lit ? "#bff3ea" : "#1c1a17"}" stroke-width="2"/>
+    ${lit ? '<ellipse class="ruin-bloom" cx="500" cy="520" rx="320" ry="120" fill="url(#ruin-glow)"/>' : ""}
 
-    <!-- five consoles -->
-    ${[0, 1, 2, 3, 4].map((i) => {
-      const x = 300 + i * 100;
-      return `<g transform="translate(${x} 430)">
+    <!-- two consoles, facing each other across the floor -->
+    ${[330, 670].map((x) => `<g transform="translate(${x} 438) scale(1.3)">
         <path d="M-18 0 L-14 -60 H14 L18 0 Z" fill="#4e4941" stroke="#2b2824" stroke-width="2"/>
         <path d="M-32 -60 L-26 -110 H26 L32 -60 Z" fill="#433e37" stroke="#2b2824" stroke-width="2"/>
-        <path d="M-22 -66 L-18 -102 H18 L22 -66 Z" fill="#101413"/>
-        ${i === 2 ? '<path d="M-6 -100 L0 -86 L-4 -80 L6 -70 M0 -86 L10 -92" stroke="#b9c6c2" stroke-width="1.4" fill="none" opacity=".7"/>' : ""}
-      </g>`;
-    }).join("")}
+        <path d="M-22 -66 L-18 -102 H18 L22 -66 Z" fill="${lit ? "#0b0d0c" : "#123a34"}"/>
+        ${lit ? "" : '<path d="M-14 -94 H10 M-14 -86 H6 M-14 -78 H8" stroke="#5fd6c4" stroke-width="1.6" opacity=".7"/>'}
+      </g>`).join("")}
 
-    <!-- the droid, near the far console -->
+    <!-- the droid, keeping its own counsel -->
     <g transform="translate(870 430)">
       <rect x="-22" y="-14" width="14" height="14" fill="#3a3630"/><rect x="8" y="-14" width="14" height="14" fill="#3a3630"/>
       <path d="M-30 -14 V-80 L-18 -98 H18 L30 -80 V-14 Z" fill="#585046" stroke="#26231f" stroke-width="2"/>
@@ -1123,16 +1126,9 @@ ul { margin: 0; padding: 0; list-style: none; }
       <circle cx="0" cy="-106" r="4" fill="#e0602a"><animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
     </g>
 
-    <!-- scattered datapads -->
-    ${[[250, 520, -12], [470, 560, 8], [700, 530, -4]].map(([x, y, r]) => `
-      <g transform="translate(${x} ${y}) rotate(${r})">
-        <rect x="-22" y="-14" width="44" height="28" rx="3" fill="#2a2a26" stroke="#56524a" stroke-width="1.5"/>
-        <rect x="-16" y="-9" width="32" height="18" fill="#123a34"/>
-        <path d="M-12 -4 H10 M-12 1 H6 M-12 6 H8" stroke="#5fd6c4" stroke-width="1.2" opacity=".8"/>
-      </g>`).join("")}
-
     <text x="500" y="70" text-anchor="middle" fill="#6d665c" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE \xB7 THE RUINS</text>
-  </svg>`,
+  </svg>`;
+    },
     lab: () => `<svg ${VB}>${DEFS}${backdrop(450)}
     <rect x="60" y="150" width="380" height="10" fill="url(#wood)"/>
     <rect x="60" y="250" width="380" height="10" fill="url(#wood)"/>
@@ -1481,26 +1477,24 @@ ul { margin: 0; padding: 0; list-style: none; }
   };
 
   // js/puzzles/dantooine.js
-  var LIVE_CONSOLE = 2;
   var CONSOLES = [
-    { n: 1, conduit: false, cracked: false },
-    { n: 2, conduit: true, cracked: false },
-    { n: 3, conduit: true, cracked: true },
-    { n: 4, conduit: false, cracked: false },
-    { n: 5, conduit: true, cracked: false }
-  ];
-  var DATAPADS = [
     {
-      head: "SURVEY LOG 14",
-      body: "Whatever powers this chamber runs through channels in the floor. Only the consoles that sit over a lit channel respond at all. The rest are just stone."
+      side: "left",
+      fate: "life",
+      label: "Left console",
+      lines: [
+        "We went out to the worlds and judged them. Where water runs and green things grow, we brought life.",
+        "Visitor: choose the worlds we gave life."
+      ]
     },
     {
-      head: "SURVEY LOG 16",
-      body: "Tried the console with the cracked screen. It answered with a warning tone and a jolt that numbed my arm to the elbow. Not that one."
-    },
-    {
-      head: "SURVEY LOG 19",
-      body: "The droid paces circles round the console farthest from the door, day and night. I watched it for hours before I understood: it is guarding a dead one. A decoy."
+      side: "right",
+      fate: "death",
+      label: "Right console",
+      lines: [
+        "We went out to the worlds and judged them. Where the ground is ash, sand or bare stone, we brought an ending.",
+        "Visitor: choose the worlds we ended."
+      ]
     }
   ];
   var WORLDS = [
@@ -1547,33 +1541,17 @@ ul { margin: 0; padding: 0; list-style: none; }
       art: { sea: "#2a1c1a", land: "#4a2a22", cap: "#e0602a", pattern: "lava" }
     }
   ];
-  var consoleSvg = (c) => `
+  var answerFor = (fate) => WORLDS.filter((w) => w.fate === fate).map((w) => w.id).sort();
+  var consoleSvg = ({ lit, closed }) => `
   <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect x="2" y="108" width="76" height="10" rx="2" fill="#24221f"/>
-    <rect x="10" y="111" width="60" height="4" rx="2" fill="${c.conduit ? "#5fd6c4" : "#151412"}"/>
-    ${c.conduit ? '<rect x="6" y="109" width="68" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ""}
+    <rect x="10" y="111" width="60" height="4" rx="2" fill="${lit ? "#5fd6c4" : "#151412"}"/>
+    ${lit ? '<rect x="6" y="109" width="68" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ""}
     <path d="M22 108 L26 56 H54 L58 108 Z" fill="#6d665c" stroke="#3b3731" stroke-width="1.5"/>
     <path d="M30 64 H50 M29 78 H51 M28 92 H52" stroke="#4d4840" stroke-width="1.2"/>
     <path d="M12 56 L18 18 H62 L68 56 Z" fill="#5b554c" stroke="#3b3731" stroke-width="1.5"/>
-    <path d="M21 50 L25 24 H55 L59 50 Z" fill="#161c1b" stroke="#2c2a26" stroke-width="1.2"/>
-    ${c.cracked ? '<path d="M33 25 L39 36 L35 41 L44 49 M39 36 L48 31 L53 38" fill="none" stroke="#c9d6d2" stroke-width="1.1" opacity=".75"/>' : ""}
-  </svg>`;
-  var doorSvg = `
-  <svg viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="2" y="108" width="56" height="10" rx="2" fill="#24221f"/>
-    <path d="M8 108 V30 Q30 8 52 30 V108 Z" fill="#3a3632" stroke="#6d665c" stroke-width="2"/>
-    <path d="M16 108 V36 Q30 20 44 36 V108 Z" fill="#0c0d0c"/>
-    <text x="30" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#8a8478">DOOR</text>
-  </svg>`;
-  var droidSvg = `
-  <svg viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="2" y="108" width="56" height="10" rx="2" fill="#24221f"/>
-    <rect x="16" y="98" width="10" height="10" fill="#4a463f"/><rect x="34" y="98" width="10" height="10" fill="#4a463f"/>
-    <path d="M12 98 V58 L20 46 H40 L48 58 V98 Z" fill="#6a6156" stroke="#2e2a25" stroke-width="1.5"/>
-    <rect x="18" y="62" width="24" height="14" fill="#3d3832"/>
-    <path d="M22 46 V36 H38 V46" fill="#5a5248" stroke="#2e2a25" stroke-width="1.2"/>
-    <circle cx="30" cy="41" r="2.6" fill="#e0602a"/>
-    <path d="M12 66 H4 V84 M48 66 H56 V84" stroke="#4a463f" stroke-width="3" fill="none"/>
+    <path d="M21 50 L25 24 H55 L59 50 Z" fill="${closed ? "#0b0d0c" : "#123a34"}" stroke="#2c2a26" stroke-width="1.2"/>
+    ${closed ? "" : '<path d="M27 31 H50 M27 37 H46 M27 43 H48" stroke="#5fd6c4" stroke-width="1.4" opacity=".75"/>'}
   </svg>`;
   var PATTERNS = {
     plains: '<path d="M-20 4 Q-8 -2 4 4 T26 4" stroke="#5f7d38" stroke-width="3" fill="none"/><path d="M-22 -10 Q-4 -16 14 -10" stroke="#5f7d38" stroke-width="2.5" fill="none"/>',
@@ -1599,116 +1577,137 @@ ul { margin: 0; padding: 0; list-style: none; }
     id: "dantooine",
     title: "The Ancient Ruins",
     hotspotLabel: "Examine the consoles",
-    brief: "A sealed chamber under the Dantooine ruins. Five consoles, a droid that has not stopped pacing in a very long time, and three datapads left by the last survey team to come down here.",
+    brief: "A sealed chamber under the Dantooine ruins. Two consoles face each other across the floor, and the channels cut into the stone between them are dark.",
     hints: [
-      "Read the three datapads together. Each one rules out some of the consoles, and none of them is enough on its own.",
-      "Look at the floor under each console, and remember the door is on the left. Once a console wakes, its inscription splits the worlds: water and growing things on one side; ash, sand and bare stone on the other.",
-      "Console 2. Life: grassland, oceanic, arboreal. Death: barren, desert, volcanic."
+      "The names are hard enough on their own. Open a console again: it will show you the worlds themselves now.",
+      "Each console wants only its half of the judgement. Life where water runs and things grow; death where there is ash, sand or bare stone. One wrong answer on either console resets both.",
+      "Left console, life: grassland, oceanic, arboreal. Right console, death: barren, desert, volcanic."
     ],
     render(api) {
       const saved = api.load();
-      let stage = saved.stage === 2 ? 2 : 1;
-      let fates = { ...saved.fates || {} };
+      let done = { life: false, death: false, ...saved.done || {} };
+      let open = CONSOLES.some((c) => c.fate === saved.open) ? saved.open : null;
+      let picks = Array.isArray(saved.picks) ? [...saved.picks] : [];
+      const showArt = (api.hintsTaken?.() || 0) >= 1;
       const root = el("div", { class: "puzzle-grid ruins" });
-      const verdict = el("p", { class: "verdict" }, "\xA0");
+      const verdict = el("p", { class: "verdict" }, " ");
       const stageHost = el("div");
-      const fail = (message) => {
-        stage = 1;
-        fates = {};
-        api.save({ stage, fates });
-        verdict.className = "verdict is-no";
+      const persist = () => api.save({ done, open, picks });
+      const say = (ok, message) => {
+        verdict.className = `verdict ${ok ? "is-ok" : "is-no"}`;
         verdict.textContent = message;
+      };
+      const fail = () => {
+        done = { life: false, death: false };
+        open = null;
+        picks = [];
+        persist();
+        say(false, "Error. The screen flares red and both consoles shut down. The channels in the floor drain dark. You will have to start again on both.");
         root.classList.add("shake");
         setTimeout(() => root.classList.remove("shake"), 450);
         api.wrong();
         draw();
       };
-      function drawStage1() {
-        const pads = el("div", { class: "datapads" }, ...DATAPADS.map((d) => el(
-          "div",
-          { class: "datapad" },
-          el("div", { class: "datapad-head" }, d.head),
-          el("p", {}, d.body)
-        )));
-        const row = el("div", { class: "console-row" });
-        row.append(el("div", { class: "console-prop", html: doorSvg }));
-        for (const c of CONSOLES) {
+      let solving = false;
+      const finishIfDone = () => {
+        if (!done.life || !done.death || solving) return;
+        solving = true;
+        say(true, "Both channels blaze. Light runs out across the floor and meets in the middle, and the whole chamber hums.");
+        setTimeout(() => api.solve(), 1100);
+      };
+      function drawChamber() {
+        const row = el("div", { class: "console-pair" });
+        CONSOLES.forEach((c, i) => {
+          const lit = done[c.fate];
           const btn = el("button", {
-            class: "console",
+            class: `console${lit ? " is-done" : ""}`,
             type: "button",
-            "aria-label": `Console ${c.n}${c.cracked ? ", cracked screen" : ""}${c.conduit ? ", over a lit floor channel" : ", over a dark floor channel"}`,
-            html: `${consoleSvg(c)}<span class="console-label">${c.n}</span>`
+            disabled: lit,
+            "data-side": c.side,
+            "aria-label": `${c.label}${lit ? ", done" : ""}`,
+            html: `${consoleSvg({ lit, closed: lit })}<span class="console-label">${c.label}${lit ? " \xB7 closed" : ""}</span>`
           });
           btn.addEventListener("click", () => {
             api.sfx.click();
-            if (c.n === LIVE_CONSOLE) {
-              stage = 2;
-              api.save({ stage, fates });
-              verdict.className = "verdict is-ok";
-              verdict.textContent = "The screen wakes with a low hum. Text scrolls up in a script older than the Republic, then settles into something you can read.";
-              api.sfx.place();
-              draw();
-            } else {
-              fail(c.cracked ? "A warning tone and a jolt up your arm. The survey team did try to tell you." : "Nothing. Cold stone. Behind you the droid stops pacing, turns, and goes back to it.");
-            }
+            open = c.fate;
+            picks = [];
+            persist();
+            say(true, " ");
+            draw();
           });
+          if (i === 1) row.append(el("div", { class: `floor-seam${done.life && done.death ? " is-lit" : ""}` }));
           row.append(btn);
-        }
-        row.append(el("div", { class: "console-prop", html: droidSvg }));
+        });
         stageHost.replaceChildren(
-          pads,
-          el("p", { class: "muted-note" }, "The chamber, door on the left. Choose a console to wake."),
-          el("div", { class: "console-scroll" }, row)
+          el("p", { class: "muted-note" }, done.life || done.death ? "One channel is lit. Now the other console." : "Two consoles, either order. Choose one to wake."),
+          row
         );
+        finishIfDone();
       }
-      function drawStage2() {
+      function drawConsole() {
+        const c = CONSOLES.find((x) => x.fate === open);
         const inscription = el(
           "div",
           { class: "datapad datapad-console" },
-          el("div", { class: "datapad-head" }, "CONSOLE 2 \u2014 TRANSLATED"),
-          el("p", {}, "We went out to the worlds and judged them. Where water runs and green things grow, we brought life. Where the ground is ash, sand or bare stone, we brought an ending."),
-          el("p", {}, "Visitor: judge as we judged.")
+          el("div", { class: "datapad-head" }, `${c.label.toUpperCase()} \u2014 TRANSLATED`),
+          ...c.lines.map((l) => el("p", {}, l))
         );
-        const grid = el("div", { class: "world-grid" });
+        const grid = el("div", { class: `world-grid${showArt ? "" : " names-only"}` });
         for (const w of WORLDS) {
-          const choose = (fate) => {
-            fates[w.id] = fates[w.id] === fate ? void 0 : fate;
-            if (!fates[w.id]) delete fates[w.id];
-            api.save({ fates });
-            api.sfx.pick();
-            drawStage2();
-          };
-          const lifeBtn = el("button", { class: `fate-btn${fates[w.id] === "life" ? " is-on" : ""}`, type: "button", "aria-pressed": String(fates[w.id] === "life"), "data-fate": "life" }, "Life");
-          const deathBtn = el("button", { class: `fate-btn is-death${fates[w.id] === "death" ? " is-on" : ""}`, type: "button", "aria-pressed": String(fates[w.id] === "death"), "data-fate": "death" }, "Death");
-          lifeBtn.addEventListener("click", () => choose("life"));
-          deathBtn.addEventListener("click", () => choose("death"));
-          grid.append(el(
-            "div",
-            { class: `world-card${fates[w.id] ? ` is-${fates[w.id]}` : ""}`, "data-world": w.id },
-            el("div", { class: "world-art", html: worldSvg(w) }),
+          const on = picks.includes(w.id);
+          const card = el(
+            "button",
+            {
+              class: `world-card world-pick${on ? ` is-on is-${c.fate}` : ""}`,
+              type: "button",
+              "data-world": w.id,
+              "aria-pressed": String(on)
+            },
+            showArt ? el("div", { class: "world-art", html: worldSvg(w) }) : null,
             el("div", { class: "world-name" }, w.name),
-            el("div", { class: "world-note" }, w.note),
-            el("div", { class: "fate-row" }, lifeBtn, deathBtn)
-          ));
+            showArt ? el("div", { class: "world-note" }, w.note) : null
+          );
+          card.addEventListener("click", () => {
+            picks = on ? picks.filter((id) => id !== w.id) : [...picks, w.id];
+            persist();
+            api.sfx.pick();
+            drawConsole();
+          });
+          grid.append(card);
         }
-        const submit = el("button", { class: "btn btn-primary", type: "button" }, "Enter the judgement");
-        submit.addEventListener("click", () => {
-          if (WORLDS.some((w) => !fates[w.id])) {
-            verdict.className = "verdict is-no";
-            verdict.textContent = "The console waits. Every world needs a judgement.";
+        const enter = el("button", { class: "btn btn-primary", type: "button" }, "Enter");
+        enter.addEventListener("click", () => {
+          if (!picks.length) {
+            say(false, "The console waits. Choose at least one world.");
             return;
           }
-          if (WORLDS.every((w) => fates[w.id] === w.fate)) {
-            api.solve();
+          const want = answerFor(c.fate);
+          const got = [...picks].sort();
+          if (got.length === want.length && got.every((id, i) => id === want[i])) {
+            done = { ...done, [c.fate]: true };
+            open = null;
+            picks = [];
+            persist();
+            api.sfx.place();
+            say(true, "Accepted. The screen dims and shuts, and the channel beneath the console fills with light.");
+            draw();
           } else {
-            fail("The screen flares red and goes dark. Somewhere below, the power drops out of the floor channels and slowly comes back. You will have to wake it again.");
+            fail();
           }
         });
-        stageHost.replaceChildren(inscription, grid, el("div", { class: "stack" }, submit));
+        const back = el("button", { class: "btn", type: "button" }, "Step back");
+        back.addEventListener("click", () => {
+          open = null;
+          picks = [];
+          persist();
+          say(true, " ");
+          draw();
+        });
+        stageHost.replaceChildren(inscription, grid, el("div", { class: "stack" }, enter, back));
       }
       function draw() {
-        if (stage === 2) drawStage2();
-        else drawStage1();
+        if (open && !done[open]) drawConsole();
+        else drawChamber();
       }
       draw();
       root.append(stageHost, verdict);
@@ -2320,6 +2319,8 @@ ul { margin: 0; padding: 0; list-style: none; }
       scene: SCENES.dantooine,
       puzzle: dantooine_default,
       item: "map_dantooine",
+      rewardDelay: 1600,
+      // long enough to see the floor channels light up
       caption: "A chamber under the hills that has been sealed for longer than anyone can say. Something down here still has power.",
       hotspots: [
         { x: 26, y: 46, w: 50, h: 26, label: "Examine the consoles", action: "puzzle" },
@@ -2544,7 +2545,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   }
   function paintScene(room) {
     const st = get();
-    $("#scene").innerHTML = room.scene();
+    $("#scene").innerHTML = room.scene(st);
     $("#scene-caption").textContent = room.caption;
     const layer = $("#hotspots");
     layer.replaceChildren(...room.hotspots.map((h) => {
@@ -2582,6 +2583,7 @@ ul { margin: 0; padding: 0; list-style: none; }
       sfx,
       say: (m) => toast(m),
       load: () => puzzleState(room.id),
+      hintsTaken: () => get().hintTier[room.id] || 0,
       save: (patch) => puzzleState(room.id, patch),
       wrong: () => sfx.wrong(),
       solve: () => {
@@ -2616,7 +2618,7 @@ ul { margin: 0; padding: 0; list-style: none; }
       finish("escaped");
       return;
     }
-    setTimeout(() => showReward(room), 420);
+    setTimeout(() => showReward(room), room.rewardDelay ?? 420);
   }
   function showReward(room) {
     sfx.item();

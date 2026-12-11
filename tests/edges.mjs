@@ -26,50 +26,62 @@ console.log('\n— hints —');
 const before = S.get().secondsLeft;
 $('#btn-hint').click(); await sleep(20);
 check('hint charges three minutes', before - S.get().secondsLeft === 180, `${before} → ${S.get().secondsLeft}`);
-check('first hint is the gentlest tier', txt($('#overlay-body')).includes('three datapads'));
+check('first hint is the gentlest tier', txt($('#overlay-body')).includes('names are hard enough'));
 check('one skull spent', $$('.skull.is-spent').length === 1);
 $('.overlay-close').click(); await sleep(10);
 $('#btn-hint').click(); await sleep(20);
-check('second hint escalates', txt($('#overlay-body')).includes('floor under each console'));
+check('second hint escalates', txt($('#overlay-body')).includes('only its half'));
 $('.overlay-close').click(); await sleep(10);
 $('#btn-hint').click(); await sleep(20);
-check('third hint gives the answer', txt($('#overlay-body')).includes('Console 2.'));
+check('third hint gives the answer', txt($('#overlay-body')).includes('Left console, life: grassland, oceanic, arboreal'));
 $('.overlay-close').click(); await sleep(10);
 check('hint button now disabled', $('#btn-hint').disabled === true);
 check('hints logged to the journal', S.get().journal.length === 3);
 
 console.log('\n— wrong answers —');
-const consoles = () => $$('#overlay-body .console');
-const FATES = { grassland: 'life', oceanic: 'life', arboreal: 'life', barren: 'death', desert: 'death', volcanic: 'death' };
-const judge = async (fates) => {
-  for (const [world, fate] of Object.entries(fates)) {
-    $(`#overlay-body .world-card[data-world="${world}"] .fate-btn[data-fate="${fate}"]`).click(); await sleep(3);
-  }
-  findByText('#overlay-body button', 'Enter the judgement').click(); await sleep(20);
-};
+const consoleBtn = (side) => $(`#overlay-body .console[data-side="${side}"]`);
+const pick = async (worlds) => { for (const w of worlds) { $(`#overlay-body .world-pick[data-world="${w}"]`).click(); await sleep(3); } };
+const enter = async () => { findByText('#overlay-body button', 'Enter').click(); await sleep(10); };
+const LIFE = ['grassland', 'oceanic', 'arboreal'];
+const DEATH = ['barren', 'desert', 'volcanic'];
 $$('.hotspot')[0].click(); await sleep(20);
-consoles()[2].click(); await sleep(10);
-check('the cracked console shocks you', txt($('#overlay-body .verdict')).includes('jolt'));
-check('a wrong console keeps you at the consoles', consoles().length === 5 && !$('#overlay-body .world-card'));
-consoles()[4].click(); await sleep(10);
-check('the droid\'s console is a decoy', txt($('#overlay-body .verdict')).includes('droid'));
-consoles()[1].click(); await sleep(10);
-findByText('#overlay-body button', 'Enter the judgement').click(); await sleep(10);
-check('an incomplete judgement is refused without a reset', txt($('#overlay-body .verdict')).includes('Every world') && $$('#overlay-body .world-card').length === 6);
-await judge({ ...FATES, desert: 'life', oceanic: 'death' });
-check('a wrong judgement resets to the consoles', consoles().length === 5 && !$('#overlay-body .world-card'));
-check('the saved judgement is cleared too', Object.keys(S.puzzleState('dantooine').fates || {}).length === 0 && S.puzzleState('dantooine').stage === 1);
+check('two consoles, no datapads', $$('#overlay-body .console').length === 2 && !$('#overlay-body .datapads'));
+consoleBtn('left').click(); await sleep(10);
+check('the left console asks for life', txt($('#overlay-body .datapad-console')).includes('gave life'));
+check('pictures shown after the first hint', $$('#overlay-body .world-art').length === 6);
+await enter();
+check('an empty answer is refused without a reset', txt($('#overlay-body .verdict')).includes('at least one') && $$('#overlay-body .world-pick').length === 6);
+await pick(LIFE); await enter();
+check('a correct console closes', consoleBtn('left').disabled === true && !$('#overlay-body .world-pick'));
+check('its progress is saved', S.puzzleState('dantooine').done.life === true);
+consoleBtn('right').click(); await sleep(10);
+check('the right console asks for death', txt($('#overlay-body .datapad-console')).includes('ended'));
+await pick(['barren', 'desert']); await enter(); // one short
+check('a wrong answer shows an error', txt($('#overlay-body .verdict')).includes('Error'));
+check('a wrong answer resets BOTH consoles', !consoleBtn('left').disabled && !consoleBtn('right').disabled);
+check('the saved progress is cleared too', S.puzzleState('dantooine').done.life === false && S.puzzleState('dantooine').done.death === false);
+consoleBtn('left').click(); await sleep(10);
+await pick([...LIFE, 'desert']); await enter(); // one too many
+check('an extra world is wrong too', !consoleBtn('left').disabled && txt($('#overlay-body .verdict')).includes('Error'));
 check('still unsolved', S.get().solved.length === 0);
 
-console.log('\n— stage 2 survives a closed overlay —');
-consoles()[1].click(); await sleep(10);
+console.log('\n— progress survives a closed overlay —');
+consoleBtn('left').click(); await sleep(10);
+await pick(LIFE); await enter();
+consoleBtn('right').click(); await sleep(10);
+await pick(['volcanic']);
 $('.overlay-close').click(); await sleep(10);
 $$('.hotspot')[0].click(); await sleep(20);
-check('reopening returns to the world quiz', $$('#overlay-body .world-card').length === 6);
+check('reopening returns to the open console', $$('#overlay-body .world-pick').length === 6 && $('#overlay-body .world-pick[data-world="volcanic"]').getAttribute('aria-pressed') === 'true');
+$$('#overlay-body button').find((n) => txt(n) === 'Step back').click(); await sleep(10);
+check('the finished console stays closed', consoleBtn('left').disabled === true);
 
 // now solve it properly
-await judge(FATES);
-await sleep(700);
+consoleBtn('right').click(); await sleep(10);
+await pick(DEATH); await enter();
+await sleep(1200 + 1700);
+check('solved once both are done', S.get().solved.includes('dantooine'));
+check('the scene lights the floor channels', $$('#scene .ruin-channel').length === 2);
 $('.overlay-close').click(); await sleep(20);
 
 console.log('\n— persistence —');
