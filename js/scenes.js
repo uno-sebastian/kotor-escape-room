@@ -74,17 +74,69 @@ const bust = (w, h, hair) => `
 
 export const SCENES = {
 
-  gallery: () => `<svg ${VB}>${DEFS}${backdrop(440)}
-    ${frame(120, 120, 130, 170, bust(130, 170, `<path d="M45 30q20-22 40 0v16q-20-14-40 0Z" fill="#141017"/><path d="M52 44q13 10 26 0" stroke="#2a2030" fill="none"/>`))}
-    ${frame(330, 100, 130, 170, bust(130, 170, `<path d="M42 34q23-26 46 0l6 60q-29-16-58 0Z" fill="#100c14"/>`))}
-    ${frame(540, 120, 130, 170, bust(130, 170, `<path d="M44 26h42v20H44Z" fill="#171220"/>`))}
-    ${frame(750, 100, 130, 170, bust(130, 170, `<path d="M40 40q25-30 50 0-25-8-50 0Z" fill="#12101a"/>`))}
-    <rect x="380" y="440" width="260" height="14" fill="url(#wood)"/>
-    <rect x="400" y="454" width="16" height="90" fill="#2a1c12"/>
-    <rect x="604" y="454" width="16" height="90" fill="#2a1c12"/>
-    ${candle(440, 440, 0.9)} ${candle(560, 440, 0.9)}
-    ${cobweb(0, 0, 150)} ${cobweb(1000, 0, 150, -1)}
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE DEPARTED</text>
+  dantooine: () => `<svg ${VB}>
+    <defs>
+      <linearGradient id="ruin-wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b2925"/><stop offset="1" stop-color="#171614"/>
+      </linearGradient>
+      <linearGradient id="ruin-floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#25231f"/><stop offset="1" stop-color="#0d0c0b"/>
+      </linearGradient>
+      <radialGradient id="ruin-glow" cx="50%" cy="70%" r="60%">
+        <stop offset="0" stop-color="#5fd6c4" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#5fd6c4" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="ruin-blocks" width="120" height="60" patternUnits="userSpaceOnUse">
+        <path d="M0 0H120M0 30H120M0 0V30M60 30V60" stroke="#1a1916" stroke-width="2" fill="none"/>
+      </pattern>
+    </defs>
+    <rect width="1000" height="620" fill="url(#ruin-wall)"/>
+    <rect width="1000" height="430" fill="url(#ruin-blocks)" opacity=".8"/>
+    <rect y="430" width="1000" height="190" fill="url(#ruin-floor)"/>
+    ${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 125} 620 L${380 + i * 33} 430" stroke="#0a0908" stroke-width="1.4" opacity=".7"/>`).join('')}
+    <ellipse cx="500" cy="470" rx="560" ry="260" fill="url(#ruin-glow)"/>
+
+    <!-- arches -->
+    ${[170, 830].map((x) => `
+      <path d="M${x - 70} 430 V170 Q${x} 90 ${x + 70} 170 V430" fill="none" stroke="#3d3a34" stroke-width="18"/>
+      <path d="M${x - 50} 430 V180 Q${x} 115 ${x + 50} 180 V430 Z" fill="#0c0c0b"/>`).join('')}
+
+    <!-- floor channels: lit under consoles 2, 3, 5 -->
+    ${[0, 1, 2, 3, 4].map((i) => {
+      const lit = [1, 2, 4].includes(i);
+      const x = 300 + i * 100;
+      return `<path d="M${x} 430 L${x - 40 + i * 4} 620" stroke="${lit ? '#5fd6c4' : '#141311'}" stroke-width="6" opacity="${lit ? 0.75 : 1}"/>`;
+    }).join('')}
+
+    <!-- five consoles -->
+    ${[0, 1, 2, 3, 4].map((i) => {
+      const x = 300 + i * 100;
+      return `<g transform="translate(${x} 430)">
+        <path d="M-18 0 L-14 -60 H14 L18 0 Z" fill="#4e4941" stroke="#2b2824" stroke-width="2"/>
+        <path d="M-32 -60 L-26 -110 H26 L32 -60 Z" fill="#433e37" stroke="#2b2824" stroke-width="2"/>
+        <path d="M-22 -66 L-18 -102 H18 L22 -66 Z" fill="#101413"/>
+        ${i === 2 ? '<path d="M-6 -100 L0 -86 L-4 -80 L6 -70 M0 -86 L10 -92" stroke="#b9c6c2" stroke-width="1.4" fill="none" opacity=".7"/>' : ''}
+      </g>`;
+    }).join('')}
+
+    <!-- the droid, near the far console -->
+    <g transform="translate(870 430)">
+      <rect x="-22" y="-14" width="14" height="14" fill="#3a3630"/><rect x="8" y="-14" width="14" height="14" fill="#3a3630"/>
+      <path d="M-30 -14 V-80 L-18 -98 H18 L30 -80 V-14 Z" fill="#585046" stroke="#26231f" stroke-width="2"/>
+      <rect x="-20" y="-72" width="40" height="22" fill="#2f2b26"/>
+      <path d="M-14 -98 V-114 H14 V-98" fill="#4a443b" stroke="#26231f" stroke-width="2"/>
+      <circle cx="0" cy="-106" r="4" fill="#e0602a"><animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <!-- scattered datapads -->
+    ${[[250, 520, -12], [470, 560, 8], [700, 530, -4]].map(([x, y, r]) => `
+      <g transform="translate(${x} ${y}) rotate(${r})">
+        <rect x="-22" y="-14" width="44" height="28" rx="3" fill="#2a2a26" stroke="#56524a" stroke-width="1.5"/>
+        <rect x="-16" y="-9" width="32" height="18" fill="#123a34"/>
+        <path d="M-12 -4 H10 M-12 1 H6 M-12 6 H8" stroke="#5fd6c4" stroke-width="1.2" opacity=".8"/>
+      </g>`).join('')}
+
+    <text x="500" y="70" text-anchor="middle" fill="#6d665c" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE · THE RUINS</text>
   </svg>`,
 
   lab: () => `<svg ${VB}>${DEFS}${backdrop(450)}

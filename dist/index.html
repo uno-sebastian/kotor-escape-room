@@ -341,26 +341,54 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stack { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .muted-note { color: #6f6560; font-size: var(--step--1); font-style: italic; }
 
-/* --- puzzle: portrait gallery -------------------------------------------- */
+/* --- puzzle: Dantooine ruins --------------------------------------------- */
 
-.portrait-pool, .portrait-rack { display: flex; gap: .7rem; flex-wrap: wrap; justify-content: center; }
-.portrait-rack { margin-top: 1rem; }
-.portrait {
-  width: 8.5rem; border: 4px solid #4b3b1c; background: #17101c; cursor: pointer;
-  padding: .3rem .3rem .45rem; text-align: center; transition: transform .18s var(--ease), border-color .18s var(--ease);
-  box-shadow: 0 8px 22px rgba(0,0,0,.6);
+.datapads { display: grid; gap: .8rem; }
+@media (min-width: 52rem) { .datapads { grid-template-columns: repeat(3, 1fr); } }
+.datapad {
+  background: linear-gradient(180deg, #0f2421, #0a1716); color: #bff3ea;
+  border: 2px solid #4a4740; border-radius: 6px; padding: .8rem 1rem;
+  font-family: Consolas, 'Lucida Console', monospace; font-size: var(--step--1); line-height: 1.5;
+  box-shadow: inset 0 0 18px rgba(95,214,196,.12), 0 10px 26px rgba(0,0,0,.55);
 }
-.portrait:hover { transform: translateY(-3px); border-color: var(--brass-lo); }
-.portrait svg { width: 100%; height: auto; display: block; }
-.portrait-name { font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .06em; color: var(--brass); margin-top: .3rem; }
-.portrait-year { font-size: .68rem; color: var(--bone-dim); }
-.portrait-year.mirrored { display: inline-block; transform: scaleX(-1); }
-.rack-slot {
-  width: 8.5rem; min-height: 9.5rem; border: 1px dashed var(--edge); display: grid; place-items: center;
-  color: #5b5158; font-size: .7rem; cursor: pointer; background: rgba(0,0,0,.25); padding: .2rem;
+.datapad p { margin: 0 0 .5rem; }
+.datapad p:last-child { margin-bottom: 0; }
+.datapad-head { color: #5fd6c4; letter-spacing: .12em; font-size: .7rem; border-bottom: 1px solid #24433f; padding-bottom: .35rem; margin-bottom: .5rem; }
+.datapad-console { max-width: 40rem; margin: 0 auto; }
+
+.console-scroll { overflow-x: auto; padding-bottom: .3rem; }
+.console-row {
+  display: grid; grid-template-columns: .75fr repeat(5, 1fr) .75fr; gap: .35rem; align-items: end;
+  min-width: 34rem; padding: .6rem .6rem 0; background: linear-gradient(180deg, #1c1b18, #2a2824);
+  border: 1px solid #3a3730;
 }
-.rack-slot .portrait { width: 100%; border-width: 3px; }
-.rack-slot:hover { border-color: var(--brass-lo); }
+.console-prop svg, .console svg { width: 100%; height: auto; display: block; }
+.console {
+  background: none; border: 0; padding: 0 0 .3rem; cursor: pointer; color: inherit; font: inherit;
+  transition: transform .18s var(--ease), filter .18s var(--ease);
+}
+.console:hover, .console:focus-visible { transform: translateY(-4px); filter: drop-shadow(0 0 8px rgba(95,214,196,.45)); }
+.console-label { display: block; text-align: center; font-family: Consolas, monospace; font-size: .75rem; color: #8a8478; }
+
+.world-grid { display: grid; gap: .8rem; grid-template-columns: repeat(2, 1fr); margin: 1rem 0; }
+@media (min-width: 40rem) { .world-grid { grid-template-columns: repeat(3, 1fr); } }
+.world-card {
+  border: 1px solid #3a3730; background: #12110f; padding: .7rem; text-align: center;
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.world-card.is-life { border-color: #5fd6c4; box-shadow: 0 0 14px rgba(95,214,196,.25); }
+.world-card.is-death { border-color: var(--oxblood); box-shadow: 0 0 14px rgba(141,34,48,.35); }
+.world-art svg { width: 5rem; height: 5rem; display: block; margin: 0 auto .3rem; }
+.world-name { font-family: 'Cinzel', serif; font-size: .8rem; color: var(--bone); letter-spacing: .04em; }
+.world-note { font-size: .72rem; color: var(--bone-dim); min-height: 2.2rem; margin: .2rem 0 .5rem; }
+.fate-row { display: flex; gap: .4rem; justify-content: center; }
+.fate-btn {
+  flex: 1; padding: .3rem .4rem; font: inherit; font-size: .72rem; cursor: pointer;
+  background: transparent; color: #8fcfc4; border: 1px solid #2f4e49;
+}
+.fate-btn.is-death { color: #c98a92; border-color: #4e2f33; }
+.fate-btn.is-on { background: #1d4a44; color: #e6fffb; border-color: #5fd6c4; }
+.fate-btn.is-death.is-on { background: #5a1a24; color: #ffe8eb; border-color: var(--oxblood); }
 
 /* --- puzzle: laboratory --------------------------------------------------- */
 
@@ -650,7 +678,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 <script>
 (() => {
   // js/state.js
-  var KEY = "addams-mansion-run-v1";
+  var KEY = "kotor-escape-run-v1";
   var START_SECONDS = 45 * 60;
   var HINT_PENALTY = 3 * 60;
   var MAX_HINTS = 3;
@@ -662,7 +690,7 @@ ul { margin: 0; padding: 0; list-style: none; }
       hintsUsed: 0,
       hintTier: {},
       // roomId -> how many hints revealed for that room
-      currentRoom: "gallery",
+      currentRoom: "dantooine",
       solved: [],
       // roomIds
       items: [],
@@ -992,32 +1020,6 @@ ul { margin: 0; padding: 0; list-style: none; }
     const s = Math.max(0, Math.floor(totalSeconds));
     return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
   }
-  function makeSelector() {
-    let picked = null;
-    let pickedNode = null;
-    return {
-      get value() {
-        return picked;
-      },
-      pick(value, node) {
-        if (pickedNode) pickedNode.classList.remove("picked");
-        if (picked === value) {
-          picked = null;
-          pickedNode = null;
-          return null;
-        }
-        picked = value;
-        pickedNode = node;
-        if (node) node.classList.add("picked");
-        return picked;
-      },
-      clear() {
-        if (pickedNode) pickedNode.classList.remove("picked");
-        picked = null;
-        pickedNode = null;
-      }
-    };
-  }
 
   // js/scenes.js
   var VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
@@ -1066,31 +1068,70 @@ ul { margin: 0; padding: 0; list-style: none; }
     <path d="M0 0 L${r} 0 M0 0 L${r * 0.93} ${r * 0.38} M0 0 L${r * 0.7} ${r * 0.7} M0 0 L${r * 0.38} ${r * 0.93} M0 0 L0 ${r}"/>
     ${[0.35, 0.6, 0.85].map((k) => `<path d="M${r * k} 0 Q${r * k * 0.8} ${r * k * 0.8} 0 ${r * k}"/>`).join("")}
   </g>`;
-  var frame = (x, y, w, h, inner) => `
-  <g transform="translate(${x} ${y})">
-    <rect x="-9" y="-9" width="${w + 18}" height="${h + 18}" fill="#3b2c12" stroke="#5e4a1e" stroke-width="2"/>
-    <rect width="${w}" height="${h}" fill="#150d1a"/>
-    ${inner}
-    <rect width="${w}" height="${h}" fill="none" stroke="#0a060c" stroke-width="2"/>
-  </g>`;
-  var bust = (w, h, hair) => `
-  <ellipse cx="${w / 2}" cy="${h * 0.72}" rx="${w * 0.36}" ry="${h * 0.3}" fill="#2a1f31"/>
-  <ellipse cx="${w / 2}" cy="${h * 0.42}" rx="${w * 0.2}" ry="${h * 0.24}" fill="#463a4a"/>
-  ${hair}
-  <circle cx="${w / 2 - w * 0.08}" cy="${h * 0.4}" r="2.4" fill="#0d0710"/>
-  <circle cx="${w / 2 + w * 0.08}" cy="${h * 0.4}" r="2.4" fill="#0d0710"/>`;
   var SCENES = {
-    gallery: () => `<svg ${VB}>${DEFS}${backdrop(440)}
-    ${frame(120, 120, 130, 170, bust(130, 170, `<path d="M45 30q20-22 40 0v16q-20-14-40 0Z" fill="#141017"/><path d="M52 44q13 10 26 0" stroke="#2a2030" fill="none"/>`))}
-    ${frame(330, 100, 130, 170, bust(130, 170, `<path d="M42 34q23-26 46 0l6 60q-29-16-58 0Z" fill="#100c14"/>`))}
-    ${frame(540, 120, 130, 170, bust(130, 170, `<path d="M44 26h42v20H44Z" fill="#171220"/>`))}
-    ${frame(750, 100, 130, 170, bust(130, 170, `<path d="M40 40q25-30 50 0-25-8-50 0Z" fill="#12101a"/>`))}
-    <rect x="380" y="440" width="260" height="14" fill="url(#wood)"/>
-    <rect x="400" y="454" width="16" height="90" fill="#2a1c12"/>
-    <rect x="604" y="454" width="16" height="90" fill="#2a1c12"/>
-    ${candle(440, 440, 0.9)} ${candle(560, 440, 0.9)}
-    ${cobweb(0, 0, 150)} ${cobweb(1e3, 0, 150, -1)}
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE DEPARTED</text>
+    dantooine: () => `<svg ${VB}>
+    <defs>
+      <linearGradient id="ruin-wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b2925"/><stop offset="1" stop-color="#171614"/>
+      </linearGradient>
+      <linearGradient id="ruin-floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#25231f"/><stop offset="1" stop-color="#0d0c0b"/>
+      </linearGradient>
+      <radialGradient id="ruin-glow" cx="50%" cy="70%" r="60%">
+        <stop offset="0" stop-color="#5fd6c4" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#5fd6c4" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="ruin-blocks" width="120" height="60" patternUnits="userSpaceOnUse">
+        <path d="M0 0H120M0 30H120M0 0V30M60 30V60" stroke="#1a1916" stroke-width="2" fill="none"/>
+      </pattern>
+    </defs>
+    <rect width="1000" height="620" fill="url(#ruin-wall)"/>
+    <rect width="1000" height="430" fill="url(#ruin-blocks)" opacity=".8"/>
+    <rect y="430" width="1000" height="190" fill="url(#ruin-floor)"/>
+    ${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 125} 620 L${380 + i * 33} 430" stroke="#0a0908" stroke-width="1.4" opacity=".7"/>`).join("")}
+    <ellipse cx="500" cy="470" rx="560" ry="260" fill="url(#ruin-glow)"/>
+
+    <!-- arches -->
+    ${[170, 830].map((x) => `
+      <path d="M${x - 70} 430 V170 Q${x} 90 ${x + 70} 170 V430" fill="none" stroke="#3d3a34" stroke-width="18"/>
+      <path d="M${x - 50} 430 V180 Q${x} 115 ${x + 50} 180 V430 Z" fill="#0c0c0b"/>`).join("")}
+
+    <!-- floor channels: lit under consoles 2, 3, 5 -->
+    ${[0, 1, 2, 3, 4].map((i) => {
+      const lit = [1, 2, 4].includes(i);
+      const x = 300 + i * 100;
+      return `<path d="M${x} 430 L${x - 40 + i * 4} 620" stroke="${lit ? "#5fd6c4" : "#141311"}" stroke-width="6" opacity="${lit ? 0.75 : 1}"/>`;
+    }).join("")}
+
+    <!-- five consoles -->
+    ${[0, 1, 2, 3, 4].map((i) => {
+      const x = 300 + i * 100;
+      return `<g transform="translate(${x} 430)">
+        <path d="M-18 0 L-14 -60 H14 L18 0 Z" fill="#4e4941" stroke="#2b2824" stroke-width="2"/>
+        <path d="M-32 -60 L-26 -110 H26 L32 -60 Z" fill="#433e37" stroke="#2b2824" stroke-width="2"/>
+        <path d="M-22 -66 L-18 -102 H18 L22 -66 Z" fill="#101413"/>
+        ${i === 2 ? '<path d="M-6 -100 L0 -86 L-4 -80 L6 -70 M0 -86 L10 -92" stroke="#b9c6c2" stroke-width="1.4" fill="none" opacity=".7"/>' : ""}
+      </g>`;
+    }).join("")}
+
+    <!-- the droid, near the far console -->
+    <g transform="translate(870 430)">
+      <rect x="-22" y="-14" width="14" height="14" fill="#3a3630"/><rect x="8" y="-14" width="14" height="14" fill="#3a3630"/>
+      <path d="M-30 -14 V-80 L-18 -98 H18 L30 -80 V-14 Z" fill="#585046" stroke="#26231f" stroke-width="2"/>
+      <rect x="-20" y="-72" width="40" height="22" fill="#2f2b26"/>
+      <path d="M-14 -98 V-114 H14 V-98" fill="#4a443b" stroke="#26231f" stroke-width="2"/>
+      <circle cx="0" cy="-106" r="4" fill="#e0602a"><animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <!-- scattered datapads -->
+    ${[[250, 520, -12], [470, 560, 8], [700, 530, -4]].map(([x, y, r]) => `
+      <g transform="translate(${x} ${y}) rotate(${r})">
+        <rect x="-22" y="-14" width="44" height="28" rx="3" fill="#2a2a26" stroke="#56524a" stroke-width="1.5"/>
+        <rect x="-16" y="-9" width="32" height="18" fill="#123a34"/>
+        <path d="M-12 -4 H10 M-12 1 H6 M-12 6 H8" stroke="#5fd6c4" stroke-width="1.2" opacity=".8"/>
+      </g>`).join("")}
+
+    <text x="500" y="70" text-anchor="middle" fill="#6d665c" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE \xB7 THE RUINS</text>
   </svg>`,
     lab: () => `<svg ${VB}>${DEFS}${backdrop(450)}
     <rect x="60" y="150" width="380" height="10" fill="url(#wood)"/>
@@ -1210,14 +1251,14 @@ ul { margin: 0; padding: 0; list-style: none; }
   // js/items.js
   var wrap = (inner) => `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
   var ITEMS = {
-    dust: {
-      name: "Pouch of Grave Dust",
+    map_dantooine: {
+      name: "Star Map \u2014 Dantooine",
       icon: wrap(`
-      <path d="M17 16h14l4 20a4 4 0 0 1-4 5H17a4 4 0 0 1-4-5Z" fill="#241a1f" stroke="#8d7a52" stroke-width="1.6"/>
-      <path d="M17 16c2-4 4-6 7-6s5 2 7 6" fill="none" stroke="#8d7a52" stroke-width="1.6"/>
-      <path d="M14 20q10 4 20 0" fill="none" stroke="#c8a24a" stroke-width="1.8"/>
-      <circle cx="21" cy="30" r="1.2" fill="#a2988a"/><circle cx="27" cy="34" r="1" fill="#a2988a"/>
-      <circle cx="24" cy="27" r=".8" fill="#a2988a"/>
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#1c1b18" stroke="#6d665c" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#0f2522" stroke="#5fd6c4" stroke-width="1.2"/>
+      <path d="M17 28 22 20 28 25 31 18" fill="none" stroke="#5fd6c4" stroke-width="1.3"/>
+      <circle cx="17" cy="28" r="1.6" fill="#bff3ea"/><circle cx="22" cy="20" r="1.3" fill="#bff3ea"/>
+      <circle cx="28" cy="25" r="1.3" fill="#bff3ea"/><circle cx="31" cy="18" r="1.6" fill="#ffd27a"/>
     `)
     },
     elixir: {
@@ -1262,7 +1303,7 @@ ul { margin: 0; padding: 0; list-style: none; }
     `)
     }
   };
-  var ITEM_ORDER = ["dust", "elixir", "leaf", "spider", "rose"];
+  var ITEM_ORDER = ["map_dantooine", "elixir", "leaf", "spider", "rose"];
 
   // js/puzzles/ritual.js
   var POINTS = [
@@ -1439,156 +1480,238 @@ ul { margin: 0; padding: 0; list-style: none; }
     }
   };
 
-  // js/puzzles/portraits.js
-  var face = (hair, skin = "#463a4a") => `
-  <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect width="100" height="130" fill="#150d1a"/>
-    <ellipse cx="50" cy="104" rx="34" ry="30" fill="#2a1f31"/>
-    <ellipse cx="50" cy="58" rx="21" ry="26" fill="${skin}"/>
-    ${hair}
-    <circle cx="43" cy="55" r="2.6" fill="#0d0710"/><circle cx="57" cy="55" r="2.6" fill="#0d0710"/>
-    <path d="M44 74q6 4 12 0" fill="none" stroke="#2a2030" stroke-width="1.6"/>
-  </svg>`;
-  var ANCESTORS = [
+  // js/puzzles/dantooine.js
+  var LIVE_CONSOLE = 2;
+  var CONSOLES = [
+    { n: 1, conduit: false, cracked: false },
+    { n: 2, conduit: true, cracked: false },
+    { n: 3, conduit: true, cracked: true },
+    { n: 4, conduit: false, cracked: false },
+    { n: 5, conduit: true, cracked: false }
+  ];
+  var DATAPADS = [
     {
-      id: "thaddeus",
-      name: "Thaddeus",
-      epitaph: "Choked, laughing, on a bee.",
-      year: 1789,
-      plaque: "DIED MDCCLXXXIX",
-      art: face(`<path d="M27 46q23-30 46 0-8 40-23 6-15 34-23-6Z" fill="#171220"/><path d="M34 84q16 16 32 0l8 18H26Z" fill="#241a2c"/>`)
+      head: "SURVEY LOG 14",
+      body: "Whatever powers this chamber runs through channels in the floor. Only the consoles that sit over a lit channel respond at all. The rest are just stone."
     },
     {
-      id: "ophelia",
-      name: "Ophelia",
-      epitaph: "Drowned in the lily pond. Smiling.",
-      year: 1812,
-      plaque: "BORN MDCCXCI \xB7 DIED MDCCCXII",
-      mirrored: true,
-      art: face(`<path d="M26 50q24-32 48 0l7 62q-31-20-62 0Z" fill="#100c14"/>`, "#50425c")
+      head: "SURVEY LOG 16",
+      body: "Tried the console with the cracked screen. It answered with a warning tone and a jolt that numbed my arm to the elbow. Not that one."
     },
     {
-      id: "cornelius",
-      name: "Cornelius",
-      epitaph: "Struck by lightning. Twice.",
-      year: 1844,
-      plaque: "DIED THE YEAR OPHELIA WAS BORN, PLUS FIFTY-THREE",
-      art: face(`<path d="M28 44q22-24 44 0-22-10-44 0Z" fill="#12101a"/><path d="M22 60q-6-22 6-28M78 60q6-22-6-28" fill="none" stroke="#12101a" stroke-width="5"/>`)
-    },
-    {
-      id: "drusilla",
-      name: "Drusilla",
-      epitaph: "Never did recover from the spring.",
-      year: 1907,
-      plaque: "DIED MCMVII",
-      art: face(`<path d="M30 48h40v12H30Z" fill="#171220"/><path d="M30 48q20-24 40 0Z" fill="#171220"/><path d="M22 96q28-12 56 0l6 16H16Z" fill="#241a2c"/>`, "#4c4054")
+      head: "SURVEY LOG 19",
+      body: "The droid paces circles round the console farthest from the door, day and night. I watched it for hours before I understood: it is guarding a dead one. A decoy."
     }
   ];
-  var SOLUTION = ["thaddeus", "ophelia", "cornelius", "drusilla"];
-  var portraits_default = {
-    id: "gallery",
-    title: "The Portrait Gallery",
-    hotspotLabel: "Straighten the portraits",
-    brief: "Four ancestors, taken down for dusting and never put back. The wall plate below them is quite specific about how they are meant to hang.",
+  var WORLDS = [
+    {
+      id: "grassland",
+      name: "Grassland world",
+      note: "Rolling plains, slow rivers, mild seasons.",
+      fate: "life",
+      art: { sea: "#2f5e7a", land: "#7a9a4a", cap: "#d8e6c0", pattern: "plains" }
+    },
+    {
+      id: "barren",
+      name: "Barren world",
+      note: "Bare grey stone. No air worth breathing.",
+      fate: "death",
+      art: { sea: "#55524c", land: "#7a766d", cap: "#8f8a80", pattern: "craters" }
+    },
+    {
+      id: "oceanic",
+      name: "Oceanic world",
+      note: "One unbroken sea, warm and teeming.",
+      fate: "life",
+      art: { sea: "#1f5f8a", land: "#2a7aa0", cap: "#cfe6f0", pattern: "waves" }
+    },
+    {
+      id: "desert",
+      name: "Desert world",
+      note: "Dunes from pole to pole under a hard sun.",
+      fate: "death",
+      art: { sea: "#b08a4a", land: "#d2ad68", cap: "#e8d3a0", pattern: "dunes" }
+    },
+    {
+      id: "arboreal",
+      name: "Arboreal world",
+      note: "A forest canopy over every continent.",
+      fate: "life",
+      art: { sea: "#244a5e", land: "#2f6a34", cap: "#bcd8a8", pattern: "canopy" }
+    },
+    {
+      id: "volcanic",
+      name: "Volcanic world",
+      note: "Ash skies and rivers of fire.",
+      fate: "death",
+      art: { sea: "#2a1c1a", land: "#4a2a22", cap: "#e0602a", pattern: "lava" }
+    }
+  ];
+  var consoleSvg = (c) => `
+  <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="2" y="108" width="76" height="10" rx="2" fill="#24221f"/>
+    <rect x="10" y="111" width="60" height="4" rx="2" fill="${c.conduit ? "#5fd6c4" : "#151412"}"/>
+    ${c.conduit ? '<rect x="6" y="109" width="68" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ""}
+    <path d="M22 108 L26 56 H54 L58 108 Z" fill="#6d665c" stroke="#3b3731" stroke-width="1.5"/>
+    <path d="M30 64 H50 M29 78 H51 M28 92 H52" stroke="#4d4840" stroke-width="1.2"/>
+    <path d="M12 56 L18 18 H62 L68 56 Z" fill="#5b554c" stroke="#3b3731" stroke-width="1.5"/>
+    <path d="M21 50 L25 24 H55 L59 50 Z" fill="#161c1b" stroke="#2c2a26" stroke-width="1.2"/>
+    ${c.cracked ? '<path d="M33 25 L39 36 L35 41 L44 49 M39 36 L48 31 L53 38" fill="none" stroke="#c9d6d2" stroke-width="1.1" opacity=".75"/>' : ""}
+  </svg>`;
+  var doorSvg = `
+  <svg viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="2" y="108" width="56" height="10" rx="2" fill="#24221f"/>
+    <path d="M8 108 V30 Q30 8 52 30 V108 Z" fill="#3a3632" stroke="#6d665c" stroke-width="2"/>
+    <path d="M16 108 V36 Q30 20 44 36 V108 Z" fill="#0c0d0c"/>
+    <text x="30" y="70" text-anchor="middle" font-family="Consolas, monospace" font-size="8" fill="#8a8478">DOOR</text>
+  </svg>`;
+  var droidSvg = `
+  <svg viewBox="0 0 60 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="2" y="108" width="56" height="10" rx="2" fill="#24221f"/>
+    <rect x="16" y="98" width="10" height="10" fill="#4a463f"/><rect x="34" y="98" width="10" height="10" fill="#4a463f"/>
+    <path d="M12 98 V58 L20 46 H40 L48 58 V98 Z" fill="#6a6156" stroke="#2e2a25" stroke-width="1.5"/>
+    <rect x="18" y="62" width="24" height="14" fill="#3d3832"/>
+    <path d="M22 46 V36 H38 V46" fill="#5a5248" stroke="#2e2a25" stroke-width="1.2"/>
+    <circle cx="30" cy="41" r="2.6" fill="#e0602a"/>
+    <path d="M12 66 H4 V84 M48 66 H56 V84" stroke="#4a463f" stroke-width="3" fill="none"/>
+  </svg>`;
+  var PATTERNS = {
+    plains: '<path d="M-20 4 Q-8 -2 4 4 T26 4" stroke="#5f7d38" stroke-width="3" fill="none"/><path d="M-22 -10 Q-4 -16 14 -10" stroke="#5f7d38" stroke-width="2.5" fill="none"/>',
+    craters: '<circle cx="-8" cy="-6" r="5" fill="#5e5a52"/><circle cx="10" cy="8" r="7" fill="#5e5a52"/><circle cx="12" cy="-12" r="3" fill="#5e5a52"/>',
+    waves: '<path d="M-24 -6 q6 -4 12 0 t12 0 t12 0 t12 0" stroke="#8ec4dc" stroke-width="1.6" fill="none"/><path d="M-24 8 q6 -4 12 0 t12 0 t12 0 t12 0" stroke="#8ec4dc" stroke-width="1.6" fill="none"/>',
+    dunes: '<path d="M-26 0 Q-14 -10 -2 0 T22 0" stroke="#a8823e" stroke-width="2.5" fill="none"/><path d="M-20 12 Q-8 4 4 12 T28 12" stroke="#a8823e" stroke-width="2" fill="none"/>',
+    canopy: '<circle cx="-10" cy="-4" r="7" fill="#24562a"/><circle cx="4" cy="-10" r="6" fill="#24562a"/><circle cx="8" cy="6" r="8" fill="#24562a"/><circle cx="-6" cy="12" r="5" fill="#24562a"/>',
+    lava: '<path d="M-20 -8 L-6 -2 L2 -12 L14 0 L22 -4" stroke="#e0602a" stroke-width="2.4" fill="none"/><path d="M-16 10 L0 6 L10 14" stroke="#e0602a" stroke-width="2" fill="none"/>'
+  };
+  var worldSvg = (w) => `
+  <svg viewBox="-34 -34 68 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle r="32" fill="${w.art.sea}" opacity=".18"/>
+    <clipPath id="clip-${w.id}"><circle r="27"/></clipPath>
+    <g clip-path="url(#clip-${w.id})">
+      <circle r="27" fill="${w.art.sea}"/>
+      <path d="M-27 -4 Q-14 -18 0 -10 T27 -6 V27 H-27 Z" fill="${w.art.land}"/>
+      ${PATTERNS[w.art.pattern]}
+      <ellipse cx="0" cy="-26" rx="16" ry="5" fill="${w.art.cap}" opacity=".7"/>
+    </g>
+    <circle r="27" fill="none" stroke="#5fd6c4" stroke-width="1" opacity=".55"/>
+  </svg>`;
+  var dantooine_default = {
+    id: "dantooine",
+    title: "The Ancient Ruins",
+    hotspotLabel: "Examine the consoles",
+    brief: "A sealed chamber under the Dantooine ruins. Five consoles, a droid that has not stopped pacing in a very long time, and three datapads left by the last survey team to come down here.",
     hints: [
-      "The plaques are dated in Roman numerals. M = 1000, D = 500, C = 100, L = 50, X = 10, V = 5, I = 1 \u2014 a smaller letter placed before a larger one subtracts.",
-      "One plaque was hung by something that reads right to left, so its date is mirrored. Another gives no date at all \u2014 but Ophelia\u2019s plaque tells you when she was born.",
-      "Left to right: Thaddeus (1789), Ophelia (1812), Cornelius (1844), Drusilla (1907)."
+      "Read the three datapads together. Each one rules out some of the consoles, and none of them is enough on its own.",
+      "Look at the floor under each console, and remember the door is on the left. Once a console wakes, its inscription splits the worlds: water and growing things on one side; ash, sand and bare stone on the other.",
+      "Console 2. Life: grassland, oceanic, arboreal. Death: barren, desert, volcanic."
     ],
     render(api) {
       const saved = api.load();
-      let rack = saved.rack || [null, null, null, null];
-      const sel = makeSelector();
-      const root = el("div", { class: "puzzle-grid" });
-      const plate = el("div", { class: "vellum" }, el("div", {
-        html: `<h4>A house rule</h4>
-      <p>Hang us as we fell \u2014 the first to die nearest the door, the last to die
-      farthest from it. Any other arrangement is considered <em>rude</em>.</p>
-      <p class="muted-note">The door is on your left.</p>`
-      }));
-      const poolWrap = el("div");
-      const rackWrap = el("div");
+      let stage = saved.stage === 2 ? 2 : 1;
+      let fates = { ...saved.fates || {} };
+      const root = el("div", { class: "puzzle-grid ruins" });
       const verdict = el("p", { class: "verdict" }, "\xA0");
-      const portraitNode = (a, { compact = false } = {}) => {
-        const node = el("button", {
-          class: "portrait",
-          type: "button",
-          "aria-label": `${a.name}. ${a.epitaph} ${a.plaque}`
-        });
-        node.innerHTML = `${a.art}
-        <span class="portrait-name">${a.name}</span>
-        ${compact ? "" : `<span class="portrait-year${a.mirrored ? " mirrored" : ""}">${a.plaque}</span>`}`;
-        return node;
+      const stageHost = el("div");
+      const fail = (message) => {
+        stage = 1;
+        fates = {};
+        api.save({ stage, fates });
+        verdict.className = "verdict is-no";
+        verdict.textContent = message;
+        root.classList.add("shake");
+        setTimeout(() => root.classList.remove("shake"), 450);
+        api.wrong();
+        draw();
       };
-      function draw() {
-        poolWrap.replaceChildren();
-        rackWrap.replaceChildren();
-        const pool = el("div", { class: "portrait-pool" });
-        for (const a of ANCESTORS) {
-          if (rack.includes(a.id)) continue;
-          const node = portraitNode(a);
-          node.addEventListener("click", () => {
-            api.sfx.pick();
-            sel.pick(a.id, node);
+      function drawStage1() {
+        const pads = el("div", { class: "datapads" }, ...DATAPADS.map((d) => el(
+          "div",
+          { class: "datapad" },
+          el("div", { class: "datapad-head" }, d.head),
+          el("p", {}, d.body)
+        )));
+        const row = el("div", { class: "console-row" });
+        row.append(el("div", { class: "console-prop", html: doorSvg }));
+        for (const c of CONSOLES) {
+          const btn = el("button", {
+            class: "console",
+            type: "button",
+            "aria-label": `Console ${c.n}${c.cracked ? ", cracked screen" : ""}${c.conduit ? ", over a lit floor channel" : ", over a dark floor channel"}`,
+            html: `${consoleSvg(c)}<span class="console-label">${c.n}</span>`
           });
-          pool.append(node);
-        }
-        if (!pool.children.length) pool.append(el("p", { class: "muted-note" }, "All four are on the wall."));
-        poolWrap.append(
-          el("p", { class: "muted-note" }, "Leaning against the wainscot \u2014 click one, then click a hook."),
-          pool
-        );
-        const row = el("div", { class: "portrait-rack" });
-        rack.forEach((id, i) => {
-          const slot = el("button", { class: "rack-slot", type: "button", "aria-label": `Hook ${i + 1}` });
-          if (id) {
-            slot.append(portraitNode(ANCESTORS.find((a) => a.id === id), { compact: true }));
-          } else {
-            slot.append(el("span", {}, `hook ${i + 1}`));
-          }
-          slot.addEventListener("click", () => {
-            if (id) {
-              rack[i] = null;
-              api.sfx.click();
-            } else if (sel.value) {
-              rack[i] = sel.value;
-              sel.clear();
+          btn.addEventListener("click", () => {
+            api.sfx.click();
+            if (c.n === LIVE_CONSOLE) {
+              stage = 2;
+              api.save({ stage, fates });
+              verdict.className = "verdict is-ok";
+              verdict.textContent = "The screen wakes with a low hum. Text scrolls up in a script older than the Republic, then settles into something you can read.";
               api.sfx.place();
+              draw();
             } else {
-              return;
+              fail(c.cracked ? "A warning tone and a jolt up your arm. The survey team did try to tell you." : "Nothing. Cold stone. Behind you the droid stops pacing, turns, and goes back to it.");
             }
-            api.save({ rack });
-            draw();
           });
-          row.append(slot);
-        });
-        rackWrap.replaceChildren(
-          el("p", { class: "muted-note" }, "The hooks, left (nearest the door) to right."),
-          row
+          row.append(btn);
+        }
+        row.append(el("div", { class: "console-prop", html: droidSvg }));
+        stageHost.replaceChildren(
+          pads,
+          el("p", { class: "muted-note" }, "The chamber, door on the left. Choose a console to wake."),
+          el("div", { class: "console-scroll" }, row)
         );
       }
-      const check = el("button", { class: "btn btn-primary", type: "button" }, "Step back and look");
-      check.addEventListener("click", () => {
-        if (rack.some((x) => !x)) {
-          verdict.className = "verdict is-no";
-          verdict.textContent = "Four hooks, four ancestors. Somebody is still on the floor.";
-          return;
+      function drawStage2() {
+        const inscription = el(
+          "div",
+          { class: "datapad datapad-console" },
+          el("div", { class: "datapad-head" }, "CONSOLE 2 \u2014 TRANSLATED"),
+          el("p", {}, "We went out to the worlds and judged them. Where water runs and green things grow, we brought life. Where the ground is ash, sand or bare stone, we brought an ending."),
+          el("p", {}, "Visitor: judge as we judged.")
+        );
+        const grid = el("div", { class: "world-grid" });
+        for (const w of WORLDS) {
+          const choose = (fate) => {
+            fates[w.id] = fates[w.id] === fate ? void 0 : fate;
+            if (!fates[w.id]) delete fates[w.id];
+            api.save({ fates });
+            api.sfx.pick();
+            drawStage2();
+          };
+          const lifeBtn = el("button", { class: `fate-btn${fates[w.id] === "life" ? " is-on" : ""}`, type: "button", "aria-pressed": String(fates[w.id] === "life"), "data-fate": "life" }, "Life");
+          const deathBtn = el("button", { class: `fate-btn is-death${fates[w.id] === "death" ? " is-on" : ""}`, type: "button", "aria-pressed": String(fates[w.id] === "death"), "data-fate": "death" }, "Death");
+          lifeBtn.addEventListener("click", () => choose("life"));
+          deathBtn.addEventListener("click", () => choose("death"));
+          grid.append(el(
+            "div",
+            { class: `world-card${fates[w.id] ? ` is-${fates[w.id]}` : ""}`, "data-world": w.id },
+            el("div", { class: "world-art", html: worldSvg(w) }),
+            el("div", { class: "world-name" }, w.name),
+            el("div", { class: "world-note" }, w.note),
+            el("div", { class: "fate-row" }, lifeBtn, deathBtn)
+          ));
         }
-        if (rack.join() === SOLUTION.join()) {
-          api.solve();
-        } else {
-          verdict.className = "verdict is-no";
-          verdict.textContent = "The wall shudders and spits them back onto the floor. Somebody is out of order.";
-          rack = [null, null, null, null];
-          api.save({ rack });
-          draw();
-          root.classList.add("shake");
-          setTimeout(() => root.classList.remove("shake"), 450);
-          api.wrong();
-        }
-      });
+        const submit = el("button", { class: "btn btn-primary", type: "button" }, "Enter the judgement");
+        submit.addEventListener("click", () => {
+          if (WORLDS.some((w) => !fates[w.id])) {
+            verdict.className = "verdict is-no";
+            verdict.textContent = "The console waits. Every world needs a judgement.";
+            return;
+          }
+          if (WORLDS.every((w) => fates[w.id] === w.fate)) {
+            api.solve();
+          } else {
+            fail("The screen flares red and goes dark. Somewhere below, the power drops out of the floor channels and slowly comes back. You will have to wake it again.");
+          }
+        });
+        stageHost.replaceChildren(inscription, grid, el("div", { class: "stack" }, submit));
+      }
+      function draw() {
+        if (stage === 2) drawStage2();
+        else drawStage1();
+      }
       draw();
-      root.append(plate, poolWrap, rackWrap, el("div", { class: "stack" }, check), verdict);
+      root.append(stageHost, verdict);
       return root;
     }
   };
@@ -2192,29 +2315,28 @@ ul { margin: 0; padding: 0; list-style: none; }
   ];
   var ROOMS = [
     {
-      id: "gallery",
-      name: "The Portrait Gallery",
-      scene: SCENES.gallery,
-      puzzle: portraits_default,
-      item: "dust",
-      line: CURSE[0],
-      caption: "Four ancestors, propped against the wainscot, waiting to be put back where they belong.",
+      id: "dantooine",
+      name: "Dantooine \u2014 The Ancient Ruins",
+      scene: SCENES.dantooine,
+      puzzle: dantooine_default,
+      item: "map_dantooine",
+      caption: "A chamber under the hills that has been sealed for longer than anyone can say. Something down here still has power.",
       hotspots: [
-        { x: 10, y: 14, w: 80, h: 34, label: "Straighten the portraits", action: "puzzle" },
+        { x: 26, y: 46, w: 50, h: 26, label: "Examine the consoles", action: "puzzle" },
         {
-          x: 38,
-          y: 68,
-          w: 24,
-          h: 20,
-          label: "The console table",
+          x: 80,
+          y: 50,
+          w: 14,
+          h: 22,
+          label: "The droid",
           action: "flavour",
-          text: "A brass plate, polished daily by nobody: \u201CHang us as we fell.\u201D Beneath it, two candles that were lit before you arrived."
+          text: "Squat, scored, and older than anything on this planet has a right to be. It paces the same circle, over and over, and ignores you completely."
         }
       ],
       reward: {
-        title: "A pouch, taped to the back of a frame",
-        text: "The wall swings out four inches. Inside: a black pouch of grave dust, and a tag in copperplate.",
-        clue: "Gomez is allergic to normalcy. He keeps his antidote where the beakers bubble and the fumes are thick."
+        title: "The Star Map opens",
+        text: "The floor splits along a seam you had not seen. A tall stone pillar rises out of it and opens like a flower, and inside, a slow-turning map of the stars. Most of it is dark. One route glows.",
+        clue: "The lit route points to a world of twin suns and endless sand, where water is worth more than credits and the Sand People take what they want."
       }
     },
     {
@@ -2512,7 +2634,7 @@ ul { margin: 0; padding: 0; list-style: none; }
         { class: "vellum" },
         el("h4", {}, room.reward.title),
         el("p", {}, room.reward.text),
-        el("p", {}, el("em", {}, `\u201C${room.line}\u201D`)),
+        room.line ? el("p", {}, el("em", {}, `\u201C${room.line}\u201D`)) : null,
         el("p", { class: "muted-note" }, room.reward.clue)
       )
     );

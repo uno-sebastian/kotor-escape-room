@@ -184,7 +184,7 @@ function showReward(room) {
     el('div', { class: 'vellum' },
       el('h4', {}, room.reward.title),
       el('p', {}, room.reward.text),
-      el('p', {}, el('em', {}, `“${room.line}”`)),
+      room.line ? el('p', {}, el('em', {}, `“${room.line}”`)) : null,
       el('p', { class: 'muted-note' }, room.reward.clue)),
   );
 

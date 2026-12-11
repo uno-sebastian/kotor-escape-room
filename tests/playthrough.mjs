@@ -54,20 +54,21 @@ async function dismissReward() {
   else { click($('.overlay-close')); await sleep(30); }
 }
 
-/* ---------------- room 1: portraits ---------------- */
-console.log('\n— the portrait gallery —');
+/* ---------------- room 1: Dantooine ruins ---------------- */
+console.log('\n— dantooine —');
 await openPuzzleHere();
-check('four portraits in the pool', $$('#overlay-body .portrait-pool .portrait').length === 4);
-for (const name of ['Thaddeus', 'Ophelia', 'Cornelius', 'Drusilla']) {
-  const p = $$('#overlay-body .portrait-pool .portrait').find((n) => n.getAttribute('aria-label').startsWith(name));
-  click(p); await sleep(5);
-  const slot = $$('#overlay-body .rack-slot').find((s) => txt(s).startsWith('hook'));
-  click(slot); await sleep(5);
+check('three datapads', $$('#overlay-body .datapad').length === 3);
+check('five consoles', $$('#overlay-body .console').length === 5);
+click($$('#overlay-body .console')[1]); await sleep(10);
+check('console 2 wakes the world quiz', $$('#overlay-body .world-card').length === 6);
+const FATES = { grassland: 'life', oceanic: 'life', arboreal: 'life', barren: 'death', desert: 'death', volcanic: 'death' };
+for (const [world, fate] of Object.entries(FATES)) {
+  click($(`#overlay-body .world-card[data-world="${world}"] .fate-btn[data-fate="${fate}"]`)); await sleep(3);
 }
-click(findByText('#overlay-body button', 'Step back'));
+click(findByText('#overlay-body button', 'Enter the judgement'));
 await sleep(30);
-check('gallery solved', $$('.inv-slot.is-held').length === 1);
-check('curse line 1 banked in the reward', (await rewardText()).includes('From dust we came'));
+check('dantooine solved', $$('.inv-slot.is-held').length === 1);
+check('the Star Map is the reward', (await rewardText()).includes('Star Map'));
 await dismissReward();
 check('moved to the laboratory', txt($('#hud-room')) === "Pugsley's Laboratory");
 
@@ -133,7 +134,9 @@ const { turns } = buildBoard();
 const cells = $$('#overlay-body .cell');
 for (let i = 0; i < 25; i++) {
   const need = (4 - turns[i]) % 4;
-  for (let k = 0; k < need; k++) { click($$('#overlay-body .cell')[i]); await sleep(1); }
+  // The lamp lights as soon as a path reaches it, which can be before every tile is turned back.
+  if (!$$('#overlay-body .cell').length) break;
+  for (let k = 0; k < need && $$('#overlay-body .cell').length; k++) { click($$('#overlay-body .cell')[i]); await sleep(1); }
 }
 await sleep(400);
 check('rose taken once the lamp lights', $$('.inv-slot.is-held').length === 5);

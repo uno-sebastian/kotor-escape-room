@@ -330,26 +330,54 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stack { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .muted-note { color: #6f6560; font-size: var(--step--1); font-style: italic; }
 
-/* --- puzzle: portrait gallery -------------------------------------------- */
+/* --- puzzle: Dantooine ruins --------------------------------------------- */
 
-.portrait-pool, .portrait-rack { display: flex; gap: .7rem; flex-wrap: wrap; justify-content: center; }
-.portrait-rack { margin-top: 1rem; }
-.portrait {
-  width: 8.5rem; border: 4px solid #4b3b1c; background: #17101c; cursor: pointer;
-  padding: .3rem .3rem .45rem; text-align: center; transition: transform .18s var(--ease), border-color .18s var(--ease);
-  box-shadow: 0 8px 22px rgba(0,0,0,.6);
+.datapads { display: grid; gap: .8rem; }
+@media (min-width: 52rem) { .datapads { grid-template-columns: repeat(3, 1fr); } }
+.datapad {
+  background: linear-gradient(180deg, #0f2421, #0a1716); color: #bff3ea;
+  border: 2px solid #4a4740; border-radius: 6px; padding: .8rem 1rem;
+  font-family: Consolas, 'Lucida Console', monospace; font-size: var(--step--1); line-height: 1.5;
+  box-shadow: inset 0 0 18px rgba(95,214,196,.12), 0 10px 26px rgba(0,0,0,.55);
 }
-.portrait:hover { transform: translateY(-3px); border-color: var(--brass-lo); }
-.portrait svg { width: 100%; height: auto; display: block; }
-.portrait-name { font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .06em; color: var(--brass); margin-top: .3rem; }
-.portrait-year { font-size: .68rem; color: var(--bone-dim); }
-.portrait-year.mirrored { display: inline-block; transform: scaleX(-1); }
-.rack-slot {
-  width: 8.5rem; min-height: 9.5rem; border: 1px dashed var(--edge); display: grid; place-items: center;
-  color: #5b5158; font-size: .7rem; cursor: pointer; background: rgba(0,0,0,.25); padding: .2rem;
+.datapad p { margin: 0 0 .5rem; }
+.datapad p:last-child { margin-bottom: 0; }
+.datapad-head { color: #5fd6c4; letter-spacing: .12em; font-size: .7rem; border-bottom: 1px solid #24433f; padding-bottom: .35rem; margin-bottom: .5rem; }
+.datapad-console { max-width: 40rem; margin: 0 auto; }
+
+.console-scroll { overflow-x: auto; padding-bottom: .3rem; }
+.console-row {
+  display: grid; grid-template-columns: .75fr repeat(5, 1fr) .75fr; gap: .35rem; align-items: end;
+  min-width: 34rem; padding: .6rem .6rem 0; background: linear-gradient(180deg, #1c1b18, #2a2824);
+  border: 1px solid #3a3730;
 }
-.rack-slot .portrait { width: 100%; border-width: 3px; }
-.rack-slot:hover { border-color: var(--brass-lo); }
+.console-prop svg, .console svg { width: 100%; height: auto; display: block; }
+.console {
+  background: none; border: 0; padding: 0 0 .3rem; cursor: pointer; color: inherit; font: inherit;
+  transition: transform .18s var(--ease), filter .18s var(--ease);
+}
+.console:hover, .console:focus-visible { transform: translateY(-4px); filter: drop-shadow(0 0 8px rgba(95,214,196,.45)); }
+.console-label { display: block; text-align: center; font-family: Consolas, monospace; font-size: .75rem; color: #8a8478; }
+
+.world-grid { display: grid; gap: .8rem; grid-template-columns: repeat(2, 1fr); margin: 1rem 0; }
+@media (min-width: 40rem) { .world-grid { grid-template-columns: repeat(3, 1fr); } }
+.world-card {
+  border: 1px solid #3a3730; background: #12110f; padding: .7rem; text-align: center;
+  transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+}
+.world-card.is-life { border-color: #5fd6c4; box-shadow: 0 0 14px rgba(95,214,196,.25); }
+.world-card.is-death { border-color: var(--oxblood); box-shadow: 0 0 14px rgba(141,34,48,.35); }
+.world-art svg { width: 5rem; height: 5rem; display: block; margin: 0 auto .3rem; }
+.world-name { font-family: 'Cinzel', serif; font-size: .8rem; color: var(--bone); letter-spacing: .04em; }
+.world-note { font-size: .72rem; color: var(--bone-dim); min-height: 2.2rem; margin: .2rem 0 .5rem; }
+.fate-row { display: flex; gap: .4rem; justify-content: center; }
+.fate-btn {
+  flex: 1; padding: .3rem .4rem; font: inherit; font-size: .72rem; cursor: pointer;
+  background: transparent; color: #8fcfc4; border: 1px solid #2f4e49;
+}
+.fate-btn.is-death { color: #c98a92; border-color: #4e2f33; }
+.fate-btn.is-on { background: #1d4a44; color: #e6fffb; border-color: #5fd6c4; }
+.fate-btn.is-death.is-on { background: #5a1a24; color: #ffe8eb; border-color: var(--oxblood); }
 
 /* --- puzzle: laboratory --------------------------------------------------- */
 

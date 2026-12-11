@@ -2,7 +2,7 @@
 
 import { SCENES } from './scenes.js';
 import { CURSE } from './puzzles/ritual.js';
-import portraits from './puzzles/portraits.js';
+import dantooine from './puzzles/dantooine.js';
 import lab from './puzzles/lab.js';
 import library from './puzzles/library.js';
 import dining from './puzzles/dining.js';
@@ -17,22 +17,21 @@ export const STORY = [
 
 export const ROOMS = [
   {
-    id: 'gallery',
-    name: 'The Portrait Gallery',
-    scene: SCENES.gallery,
-    puzzle: portraits,
-    item: 'dust',
-    line: CURSE[0],
-    caption: 'Four ancestors, propped against the wainscot, waiting to be put back where they belong.',
+    id: 'dantooine',
+    name: 'Dantooine — The Ancient Ruins',
+    scene: SCENES.dantooine,
+    puzzle: dantooine,
+    item: 'map_dantooine',
+    caption: 'A chamber under the hills that has been sealed for longer than anyone can say. Something down here still has power.',
     hotspots: [
-      { x: 10, y: 14, w: 80, h: 34, label: 'Straighten the portraits', action: 'puzzle' },
-      { x: 38, y: 68, w: 24, h: 20, label: 'The console table', action: 'flavour',
-        text: 'A brass plate, polished daily by nobody: “Hang us as we fell.” Beneath it, two candles that were lit before you arrived.' },
+      { x: 26, y: 46, w: 50, h: 26, label: 'Examine the consoles', action: 'puzzle' },
+      { x: 80, y: 50, w: 14, h: 22, label: 'The droid', action: 'flavour',
+        text: 'Squat, scored, and older than anything on this planet has a right to be. It paces the same circle, over and over, and ignores you completely.' },
     ],
     reward: {
-      title: 'A pouch, taped to the back of a frame',
-      text: 'The wall swings out four inches. Inside: a black pouch of grave dust, and a tag in copperplate.',
-      clue: 'Gomez is allergic to normalcy. He keeps his antidote where the beakers bubble and the fumes are thick.',
+      title: 'The Star Map opens',
+      text: 'The floor splits along a seam you had not seen. A tall stone pillar rises out of it and opens like a flower, and inside, a slow-turning map of the stars. Most of it is dark. One route glows.',
+      clue: 'The lit route points to a world of twin suns and endless sand, where water is worth more than credits and the Sand People take what they want.',
     },
   },
   {

@@ -26,38 +26,50 @@ console.log('\n— hints —');
 const before = S.get().secondsLeft;
 $('#btn-hint').click(); await sleep(20);
 check('hint charges three minutes', before - S.get().secondsLeft === 180, `${before} → ${S.get().secondsLeft}`);
-check('first hint is the gentlest tier', txt($('#overlay-body')).includes('Roman numerals'));
+check('first hint is the gentlest tier', txt($('#overlay-body')).includes('three datapads'));
 check('one skull spent', $$('.skull.is-spent').length === 1);
 $('.overlay-close').click(); await sleep(10);
 $('#btn-hint').click(); await sleep(20);
-check('second hint escalates', txt($('#overlay-body')).includes('mirrored'));
+check('second hint escalates', txt($('#overlay-body')).includes('floor under each console'));
 $('.overlay-close').click(); await sleep(10);
 $('#btn-hint').click(); await sleep(20);
-check('third hint gives the answer', txt($('#overlay-body')).includes('Thaddeus (1789)'));
+check('third hint gives the answer', txt($('#overlay-body')).includes('Console 2.'));
 $('.overlay-close').click(); await sleep(10);
 check('hint button now disabled', $('#btn-hint').disabled === true);
 check('hints logged to the journal', S.get().journal.length === 3);
 
 console.log('\n— wrong answers —');
+const consoles = () => $$('#overlay-body .console');
+const FATES = { grassland: 'life', oceanic: 'life', arboreal: 'life', barren: 'death', desert: 'death', volcanic: 'death' };
+const judge = async (fates) => {
+  for (const [world, fate] of Object.entries(fates)) {
+    $(`#overlay-body .world-card[data-world="${world}"] .fate-btn[data-fate="${fate}"]`).click(); await sleep(3);
+  }
+  findByText('#overlay-body button', 'Enter the judgement').click(); await sleep(20);
+};
 $$('.hotspot')[0].click(); await sleep(20);
-// hang them backwards on purpose
-for (const name of ['Drusilla', 'Cornelius', 'Ophelia', 'Thaddeus']) {
-  $$('#overlay-body .portrait-pool .portrait').find((n) => n.getAttribute('aria-label').startsWith(name)).click();
-  await sleep(3);
-  $$('#overlay-body .rack-slot').find((s) => txt(s).startsWith('hook')).click(); await sleep(3);
-}
-findByText('#overlay-body button', 'Step back').click(); await sleep(20);
-check('wrong order is rejected', txt($('#overlay-body .verdict')).includes('out of order'));
-check('the rack is emptied on failure', $$('#overlay-body .rack-slot').filter((s) => txt(s).startsWith('hook')).length === 4);
+consoles()[2].click(); await sleep(10);
+check('the cracked console shocks you', txt($('#overlay-body .verdict')).includes('jolt'));
+check('a wrong console keeps you at the consoles', consoles().length === 5 && !$('#overlay-body .world-card'));
+consoles()[4].click(); await sleep(10);
+check('the droid\'s console is a decoy', txt($('#overlay-body .verdict')).includes('droid'));
+consoles()[1].click(); await sleep(10);
+findByText('#overlay-body button', 'Enter the judgement').click(); await sleep(10);
+check('an incomplete judgement is refused without a reset', txt($('#overlay-body .verdict')).includes('Every world') && $$('#overlay-body .world-card').length === 6);
+await judge({ ...FATES, desert: 'life', oceanic: 'death' });
+check('a wrong judgement resets to the consoles', consoles().length === 5 && !$('#overlay-body .world-card'));
+check('the saved judgement is cleared too', Object.keys(S.puzzleState('dantooine').fates || {}).length === 0 && S.puzzleState('dantooine').stage === 1);
 check('still unsolved', S.get().solved.length === 0);
 
+console.log('\n— stage 2 survives a closed overlay —');
+consoles()[1].click(); await sleep(10);
+$('.overlay-close').click(); await sleep(10);
+$$('.hotspot')[0].click(); await sleep(20);
+check('reopening returns to the world quiz', $$('#overlay-body .world-card').length === 6);
+
 // now solve it properly
-for (const name of ['Thaddeus', 'Ophelia', 'Cornelius', 'Drusilla']) {
-  $$('#overlay-body .portrait-pool .portrait').find((n) => n.getAttribute('aria-label').startsWith(name)).click();
-  await sleep(3);
-  $$('#overlay-body .rack-slot').find((s) => txt(s).startsWith('hook')).click(); await sleep(3);
-}
-findByText('#overlay-body button', 'Step back').click(); await sleep(700);
+await judge(FATES);
+await sleep(700);
 $('.overlay-close').click(); await sleep(20);
 
 console.log('\n— persistence —');
@@ -66,8 +78,8 @@ const snapshot = S.get();
 S.update({ secondsLeft: 1234 });
 await sleep(320); // let the debounced write land
 S.load();
-check('reload restores solved rooms', S.get().solved.includes('gallery'));
-check('reload restores the inventory', S.get().items.includes('dust'));
+check('reload restores solved rooms', S.get().solved.includes('dantooine'));
+check('reload restores the inventory', S.get().items.includes('map_dantooine'));
 check('reload restores the clock', S.get().secondsLeft === 1234);
 check('reload holds the clock rather than resuming it', S.get().running === false);
 check('lab puzzle state survives independently', typeof S.puzzleState('lab') === 'object');

@@ -3,7 +3,7 @@
  * and every change is persisted so a refresh mid-séance is survivable.
  */
 
-const KEY = 'addams-mansion-run-v1';
+const KEY = 'kotor-escape-run-v1';
 export const START_SECONDS = 45 * 60;
 export const HINT_PENALTY = 3 * 60;
 export const MAX_HINTS = 3;
@@ -15,7 +15,7 @@ function blank() {
     running: false,
     hintsUsed: 0,
     hintTier: {},        // roomId -> how many hints revealed for that room
-    currentRoom: 'gallery',
+    currentRoom: 'dantooine',
     solved: [],          // roomIds
     items: [],           // itemIds, in the order collected
     lines: [],           // curse lines earned

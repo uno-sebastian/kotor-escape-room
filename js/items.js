@@ -3,14 +3,14 @@
 const wrap = (inner) => `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
 
 export const ITEMS = {
-  dust: {
-    name: 'Pouch of Grave Dust',
+  map_dantooine: {
+    name: 'Star Map — Dantooine',
     icon: wrap(`
-      <path d="M17 16h14l4 20a4 4 0 0 1-4 5H17a4 4 0 0 1-4-5Z" fill="#241a1f" stroke="#8d7a52" stroke-width="1.6"/>
-      <path d="M17 16c2-4 4-6 7-6s5 2 7 6" fill="none" stroke="#8d7a52" stroke-width="1.6"/>
-      <path d="M14 20q10 4 20 0" fill="none" stroke="#c8a24a" stroke-width="1.8"/>
-      <circle cx="21" cy="30" r="1.2" fill="#a2988a"/><circle cx="27" cy="34" r="1" fill="#a2988a"/>
-      <circle cx="24" cy="27" r=".8" fill="#a2988a"/>
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#1c1b18" stroke="#6d665c" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#0f2522" stroke="#5fd6c4" stroke-width="1.2"/>
+      <path d="M17 28 22 20 28 25 31 18" fill="none" stroke="#5fd6c4" stroke-width="1.3"/>
+      <circle cx="17" cy="28" r="1.6" fill="#bff3ea"/><circle cx="22" cy="20" r="1.3" fill="#bff3ea"/>
+      <circle cx="28" cy="25" r="1.3" fill="#bff3ea"/><circle cx="31" cy="18" r="1.6" fill="#ffd27a"/>
     `),
   },
   elixir: {
@@ -56,4 +56,4 @@ export const ITEMS = {
   },
 };
 
-export const ITEM_ORDER = ['dust', 'elixir', 'leaf', 'spider', 'rose'];
+export const ITEM_ORDER = ['map_dantooine', 'elixir', 'leaf', 'spider', 'rose'];
