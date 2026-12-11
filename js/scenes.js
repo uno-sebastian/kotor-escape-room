@@ -4,6 +4,8 @@
  * the mansion feels like one continuous house rather than six unrelated images.
  */
 
+import { ruinConsole, ruinDroid } from './art/ruins.js';
+
 const VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
 
 const DEFS = `
@@ -96,11 +98,6 @@ export const SCENES = {
     ${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 125} 620 L${380 + i * 33} 430" stroke="#0a0908" stroke-width="1.4" opacity=".7"/>`).join('')}
     <ellipse cx="500" cy="470" rx="560" ry="260" fill="url(#ruin-glow)"/>
 
-    <!-- arches -->
-    ${[170, 830].map((x) => `
-      <path d="M${x - 70} 430 V170 Q${x} 90 ${x + 70} 170 V430" fill="none" stroke="#3d3a34" stroke-width="18"/>
-      <path d="M${x - 50} 430 V180 Q${x} 115 ${x + 50} 180 V430 Z" fill="#0c0c0b"/>`).join('')}
-
     <!-- floor channels: one from each console to the seam in the middle; lit once the room is solved -->
     ${[[330, 1], [670, -1]].map(([x, dir]) => `
       <path d="M${x} 438 Q${x + dir * 40} 540 500 572" fill="none" stroke="#141311" stroke-width="8"/>
@@ -110,20 +107,15 @@ export const SCENES = {
     ${lit ? '<ellipse class="ruin-bloom" cx="500" cy="520" rx="320" ry="120" fill="url(#ruin-glow)"/>' : ''}
 
     <!-- two consoles, facing each other across the floor -->
-    ${[330, 670].map((x) => `<g transform="translate(${x} 438) scale(1.3)">
-        <path d="M-18 0 L-14 -60 H14 L18 0 Z" fill="#4e4941" stroke="#2b2824" stroke-width="2"/>
-        <path d="M-32 -60 L-26 -110 H26 L32 -60 Z" fill="#433e37" stroke="#2b2824" stroke-width="2"/>
-        <path d="M-22 -66 L-18 -102 H18 L22 -66 Z" fill="${lit ? '#0b0d0c' : '#123a34'}"/>
-        ${lit ? '' : '<path d="M-14 -94 H10 M-14 -86 H6 M-14 -78 H8" stroke="#5fd6c4" stroke-width="1.6" opacity=".7"/>'}
+    ${[[330, false], [670, true]].map(([x, mirror]) => `<g transform="translate(${x} 438) scale(1.25)">
+        <ellipse cx="0" cy="0" rx="22" ry="5" fill="#0a0908" opacity=".7"/>
+        ${ruinConsole({ screen: lit ? 'off' : 'on', mirror })}
       </g>`).join('')}
 
     <!-- the droid, keeping its own counsel -->
-    <g transform="translate(870 430)">
-      <rect x="-22" y="-14" width="14" height="14" fill="#3a3630"/><rect x="8" y="-14" width="14" height="14" fill="#3a3630"/>
-      <path d="M-30 -14 V-80 L-18 -98 H18 L30 -80 V-14 Z" fill="#585046" stroke="#26231f" stroke-width="2"/>
-      <rect x="-20" y="-72" width="40" height="22" fill="#2f2b26"/>
-      <path d="M-14 -98 V-114 H14 V-98" fill="#4a443b" stroke="#26231f" stroke-width="2"/>
-      <circle cx="0" cy="-106" r="4" fill="#e0602a"><animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
+    <g transform="translate(870 436)">
+      <ellipse cx="0" cy="0" rx="62" ry="6" fill="#0a0908" opacity=".55"/>
+      <g transform="scale(1.15)">${ruinDroid()}</g>
     </g>
 
     <text x="500" y="70" text-anchor="middle" fill="#6d665c" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE · THE RUINS</text>

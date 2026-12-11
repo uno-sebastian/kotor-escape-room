@@ -10,6 +10,7 @@
  */
 
 import { el } from '../ui.js';
+import { ruinConsole } from '../art/ruins.js';
 
 export const CONSOLES = [
   {
@@ -48,16 +49,14 @@ const answerFor = (fate) => WORLDS.filter((w) => w.fate === fate).map((w) => w.i
 
 /* --- art ------------------------------------------------------------------ */
 
-const consoleSvg = ({ lit, closed }) => `
-  <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="2" y="108" width="76" height="10" rx="2" fill="#24221f"/>
-    <rect x="10" y="111" width="60" height="4" rx="2" fill="${lit ? '#5fd6c4' : '#151412'}"/>
-    ${lit ? '<rect x="6" y="109" width="68" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ''}
-    <path d="M22 108 L26 56 H54 L58 108 Z" fill="#6d665c" stroke="#3b3731" stroke-width="1.5"/>
-    <path d="M30 64 H50 M29 78 H51 M28 92 H52" stroke="#4d4840" stroke-width="1.2"/>
-    <path d="M12 56 L18 18 H62 L68 56 Z" fill="#5b554c" stroke="#3b3731" stroke-width="1.5"/>
-    <path d="M21 50 L25 24 H55 L59 50 Z" fill="${closed ? '#0b0d0c' : '#123a34'}" stroke="#2c2a26" stroke-width="1.2"/>
-    ${closed ? '' : '<path d="M27 31 H50 M27 37 H46 M27 43 H48" stroke="#5fd6c4" stroke-width="1.4" opacity=".75"/>'}
+/* the console as it stands in the chamber, with its floor channel under it */
+const consoleSvg = ({ lit, mirror }) => `
+  <svg viewBox="-58 -140 116 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="-54" y="4" width="108" height="10" rx="2" fill="#24221f"/>
+    <rect x="-44" y="7" width="88" height="4" rx="2" fill="${lit ? '#5fd6c4' : '#151412'}"/>
+    ${lit ? '<rect x="-50" y="5" width="100" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ''}
+    <ellipse cx="0" cy="2" rx="22" ry="4" fill="#0a0908" opacity=".7"/>
+    ${ruinConsole({ screen: lit ? 'off' : 'on', mirror })}
   </svg>`;
 
 const PATTERNS = {
@@ -142,7 +141,7 @@ export default {
           disabled: lit,
           'data-side': c.side,
           'aria-label': `${c.label}${lit ? ', done' : ''}`,
-          html: `${consoleSvg({ lit, closed: lit })}<span class="console-label">${c.label}${lit ? ' · closed' : ''}</span>`,
+          html: `${consoleSvg({ lit, mirror: c.side === 'right' })}<span class="console-label">${c.label}${lit ? ' · closed' : ''}</span>`,
         });
         btn.addEventListener('click', () => {
           api.sfx.click();

@@ -25,9 +25,9 @@ export const ROOMS = [
     rewardDelay: 1600, // long enough to see the floor channels light up
     caption: 'A chamber under the hills that has been sealed for longer than anyone can say. Something down here still has power.',
     hotspots: [
-      { x: 26, y: 46, w: 50, h: 26, label: 'Examine the consoles', action: 'puzzle' },
-      { x: 80, y: 50, w: 14, h: 22, label: 'The droid', action: 'flavour',
-        text: 'Squat, scored, and older than anything on this planet has a right to be. It paces the same circle, over and over, and ignores you completely.' },
+      { x: 26, y: 42, w: 50, h: 30, label: 'Examine the consoles', action: 'puzzle' },
+      { x: 80, y: 41, w: 14, h: 31, label: 'The droid', action: 'flavour',
+        text: 'Spindly, scored, and older than anything on this planet has a right to be. It paces the same circle, over and over, and ignores you completely.' },
     ],
     reward: {
       title: 'The Star Map opens',

@@ -1024,6 +1024,49 @@ ul { margin: 0; padding: 0; list-style: none; }
     return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
   }
 
+  // js/art/ruins.js
+  function ruinConsole({ screen = "on", mirror = false } = {}) {
+    const on = screen === "on";
+    const glyph = on ? "#7fe6d6" : "#34413f";
+    const dots = [45, 135, 225, 315].map((a) => {
+      const r = a * Math.PI / 180;
+      return `<circle cx="${(Math.cos(r) * 14.5).toFixed(2)}" cy="${(Math.sin(r) * 14.5).toFixed(2)}" r="3.1"/>`;
+    }).join("");
+    return `<g transform="${mirror ? "scale(-1 1) " : ""}skewY(-9)">
+    <!-- pedestal -->
+    <path d="M-15 -58 L-24 -64 L-17 -5 L-10 0 Z" fill="#26231f" stroke="#171513" stroke-width="1.4"/>
+    <path d="M-15 -58 L15 -58 L10 0 L-10 0 Z" fill="#3b3731" stroke="#171513" stroke-width="1.4"/>
+    <path d="M-8 -48 H8 M-7 -34 H7 M-6 -20 H6" stroke="#29261f" stroke-width="1.4"/>
+    <!-- shell: left side, top, then the front rim -->
+    <path d="M-42 -118 L-53 -127 L-35 -66 L-25 -59 Z" fill="#3c3832" stroke="#171513" stroke-width="1.4"/>
+    <path d="M-42 -118 L-53 -127 L31 -127 L42 -118 Z" fill="#6a645a" stroke="#171513" stroke-width="1.4"/>
+    <path d="M-42 -118 L42 -118 L25 -59 L-25 -59 Z" fill="#544f46" stroke="#171513" stroke-width="1.4"/>
+    <!-- recessed face -->
+    <path d="M-32 -111 L32 -111 L19 -66 L-19 -66 Z" fill="${on ? "#0d1f1c" : "#090a09"}" stroke="#25221e" stroke-width="1.2"/>
+    ${on ? '<path d="M-32 -111 L32 -111 L19 -66 L-19 -66 Z" fill="#5fd6c4" opacity=".07"/>' : ""}
+    <!-- emblem -->
+    <g transform="translate(0 -89)" fill="none" stroke="${glyph}" stroke-width="1.7" opacity="${on ? 0.95 : 0.7}">
+      <circle r="7"/>${dots}
+    </g>
+  </g>`;
+  }
+  function ruinDroid() {
+    return `<g>
+    <!-- back legs -->
+    <path d="M-7 -96 Q-30 -128 -36 -4 M7 -96 Q30 -128 36 -4" stroke="#24211d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- front legs -->
+    <path d="M-11 -90 Q-54 -122 -60 0 M11 -90 Q54 -122 60 0" stroke="#3a3630" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <path d="M-64 0 H-56 M56 0 H64 M-39 -4 H-33 M33 -4 H39" stroke="#3a3630" stroke-width="3" stroke-linecap="round"/>
+    <!-- lower pod -->
+    <path d="M-12 -82 L12 -82 L8 -58 L-8 -58 Z" fill="#2c2924" stroke="#171513" stroke-width="1.8"/>
+    <!-- body -->
+    <path d="M0 -178 C11 -178 16 -156 16 -126 C16 -100 12 -86 0 -82 C-12 -86 -16 -100 -16 -126 C-16 -156 -11 -178 0 -178 Z" fill="#3e3a33" stroke="#171513" stroke-width="2"/>
+    <path d="M-15 -128 Q0 -122 15 -128" stroke="#25221e" stroke-width="1.6" fill="none"/>
+    <path d="M-6 -170 Q-11 -150 -10 -132" stroke="#5a554c" stroke-width="1.4" fill="none" opacity=".7"/>
+    <circle cx="0" cy="-160" r="2.6" fill="#e0602a"><animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
+  </g>`;
+  }
+
   // js/scenes.js
   var VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
   var DEFS = `
@@ -1096,11 +1139,6 @@ ul { margin: 0; padding: 0; list-style: none; }
     ${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 125} 620 L${380 + i * 33} 430" stroke="#0a0908" stroke-width="1.4" opacity=".7"/>`).join("")}
     <ellipse cx="500" cy="470" rx="560" ry="260" fill="url(#ruin-glow)"/>
 
-    <!-- arches -->
-    ${[170, 830].map((x) => `
-      <path d="M${x - 70} 430 V170 Q${x} 90 ${x + 70} 170 V430" fill="none" stroke="#3d3a34" stroke-width="18"/>
-      <path d="M${x - 50} 430 V180 Q${x} 115 ${x + 50} 180 V430 Z" fill="#0c0c0b"/>`).join("")}
-
     <!-- floor channels: one from each console to the seam in the middle; lit once the room is solved -->
     ${[[330, 1], [670, -1]].map(([x, dir]) => `
       <path d="M${x} 438 Q${x + dir * 40} 540 500 572" fill="none" stroke="#141311" stroke-width="8"/>
@@ -1110,20 +1148,15 @@ ul { margin: 0; padding: 0; list-style: none; }
     ${lit ? '<ellipse class="ruin-bloom" cx="500" cy="520" rx="320" ry="120" fill="url(#ruin-glow)"/>' : ""}
 
     <!-- two consoles, facing each other across the floor -->
-    ${[330, 670].map((x) => `<g transform="translate(${x} 438) scale(1.3)">
-        <path d="M-18 0 L-14 -60 H14 L18 0 Z" fill="#4e4941" stroke="#2b2824" stroke-width="2"/>
-        <path d="M-32 -60 L-26 -110 H26 L32 -60 Z" fill="#433e37" stroke="#2b2824" stroke-width="2"/>
-        <path d="M-22 -66 L-18 -102 H18 L22 -66 Z" fill="${lit ? "#0b0d0c" : "#123a34"}"/>
-        ${lit ? "" : '<path d="M-14 -94 H10 M-14 -86 H6 M-14 -78 H8" stroke="#5fd6c4" stroke-width="1.6" opacity=".7"/>'}
+    ${[[330, false], [670, true]].map(([x, mirror]) => `<g transform="translate(${x} 438) scale(1.25)">
+        <ellipse cx="0" cy="0" rx="22" ry="5" fill="#0a0908" opacity=".7"/>
+        ${ruinConsole({ screen: lit ? "off" : "on", mirror })}
       </g>`).join("")}
 
     <!-- the droid, keeping its own counsel -->
-    <g transform="translate(870 430)">
-      <rect x="-22" y="-14" width="14" height="14" fill="#3a3630"/><rect x="8" y="-14" width="14" height="14" fill="#3a3630"/>
-      <path d="M-30 -14 V-80 L-18 -98 H18 L30 -80 V-14 Z" fill="#585046" stroke="#26231f" stroke-width="2"/>
-      <rect x="-20" y="-72" width="40" height="22" fill="#2f2b26"/>
-      <path d="M-14 -98 V-114 H14 V-98" fill="#4a443b" stroke="#26231f" stroke-width="2"/>
-      <circle cx="0" cy="-106" r="4" fill="#e0602a"><animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
+    <g transform="translate(870 436)">
+      <ellipse cx="0" cy="0" rx="62" ry="6" fill="#0a0908" opacity=".55"/>
+      <g transform="scale(1.15)">${ruinDroid()}</g>
     </g>
 
     <text x="500" y="70" text-anchor="middle" fill="#6d665c" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE \xB7 THE RUINS</text>
@@ -1542,16 +1575,13 @@ ul { margin: 0; padding: 0; list-style: none; }
     }
   ];
   var answerFor = (fate) => WORLDS.filter((w) => w.fate === fate).map((w) => w.id).sort();
-  var consoleSvg = ({ lit, closed }) => `
-  <svg viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="2" y="108" width="76" height="10" rx="2" fill="#24221f"/>
-    <rect x="10" y="111" width="60" height="4" rx="2" fill="${lit ? "#5fd6c4" : "#151412"}"/>
-    ${lit ? '<rect x="6" y="109" width="68" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ""}
-    <path d="M22 108 L26 56 H54 L58 108 Z" fill="#6d665c" stroke="#3b3731" stroke-width="1.5"/>
-    <path d="M30 64 H50 M29 78 H51 M28 92 H52" stroke="#4d4840" stroke-width="1.2"/>
-    <path d="M12 56 L18 18 H62 L68 56 Z" fill="#5b554c" stroke="#3b3731" stroke-width="1.5"/>
-    <path d="M21 50 L25 24 H55 L59 50 Z" fill="${closed ? "#0b0d0c" : "#123a34"}" stroke="#2c2a26" stroke-width="1.2"/>
-    ${closed ? "" : '<path d="M27 31 H50 M27 37 H46 M27 43 H48" stroke="#5fd6c4" stroke-width="1.4" opacity=".75"/>'}
+  var consoleSvg = ({ lit, mirror }) => `
+  <svg viewBox="-58 -140 116 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="-54" y="4" width="108" height="10" rx="2" fill="#24221f"/>
+    <rect x="-44" y="7" width="88" height="4" rx="2" fill="${lit ? "#5fd6c4" : "#151412"}"/>
+    ${lit ? '<rect x="-50" y="5" width="100" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ""}
+    <ellipse cx="0" cy="2" rx="22" ry="4" fill="#0a0908" opacity=".7"/>
+    ${ruinConsole({ screen: lit ? "off" : "on", mirror })}
   </svg>`;
   var PATTERNS = {
     plains: '<path d="M-20 4 Q-8 -2 4 4 T26 4" stroke="#5f7d38" stroke-width="3" fill="none"/><path d="M-22 -10 Q-4 -16 14 -10" stroke="#5f7d38" stroke-width="2.5" fill="none"/>',
@@ -1625,7 +1655,7 @@ ul { margin: 0; padding: 0; list-style: none; }
             disabled: lit,
             "data-side": c.side,
             "aria-label": `${c.label}${lit ? ", done" : ""}`,
-            html: `${consoleSvg({ lit, closed: lit })}<span class="console-label">${c.label}${lit ? " \xB7 closed" : ""}</span>`
+            html: `${consoleSvg({ lit, mirror: c.side === "right" })}<span class="console-label">${c.label}${lit ? " \xB7 closed" : ""}</span>`
           });
           btn.addEventListener("click", () => {
             api.sfx.click();
@@ -2323,15 +2353,15 @@ ul { margin: 0; padding: 0; list-style: none; }
       // long enough to see the floor channels light up
       caption: "A chamber under the hills that has been sealed for longer than anyone can say. Something down here still has power.",
       hotspots: [
-        { x: 26, y: 46, w: 50, h: 26, label: "Examine the consoles", action: "puzzle" },
+        { x: 26, y: 42, w: 50, h: 30, label: "Examine the consoles", action: "puzzle" },
         {
           x: 80,
-          y: 50,
+          y: 41,
           w: 14,
-          h: 22,
+          h: 31,
           label: "The droid",
           action: "flavour",
-          text: "Squat, scored, and older than anything on this planet has a right to be. It paces the same circle, over and over, and ignores you completely."
+          text: "Spindly, scored, and older than anything on this planet has a right to be. It paces the same circle, over and over, and ignores you completely."
         }
       ],
       reward: {
