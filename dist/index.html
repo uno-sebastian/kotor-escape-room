@@ -437,6 +437,25 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes mine-blink { 50% { opacity: .15; } }
 @media (prefers-reduced-motion: reduce) { .mine-blink { animation: none; } }
 
+/* the Tatooine chamber caves in on the first visit: rocks fall, dust settles */
+.cave-shake { animation: cave-shake .6s linear; }
+@keyframes cave-shake {
+  20% { transform: translate(-4px, 2px); } 40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, 1px); } 80% { transform: translate(2px, 0); }
+}
+.cave-fall { animation: cave-fall 1.7s ease-in both; }
+@keyframes cave-fall {
+  0% { transform: translateY(-340px); opacity: 1; }
+  30% { transform: translateY(0); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.cave-dust { animation: cave-dust 1.4s ease-out both; }
+@keyframes cave-dust { 0% { opacity: 0; } 15% { opacity: .75; } 100% { opacity: 0; } }
+.cave-haze { animation: cave-haze 2s ease-out both; }
+@keyframes cave-haze { 0% { opacity: 0; } 40% { opacity: .4; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cave-shake { animation: none; } .cave-fall, .cave-dust, .cave-haze { display: none; } }
+
 /* --- puzzle: Tatooine ------------------------------------------------------ */
 
 .dune-rules {
@@ -766,6 +785,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       // { id, title, text }
       puzzles: {},
       // roomId -> puzzle-local persisted state
+      seen: [],
+      // roomIds whose first-entry intro has already played
       muted: false,
       finished: null
       // 'escaped' | 'trapped'
@@ -1168,14 +1189,12 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   var edge = `stroke="${LINE2}" stroke-width="1.5" stroke-linejoin="round"`;
   function figureYou() {
     return `<g>
-    <rect x="-10" y="-40" width="8" height="40" fill="#3e3128" ${edge}/>
-    <rect x="2" y="-40" width="8" height="40" fill="#3e3128" ${edge}/>
-    <polygon points="-17,-76 -23,-72 -23,-44 -17,-46" fill="#6e5236" ${edge}/>
-    <polygon points="17,-76 23,-72 23,-44 17,-46" fill="#6e5236" ${edge}/>
-    <polygon points="-16,-80 16,-80 15,-36 -15,-36" fill="#8a6a48" ${edge}/>
-    <rect x="-15" y="-52" width="30" height="5" fill="#4a3826" ${edge}/>
-    <circle cx="0" cy="-90" r="10" fill="#c89a72" ${edge}/>
-    <path d="M-10 -92 Q-9 -102 0 -101 Q10 -102 10 -92 L6 -96 L-6 -96 Z" fill="#3a2a1e" ${edge}/>
+    <rect x="-9" y="-36" width="7" height="36" rx="3.5" fill="#3e3128" ${edge}/>
+    <rect x="2" y="-36" width="7" height="36" rx="3.5" fill="#3e3128" ${edge}/>
+    <rect x="-23" y="-74" width="8" height="32" rx="4" fill="#6e5236" ${edge}/>
+    <rect x="15" y="-74" width="8" height="32" rx="4" fill="#6e5236" ${edge}/>
+    <path d="M-15 -30 V-66 Q-15 -78 0 -78 Q15 -78 15 -66 V-30 Z" fill="#8a6a48" ${edge}/>
+    <circle cx="0" cy="-90" r="10" fill="#b08868" ${edge}/>
   </g>`;
   }
   function figureTech() {
@@ -1274,6 +1293,27 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 
   <text x="560" y="214" text-anchor="middle" fill="#a8875e" font-family="Cinzel, serif" font-size="16" letter-spacing="5">TATOOINE \xB7 THE DUNE SEA</text>`;
   }
+  function caveCrumble() {
+    const pieces = [
+      [60, 0, "-22,0 -18,-24 4,-32 22,-18 20,0", "#5e4330"],
+      [236, 0.18, "-26,0 -26,-26 26,-26 26,0", "#7a5a3e"],
+      // a carved block from the ruin
+      [470, 0.32, "-16,0 -12,-18 8,-22 18,-8 16,0", "#4e3826"],
+      [950, 0.1, "-20,0 -14,-22 10,-26 22,-10 20,0", "#5e4330"],
+      [160, 0.45, "-12,0 -8,-14 8,-16 12,0", "#4e3826"]
+    ];
+    const fall = pieces.map(([x, d, pts, fill]) => `<g transform="translate(${x} 470)">
+    <g class="cave-fall" style="animation-delay:${d}s">
+      <polygon points="${pts}" fill="${fill}" ${edge}/>
+      ${fill === "#7a5a3e" ? `<path d="M-26 -13 H26 M0 -26 V-13" stroke="${LINE2}" stroke-width="1.5"/>` : ""}
+    </g></g>`).join("");
+    const dust = pieces.map(([x, d]) => `<g class="cave-dust" style="animation-delay:${(d + 0.48).toFixed(2)}s">
+    <ellipse cx="${x}" cy="462" rx="54" ry="18" fill="#a8875e" opacity=".55"/>
+    <ellipse cx="${x - 22}" cy="448" rx="22" ry="12" fill="#c2a47a" opacity=".5"/>
+    <ellipse cx="${x + 20}" cy="444" rx="18" ry="10" fill="#c2a47a" opacity=".5"/></g>`).join("");
+    return `<g aria-hidden="true">${fall}${dust}
+    <rect class="cave-haze" width="1000" height="620" fill="#a8875e"/></g>`;
+  }
 
   // js/scenes.js
   var VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
@@ -1363,14 +1403,15 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     <text x="500" y="117" text-anchor="middle" fill="#5d5b76" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE \xB7 THE RUINS</text>
   </svg>`;
     },
-    tatooine: (st) => {
+    tatooine: (st, { intro = false } = {}) => {
       const sealed = !!st?.solved?.includes("tatooine");
-      return `<svg ${VB}>
+      return `<svg ${VB}${intro ? ' class="cave-shake"' : ""}>
     ${caveChamber({ sealed })}
     <!-- the three of them, waiting in the chamber -->
     <g transform="translate(554 482) scale(1.3)">${figureTech()}</g>
     <g transform="translate(680 482) scale(1.3)">${figureKrayt()}</g>
     <g transform="translate(838 482) scale(1.3)">${figureCub()}</g>
+    ${intro ? caveCrumble() : ""}
   </svg>`;
     },
     library: () => `<svg ${VB}>${DEFS}${backdrop(470)}
@@ -2641,6 +2682,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       puzzle: tatooine_default,
       item: "map_tatooine",
       rewardDelay: 1200,
+      intro: "The Star Map is yours, but Czerka\u2019s mines just brought the ruin down around you. There are more of them in the tunnel out.",
       caption: "The Star Map chamber under the Dune Sea. The map has given up its route. Now the ceiling is giving up too.",
       hotspots: [
         { x: 28, y: 44, w: 15, h: 33, label: "The tunnel", action: "puzzle" },
@@ -2857,8 +2899,14 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   }
   function paintScene(room) {
     const st = get();
-    $("#scene").innerHTML = room.scene(st);
+    const intro = !!room.intro && !(st.seen || []).includes(room.id);
+    $("#scene").innerHTML = room.scene(st, { intro });
     $("#scene-caption").textContent = room.caption;
+    if (intro) {
+      update({ seen: [...st.seen || [], room.id] }, { silent: true });
+      sfx.thunder();
+      toast(room.intro, 5600);
+    }
     const layer = $("#hotspots");
     layer.replaceChildren(...room.hotspots.map((h) => {
       const done = h.action === "puzzle" && st.solved.includes(room.id);

@@ -42,6 +42,7 @@ export const ROOMS = [
     puzzle: tatooine,
     item: 'map_tatooine',
     rewardDelay: 1200,
+    intro: 'The Star Map is yours, but Czerka’s mines just brought the ruin down around you. There are more of them in the tunnel out.',
     caption: 'The Star Map chamber under the Dune Sea. The map has given up its route. Now the ceiling is giving up too.',
     hotspots: [
       { x: 28, y: 44, w: 15, h: 33, label: 'The tunnel', action: 'puzzle' },

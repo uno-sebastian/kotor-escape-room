@@ -10,17 +10,19 @@
 const LINE = '#1d1611';
 const edge = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
 
-/** You: a plain figure in a brown tunic. About 100 tall. */
+/**
+ * You: an abstract, ungendered pictogram: a plain round head and one rounded
+ * body shape in a hooded traveller's cloak colour, no hair, no face, no
+ * tailoring. About 100 tall.
+ */
 export function figureYou() {
   return `<g>
-    <rect x="-10" y="-40" width="8" height="40" fill="#3e3128" ${edge}/>
-    <rect x="2" y="-40" width="8" height="40" fill="#3e3128" ${edge}/>
-    <polygon points="-17,-76 -23,-72 -23,-44 -17,-46" fill="#6e5236" ${edge}/>
-    <polygon points="17,-76 23,-72 23,-44 17,-46" fill="#6e5236" ${edge}/>
-    <polygon points="-16,-80 16,-80 15,-36 -15,-36" fill="#8a6a48" ${edge}/>
-    <rect x="-15" y="-52" width="30" height="5" fill="#4a3826" ${edge}/>
-    <circle cx="0" cy="-90" r="10" fill="#c89a72" ${edge}/>
-    <path d="M-10 -92 Q-9 -102 0 -101 Q10 -102 10 -92 L6 -96 L-6 -96 Z" fill="#3a2a1e" ${edge}/>
+    <rect x="-9" y="-36" width="7" height="36" rx="3.5" fill="#3e3128" ${edge}/>
+    <rect x="2" y="-36" width="7" height="36" rx="3.5" fill="#3e3128" ${edge}/>
+    <rect x="-23" y="-74" width="8" height="32" rx="4" fill="#6e5236" ${edge}/>
+    <rect x="15" y="-74" width="8" height="32" rx="4" fill="#6e5236" ${edge}/>
+    <path d="M-15 -30 V-66 Q-15 -78 0 -78 Q15 -78 15 -66 V-30 Z" fill="#8a6a48" ${edge}/>
+    <circle cx="0" cy="-90" r="10" fill="#b08868" ${edge}/>
   </g>`;
 }
 
@@ -135,4 +137,33 @@ export function caveChamber({ sealed = false } = {}) {
   ${rock('440,470 452,446 480,440 496,470')}
 
   <text x="560" y="214" text-anchor="middle" fill="#a8875e" font-family="Cinzel, serif" font-size="16" letter-spacing="5">TATOOINE · THE DUNE SEA</text>`;
+}
+
+/**
+ * The cave-in, played once over caveChamber() on the first visit: a few rocks
+ * and one carved ruin block drop from the ceiling onto the heaps by the walls,
+ * a puff of dust rises where each one lands, and a haze settles. The pieces
+ * fade into the heaps already drawn there, so the scene ends exactly as the
+ * plain chamber looks. Timing lives in styles.css (.cave-fall, .cave-dust).
+ */
+export function caveCrumble() {
+  // [x where it lands, delay in s, shape drawn with its base on the floor line]
+  const pieces = [
+    [60, 0, '-22,0 -18,-24 4,-32 22,-18 20,0', '#5e4330'],
+    [236, 0.18, '-26,0 -26,-26 26,-26 26,0', '#7a5a3e'],   // a carved block from the ruin
+    [470, 0.32, '-16,0 -12,-18 8,-22 18,-8 16,0', '#4e3826'],
+    [950, 0.1, '-20,0 -14,-22 10,-26 22,-10 20,0', '#5e4330'],
+    [160, 0.45, '-12,0 -8,-14 8,-16 12,0', '#4e3826'],
+  ];
+  const fall = pieces.map(([x, d, pts, fill]) => `<g transform="translate(${x} 470)">
+    <g class="cave-fall" style="animation-delay:${d}s">
+      <polygon points="${pts}" fill="${fill}" ${edge}/>
+      ${fill === '#7a5a3e' ? `<path d="M-26 -13 H26 M0 -26 V-13" stroke="${LINE}" stroke-width="1.5"/>` : ''}
+    </g></g>`).join('');
+  const dust = pieces.map(([x, d]) => `<g class="cave-dust" style="animation-delay:${(d + 0.48).toFixed(2)}s">
+    <ellipse cx="${x}" cy="462" rx="54" ry="18" fill="#a8875e" opacity=".55"/>
+    <ellipse cx="${x - 22}" cy="448" rx="22" ry="12" fill="#c2a47a" opacity=".5"/>
+    <ellipse cx="${x + 20}" cy="444" rx="18" ry="10" fill="#c2a47a" opacity=".5"/></g>`).join('');
+  return `<g aria-hidden="true">${fall}${dust}
+    <rect class="cave-haze" width="1000" height="620" fill="#a8875e"/></g>`;
 }

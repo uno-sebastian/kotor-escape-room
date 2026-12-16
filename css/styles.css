@@ -426,6 +426,25 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes mine-blink { 50% { opacity: .15; } }
 @media (prefers-reduced-motion: reduce) { .mine-blink { animation: none; } }
 
+/* the Tatooine chamber caves in on the first visit: rocks fall, dust settles */
+.cave-shake { animation: cave-shake .6s linear; }
+@keyframes cave-shake {
+  20% { transform: translate(-4px, 2px); } 40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, 1px); } 80% { transform: translate(2px, 0); }
+}
+.cave-fall { animation: cave-fall 1.7s ease-in both; }
+@keyframes cave-fall {
+  0% { transform: translateY(-340px); opacity: 1; }
+  30% { transform: translateY(0); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.cave-dust { animation: cave-dust 1.4s ease-out both; }
+@keyframes cave-dust { 0% { opacity: 0; } 15% { opacity: .75; } 100% { opacity: 0; } }
+.cave-haze { animation: cave-haze 2s ease-out both; }
+@keyframes cave-haze { 0% { opacity: 0; } 40% { opacity: .4; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cave-shake { animation: none; } .cave-fall, .cave-dust, .cave-haze { display: none; } }
+
 /* --- puzzle: Tatooine ------------------------------------------------------ */
 
 .dune-rules {

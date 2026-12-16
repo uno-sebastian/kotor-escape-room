@@ -21,6 +21,7 @@ function blank() {
     lines: [],           // curse lines earned
     journal: [],         // { id, title, text }
     puzzles: {},         // roomId -> puzzle-local persisted state
+    seen: [],            // roomIds whose first-entry intro has already played
     muted: false,
     finished: null,      // 'escaped' | 'trapped'
   };
