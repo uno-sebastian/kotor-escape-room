@@ -75,7 +75,7 @@ puzzle changes.
 
 - **Hint icon and labels (user, 2026-12-16, not started).** The hint button
   says "Use the Force" but its counter icon is a medpac. Change the icon to a
-  Force one (suggested: an eye with a few rays, "Force sight"; the user hasn't
-  picked yet). Call them "hints" in the UI and text instead of "medpacs"
+  Force one: a seated figure meditating with a glow around it, like battle
+  meditation (user's pick, 2026-12-16). Call them "hints" in the UI and text instead of "medpacs"
   (`medpacs()` in `ui.js`, HUD "Hints remaining"), and label the button
   "Use the Force (hint)".
