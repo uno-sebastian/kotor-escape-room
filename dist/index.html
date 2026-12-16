@@ -1790,6 +1790,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   function statueGlyph(id) {
     return `<svg class="tomb-statue-svg" viewBox="-30 -108 60 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${statueSilhouette(id)}</svg>`;
   }
+  var jediCount = 0;
   function jediFigure() {
     const GOLD = "#c89a3a";
     const GOLD_DK = "#8a6422";
@@ -1797,6 +1798,11 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const SUIT_DK = "#2c2f36";
     const SKIN = "#d8cfc6";
     const MARK = "#8e92c4";
+    const clip = `jedi-head-${++jediCount}`;
+    const side = `<rect x="-5.93" y="-130" width="3.67" height="12.41"/>
+      <polygon points="-7,-117.59 -4.98,-121.26 -2.91,-117.59"/>
+      <polygon points="-4.63,-117.59 -2.59,-121.26 -0.54,-117.59"/>
+      <polygon points="-11.96,-120.7 -10.45,-121.47 -8.17,-116.82 -9.59,-116.3"/>`;
     return `<g>
     <rect x="-14" y="-10" width="12" height="10" rx="2" fill="#24262c" ${edge4}/>
     <rect x="2" y="-10" width="12" height="10" rx="2" fill="#24262c" ${edge4}/>
@@ -1817,9 +1823,12 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     <path d="M-24 -92 L-14 -100 L14 -100 L24 -92 L14 -88 L-14 -88 Z" fill="${GOLD}" ${edge4}/>
     <rect x="-8" y="-106" width="16" height="10" fill="${GOLD}" ${edge4}/>
     <circle cx="0" cy="-116" r="11.5" fill="${SKIN}" ${edge4}/>
-    <path d="M-1.7 -118.6 Q0 -117.8 1.7 -118.6 L3.6 -126.9 A11.5 11.5 0 0 0 -3.6 -126.9 Z" fill="${MARK}"/>
-    <path d="M-6.6 -115.6 Q-9.6 -116.8 -11 -119.3 M6.6 -115.6 Q9.6 -116.8 11 -119.3"
-      fill="none" stroke="${MARK}" stroke-width="1.6" stroke-linecap="round"/>
+    <clipPath id="${clip}"><circle cx="0" cy="-116" r="11.5"/></clipPath>
+    <g clip-path="url(#${clip})" fill="${MARK}">
+      ${side}
+      <g transform="scale(-1 1)">${side}</g>
+    </g>
+    <circle cx="0" cy="-116" r="11.5" fill="none" ${edge4}/>
   </g>`;
   }
   function giant() {

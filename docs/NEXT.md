@@ -48,6 +48,6 @@ The local server caches hard: after editing, fetch changed files with
   Selkath survey beacons pinging the rift to map the currents; the brief and
   a bump message say so. Routes unchanged (URU with pulse, RURDRDLU without).
 - Malak (the Jedi on Korriban, `jediFigure` in `js/art/korriban.js`): head
-  lines redrawn from `refs/malak-head-lines.png` in lilac-grey: one broad
-  stripe from mid-forehead over the crown, a thin one from each temple
-  sweeping back.
+  mark redrawn after the user's own mock-up (not the ref photo), lilac-grey,
+  clipped to the head, nothing in the middle: each side a block with two
+  triangles flaring at its foot, plus a slanted bar at the temple; mirrored.

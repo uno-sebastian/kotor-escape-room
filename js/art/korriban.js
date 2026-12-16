@@ -54,10 +54,12 @@ export function statueGlyph(id) {
 
 /* --- the Jedi ------------------------------------------------------------- */
 
+let jediCount = 0;   // unique clip ids when the figure is drawn more than once
+
 /**
- * The Jedi who came with you: tall, broad, bald, pale. Lilac-grey head lines:
- * one broad stripe from mid-forehead back over the crown, and a thin one from
- * each temple sweeping back above the ear. No robe: a fitted dark-grey suit, close top and trousers, with a
+ * The Jedi who came with you: tall, broad, bald, pale. A lilac-grey mark on
+ * each side of the crown (none in the middle): a block with flared feet, plus
+ * a short slanted bar at the temple. Mirrored left and right. No robe: a fitted dark-grey suit, close top and trousers, with a
  * high gold collar and shoulder guards, gold cuffs and a gold belt. A datapad
  * glows in his right hand. About 126 tall.
  */
@@ -68,6 +70,14 @@ export function jediFigure() {
   const SUIT_DK = '#2c2f36';
   const SKIN = '#d8cfc6';
   const MARK = '#8e92c4';
+  const clip = `jedi-head-${++jediCount}`;
+  // one side of the head mark (the left; the right is its mirror): a tall
+  // block from the crown, two triangles flaring out at its foot, and a short
+  // slanted bar at the temple. The head circle masks the parts that overhang.
+  const side = `<rect x="-5.93" y="-130" width="3.67" height="12.41"/>
+      <polygon points="-7,-117.59 -4.98,-121.26 -2.91,-117.59"/>
+      <polygon points="-4.63,-117.59 -2.59,-121.26 -0.54,-117.59"/>
+      <polygon points="-11.96,-120.7 -10.45,-121.47 -8.17,-116.82 -9.59,-116.3"/>`;
   return `<g>
     <rect x="-14" y="-10" width="12" height="10" rx="2" fill="#24262c" ${edge}/>
     <rect x="2" y="-10" width="12" height="10" rx="2" fill="#24262c" ${edge}/>
@@ -88,9 +98,12 @@ export function jediFigure() {
     <path d="M-24 -92 L-14 -100 L14 -100 L24 -92 L14 -88 L-14 -88 Z" fill="${GOLD}" ${edge}/>
     <rect x="-8" y="-106" width="16" height="10" fill="${GOLD}" ${edge}/>
     <circle cx="0" cy="-116" r="11.5" fill="${SKIN}" ${edge}/>
-    <path d="M-1.7 -118.6 Q0 -117.8 1.7 -118.6 L3.6 -126.9 A11.5 11.5 0 0 0 -3.6 -126.9 Z" fill="${MARK}"/>
-    <path d="M-6.6 -115.6 Q-9.6 -116.8 -11 -119.3 M6.6 -115.6 Q9.6 -116.8 11 -119.3"
-      fill="none" stroke="${MARK}" stroke-width="1.6" stroke-linecap="round"/>
+    <clipPath id="${clip}"><circle cx="0" cy="-116" r="11.5"/></clipPath>
+    <g clip-path="url(#${clip})" fill="${MARK}">
+      ${side}
+      <g transform="scale(-1 1)">${side}</g>
+    </g>
+    <circle cx="0" cy="-116" r="11.5" fill="none" ${edge}/>
   </g>`;
 }
 
