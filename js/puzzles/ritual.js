@@ -43,7 +43,7 @@ export default {
   hints: [
     'The star is drawn in one stroke without lifting the hand. Lay the first offering where the stroke begins, the second where it goes next, and so on.',
     'From the crown, a single stroke travels to the lower right, then across to the upper left, then to the upper right, then to the lower left.',
-    'Crown: the Dantooine map. Lower right: Tatooine. Upper left: Kashyyyk. Upper right: Manaan. Lower left: the rose. Then read the curse so the lines rhyme in pairs — thrive/alive, old/hold — and end on the seal.',
+    'Crown: the Dantooine map. Lower right: Tatooine. Upper left: Kashyyyk. Upper right: Manaan. Lower left: Korriban. Then read the curse so the lines rhyme in pairs — thrive/alive, old/hold — and end on the seal.',
   ],
 
   render(api) {

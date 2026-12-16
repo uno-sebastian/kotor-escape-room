@@ -24,7 +24,6 @@ const click = (n) => { if (!n) throw new Error('missing node to click'); n.click
 const findByText = (sel, needle) => $$(sel).find((n) => txt(n).includes(needle));
 
 await import('../js/main.js');
-const { buildBoard } = await import('../js/puzzles/generator.js');
 
 console.log('\n— booting —');
 check('title screen is active', $('#screen-title').classList.contains('is-active'));
@@ -150,27 +149,40 @@ check('manaan map taken', $$('.inv-slot.is-held').length === 4);
 check('the ruin opens as the reward', (await rewardText()).includes('The Ruin Opens'));
 await dismissReward();
 
-/* ---------------- room 5: the cellar ---------------- */
-console.log('\n— the cellar —');
+/* ---------------- room 5: Korriban ---------------- */
+console.log('\n— korriban —');
+check('moved to Korriban', txt($('#hud-room')) === 'Korriban — The Valley of the Dark Lords');
+check('malak is in the scene', $$('#scene .tomb-pad-glow').length === 1);
 await openPuzzleHere();
-const ups = $$('#overlay-body .dial-btn').filter((b) => txt(b) === '▲');
-for (let i = 0; i < 8; i++) { click(ups[0]); await sleep(1); }
-for (let i = 0; i < 4; i++) { click(ups[1]); await sleep(1); }
-for (let i = 0; i < 2; i++) { click(ups[2]); await sleep(1); }
-check('dials read 842', $$('#overlay-body .dial-num').map(txt).join('') === '842');
-click(findByText('#overlay-body button', 'shackle'));
-await sleep(30);
-check('lockbox opened into the conduit', $$('#overlay-body .cell').length === 25);
-const { turns } = buildBoard();
-const cells = $$('#overlay-body .cell');
-for (let i = 0; i < 25; i++) {
-  const need = (4 - turns[i]) % 4;
-  // The lamp lights as soon as a path reaches it, which can be before every tile is turned back.
-  if (!$$('#overlay-body .cell').length) break;
-  for (let k = 0; k < need && $$('#overlay-body .cell').length; k++) { click($$('#overlay-body .cell')[i]); await sleep(1); }
-}
-await sleep(400);
-check('rose taken once the lamp lights', $$('.inv-slot.is-held').length === 5);
+const statue = (id) => $(`#overlay-body .tomb-statue[data-id="${id}"]`);
+const plinth = (slot) => $(`#overlay-body .tomb-zone[data-slot="${slot}"]`);
+const place = async (id, slot) => { click(statue(id)); await sleep(3); click(plinth(slot)); await sleep(3); };
+const seal = async () => { click(findByText('#overlay-body button', 'Break the seal')); await sleep(10); };
+check('six plinths, five statues in the sand', $$('#overlay-body .tomb-zone').length === 6 && $$('#overlay-body .tomb-pool .tomb-statue').length === 5);
+click(statue('C')); await sleep(3);
+check('malak scans a statue', txt($('#overlay-body .tomb-pad')).includes('first to call himself') && txt($('#overlay-body .tomb-line')).includes('He was a Jedi'));
+click(statue('C')); await sleep(3);
+check('clicking it again puts it down', !$('#overlay-body .tomb-statue.is-picked'));
+await seal();
+check('the seal wants every lord up', txt($('#overlay-body .tomb-msg')).includes('Every lord needs a plinth'));
+// wrong: Kressh and Sadow swapped at the base, everything else right
+await place('B', 'T'); await place('C', 'ML'); await place('A', 'MR'); await place('E', 'BL'); await place('D', 'BR');
+check('a placed statue shows its name', txt(plinth('T').parentElement).includes('MARKA RAGNOS'));
+await seal();
+check('a wrong order holds the seal', txt($('#overlay-body .tomb-msg')).includes('grinds'));
+// swap: pick Sadow up off BR and drop him on BL; Kressh goes to BR
+await place('D', 'BL');
+check('a full plinth swaps', !!plinth('BL').querySelector('[data-id="D"]') && !!plinth('BR').querySelector('[data-id="E"]'));
+// a statue goes back to the sand and up again
+click(statue('A')); await sleep(3); click($('#overlay-body .tomb-pool')); await sleep(3);
+check('a statue can go back to the sand', $$('#overlay-body .tomb-pool .tomb-statue').length === 1);
+await place('A', 'MR');
+await seal();
+check('the seal opens', txt($('#overlay-body .tomb-msg')).includes('still empty'));
+check('room for one more', txt($('#overlay-body .tomb-line')).includes('room for one more'));
+await sleep(3000);
+check('korriban map taken', $$('.inv-slot.is-held').length === 5);
+check('the tomb opens as the reward', (await rewardText()).includes('The Tomb Opens'));
 await dismissReward();
 
 /* ---------------- room 6: the ritual ---------------- */

@@ -613,27 +613,77 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   .sea-sub, .sea-sub svg { transition: none; }
 }
 
-/* --- puzzle: generator ---------------------------------------------------- */
+/* --- puzzle: Korriban ---------------------------------------------------- */
 
-.dials { display: flex; gap: .8rem; justify-content: center; }
-.dial { display: grid; gap: .3rem; justify-items: center; }
-.dial-btn { width: 2.6rem; height: 1.6rem; background: rgba(58,39,64,.5); border: 1px solid var(--edge);
-  color: var(--bone-dim); cursor: pointer; }
-.dial-btn:hover { color: var(--brass); border-color: var(--brass-lo); }
-.dial-num { font-family: 'Cinzel', serif; font-size: 1.9rem; width: 2.6rem; text-align: center;
-  background: #0a060d; border: 1px solid var(--edge); color: var(--brass); font-variant-numeric: tabular-nums; }
+/* scene: dust drifting along the valley floor, the datapad glowing */
+.kor-dust { animation: kor-dust 7s ease-in-out infinite alternate; }
+@keyframes kor-dust { to { transform: translateX(60px); opacity: 0; } }
+.tomb-pad-glow { animation: tomb-glow 2.6s ease-in-out infinite alternate; }
+@keyframes tomb-glow { to { opacity: .55; } }
 
-.circuit { display: grid; gap: 3px; justify-content: center; margin: 0 auto;
-  background: #0a060d; padding: 3px; border: 1px solid var(--edge); width: max-content; max-width: 100%; }
-.cell { width: clamp(2.1rem, 8vw, 3.1rem); height: clamp(2.1rem, 8vw, 3.1rem);
-  background: #180f1d; border: 0; padding: 0; cursor: pointer; position: relative; }
-.cell svg { width: 100%; height: 100%; transition: transform .22s var(--ease); }
-.cell:hover { background: #241530; }
-.cell.fixed { cursor: default; }
-.wire { stroke: #55455c; stroke-width: 5; stroke-linecap: round; fill: none; }
-.cell.live .wire { stroke: var(--brass); filter: drop-shadow(0 0 4px rgba(200,162,74,.8)); }
-.node { fill: #55455c; }
-.cell.live .node { fill: var(--brass); }
+.tomb-room { background: linear-gradient(180deg, #2a1412, #150a0a); border: 1px solid #5a2a22; padding: 1rem; }
+.tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem); gap: 1.2rem; align-items: start; }
+@media (max-width: 44rem) { .tomb-layout { grid-template-columns: 1fr; } }
+.tomb-main { display: grid; gap: .6rem; }
+.tomb-face {
+  display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .6rem .6rem;
+  border: 1px solid #4a2420; background: linear-gradient(#2e1614, #1a0c0b);
+}
+.tomb-seal, .tomb-door { font: 600 .68rem/1 'Cinzel', serif; letter-spacing: .25em; padding: .3rem 1.2rem; }
+.tomb-seal { border: 2px solid #b0302a; color: #e87a62; }
+.tomb-room.is-open .tomb-seal { border-color: #ffb08a; color: #ffd8c0; box-shadow: 0 0 14px rgba(255,90,58,.6); }
+.tomb-door { border: 2px solid #6a4a44; color: #9a7a70; }
+.tomb-inscr { margin: 0 0 .2rem; font-size: var(--step--1); line-height: 1.45; color: #d8a890; text-align: center; font-style: italic; }
+.tomb-seal-wall { display: grid; gap: .2rem; }
+.tomb-tier { display: flex; gap: .5rem; justify-content: center; }
+.tomb-plinth { width: 7.6rem; display: flex; flex-direction: column; align-items: center; }
+.tomb-zone {
+  width: 100%; min-height: 5.3rem; display: flex; align-items: center; justify-content: center;
+  border: 1px dashed #6a4a44; background: rgba(0,0,0,.18); transition: background .12s, border-color .12s; cursor: pointer;
+}
+.tomb-zone:focus-visible, .tomb-pool:focus-visible { outline: 2px solid #e87a62; outline-offset: 2px; }
+.tomb-zone.is-target, .tomb-pool.is-target { border-color: #b0706a; }
+.tomb-zone.is-over, .tomb-pool.is-over { background: rgba(232,122,98,.16); border-color: #ffb08a; }
+.tomb-base { width: 100%; height: .6rem; background: #3a2522; border: 1px solid #1a0c0a; }
+.tomb-epitaph { min-height: 2.9em; font-size: .66rem; line-height: 1.25; color: #e8a08a; text-align: center; padding-top: .2rem; }
+.tomb-epitaph b { font-family: 'Cinzel', serif; letter-spacing: .06em; color: #ffd0b8; }
+.tomb-empty { color: #6a4a44; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+
+.tomb-pool {
+  display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-start; min-height: 5.9rem; padding: .4rem;
+  border: 1px dashed #5a3a34; background: rgba(106,52,36,.18); align-items: center;
+}
+.tomb-statue {
+  width: 5rem; display: flex; flex-direction: column; align-items: center; gap: 0; padding: .2rem;
+  background: #2a1c1a; border: 1px solid #6a5a54; color: #ddd0c8; font: inherit; font-size: .66rem; cursor: grab;
+  user-select: none; touch-action: none;
+}
+.tomb-statue:hover, .tomb-statue:focus-visible { border-color: #e8b08a; outline: none; }
+.tomb-statue.is-scanned { border-color: #4cc8c0; }
+.tomb-statue.is-picked { border-color: #ffd27a; box-shadow: 0 0 0 2px rgba(255,210,122,.5); }
+.tomb-statue.is-dragging { position: fixed; z-index: 100; margin: 0; cursor: grabbing; opacity: .92; pointer-events: none; box-shadow: 0 8px 24px #000; }
+.tomb-statue-svg { width: 2.1rem; height: 2.9rem; }
+.tomb-statue-label { font-family: 'Cinzel', serif; letter-spacing: .05em; }
+.tomb-statue i { color: #b8a8a0; }
+.tomb-msg { margin: 0; color: #e8a08a; font-style: italic; }
+.tomb-room.is-open .tomb-msg { color: #ffd0b8; }
+
+.tomb-side { display: grid; gap: .5rem; align-content: start; }
+.tomb-label { margin: 0; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #a8705e; }
+.tomb-who { display: flex; gap: .6rem; align-items: flex-end; }
+.tomb-malak { flex: 0 0 auto; }
+.tomb-malak svg { width: 3.8rem; height: 6.4rem; display: block; }
+.tomb-line { margin: 0; color: #e8d0b8; font-style: italic; font-size: var(--step--1); min-height: 5em; }
+.tomb-pad {
+  border: 2px solid #3cb8b0; background: #071a1c; color: #9ee8e2; font: .74rem/1.5 Consolas, 'Lucida Console', monospace;
+  padding: .55rem .65rem; min-height: 12rem;
+}
+.tomb-pad p { margin: 0 0 .5rem; }
+.tomb-pad-head { color: #4cc8c0; border-bottom: 1px solid #1f5a56; margin-bottom: .4rem; padding-bottom: .2rem; }
+.tomb-pad-dim { color: #5a9a94; }
+@media (prefers-reduced-motion: reduce) {
+  .kor-dust, .tomb-pad-glow { animation: none !important; }
+}
 
 /* --- puzzle: ritual ------------------------------------------------------- */
 
@@ -1202,13 +1252,13 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const on = screen === "on";
     const stone = { top: "#8d856f", face: "#766f5b", dark: "#4a4535" };
     const glass = on ? "#5fd6c4" : "#1a1c1b";
-    const edge4 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
+    const edge5 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
     return `<g${mirror ? ' transform="scale(-1 1)"' : ""}>
-    <polygon points="-28,-66 -18,-66 -6,0 -16,0" fill="${stone.dark}" ${edge4}/>
-    <polygon points="28,-66 18,-66 6,0 16,0" fill="${stone.dark}" ${edge4}/>
-    <polygon points="-60,-136 -24,-122 24,-122 60,-136 46,-78 22,-64 -22,-64 -46,-78" fill="${stone.face}" ${edge4}/>
-    <polygon points="-60,-136 -24,-122 24,-122 60,-136 24,-128 -24,-128" fill="${stone.top}" ${edge4}/>
-    <g fill="${glass}" ${edge4}>
+    <polygon points="-28,-66 -18,-66 -6,0 -16,0" fill="${stone.dark}" ${edge5}/>
+    <polygon points="28,-66 18,-66 6,0 16,0" fill="${stone.dark}" ${edge5}/>
+    <polygon points="-60,-136 -24,-122 24,-122 60,-136 46,-78 22,-64 -22,-64 -46,-78" fill="${stone.face}" ${edge5}/>
+    <polygon points="-60,-136 -24,-122 24,-122 60,-136 24,-128 -24,-128" fill="${stone.top}" ${edge5}/>
+    <g fill="${glass}" ${edge5}>
       <rect x="-31" y="-114" width="14" height="11"/><rect x="-7" y="-114" width="14" height="11"/><rect x="17" y="-114" width="14" height="11"/>
       <rect x="-16" y="-94" width="13" height="9"/><rect x="3" y="-94" width="13" height="9"/>
     </g>
@@ -1217,17 +1267,17 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   function ruinDroid() {
     const metal = { lit: "#6e6f74", dark: "#3e3f43" };
     const rust = "#6a3a26";
-    const edge4 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
+    const edge5 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
     const leg = (pts, tone2) => `<polyline points="${pts}" fill="none" stroke="${LINE}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
     <polyline points="${pts}" fill="none" stroke="${tone2}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
     return `<g>
     ${leg("-8,-104 -38,-130 -50,-10", metal.dark)}
     ${leg("8,-104 38,-130 50,-10", metal.dark)}
-    <polygon points="-18,-112 18,-112 9,-74 -9,-74" fill="${metal.dark}" ${edge4}/>
-    <polygon points="-25,-152 25,-152 31,-112 -31,-112" fill="${metal.lit}" ${edge4}/>
-    <polygon points="-25,-152 25,-152 27,-140 -27,-140" fill="${rust}" ${edge4}/>
-    <polygon points="-15,-152 15,-152 9,-184 -9,-184" fill="${metal.lit}" ${edge4}/>
-    <circle cx="13" cy="-160" r="4" fill="#ffd23a" ${edge4}/>
+    <polygon points="-18,-112 18,-112 9,-74 -9,-74" fill="${metal.dark}" ${edge5}/>
+    <polygon points="-25,-152 25,-152 31,-112 -31,-112" fill="${metal.lit}" ${edge5}/>
+    <polygon points="-25,-152 25,-152 27,-140 -27,-140" fill="${rust}" ${edge5}/>
+    <polygon points="-15,-152 15,-152 9,-184 -9,-184" fill="${metal.lit}" ${edge5}/>
+    <circle cx="13" cy="-160" r="4" fill="#ffd23a" ${edge5}/>
     ${leg("-14,-106 -60,-136 -80,0", metal.lit)}
     ${leg("14,-106 60,-136 80,0", metal.lit)}
   </g>`;
@@ -1644,6 +1694,130 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   <text x="500" y="56" text-anchor="middle" fill="#6f98aa" font-family="Cinzel, serif" font-size="16" letter-spacing="5">MANAAN \xB7 THE RIFT</text>`;
   }
 
+  // js/art/korriban.js
+  var LINE5 = "#1a0c0a";
+  var edge4 = `stroke="${LINE5}" stroke-width="1.5" stroke-linejoin="round"`;
+  var STONE = "#8a817a";
+  var STONE_DK = "#615953";
+  var STONE_LT = "#a49b92";
+  var HELD = {
+    // a war mask, held up in front of the face
+    A: `<path d="M-9 -78 Q-9 -90 0 -90 Q9 -90 9 -78 Q9 -66 0 -63 Q-9 -66 -9 -78 Z" fill="${STONE_DK}" ${edge4}/>
+      <path d="M-6 -80 L-2 -78 M6 -80 L2 -78" stroke="${LINE5}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M0 -76 V-67" stroke="${LINE5}" stroke-width="1.3"/>`,
+    // a sceptre, upright in the right hand
+    B: `<rect x="11" y="-82" width="4" height="62" fill="${STONE_DK}" ${edge4}/>
+      <circle cx="13" cy="-86" r="6" fill="${STONE_LT}" ${edge4}/>
+      <circle cx="13" cy="-46" r="4" fill="${STONE_LT}" ${edge4}/>`,
+    // a sword, point down, both hands on the hilt
+    C: `<polygon points="-2,-50 2,-50 2,-12 0,-6 -2,-12" fill="${STONE_LT}" ${edge4}/>
+      <rect x="-9" y="-54" width="18" height="4" fill="${STONE_DK}" ${edge4}/>
+      <rect x="-2" y="-64" width="4" height="10" fill="${STONE_DK}" ${edge4}/>
+      <circle cx="0" cy="-66" r="3" fill="${STONE_LT}" ${edge4}/>`,
+    // a broken hull plate with a fleet crest, held across the chest
+    D: `<path d="M-15 -62 Q0 -70 15 -62 L13 -40 L6 -44 L1 -38 L-13 -40 Z" fill="${STONE_DK}" ${edge4}/>
+      <polygon points="0,-62 5,-54 0,-46 -5,-54" fill="${STONE_LT}" ${edge4}/>`,
+    // half of a broken crown, held out in both hands
+    E: `<path d="M-14 -50 L-14 -60 L-9 -55 L-5 -63 L-1 -55 L3 -61 L3 -50 Z" fill="${STONE_LT}" ${edge4}/>
+      <path d="M3 -61 L1 -57 L3 -54 L1 -50" fill="none" stroke="${LINE5}" stroke-width="1.3"/>`
+  };
+  function statueBody(id) {
+    return `<g>
+    <rect x="-18" y="-6" width="36" height="6" fill="${STONE_DK}" ${edge4}/>
+    <polygon points="-14,-74 14,-74 18,-6 -18,-6" fill="${STONE}" ${edge4}/>
+    <path d="M0 -70 V-6" stroke="${STONE_DK}" stroke-width="2"/>
+    <polygon points="-14,-72 -20,-40 -12,-40 -8,-62" fill="${STONE_LT}" ${edge4}/>
+    <polygon points="14,-72 20,-40 12,-40 8,-62" fill="${STONE_LT}" ${edge4}/>
+    <path d="M-11 -74 Q-12 -96 0 -97 Q12 -96 11 -74 Z" fill="${STONE}" ${edge4}/>
+    <path d="M-6 -76 Q-6 -89 0 -89 Q6 -89 6 -76 Z" fill="${STONE_DK}"/>
+    ${HELD[id] || ""}
+  </g>`;
+  }
+  function statueGlyph(id) {
+    return `<svg class="tomb-statue-svg" viewBox="-24 -102 48 106" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${statueBody(id)}</svg>`;
+  }
+  function malakFigure() {
+    return `<g>
+    <rect x="-12" y="-8" width="10" height="8" rx="2" fill="#2e2018" ${edge4}/>
+    <rect x="2" y="-8" width="10" height="8" rx="2" fill="#2e2018" ${edge4}/>
+    <polygon points="-22,-96 22,-96 28,-6 -28,-6" fill="#6b4a30" ${edge4}/>
+    <polygon points="-13,-96 13,-96 14,-6 -14,-6" fill="#cdb894" ${edge4}/>
+    <path d="M-13 -96 L5 -72 M13 -96 L-3 -77" fill="none" stroke="${LINE5}" stroke-width="1.4"/>
+    <rect x="-14" y="-66" width="28" height="7" fill="#4a3220" ${edge4}/>
+    <polygon points="-22,-95 -33,-56 -20,-56 -14,-82" fill="#7a5638" ${edge4}/>
+    <polygon points="22,-95 30,-66 22,-62 14,-82" fill="#7a5638" ${edge4}/>
+    <circle cx="-27" cy="-53" r="4" fill="#7a4e34" ${edge4}/>
+    <circle cx="27" cy="-62" r="4" fill="#7a4e34" ${edge4}/>
+    <rect x="22" y="-80" width="14" height="18" rx="2" fill="#2a3436" ${edge4} transform="rotate(14 29 -71)"/>
+    <rect class="tomb-pad-glow" x="25" y="-77" width="8" height="11" fill="#6ee6e0" transform="rotate(14 29 -71)"/>
+    <path d="M-15 -97 Q-13 -104 0 -103 Q13 -104 15 -97 Q0 -91 -15 -97 Z" fill="#5e4129" ${edge4}/>
+    <circle cx="0" cy="-111" r="11" fill="#7a4e34" ${edge4}/>
+    <path d="M-11 -112 Q-11 -124 0 -124 Q11 -124 11 -112 Q6 -118 0 -118 Q-6 -118 -11 -112 Z" fill="#1c1410" ${edge4}/>
+  </g>`;
+  }
+  function plinths(solved) {
+    const order = [[["B", 0]], [["C", -60], ["A", 60]], [["D", -120], [null, 0], ["E", 120]]];
+    return order.map((tier, row) => tier.map(([id, x]) => {
+      const y = 360 + row * 70;
+      return `<g transform="translate(${500 + x} ${y})">
+      <rect x="-34" y="0" width="68" height="16" fill="#3a2522" ${edge4}/>
+      ${solved && id ? `<g transform="scale(.72)">${statueBody(id)}</g>` : ""}
+    </g>`;
+    }).join("")).join("");
+  }
+  function valley({ solved = false } = {}) {
+    const dust = Array.from({ length: 12 }, (_, i) => {
+      const x = (i * 191 + 40) % 1e3;
+      const y = 440 + i * 61 % 150;
+      return `<ellipse class="kor-dust" style="animation-delay:${i % 6 * 1.1}s" cx="${x}" cy="${y}" rx="${30 + i % 4 * 12}" ry="3" fill="#d9a27a" opacity=".12"/>`;
+    }).join("");
+    const sideTomb = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+    <polygon points="-30,0 -24,-60 24,-60 30,0" fill="#3d2420" ${edge4}/>
+    <polygon points="-12,0 -10,-36 10,-36 12,0" fill="#160a09" ${edge4}/>
+  </g>`;
+    return `
+  <defs>
+    <linearGradient id="kor-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a1414"/><stop offset=".6" stop-color="#8a3a22"/><stop offset="1" stop-color="#c0703a"/>
+    </linearGradient>
+    <radialGradient id="kor-door" cx="50%" cy="80%" r="70%">
+      <stop offset="0" stop-color="#ff5a3a" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="620" fill="url(#kor-sky)"/>
+  <circle cx="760" cy="120" r="46" fill="#f2c08a" opacity=".55"/>
+
+  <!-- far ridge -->
+  <path d="M0 300 L120 250 L240 280 L380 230 L520 262 L660 226 L800 270 L1000 240 V470 H0 Z" fill="#5a2a20"/>
+
+  <!-- the cliffs, with old tombs cut into them -->
+  <path d="M0 120 L150 150 L210 300 L250 470 H0 Z" fill="#4a2420" ${edge4}/>
+  <path d="M1000 110 L850 150 L790 300 L750 470 H1000 Z" fill="#4a2420" ${edge4}/>
+  ${sideTomb(110, 330, 1)}${sideTomb(890, 330, 1)}${sideTomb(200, 440, 0.7)}${sideTomb(800, 440, 0.7)}
+
+  <!-- the ground -->
+  <path d="M0 470 Q260 456 500 466 T1000 462 V620 H0 Z" fill="#6a3424" ${edge4}/>
+  <path d="M0 540 Q300 526 560 544 T1000 536 V620 H0 Z" fill="#5a2c20"/>
+
+  <!-- the big tomb and its sealed door -->
+  <g>
+    <polygon points="330,470 360,140 640,140 670,470" fill="#3d2420" ${edge4}/>
+    <rect x="350" y="124" width="300" height="22" fill="#2e1a18" ${edge4}/>
+    <polygon points="430,300 440,190 560,190 570,300" fill="${solved ? "#120606" : "#2a1614"}" ${edge4}/>
+    ${solved ? '<polygon points="430,300 440,190 560,190 570,300" fill="url(#kor-door)"/>' : `<path d="M500 190 V300" stroke="#b0302a" stroke-width="3"/>
+         <circle cx="500" cy="246" r="14" fill="none" stroke="#b0302a" stroke-width="3"/>`}
+  </g>
+
+  <!-- the pyramid of plinths -->
+  ${plinths(solved)}
+
+  <!-- Malak, with his datapad -->
+  <g transform="translate(250 560) scale(1.35)">${malakFigure()}</g>
+
+  ${dust}
+  <text x="500" y="56" text-anchor="middle" fill="#e8b08a" font-family="Cinzel, serif" font-size="16" letter-spacing="5" opacity=".8">KORRIBAN \xB7 VALLEY OF THE DARK LORDS</text>`;
+  }
+
   // js/scenes.js
   function stillInside(st, id) {
     if (st?.solved?.includes("tatooine")) return false;
@@ -1749,30 +1923,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     },
     kashyyyk: (st) => `<svg ${VB}>${shadowlands({ solved: !!st?.solved?.includes("kashyyyk") })}</svg>`,
     manaan: (st) => `<svg ${VB}>${rift({ solved: !!st?.solved?.includes("manaan"), beaconOn: !st?.puzzles?.manaan?.pulsed })}</svg>`,
-    generator: () => `<svg ${VB}>${DEFS}
-    <rect width="1000" height="620" fill="#100a14"/>
-    <rect y="450" width="1000" height="170" fill="#1a1016"/>
-    ${Array.from({ length: 16 }, (_, i) => `<rect x="${i * 64}" y="0" width="58" height="450" fill="#170f1c" stroke="#0b060c" stroke-width="2"/>`).join("")}
-    <path d="M0 120h1000M0 170h1000" stroke="#2e2434" stroke-width="14" fill="none"/>
-    <path d="M140 120v330M760 170v280" stroke="#2e2434" stroke-width="12"/>
-    <g transform="translate(430 190)">
-      <rect width="230" height="250" rx="6" fill="#1d2228" stroke="#46505c" stroke-width="4"/>
-      <rect x="18" y="20" width="194" height="110" fill="#0d1116" stroke="#46505c" stroke-width="2"/>
-      ${Array.from({ length: 6 }, (_, i) => `<rect x="${30 + i * 31}" y="${34}" width="18" height="82" rx="3" fill="#161c22" stroke="#2e3740"/>`).join("")}
-      <rect x="18" y="150" width="194" height="76" fill="#161c22" stroke="#46505c" stroke-width="2"/>
-      <text x="115" y="196" text-anchor="middle" fill="#8d2230" font-family="Cinzel, serif" font-size="19" letter-spacing="3">HIGH VOLTAGE</text>
-      <circle cx="205" cy="140" r="6" fill="#8d2230"><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>
-    </g>
-    <g transform="translate(160 360)">
-      <rect width="150" height="90" fill="url(#wood)" stroke="#2a1c12" stroke-width="3"/>
-      <rect x="18" y="-58" width="110" height="60" rx="5" fill="#2e3740" stroke="#5a6672" stroke-width="3"/>
-      <circle cx="73" cy="-28" r="13" fill="#0d1116" stroke="#8d7a52" stroke-width="3"/>
-      <path d="M73 -41v8" stroke="#c8a24a" stroke-width="3"/>
-    </g>
-    ${candle(840, 440, 1.1)}
-    <ellipse cx="500" cy="300" rx="520" ry="330" fill="url(#glow)"/>
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE CELLAR</text>
-  </svg>`,
+    korriban: (st) => `<svg ${VB}>${valley({ solved: !!st?.solved?.includes("korriban") })}</svg>`,
     ritual: () => `<svg ${VB}>${DEFS}${backdrop(210)}
     <g transform="translate(500 400)">
       <circle r="185" fill="none" stroke="#4a3a20" stroke-width="3" opacity=".8"/>
@@ -1791,238 +1942,6 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     ${cobweb(0, 0, 190)} ${cobweb(1e3, 0, 190, -1)}
     <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE S\xC9ANCE PARLOUR</text>
   </svg>`
-  };
-
-  // js/items.js
-  var wrap = (inner) => `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
-  var ITEMS = {
-    map_dantooine: {
-      name: "Star Map \u2014 Dantooine",
-      icon: wrap(`
-      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#1c1b18" stroke="#6d665c" stroke-width="1.6"/>
-      <circle cx="24" cy="24" r="11" fill="#0f2522" stroke="#5fd6c4" stroke-width="1.2"/>
-      <path d="M17 28 22 20 28 25 31 18" fill="none" stroke="#5fd6c4" stroke-width="1.3"/>
-      <circle cx="17" cy="28" r="1.6" fill="#bff3ea"/><circle cx="22" cy="20" r="1.3" fill="#bff3ea"/>
-      <circle cx="28" cy="25" r="1.3" fill="#bff3ea"/><circle cx="31" cy="18" r="1.6" fill="#ffd27a"/>
-    `)
-    },
-    map_tatooine: {
-      name: "Star Map \u2014 Tatooine",
-      icon: wrap(`
-      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a2016" stroke="#8a6a44" stroke-width="1.6"/>
-      <circle cx="24" cy="24" r="11" fill="#2a2214" stroke="#e8c27a" stroke-width="1.2"/>
-      <path d="M16 21 21 27 27 22 32 29" fill="none" stroke="#e8c27a" stroke-width="1.3"/>
-      <circle cx="16" cy="21" r="1.3" fill="#fff0c8"/><circle cx="21" cy="27" r="1.3" fill="#fff0c8"/>
-      <circle cx="27" cy="22" r="1.6" fill="#fff0c8"/><circle cx="32" cy="29" r="1.6" fill="#ffd27a"/>
-    `)
-    },
-    map_kashyyyk: {
-      name: "Star Map \u2014 Kashyyyk",
-      icon: wrap(`
-      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#161d18" stroke="#4e6a56" stroke-width="1.6"/>
-      <circle cx="24" cy="24" r="11" fill="#10201c" stroke="#7fe6ff" stroke-width="1.2"/>
-      <path d="M16 27 21 19 26 28 32 21" fill="none" stroke="#7fe6ff" stroke-width="1.3"/>
-      <circle cx="16" cy="27" r="1.3" fill="#d8fbff"/><circle cx="21" cy="19" r="1.3" fill="#d8fbff"/>
-      <circle cx="26" cy="28" r="1.6" fill="#d8fbff"/><circle cx="32" cy="21" r="1.6" fill="#ffd27a"/>
-    `)
-    },
-    map_manaan: {
-      name: "Star Map \u2014 Manaan",
-      icon: wrap(`
-      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#12202a" stroke="#3f6a80" stroke-width="1.6"/>
-      <circle cx="24" cy="24" r="11" fill="#0c2030" stroke="#6ec3ff" stroke-width="1.2"/>
-      <path d="M16 22 21 29 27 19 32 26" fill="none" stroke="#6ec3ff" stroke-width="1.3"/>
-      <circle cx="16" cy="22" r="1.3" fill="#d6efff"/><circle cx="21" cy="29" r="1.3" fill="#d6efff"/>
-      <circle cx="27" cy="19" r="1.6" fill="#d6efff"/><circle cx="32" cy="26" r="1.6" fill="#ffd27a"/>
-    `)
-    },
-    rose: {
-      name: "Morticia's Black Rose",
-      icon: wrap(`
-      <path d="M24 26v18" stroke="#3f4a32" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M24 34c-4 0-7-2-8-5 4-1 7 1 8 5ZM24 38c4 0 7-2 8-5-4-1-7 1-8 5Z" fill="#3f4a32"/>
-      <circle cx="24" cy="17" r="11" fill="#150c17" stroke="#8d7a52" stroke-width="1.5"/>
-      <circle cx="24" cy="17" r="7" fill="none" stroke="#5a4a63" stroke-width="1.3"/>
-      <circle cx="24" cy="17" r="3.4" fill="none" stroke="#8d2230" stroke-width="1.4"/>
-      <path d="M24 6v22M13 17h22M16 9l16 16M32 9 16 25" stroke="#2a1b2e" stroke-width="1"/>
-    `)
-    }
-  };
-  var ITEM_ORDER = ["map_dantooine", "map_tatooine", "map_kashyyyk", "map_manaan", "rose"];
-
-  // js/puzzles/ritual.js
-  var POINTS = [
-    { id: 0, x: 50, y: 8, label: "crown" },
-    { id: 1, x: 89.9, y: 37, label: "upper right" },
-    { id: 2, x: 74.7, y: 84, label: "lower right" },
-    { id: 3, x: 25.3, y: 84, label: "lower left" },
-    { id: 4, x: 10.1, y: 37, label: "upper left" }
-  ];
-  var STROKE = [0, 2, 4, 1, 3];
-  var CURSE = [
-    "From dust we came, in shadows we thrive\u2026",
-    "\u2026with chaos brewed to keep us alive.",
-    "\u2026the poisoned roots run deep and old,",
-    "\u2026weaving webs that strictly hold.",
-    "\u2026unlock the dark and break the seal!"
-  ];
-  var starPath = () => {
-    const seq = [...STROKE, STROKE[0]];
-    return seq.map((p, i) => `${i ? "L" : "M"}${POINTS[p].x} ${POINTS[p].y}`).join(" ");
-  };
-  var ritual_default = {
-    id: "ritual",
-    title: "The Grand Ritual",
-    hotspotLabel: "Begin the ritual",
-    brief: "Five offerings, five points, and a curse that has come apart in your pocket. Cousin Itt is listening.",
-    hints: [
-      "The star is drawn in one stroke without lifting the hand. Lay the first offering where the stroke begins, the second where it goes next, and so on.",
-      "From the crown, a single stroke travels to the lower right, then across to the upper left, then to the upper right, then to the lower left.",
-      "Crown: the Dantooine map. Lower right: Tatooine. Upper left: Kashyyyk. Upper right: Manaan. Lower left: the rose. Then read the curse so the lines rhyme in pairs \u2014 thrive/alive, old/hold \u2014 and end on the seal."
-    ],
-    render(api) {
-      const saved = api.load();
-      let onStar = saved.onStar || {};
-      let order = saved.order || [];
-      let phase = saved.phase || "place";
-      let picked = null;
-      const root = el("div", { class: "puzzle-grid" });
-      const verdict = el("p", { class: "verdict" }, "\xA0");
-      function drawPlacing() {
-        const wrap2 = el("div", { class: "puzzle-grid" });
-        wrap2.append(el("div", { class: "vellum", html: `
-        <h4>The rite, as Grandmama left it</h4>
-        <p>Lay the offerings <em>as the star is drawn</em> \u2014 one stroke, never lifting
-        the hand, beginning at the crown. Lay them in the order the house gave them
-        to you.</p>` }));
-        const board = el("div", { class: "pentagram" });
-        board.innerHTML = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="50" cy="50" r="46" fill="rgba(12,7,16,.6)" stroke="#4a3a20" stroke-width=".6"/>
-        <path d="${starPath()}" fill="none" stroke="#c8a24a" stroke-width=".8" opacity=".75"/>
-      </svg>`;
-        for (const p of POINTS) {
-          const held = onStar[p.id];
-          const node = el("button", {
-            class: `point${held ? " filled" : ""}`,
-            type: "button",
-            style: `left:${p.x}%; top:${p.y}%`,
-            "aria-label": held ? `${p.label}: ${ITEMS[held].name}` : `${p.label}, empty`
-          });
-          node.innerHTML = held ? ITEMS[held].icon : `<span>${p.label}</span>`;
-          node.addEventListener("click", () => {
-            if (held) {
-              const next = { ...onStar };
-              delete next[p.id];
-              onStar = next;
-              api.sfx.click();
-            } else if (picked) {
-              onStar = { ...onStar, [p.id]: picked };
-              picked = null;
-              api.sfx.place();
-            } else {
-              return;
-            }
-            api.save({ onStar });
-            draw();
-          });
-          board.append(node);
-        }
-        const offers = el("div", { class: "offer-row" });
-        for (const id of ITEM_ORDER) {
-          const used = Object.values(onStar).includes(id);
-          const node = el("button", {
-            class: `offer${used ? " used" : ""}${picked === id ? " picked" : ""}`,
-            type: "button",
-            disabled: used,
-            "aria-label": ITEMS[id].name,
-            title: ITEMS[id].name,
-            html: ITEMS[id].icon
-          });
-          node.addEventListener("click", () => {
-            picked = picked === id ? null : id;
-            api.sfx.pick();
-            draw();
-          });
-          offers.append(node);
-        }
-        const speak = el("button", { class: "btn btn-primary", type: "button" }, "Light the circle");
-        speak.addEventListener("click", () => {
-          if (Object.keys(onStar).length < 5) {
-            verdict.className = "verdict is-no";
-            verdict.textContent = "Five points. Five offerings. The star is not interested in a partial effort.";
-            return;
-          }
-          const ok = STROKE.every((pointId, step) => onStar[pointId] === ITEM_ORDER[step]);
-          if (ok) {
-            api.sfx.open();
-            phase = "recite";
-            api.save({ phase });
-            verdict.className = "verdict is-ok";
-            verdict.textContent = "The candles bend inward. Something on the other side turns to face you.";
-            draw();
-          } else {
-            verdict.className = "verdict is-no";
-            verdict.textContent = "The circle spits everything back. The stroke was broken somewhere.";
-            onStar = {};
-            api.save({ onStar });
-            api.wrong();
-            draw();
-          }
-        });
-        wrap2.append(board, el("p", { class: "muted-note", style: "text-align:center" }, "Click an offering, then a point of the star."), offers, el("div", { class: "stack", style: "justify-content:center" }, speak));
-        return wrap2;
-      }
-      function drawReciting() {
-        const wrap2 = el("div", { class: "puzzle-grid" });
-        wrap2.append(el("div", { class: "vellum", html: `
-        <h4>The Ancestral Curse</h4>
-        <p>Five lines, shuffled by five pockets. Click them into the order they were
-        meant to be spoken \u2014 it is verse, and verse gives itself away.</p>` }));
-        const shuffled = [2, 4, 0, 3, 1];
-        const list = el("div", { class: "curse-lines" });
-        for (const i of shuffled) {
-          const pos = order.indexOf(i);
-          const node = el(
-            "button",
-            { class: "curse-line", type: "button" },
-            el("span", { class: "curse-ord" }, pos >= 0 ? String(pos + 1) : "\xB7"),
-            el("span", {}, CURSE[i])
-          );
-          node.addEventListener("click", () => {
-            order = pos >= 0 ? order.filter((x) => x !== i) : [...order, i];
-            api.save({ order });
-            api.sfx.pick();
-            draw();
-          });
-          list.append(node);
-        }
-        const recite = el("button", { class: "btn btn-primary", type: "button" }, "Speak the curse");
-        recite.addEventListener("click", () => {
-          if (order.length < 5) {
-            verdict.className = "verdict is-no";
-            verdict.textContent = "You trail off. All five lines, or none.";
-            return;
-          }
-          if (order.join() === "0,1,2,3,4") {
-            api.solve();
-          } else {
-            verdict.className = "verdict is-no";
-            verdict.textContent = "The words come out in the wrong order and the room gets colder in protest.";
-            order = [];
-            api.save({ order });
-            api.wrong();
-            draw();
-          }
-        });
-        wrap2.append(list, el("div", { class: "stack", style: "justify-content:center" }, recite));
-        return wrap2;
-      }
-      function draw() {
-        root.replaceChildren(phase === "place" ? drawPlacing() : drawReciting(), verdict);
-      }
-      draw();
-      return root;
-    }
   };
 
   // js/puzzles/dantooine.js
@@ -2877,207 +2796,554 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     }
   };
 
-  // js/puzzles/generator.js
-  var N = 1;
-  var E = 2;
-  var S = 4;
-  var W2 = 8;
-  var SIZE = 5;
-  var SRC = { r: 2, c: 0 };
-  var DST = { r: 2, c: 4 };
-  var CODE = "842";
-  var idx = (r, c) => r * SIZE + c;
-  var rotate = (mask, times) => {
-    let m = mask;
-    for (let i = 0; i < (times % 4 + 4) % 4; i++) m = (m << 1 | m >> 3) & 15;
-    return m;
-  };
-  function mulberry32(seed) {
-    return function rand() {
-      seed |= 0;
-      seed = seed + 1831565813 | 0;
-      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  function buildBoard(seed = 20261031) {
-    const rand = mulberry32(seed);
-    const masks = new Array(SIZE * SIZE).fill(0);
-    const seen = /* @__PURE__ */ new Set([idx(SRC.r, SRC.c)]);
-    const stack = [{ ...SRC }];
-    const dirs = [
-      { bit: N, opp: S, dr: -1, dc: 0 },
-      { bit: E, opp: W2, dr: 0, dc: 1 },
-      { bit: S, opp: N, dr: 1, dc: 0 },
-      { bit: W2, opp: E, dr: 0, dc: -1 }
-    ];
-    while (stack.length) {
-      const cur = stack[stack.length - 1];
-      const options = dirs.map((d) => ({ d, r: cur.r + d.dr, c: cur.c + d.dc })).filter((o) => o.r >= 0 && o.r < SIZE && o.c >= 0 && o.c < SIZE && !seen.has(idx(o.r, o.c)));
-      if (!options.length) {
-        stack.pop();
-        continue;
-      }
-      const pick = options[Math.floor(rand() * options.length)];
-      masks[idx(cur.r, cur.c)] |= pick.d.bit;
-      masks[idx(pick.r, pick.c)] |= pick.d.opp;
-      seen.add(idx(pick.r, pick.c));
-      stack.push({ r: pick.r, c: pick.c });
+  // js/puzzles/korriban.js
+  var STATUES = [
+    {
+      id: "A",
+      lord: "Tulak Hord",
+      holds: "a war mask",
+      short: "war mask",
+      epitaph: "the masked conqueror",
+      legend: "He went into every battle behind a mask. World after world fell to him, and he ruled them all as Dark Lord.",
+      malak: "Nobody knew his face. Everybody knew his name. That\u2019s how you do it."
+    },
+    {
+      id: "B",
+      lord: "Marka Ragnos",
+      holds: "a sceptre",
+      short: "sceptre",
+      epitaph: "who ruled a hundred years",
+      legend: "He held the Sith throne for more than a hundred years. When he died, two lords fought over his crown at his own funeral.",
+      malak: "A hundred years and nobody took it from him. He just ran out of time."
+    },
+    {
+      id: "C",
+      lord: "Ajunta Pall",
+      holds: "an exile\u2019s sword",
+      short: "exile\u2019s sword",
+      epitaph: "who sat first",
+      legend: "He was a Jedi once. The Order cast him out. He came to Korriban, the Sith knelt, and he was the first to call himself their Dark Lord.",
+      malak: "He was a Jedi, Revan. Like us. They threw him out, and he built an empire."
+    },
+    {
+      id: "D",
+      lord: "Naga Sadow",
+      holds: "a broken hull plate with a fleet crest",
+      short: "hull plate",
+      epitaph: "who sailed to war",
+      legend: "When Ragnos died he took the fleet out into the stars and made war on the Republic. The war was lost. The fleet never came home.",
+      malak: "He went after the Republic with everything he had. He lost, sure. But he went."
+    },
+    {
+      id: "E",
+      lord: "Ludo Kressh",
+      holds: "half of a broken crown",
+      short: "half a crown",
+      epitaph: "who kept the old ways",
+      legend: "He fought Sadow for the empty throne. He wanted the empire closed and the old ways kept. He never wore the crown.",
+      malak: "He wanted to hide. Sadow wanted to fight. I know which one I\u2019d follow."
     }
-    masks[idx(SRC.r, SRC.c)] |= W2;
-    masks[idx(DST.r, DST.c)] |= E;
-    const turns = masks.map((m, i) => {
-      if (!m) return 0;
-      let t = Math.floor(rand() * 4);
-      if (t === 0 && i !== idx(SRC.r, SRC.c)) t = 1 + Math.floor(rand() * 3);
-      return t;
-    });
-    return { masks, turns };
-  }
-  function energised(masks, turns) {
-    const live = /* @__PURE__ */ new Set();
-    const at = (r, c) => rotate(masks[idx(r, c)], turns[idx(r, c)]);
-    if (!(at(SRC.r, SRC.c) & W2)) return live;
-    const queue = [SRC];
-    live.add(idx(SRC.r, SRC.c));
-    const steps = [
-      { bit: N, opp: S, dr: -1, dc: 0 },
-      { bit: E, opp: W2, dr: 0, dc: 1 },
-      { bit: S, opp: N, dr: 1, dc: 0 },
-      { bit: W2, opp: E, dr: 0, dc: -1 }
-    ];
-    while (queue.length) {
-      const { r, c } = queue.shift();
-      for (const s of steps) {
-        const nr = r + s.dr, nc = c + s.dc;
-        if (nr < 0 || nr >= SIZE || nc < 0 || nc >= SIZE) continue;
-        if (live.has(idx(nr, nc))) continue;
-        if (at(r, c) & s.bit && at(nr, nc) & s.opp) {
-          live.add(idx(nr, nc));
-          queue.push({ r: nr, c: nc });
-        }
-      }
-    }
-    return live;
-  }
-  var isPowered = (masks, turns) => energised(masks, turns).has(idx(DST.r, DST.c)) && rotate(masks[idx(DST.r, DST.c)], turns[idx(DST.r, DST.c)]) & E;
-  function cellSvg(mask) {
-    const arms = [
-      mask & N ? "M24 24V0" : "",
-      mask & E ? "M24 24H48" : "",
-      mask & S ? "M24 24V48" : "",
-      mask & W2 ? "M24 24H0" : ""
-    ].filter(Boolean).map((d) => `<path class="wire" d="${d}"/>`).join("");
-    const cap = [N, E, S, W2].filter((b) => mask & b).length === 1 ? '<circle class="node" cx="24" cy="24" r="7"/>' : '<circle class="node" cx="24" cy="24" r="4"/>';
-    return `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${arms}${cap}</svg>`;
-  }
-  var generator_default = {
-    id: "generator",
-    title: "The Cellar",
-    hotspotLabel: "Open the lockbox",
-    brief: "A lockbox bolted to a crate, and behind it a generator that has not run since the last funeral.",
+  ];
+  var TIERS = [["T"], ["ML", "MR"], ["BL", "BM", "BR"]];
+  var SLOTS = TIERS.flat();
+  var ANSWER = { T: "B", ML: "C", MR: "A", BL: "D", BM: null, BR: "E" };
+  var byId = (id) => STATUES.find((s) => s.id === id);
+  var opens = (placed) => SLOTS.every((k) => (placed[k] || null) === ANSWER[k]);
+  var korriban_default = {
+    id: "korriban",
+    title: "The Tomb Seal",
+    hotspotLabel: "Read the seal",
+    brief: "Six plinths stacked like a pyramid in front of the tomb, and five stone lords with no names lying in the sand beside them. Malak already has his datapad out.",
     hints: [
-      "Look at the generator itself before you touch the lockbox. Someone has scratched three digits into the paint.",
-      "In the conduit, click a segment to turn it a quarter turn. Lit segments are carrying current \u2014 build outward from the live end rather than guessing at the far side.",
-      "The combination is 842. For the conduit, work from the mains on the left and follow the lit wire; every dead end you create is a segment pointing at a wall."
+      "Scan every statue. The legends tell you who ruled longest, who wore the mask, who came first, and who fought over the crown.",
+      "The top is named outright: the one who ruled a hundred years. Then the masked one goes below him on the right. The two who fought over the crown take the two ends of the base.",
+      "Top: Marka Ragnos (sceptre). Middle: Ajunta Pall (sword) on the left, Tulak Hord (mask) on the right. Base: Naga Sadow (hull plate) on the left, the middle left empty, Ludo Kressh (half a crown) on the right."
     ],
     render(api) {
       const saved = api.load();
-      const board = buildBoard();
-      let turns = saved.turns || board.turns.slice();
-      let unlocked = saved.unlocked || false;
-      let dials = saved.dials || [0, 0, 0];
+      const placed = { ...saved.placed || {} };
+      const scanned = new Set(saved.scanned || []);
+      let picked = null;
+      let done = false;
+      const root = el("div", { class: "puzzle-grid tomb-room" });
+      const tomb = el("div", { class: "tomb-seal-wall" });
+      const pool = el("div", { class: "tomb-pool", tabindex: "0", "aria-label": "The sand beside the plinths" });
+      const msg = el("p", { class: "tomb-msg", "aria-live": "polite" }, "\xA0");
+      const line = el("p", { class: "tomb-line", "aria-live": "polite" });
+      const pad = el("div", { class: "tomb-pad" });
+      const check = el("button", { class: "btn btn-primary", type: "button" }, "Break the seal");
+      const persist = () => api.save({ placed, scanned: [...scanned] });
+      const malakSays = (t) => {
+        line.textContent = `\u201C${t}\u201D`;
+      };
+      const slotOf = (id) => SLOTS.find((k) => placed[k] === id);
+      const statueBtn = (s) => {
+        const b = el("button", {
+          class: `tomb-statue${scanned.has(s.id) ? " is-scanned" : ""}${picked === s.id ? " is-picked" : ""}`,
+          type: "button",
+          "data-id": s.id,
+          "aria-label": `Statue ${s.id}, holding ${s.holds}`,
+          html: statueGlyph(s.id)
+        });
+        b.append(el("span", { class: "tomb-statue-label" }, `Statue ${s.id}`), el("i", {}, s.short));
+        return b;
+      };
+      const zones = {};
+      TIERS.forEach((tier) => {
+        const row = el("div", { class: "tomb-tier" });
+        tier.forEach((slot) => {
+          const zone = el("div", { class: "tomb-zone", "data-slot": slot, tabindex: "0", role: "button", "aria-label": `Plinth ${slot}` });
+          const epitaph = el("div", { class: "tomb-epitaph" });
+          zones[slot] = { zone, epitaph };
+          row.append(el("div", { class: "tomb-plinth" }, zone, el("div", { class: "tomb-base" }), epitaph));
+        });
+        tomb.append(row);
+      });
+      function draw() {
+        SLOTS.forEach((slot) => {
+          const { zone, epitaph } = zones[slot];
+          const s = placed[slot] && byId(placed[slot]);
+          zone.replaceChildren(s ? statueBtn(s) : el("span", { class: "tomb-empty" }, "plinth"));
+          zone.classList.toggle("is-target", !!picked && placed[slot] !== picked);
+          epitaph.innerHTML = s ? `<b>${s.lord.toUpperCase()}</b><br>${s.epitaph}` : "";
+        });
+        const loose = STATUES.filter((s) => !slotOf(s.id));
+        pool.replaceChildren(...loose.length ? loose.map(statueBtn) : [el("span", { class: "tomb-empty" }, "all five are up")]);
+        pool.classList.toggle("is-target", !!picked && !!slotOf(picked));
+      }
+      function put(id, slot) {
+        const from = slotOf(id);
+        if (from === slot) return;
+        const occupant = slot && placed[slot];
+        if (from) delete placed[from];
+        if (slot) placed[slot] = id;
+        if (occupant && from) placed[from] = occupant;
+        api.sfx.place();
+        msg.textContent = "\xA0";
+        persist();
+      }
+      function scan(id) {
+        const s = byId(id);
+        scanned.add(id);
+        persist();
+        pad.innerHTML = `<div class="tomb-pad-head">SCAN \xB7 STATUE ${s.id}</div>
+        <p>HOLDS: ${s.holds}</p><p>LEGEND MATCH:<br>${s.legend}</p>`;
+        malakSays(s.malak);
+        api.sfx.click();
+      }
+      function onStatue(id) {
+        const where = slotOf(id);
+        if (picked && picked !== id && where) {
+          put(picked, where);
+          picked = null;
+          draw();
+          return;
+        }
+        if (picked === id) {
+          picked = null;
+          draw();
+          return;
+        }
+        picked = id;
+        scan(id);
+        draw();
+      }
+      function onZone(slot) {
+        if (!picked) return;
+        put(picked, slot);
+        picked = null;
+        draw();
+      }
+      let skipClick = false;
+      root.addEventListener("click", (e) => {
+        if (done) return;
+        if (skipClick) {
+          skipClick = false;
+          return;
+        }
+        const st = e.target.closest(".tomb-statue");
+        if (st) {
+          onStatue(st.dataset.id);
+          return;
+        }
+        const zone = e.target.closest(".tomb-zone");
+        if (zone) {
+          onZone(zone.dataset.slot);
+          return;
+        }
+        if (e.target.closest(".tomb-pool")) onZone(null);
+      });
+      root.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const t = e.target;
+        if (!t.matches(".tomb-zone, .tomb-pool")) return;
+        e.preventDefault();
+        if (!done) onZone(t.dataset.slot || null);
+      });
+      let press = null;
+      let drag = null;
+      const dropTarget = (e) => {
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        return hit && hit.closest(".tomb-zone, .tomb-pool");
+      };
+      const clearOver = () => root.querySelectorAll(".is-over").forEach((z) => z.classList.remove("is-over"));
+      root.addEventListener("pointerdown", (e) => {
+        const st = e.target.closest(".tomb-statue");
+        if (!st || done || e.button > 0) return;
+        press = { el: st, x: e.clientX, y: e.clientY, id: e.pointerId };
+      });
+      const onMove = (e) => {
+        if (!press || e.pointerId !== press.id) return;
+        if (!drag && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) {
+          const r = press.el.getBoundingClientRect();
+          drag = { el: press.el, dx: press.x - r.left, dy: press.y - r.top };
+          drag.ph = el("div", { class: "tomb-ph", style: `width:${r.width}px;height:${r.height}px` });
+          press.el.after(drag.ph);
+          press.el.style.width = `${r.width}px`;
+          press.el.classList.add("is-dragging");
+          picked = null;
+          root.querySelectorAll(".is-picked, .is-target").forEach((n) => n.classList.remove("is-picked", "is-target"));
+        }
+        if (!drag) return;
+        e.preventDefault();
+        drag.el.style.left = `${e.clientX - drag.dx}px`;
+        drag.el.style.top = `${e.clientY - drag.dy}px`;
+        const t = dropTarget(e);
+        clearOver();
+        if (t) t.classList.add("is-over");
+      };
+      const onUp = (e) => {
+        if (!press || e.pointerId !== press.id) return;
+        if (drag) {
+          const t = dropTarget(e);
+          const id = drag.el.dataset.id;
+          clearOver();
+          drag.el.classList.remove("is-dragging");
+          drag.el.style.cssText = "";
+          drag.ph.remove();
+          drag = null;
+          skipClick = true;
+          setTimeout(() => {
+            skipClick = false;
+          }, 0);
+          if (t) put(id, t.classList.contains("tomb-zone") ? t.dataset.slot : null);
+          draw();
+        }
+        press = null;
+      };
+      const onCancel = () => {
+        if (drag) {
+          drag.el.classList.remove("is-dragging");
+          drag.el.style.cssText = "";
+          drag.ph.remove();
+          drag = null;
+          draw();
+        }
+        clearOver();
+        press = null;
+      };
+      const listen = (on) => {
+        const f = on ? "addEventListener" : "removeEventListener";
+        document[f]("pointermove", onMove);
+        document[f]("pointerup", onUp);
+        document[f]("pointercancel", onCancel);
+      };
+      listen(true);
+      const watch = setInterval(() => {
+        if (!root.isConnected) {
+          listen(false);
+          clearInterval(watch);
+        }
+      }, 1e3);
+      check.addEventListener("click", () => {
+        if (done) return;
+        if (Object.keys(placed).length < 5) {
+          msg.textContent = "Every lord needs a plinth.";
+          return;
+        }
+        if (!opens(placed)) {
+          api.wrong();
+          msg.textContent = "The seal grinds, then holds.";
+          malakSays("Not right. Read it again. They cared a lot about who stood over whom.");
+          return;
+        }
+        done = true;
+        picked = null;
+        draw();
+        check.disabled = true;
+        root.classList.add("is-open");
+        api.sfx.open();
+        msg.textContent = "The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty.";
+        malakSays("There\u2019s room for one more.");
+        setTimeout(() => api.solve(), 2800);
+      });
+      pad.innerHTML = '<div class="tomb-pad-head">LORE TRANSLATOR v0.3</div><p>Point it at a statue.</p><p class="tomb-pad-dim">Click a statue to scan it. Drag it onto a plinth, or click a plinth to put it there.</p>';
+      malakSays("Revan, look at this. They stacked their lords like a pyramid. My datapad can read the old legends. Point me at one.");
+      draw();
+      root.append(el(
+        "div",
+        { class: "tomb-layout" },
+        el(
+          "div",
+          { class: "tomb-main" },
+          el(
+            "div",
+            { class: "tomb-face" },
+            el("div", { class: "tomb-seal" }, "SEAL"),
+            el("div", { class: "tomb-inscr", html: `
+            Only one rules. He who held the throne a hundred years stands alone at the top.<br>
+            The masked conqueror stands below the ruler, on the right as you face the seal.<br>
+            The two who fought over the ruler\u2019s crown hold the two ends of the base.<br>
+            The first lord stands directly above the one who sailed to war.` }),
+            tomb,
+            el("div", { class: "tomb-door" }, "DOOR")
+          ),
+          pool,
+          el("div", { class: "stack" }, check, msg)
+        ),
+        el(
+          "div",
+          { class: "tomb-side" },
+          el("p", { class: "tomb-label" }, "Malak"),
+          el(
+            "div",
+            { class: "tomb-who" },
+            el("div", { class: "tomb-malak", html: `<svg viewBox="-40 -128 80 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${malakFigure()}</svg>` }),
+            line
+          ),
+          el("p", { class: "tomb-label" }, "His datapad"),
+          pad
+        )
+      ));
+      return root;
+    }
+  };
+
+  // js/items.js
+  var wrap = (inner) => `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+  var ITEMS = {
+    map_dantooine: {
+      name: "Star Map \u2014 Dantooine",
+      icon: wrap(`
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#1c1b18" stroke="#6d665c" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#0f2522" stroke="#5fd6c4" stroke-width="1.2"/>
+      <path d="M17 28 22 20 28 25 31 18" fill="none" stroke="#5fd6c4" stroke-width="1.3"/>
+      <circle cx="17" cy="28" r="1.6" fill="#bff3ea"/><circle cx="22" cy="20" r="1.3" fill="#bff3ea"/>
+      <circle cx="28" cy="25" r="1.3" fill="#bff3ea"/><circle cx="31" cy="18" r="1.6" fill="#ffd27a"/>
+    `)
+    },
+    map_tatooine: {
+      name: "Star Map \u2014 Tatooine",
+      icon: wrap(`
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a2016" stroke="#8a6a44" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#2a2214" stroke="#e8c27a" stroke-width="1.2"/>
+      <path d="M16 21 21 27 27 22 32 29" fill="none" stroke="#e8c27a" stroke-width="1.3"/>
+      <circle cx="16" cy="21" r="1.3" fill="#fff0c8"/><circle cx="21" cy="27" r="1.3" fill="#fff0c8"/>
+      <circle cx="27" cy="22" r="1.6" fill="#fff0c8"/><circle cx="32" cy="29" r="1.6" fill="#ffd27a"/>
+    `)
+    },
+    map_kashyyyk: {
+      name: "Star Map \u2014 Kashyyyk",
+      icon: wrap(`
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#161d18" stroke="#4e6a56" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#10201c" stroke="#7fe6ff" stroke-width="1.2"/>
+      <path d="M16 27 21 19 26 28 32 21" fill="none" stroke="#7fe6ff" stroke-width="1.3"/>
+      <circle cx="16" cy="27" r="1.3" fill="#d8fbff"/><circle cx="21" cy="19" r="1.3" fill="#d8fbff"/>
+      <circle cx="26" cy="28" r="1.6" fill="#d8fbff"/><circle cx="32" cy="21" r="1.6" fill="#ffd27a"/>
+    `)
+    },
+    map_manaan: {
+      name: "Star Map \u2014 Manaan",
+      icon: wrap(`
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#12202a" stroke="#3f6a80" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#0c2030" stroke="#6ec3ff" stroke-width="1.2"/>
+      <path d="M16 22 21 29 27 19 32 26" fill="none" stroke="#6ec3ff" stroke-width="1.3"/>
+      <circle cx="16" cy="22" r="1.3" fill="#d6efff"/><circle cx="21" cy="29" r="1.3" fill="#d6efff"/>
+      <circle cx="27" cy="19" r="1.6" fill="#d6efff"/><circle cx="32" cy="26" r="1.6" fill="#ffd27a"/>
+    `)
+    },
+    map_korriban: {
+      name: "Star Map \u2014 Korriban",
+      icon: wrap(`
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a1414" stroke="#7a3a2a" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#2a100c" stroke="#ff7a5a" stroke-width="1.2"/>
+      <path d="M16 20 21 28 27 21 32 28" fill="none" stroke="#ff7a5a" stroke-width="1.3"/>
+      <circle cx="16" cy="20" r="1.3" fill="#ffd8cc"/><circle cx="21" cy="28" r="1.3" fill="#ffd8cc"/>
+      <circle cx="27" cy="21" r="1.6" fill="#ffd8cc"/><circle cx="32" cy="28" r="1.6" fill="#ffd27a"/>
+    `)
+    }
+  };
+  var ITEM_ORDER = ["map_dantooine", "map_tatooine", "map_kashyyyk", "map_manaan", "map_korriban"];
+
+  // js/puzzles/ritual.js
+  var POINTS = [
+    { id: 0, x: 50, y: 8, label: "crown" },
+    { id: 1, x: 89.9, y: 37, label: "upper right" },
+    { id: 2, x: 74.7, y: 84, label: "lower right" },
+    { id: 3, x: 25.3, y: 84, label: "lower left" },
+    { id: 4, x: 10.1, y: 37, label: "upper left" }
+  ];
+  var STROKE = [0, 2, 4, 1, 3];
+  var CURSE = [
+    "From dust we came, in shadows we thrive\u2026",
+    "\u2026with chaos brewed to keep us alive.",
+    "\u2026the poisoned roots run deep and old,",
+    "\u2026weaving webs that strictly hold.",
+    "\u2026unlock the dark and break the seal!"
+  ];
+  var starPath = () => {
+    const seq = [...STROKE, STROKE[0]];
+    return seq.map((p, i) => `${i ? "L" : "M"}${POINTS[p].x} ${POINTS[p].y}`).join(" ");
+  };
+  var ritual_default = {
+    id: "ritual",
+    title: "The Grand Ritual",
+    hotspotLabel: "Begin the ritual",
+    brief: "Five offerings, five points, and a curse that has come apart in your pocket. Cousin Itt is listening.",
+    hints: [
+      "The star is drawn in one stroke without lifting the hand. Lay the first offering where the stroke begins, the second where it goes next, and so on.",
+      "From the crown, a single stroke travels to the lower right, then across to the upper left, then to the upper right, then to the lower left.",
+      "Crown: the Dantooine map. Lower right: Tatooine. Upper left: Kashyyyk. Upper right: Manaan. Lower left: Korriban. Then read the curse so the lines rhyme in pairs \u2014 thrive/alive, old/hold \u2014 and end on the seal."
+    ],
+    render(api) {
+      const saved = api.load();
+      let onStar = saved.onStar || {};
+      let order = saved.order || [];
+      let phase = saved.phase || "place";
+      let picked = null;
       const root = el("div", { class: "puzzle-grid" });
       const verdict = el("p", { class: "verdict" }, "\xA0");
-      function drawLock() {
+      function drawPlacing() {
         const wrap2 = el("div", { class: "puzzle-grid" });
         wrap2.append(el("div", { class: "vellum", html: `
-        <h4>Bolted to the crate</h4>
-        <p>A steel lockbox with three brass dials. Scratched into the lid:
-        <em>\u201CLeft to right, as they were served.\u201D</em></p>` }));
-        const row = el("div", { class: "dials" });
-        dials.forEach((v, i) => {
-          const num = el("div", { class: "dial-num" }, String(v));
-          const bump = (by) => {
-            dials = dials.map((d, j) => j === i ? (d + by + 10) % 10 : d);
-            num.textContent = String(dials[i]);
-            api.save({ dials });
-            api.sfx.click();
-          };
-          row.append(el(
-            "div",
-            { class: "dial" },
-            el("button", { class: "dial-btn", type: "button", "aria-label": `Dial ${i + 1} up`, onClick: () => bump(1) }, "\u25B2"),
-            num,
-            el("button", { class: "dial-btn", type: "button", "aria-label": `Dial ${i + 1} down`, onClick: () => bump(-1) }, "\u25BC")
-          ));
-        });
-        const open = el("button", { class: "btn btn-primary", type: "button" }, "Pull the shackle");
-        open.addEventListener("click", () => {
-          if (dials.join("") === CODE) {
-            unlocked = true;
-            api.save({ unlocked });
+        <h4>The rite, as Grandmama left it</h4>
+        <p>Lay the offerings <em>as the star is drawn</em> \u2014 one stroke, never lifting
+        the hand, beginning at the crown. Lay them in the order the house gave them
+        to you.</p>` }));
+        const board = el("div", { class: "pentagram" });
+        board.innerHTML = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="rgba(12,7,16,.6)" stroke="#4a3a20" stroke-width=".6"/>
+        <path d="${starPath()}" fill="none" stroke="#c8a24a" stroke-width=".8" opacity=".75"/>
+      </svg>`;
+        for (const p of POINTS) {
+          const held = onStar[p.id];
+          const node = el("button", {
+            class: `point${held ? " filled" : ""}`,
+            type: "button",
+            style: `left:${p.x}%; top:${p.y}%`,
+            "aria-label": held ? `${p.label}: ${ITEMS[held].name}` : `${p.label}, empty`
+          });
+          node.innerHTML = held ? ITEMS[held].icon : `<span>${p.label}</span>`;
+          node.addEventListener("click", () => {
+            if (held) {
+              const next = { ...onStar };
+              delete next[p.id];
+              onStar = next;
+              api.sfx.click();
+            } else if (picked) {
+              onStar = { ...onStar, [p.id]: picked };
+              picked = null;
+              api.sfx.place();
+            } else {
+              return;
+            }
+            api.save({ onStar });
+            draw();
+          });
+          board.append(node);
+        }
+        const offers = el("div", { class: "offer-row" });
+        for (const id of ITEM_ORDER) {
+          const used = Object.values(onStar).includes(id);
+          const node = el("button", {
+            class: `offer${used ? " used" : ""}${picked === id ? " picked" : ""}`,
+            type: "button",
+            disabled: used,
+            "aria-label": ITEMS[id].name,
+            title: ITEMS[id].name,
+            html: ITEMS[id].icon
+          });
+          node.addEventListener("click", () => {
+            picked = picked === id ? null : id;
+            api.sfx.pick();
+            draw();
+          });
+          offers.append(node);
+        }
+        const speak = el("button", { class: "btn btn-primary", type: "button" }, "Light the circle");
+        speak.addEventListener("click", () => {
+          if (Object.keys(onStar).length < 5) {
+            verdict.className = "verdict is-no";
+            verdict.textContent = "Five points. Five offerings. The star is not interested in a partial effort.";
+            return;
+          }
+          const ok = STROKE.every((pointId, step) => onStar[pointId] === ITEM_ORDER[step]);
+          if (ok) {
             api.sfx.open();
-            api.say("The shackle drops. Inside: one brass key, warm for no good reason.");
+            phase = "recite";
+            api.save({ phase });
+            verdict.className = "verdict is-ok";
+            verdict.textContent = "The candles bend inward. Something on the other side turns to face you.";
             draw();
           } else {
             verdict.className = "verdict is-no";
-            verdict.textContent = "The shackle does not move. Somewhere upstairs, something laughs.";
+            verdict.textContent = "The circle spits everything back. The stroke was broken somewhere.";
+            onStar = {};
+            api.save({ onStar });
             api.wrong();
+            draw();
           }
         });
-        wrap2.append(row, el("div", { class: "stack" }, open));
+        wrap2.append(board, el("p", { class: "muted-note", style: "text-align:center" }, "Click an offering, then a point of the star."), offers, el("div", { class: "stack", style: "justify-content:center" }, speak));
         return wrap2;
       }
-      function drawCircuit() {
+      function drawReciting() {
         const wrap2 = el("div", { class: "puzzle-grid" });
         wrap2.append(el("div", { class: "vellum", html: `
-        <h4>Generator, front panel</h4>
-        <p>The key turns. Behind the plate is a nest of conduit, every segment
-        loose on its collar. Current enters on the left and the house lamp hangs
-        on the right.</p>
-        <p class="muted-note" style="color:#5c3b1f">Click a segment to turn it a quarter turn.</p>` }));
-        const grid = el("div", { class: "circuit", style: `grid-template-columns: repeat(${SIZE}, auto)` });
-        const cells = [];
-        const paint2 = () => {
-          const live = energised(board.masks, turns);
-          cells.forEach((node, i) => {
-            node.classList.toggle("live", live.has(i));
-            node.innerHTML = cellSvg(rotate(board.masks[i], turns[i]));
+        <h4>The Ancestral Curse</h4>
+        <p>Five lines, shuffled by five pockets. Click them into the order they were
+        meant to be spoken \u2014 it is verse, and verse gives itself away.</p>` }));
+        const shuffled = [2, 4, 0, 3, 1];
+        const list = el("div", { class: "curse-lines" });
+        for (const i of shuffled) {
+          const pos = order.indexOf(i);
+          const node = el(
+            "button",
+            { class: "curse-line", type: "button" },
+            el("span", { class: "curse-ord" }, pos >= 0 ? String(pos + 1) : "\xB7"),
+            el("span", {}, CURSE[i])
+          );
+          node.addEventListener("click", () => {
+            order = pos >= 0 ? order.filter((x) => x !== i) : [...order, i];
+            api.save({ order });
+            api.sfx.pick();
+            draw();
           });
-        };
-        for (let r = 0; r < SIZE; r++) {
-          for (let c = 0; c < SIZE; c++) {
-            const i = idx(r, c);
-            const cell = el("button", { class: "cell", type: "button", "aria-label": `Conduit ${r + 1}, ${c + 1}` });
-            cell.addEventListener("click", () => {
-              turns = turns.map((t, j) => j === i ? (t + 1) % 4 : t);
-              api.save({ turns });
-              api.sfx.click();
-              paint2();
-              if (isPowered(board.masks, turns)) {
-                setTimeout(() => api.solve(), 260);
-              }
-            });
-            cells.push(cell);
-            grid.append(cell);
-          }
+          list.append(node);
         }
-        paint2();
-        wrap2.append(
-          el(
-            "div",
-            { class: "stack", style: "justify-content:center" },
-            el("span", { class: "muted-note" }, "\u26A1 mains"),
-            grid,
-            el("span", { class: "muted-note" }, "lamp \u{1F4A1}")
-          )
-        );
+        const recite = el("button", { class: "btn btn-primary", type: "button" }, "Speak the curse");
+        recite.addEventListener("click", () => {
+          if (order.length < 5) {
+            verdict.className = "verdict is-no";
+            verdict.textContent = "You trail off. All five lines, or none.";
+            return;
+          }
+          if (order.join() === "0,1,2,3,4") {
+            api.solve();
+          } else {
+            verdict.className = "verdict is-no";
+            verdict.textContent = "The words come out in the wrong order and the room gets colder in protest.";
+            order = [];
+            api.save({ order });
+            api.wrong();
+            draw();
+          }
+        });
+        wrap2.append(list, el("div", { class: "stack", style: "justify-content:center" }, recite));
         return wrap2;
       }
       function draw() {
-        root.replaceChildren(unlocked ? drawCircuit() : drawLock(), verdict);
+        root.replaceChildren(phase === "place" ? drawPlacing() : drawReciting(), verdict);
       }
       draw();
       return root;
@@ -3237,29 +3503,38 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       }
     },
     {
-      id: "generator",
-      name: "The Cellar",
-      scene: SCENES.generator,
-      puzzle: generator_default,
-      item: "rose",
-      line: CURSE[4],
-      caption: "The house has been running on spite for three days and it is beginning to show.",
+      id: "korriban",
+      name: "Korriban \u2014 The Valley of the Dark Lords",
+      scene: SCENES.korriban,
+      puzzle: korriban_default,
+      item: "map_korriban",
+      rewardDelay: 500,
+      caption: "A dead red valley of tombs. The Sith buried their lords here, and nobody has ever been sure they stayed buried. Malak hasn\u2019t stopped smiling since you landed.",
       hotspots: [
-        { x: 15, y: 47, w: 18, h: 26, label: "The lockbox", action: "puzzle" },
+        { x: 33, y: 20, w: 34, h: 66, label: "The tomb seal", action: "puzzle" },
         {
-          x: 43,
-          y: 30,
-          w: 23,
-          h: 41,
-          label: "The generator",
+          x: 18,
+          y: 61,
+          w: 14,
+          h: 30,
+          label: "Malak",
           action: "flavour",
-          text: "Cold, keyed, and humming anyway. Someone has scratched three numbers into the paint by the key slot: 8 \xB7 4 \xB7 2."
+          text: "Your oldest friend, datapad out, reading the walls faster than you can. \u201CThe Council never let us study this place, Revan. I can\u2019t think why.\u201D"
+        },
+        {
+          x: 3,
+          y: 42,
+          w: 18,
+          h: 22,
+          label: "The old tombs",
+          action: "flavour",
+          text: "Doors cut into the cliffs, most of them caved in. The ones still standing are scratched with names nobody says out loud any more."
         }
       ],
       reward: {
-        title: "Every lamp in the house comes on at once",
-        text: "Current finds the lamp. The generator door falls open and a black rose lies across the terminals, unburnt.",
-        clue: "The parlour floor is marked. Bring all five. Speak all five."
+        title: "The Tomb Opens",
+        text: "The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth Star Map is turning in the dark. Malak goes in first.",
+        clue: "Five maps, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star."
       }
     },
     {

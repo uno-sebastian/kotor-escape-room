@@ -1,12 +1,11 @@
 /** The mansion, room by room. Rooms unlock in order; the parlour needs all five offerings. */
 
 import { SCENES } from './scenes.js';
-import { CURSE } from './puzzles/ritual.js';
 import dantooine from './puzzles/dantooine.js';
 import tatooine from './puzzles/tatooine.js';
 import kashyyyk from './puzzles/kashyyyk.js';
 import manaan from './puzzles/manaan.js';
-import generator from './puzzles/generator.js';
+import korriban from './puzzles/korriban.js';
 import ritual from './puzzles/ritual.js';
 
 export const STORY = [
@@ -102,22 +101,24 @@ export const ROOMS = [
     },
   },
   {
-    id: 'generator',
-    name: 'The Cellar',
-    scene: SCENES.generator,
-    puzzle: generator,
-    item: 'rose',
-    line: CURSE[4],
-    caption: 'The house has been running on spite for three days and it is beginning to show.',
+    id: 'korriban',
+    name: 'Korriban — The Valley of the Dark Lords',
+    scene: SCENES.korriban,
+    puzzle: korriban,
+    item: 'map_korriban',
+    rewardDelay: 500,
+    caption: 'A dead red valley of tombs. The Sith buried their lords here, and nobody has ever been sure they stayed buried. Malak hasn’t stopped smiling since you landed.',
     hotspots: [
-      { x: 15, y: 47, w: 18, h: 26, label: 'The lockbox', action: 'puzzle' },
-      { x: 43, y: 30, w: 23, h: 41, label: 'The generator', action: 'flavour',
-        text: 'Cold, keyed, and humming anyway. Someone has scratched three numbers into the paint by the key slot: 8 · 4 · 2.' },
+      { x: 33, y: 20, w: 34, h: 66, label: 'The tomb seal', action: 'puzzle' },
+      { x: 18, y: 61, w: 14, h: 30, label: 'Malak', action: 'flavour',
+        text: 'Your oldest friend, datapad out, reading the walls faster than you can. “The Council never let us study this place, Revan. I can’t think why.”' },
+      { x: 3, y: 42, w: 18, h: 22, label: 'The old tombs', action: 'flavour',
+        text: 'Doors cut into the cliffs, most of them caved in. The ones still standing are scratched with names nobody says out loud any more.' },
     ],
     reward: {
-      title: 'Every lamp in the house comes on at once',
-      text: 'Current finds the lamp. The generator door falls open and a black rose lies across the terminals, unburnt.',
-      clue: 'The parlour floor is marked. Bring all five. Speak all five.',
+      title: 'The Tomb Opens',
+      text: 'The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth Star Map is turning in the dark. Malak goes in first.',
+      clue: 'Five maps, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star.',
     },
   },
   {

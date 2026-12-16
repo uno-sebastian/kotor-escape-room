@@ -8,6 +8,7 @@ import { ruinConsole, ruinDroid, ruinHall } from './art/ruins.js';
 import { caveChamber, caveCrumble, figureTech, figureKrayt, figureCub } from './art/tatooine.js';
 import { shadowlands } from './art/kashyyyk.js';
 import { rift } from './art/manaan.js';
+import { valley } from './art/korriban.js';
 
 /** Is this Tatooine figure still in the chamber? Nobody is, once the room is solved. */
 export function stillInside(st, id) {
@@ -136,30 +137,7 @@ export const SCENES = {
 
   manaan: (st) => `<svg ${VB}>${rift({ solved: !!st?.solved?.includes('manaan'), beaconOn: !st?.puzzles?.manaan?.pulsed })}</svg>`,
 
-  generator: () => `<svg ${VB}>${DEFS}
-    <rect width="1000" height="620" fill="#100a14"/>
-    <rect y="450" width="1000" height="170" fill="#1a1016"/>
-    ${Array.from({ length: 16 }, (_, i) => `<rect x="${i * 64}" y="0" width="58" height="450" fill="#170f1c" stroke="#0b060c" stroke-width="2"/>`).join('')}
-    <path d="M0 120h1000M0 170h1000" stroke="#2e2434" stroke-width="14" fill="none"/>
-    <path d="M140 120v330M760 170v280" stroke="#2e2434" stroke-width="12"/>
-    <g transform="translate(430 190)">
-      <rect width="230" height="250" rx="6" fill="#1d2228" stroke="#46505c" stroke-width="4"/>
-      <rect x="18" y="20" width="194" height="110" fill="#0d1116" stroke="#46505c" stroke-width="2"/>
-      ${Array.from({ length: 6 }, (_, i) => `<rect x="${30 + i * 31}" y="${34}" width="18" height="82" rx="3" fill="#161c22" stroke="#2e3740"/>`).join('')}
-      <rect x="18" y="150" width="194" height="76" fill="#161c22" stroke="#46505c" stroke-width="2"/>
-      <text x="115" y="196" text-anchor="middle" fill="#8d2230" font-family="Cinzel, serif" font-size="19" letter-spacing="3">HIGH VOLTAGE</text>
-      <circle cx="205" cy="140" r="6" fill="#8d2230"><animate attributeName="opacity" values="1;.2;1" dur="1.8s" repeatCount="indefinite"/></circle>
-    </g>
-    <g transform="translate(160 360)">
-      <rect width="150" height="90" fill="url(#wood)" stroke="#2a1c12" stroke-width="3"/>
-      <rect x="18" y="-58" width="110" height="60" rx="5" fill="#2e3740" stroke="#5a6672" stroke-width="3"/>
-      <circle cx="73" cy="-28" r="13" fill="#0d1116" stroke="#8d7a52" stroke-width="3"/>
-      <path d="M73 -41v8" stroke="#c8a24a" stroke-width="3"/>
-    </g>
-    ${candle(840, 440, 1.1)}
-    <ellipse cx="500" cy="300" rx="520" ry="330" fill="url(#glow)"/>
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE CELLAR</text>
-  </svg>`,
+  korriban: (st) => `<svg ${VB}>${valley({ solved: !!st?.solved?.includes('korriban') })}</svg>`,
 
   ritual: () => `<svg ${VB}>${DEFS}${backdrop(210)}
     <g transform="translate(500 400)">

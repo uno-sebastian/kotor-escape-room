@@ -43,17 +43,16 @@ export const ITEMS = {
       <circle cx="27" cy="19" r="1.6" fill="#d6efff"/><circle cx="32" cy="26" r="1.6" fill="#ffd27a"/>
     `),
   },
-  rose: {
-    name: "Morticia's Black Rose",
+  map_korriban: {
+    name: 'Star Map — Korriban',
     icon: wrap(`
-      <path d="M24 26v18" stroke="#3f4a32" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M24 34c-4 0-7-2-8-5 4-1 7 1 8 5ZM24 38c4 0 7-2 8-5-4-1-7 1-8 5Z" fill="#3f4a32"/>
-      <circle cx="24" cy="17" r="11" fill="#150c17" stroke="#8d7a52" stroke-width="1.5"/>
-      <circle cx="24" cy="17" r="7" fill="none" stroke="#5a4a63" stroke-width="1.3"/>
-      <circle cx="24" cy="17" r="3.4" fill="none" stroke="#8d2230" stroke-width="1.4"/>
-      <path d="M24 6v22M13 17h22M16 9l16 16M32 9 16 25" stroke="#2a1b2e" stroke-width="1"/>
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a1414" stroke="#7a3a2a" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#2a100c" stroke="#ff7a5a" stroke-width="1.2"/>
+      <path d="M16 20 21 28 27 21 32 28" fill="none" stroke="#ff7a5a" stroke-width="1.3"/>
+      <circle cx="16" cy="20" r="1.3" fill="#ffd8cc"/><circle cx="21" cy="28" r="1.3" fill="#ffd8cc"/>
+      <circle cx="27" cy="21" r="1.6" fill="#ffd8cc"/><circle cx="32" cy="28" r="1.6" fill="#ffd27a"/>
     `),
   },
 };
 
-export const ITEM_ORDER = ['map_dantooine', 'map_tatooine', 'map_kashyyyk', 'map_manaan', 'rose'];
+export const ITEM_ORDER = ['map_dantooine', 'map_tatooine', 'map_kashyyyk', 'map_manaan', 'map_korriban'];

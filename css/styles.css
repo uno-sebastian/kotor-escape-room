@@ -602,27 +602,77 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   .sea-sub, .sea-sub svg { transition: none; }
 }
 
-/* --- puzzle: generator ---------------------------------------------------- */
+/* --- puzzle: Korriban ---------------------------------------------------- */
 
-.dials { display: flex; gap: .8rem; justify-content: center; }
-.dial { display: grid; gap: .3rem; justify-items: center; }
-.dial-btn { width: 2.6rem; height: 1.6rem; background: rgba(58,39,64,.5); border: 1px solid var(--edge);
-  color: var(--bone-dim); cursor: pointer; }
-.dial-btn:hover { color: var(--brass); border-color: var(--brass-lo); }
-.dial-num { font-family: 'Cinzel', serif; font-size: 1.9rem; width: 2.6rem; text-align: center;
-  background: #0a060d; border: 1px solid var(--edge); color: var(--brass); font-variant-numeric: tabular-nums; }
+/* scene: dust drifting along the valley floor, the datapad glowing */
+.kor-dust { animation: kor-dust 7s ease-in-out infinite alternate; }
+@keyframes kor-dust { to { transform: translateX(60px); opacity: 0; } }
+.tomb-pad-glow { animation: tomb-glow 2.6s ease-in-out infinite alternate; }
+@keyframes tomb-glow { to { opacity: .55; } }
 
-.circuit { display: grid; gap: 3px; justify-content: center; margin: 0 auto;
-  background: #0a060d; padding: 3px; border: 1px solid var(--edge); width: max-content; max-width: 100%; }
-.cell { width: clamp(2.1rem, 8vw, 3.1rem); height: clamp(2.1rem, 8vw, 3.1rem);
-  background: #180f1d; border: 0; padding: 0; cursor: pointer; position: relative; }
-.cell svg { width: 100%; height: 100%; transition: transform .22s var(--ease); }
-.cell:hover { background: #241530; }
-.cell.fixed { cursor: default; }
-.wire { stroke: #55455c; stroke-width: 5; stroke-linecap: round; fill: none; }
-.cell.live .wire { stroke: var(--brass); filter: drop-shadow(0 0 4px rgba(200,162,74,.8)); }
-.node { fill: #55455c; }
-.cell.live .node { fill: var(--brass); }
+.tomb-room { background: linear-gradient(180deg, #2a1412, #150a0a); border: 1px solid #5a2a22; padding: 1rem; }
+.tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem); gap: 1.2rem; align-items: start; }
+@media (max-width: 44rem) { .tomb-layout { grid-template-columns: 1fr; } }
+.tomb-main { display: grid; gap: .6rem; }
+.tomb-face {
+  display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .6rem .6rem;
+  border: 1px solid #4a2420; background: linear-gradient(#2e1614, #1a0c0b);
+}
+.tomb-seal, .tomb-door { font: 600 .68rem/1 'Cinzel', serif; letter-spacing: .25em; padding: .3rem 1.2rem; }
+.tomb-seal { border: 2px solid #b0302a; color: #e87a62; }
+.tomb-room.is-open .tomb-seal { border-color: #ffb08a; color: #ffd8c0; box-shadow: 0 0 14px rgba(255,90,58,.6); }
+.tomb-door { border: 2px solid #6a4a44; color: #9a7a70; }
+.tomb-inscr { margin: 0 0 .2rem; font-size: var(--step--1); line-height: 1.45; color: #d8a890; text-align: center; font-style: italic; }
+.tomb-seal-wall { display: grid; gap: .2rem; }
+.tomb-tier { display: flex; gap: .5rem; justify-content: center; }
+.tomb-plinth { width: 7.6rem; display: flex; flex-direction: column; align-items: center; }
+.tomb-zone {
+  width: 100%; min-height: 5.3rem; display: flex; align-items: center; justify-content: center;
+  border: 1px dashed #6a4a44; background: rgba(0,0,0,.18); transition: background .12s, border-color .12s; cursor: pointer;
+}
+.tomb-zone:focus-visible, .tomb-pool:focus-visible { outline: 2px solid #e87a62; outline-offset: 2px; }
+.tomb-zone.is-target, .tomb-pool.is-target { border-color: #b0706a; }
+.tomb-zone.is-over, .tomb-pool.is-over { background: rgba(232,122,98,.16); border-color: #ffb08a; }
+.tomb-base { width: 100%; height: .6rem; background: #3a2522; border: 1px solid #1a0c0a; }
+.tomb-epitaph { min-height: 2.9em; font-size: .66rem; line-height: 1.25; color: #e8a08a; text-align: center; padding-top: .2rem; }
+.tomb-epitaph b { font-family: 'Cinzel', serif; letter-spacing: .06em; color: #ffd0b8; }
+.tomb-empty { color: #6a4a44; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+
+.tomb-pool {
+  display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-start; min-height: 5.9rem; padding: .4rem;
+  border: 1px dashed #5a3a34; background: rgba(106,52,36,.18); align-items: center;
+}
+.tomb-statue {
+  width: 5rem; display: flex; flex-direction: column; align-items: center; gap: 0; padding: .2rem;
+  background: #2a1c1a; border: 1px solid #6a5a54; color: #ddd0c8; font: inherit; font-size: .66rem; cursor: grab;
+  user-select: none; touch-action: none;
+}
+.tomb-statue:hover, .tomb-statue:focus-visible { border-color: #e8b08a; outline: none; }
+.tomb-statue.is-scanned { border-color: #4cc8c0; }
+.tomb-statue.is-picked { border-color: #ffd27a; box-shadow: 0 0 0 2px rgba(255,210,122,.5); }
+.tomb-statue.is-dragging { position: fixed; z-index: 100; margin: 0; cursor: grabbing; opacity: .92; pointer-events: none; box-shadow: 0 8px 24px #000; }
+.tomb-statue-svg { width: 2.1rem; height: 2.9rem; }
+.tomb-statue-label { font-family: 'Cinzel', serif; letter-spacing: .05em; }
+.tomb-statue i { color: #b8a8a0; }
+.tomb-msg { margin: 0; color: #e8a08a; font-style: italic; }
+.tomb-room.is-open .tomb-msg { color: #ffd0b8; }
+
+.tomb-side { display: grid; gap: .5rem; align-content: start; }
+.tomb-label { margin: 0; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #a8705e; }
+.tomb-who { display: flex; gap: .6rem; align-items: flex-end; }
+.tomb-malak { flex: 0 0 auto; }
+.tomb-malak svg { width: 3.8rem; height: 6.4rem; display: block; }
+.tomb-line { margin: 0; color: #e8d0b8; font-style: italic; font-size: var(--step--1); min-height: 5em; }
+.tomb-pad {
+  border: 2px solid #3cb8b0; background: #071a1c; color: #9ee8e2; font: .74rem/1.5 Consolas, 'Lucida Console', monospace;
+  padding: .55rem .65rem; min-height: 12rem;
+}
+.tomb-pad p { margin: 0 0 .5rem; }
+.tomb-pad-head { color: #4cc8c0; border-bottom: 1px solid #1f5a56; margin-bottom: .4rem; padding-bottom: .2rem; }
+.tomb-pad-dim { color: #5a9a94; }
+@media (prefers-reduced-motion: reduce) {
+  .kor-dust, .tomb-pad-glow { animation: none !important; }
+}
 
 /* --- puzzle: ritual ------------------------------------------------------- */
 

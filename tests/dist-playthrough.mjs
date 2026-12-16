@@ -21,7 +21,6 @@ const click = (n) => { if (!n) throw new Error('missing node to click'); n.click
 const findByText = (sel, needle) => $$(sel).find((n) => txt(n).includes(needle));
 
 await sleep(150); // the inlined bundle runs on parse
-const { buildBoard } = await import('../js/puzzles/generator.js');
 
 console.log('\n— booting —');
 check('title screen is active', $('#screen-title').classList.contains('is-active'));
@@ -136,27 +135,19 @@ check('manaan map taken', $$('.inv-slot.is-held').length === 4);
 check('the ruin opens as the reward', (await rewardText()).includes('The Ruin Opens'));
 await dismissReward();
 
-/* ---------------- room 5: the cellar ---------------- */
-console.log('\n— the cellar —');
+/* ---------------- room 5: Korriban ---------------- */
+console.log('\n— korriban —');
 await openPuzzleHere();
-const ups = $$('#overlay-body .dial-btn').filter((b) => txt(b) === '▲');
-for (let i = 0; i < 8; i++) { click(ups[0]); await sleep(1); }
-for (let i = 0; i < 4; i++) { click(ups[1]); await sleep(1); }
-for (let i = 0; i < 2; i++) { click(ups[2]); await sleep(1); }
-check('dials read 842', $$('#overlay-body .dial-num').map(txt).join('') === '842');
-click(findByText('#overlay-body button', 'shackle'));
-await sleep(30);
-check('lockbox opened into the conduit', $$('#overlay-body .cell').length === 25);
-const { turns } = buildBoard();
-const cells = $$('#overlay-body .cell');
-for (let i = 0; i < 25; i++) {
-  const need = (4 - turns[i]) % 4;
-  // The lamp lights as soon as a path reaches it, which can be before every tile is turned back.
-  if (!$$('#overlay-body .cell').length) break;
-  for (let k = 0; k < need && $$('#overlay-body .cell').length; k++) { click($$('#overlay-body .cell')[i]); await sleep(1); }
-}
-await sleep(400);
-check('rose taken once the lamp lights', $$('.inv-slot.is-held').length === 5);
+const statue = (id) => $(`#overlay-body .tomb-statue[data-id="${id}"]`);
+const plinth = (slot) => $(`#overlay-body .tomb-zone[data-slot="${slot}"]`);
+const place = async (id, slot) => { click(statue(id)); await sleep(3); click(plinth(slot)); await sleep(3); };
+const seal = async () => { click(findByText('#overlay-body button', 'Break the seal')); await sleep(10); };
+await place('B', 'T'); await place('C', 'ML'); await place('A', 'MR'); await place('D', 'BL'); await place('E', 'BR');
+await seal();
+check('the seal opens', txt($('#overlay-body .tomb-msg')).includes('still empty'));
+await sleep(3000);
+check('korriban map taken', $$('.inv-slot.is-held').length === 5);
+check('the tomb opens as the reward', (await rewardText()).includes('The Tomb Opens'));
 await dismissReward();
 
 /* ---------------- room 6: the ritual ---------------- */
