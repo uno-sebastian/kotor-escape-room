@@ -40,9 +40,9 @@ that (see *Building* below), or just push to GitHub Pages.
 |---|------|----------|--------|
 | 1 | Dantooine — The Ancient Ruins | Two consoles, either order: one wants the worlds the builders gave life, the other the worlds they ended. Pictures only appear after the first hint, and one wrong answer resets both | Star Map — Dantooine |
 | 2 | Tatooine — The Dune Sea | A river crossing under a collapsing roof. Lead a Czerka tech, a baby krayt dragon and a bantha cub out through a tunnel that takes you and one other per trip, without ever leaving the hatchling alone with either of the others. The trick is bringing someone back *in* | Star Map — Tatooine |
-| 3 | Wednesday's Library | A working Caesar cipher wheel. Decoding the note only gets you a second instruction: count the black bindings, then count that far from the left. One title is planted to be miscounted | Deadly nightshade |
-| 4 | The Dining Room | A constraint puzzle. Fourteen spiders, three plates, four rules with exactly one solution. The portions read out as a three-digit combination | The widow |
-| 5 | Korriban — The Valley of the Dark Lords | Drag five unnamed statues of Sith lords onto a pyramid of six plinths. the Jedi outside reads each statue's legend off his datapad; the seal's inscriptions say who stands where | Star Map — Korriban |
+| 3 | Kashyyyk — The Shadowlands | A Rakatan machine asks three questions on a keypad and wants each answered the way one cold, self-serving mind would: a prisoner's dilemma, a broken enemy code, a famine. A wrong answer wakes its droids for a short fight, then the same question again | Star Map — Kashyyyk |
+| 4 | Manaan — The Rift | Steer a submersible across a grid of currents that only stop at rock, to land exactly on a Rakatan dock. A sharks' nest blocks the short line: fire the hidden stun pulse (it also knocks out two Selkath beacons), or take the long way round | Star Map — Manaan |
+| 5 | Korriban — The Valley of the Dark Lords | Drag five named statues of Sith lords onto a pyramid of six plinths. The Jedi outside reads each lord's legend off his datapad; the seal's inscriptions say by deed who stands where | Star Map — Korriban |
 | 6 | The Séance Parlour | Place the five offerings in the order the pentagram is *drawn* — one unbroken stroke, not the order you collected them — then reassemble the curse from its rhyme scheme | Escape |
 
 Rooms unlock in sequence. Each one hands you an offering and a line of the
