@@ -171,9 +171,18 @@ export default {
         persist();
         speak();
         const last = step > QUESTIONS.length;
-        talk.replaceChildren(line(q.right), last
-          ? finale()
-          : go('Next question', () => { api.sfx.click(); ask(); }));
+        if (last) { talk.replaceChildren(line(q.right), finale()); return; }
+        const next = go('Next question', () => { api.sfx.click(); ask(); });
+        talk.replaceChildren(line(q.right), next);
+        // Enter on the keyboard presses it, until it is gone
+        const onKey = (e) => {
+          if (!next.isConnected) { document.removeEventListener('keydown', onKey); return; }
+          if (e.key !== 'Enter' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+          e.preventDefault();
+          document.removeEventListener('keydown', onKey);
+          next.click();
+        };
+        document.addEventListener('keydown', onKey);
         return;
       }
       fight(q, value);

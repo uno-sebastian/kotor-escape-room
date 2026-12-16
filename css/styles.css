@@ -611,7 +611,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 @keyframes tomb-glow { to { opacity: .55; } }
 
 .tomb-room { background: linear-gradient(180deg, #2a1a10, #150d08); border: 1px solid #5a3a22; padding: 1rem; }
-.tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem; gap: 1rem; align-items: start; }
+.tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1rem; align-items: start; }
 @media (max-width: 44rem) { .tomb-layout { grid-template-columns: 1fr; } }
 .tomb-main { display: grid; gap: .6rem; }
 .tomb-face {
@@ -625,7 +625,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-inscr { margin: 0 0 .2rem; font-size: var(--step--1); line-height: 1.45; color: #e0b890; text-align: center; font-style: italic; }
 .tomb-seal-wall { display: grid; gap: .2rem; }
 .tomb-tier { display: flex; gap: .5rem; justify-content: center; }
-.tomb-plinth { width: 7.6rem; display: flex; flex-direction: column; align-items: center; }
+.tomb-plinth { width: 8.4rem; display: flex; flex-direction: column; align-items: center; }
 .tomb-zone {
   width: 100%; min-height: 5.8rem; display: flex; align-items: center; justify-content: center;
   border: 1px dashed #6a5040; background: rgba(0,0,0,.18); transition: background .12s, border-color .12s; cursor: pointer;
@@ -634,7 +634,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-zone.is-target, .tomb-pool.is-target { border-color: #c09060; }
 .tomb-zone.is-over, .tomb-pool.is-over { background: rgba(240,176,96,.16); border-color: #ffd08a; }
 .tomb-base { width: 100%; height: .6rem; background: #5a3e26; border: 1px solid #1f1208; }
-.tomb-epitaph { min-height: 2.9em; font-size: .66rem; line-height: 1.25; color: #e8b88a; text-align: center; padding-top: .2rem; }
+.tomb-epitaph { min-height: 2.6em; font-size: .78rem; font-style: italic; line-height: 1.25; color: #e8b88a; text-align: center; padding-top: .2rem; }
 .tomb-epitaph b { font-family: 'Cinzel', serif; letter-spacing: .06em; color: #ffe0b8; }
 .tomb-empty { color: #6a5040; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
 
@@ -647,10 +647,10 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-pool .tomb-empty { grid-column: 1 / -1; align-self: center; padding-top: 7rem; }
 .tomb-note { margin: 0; font-size: .72rem; }
 
-/* a statue: no box, just its silhouette, with its letter under it */
+/* a statue: no box, just its silhouette, with its lord's name under it */
 .tomb-statue {
   display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; background: none; border: 0;
-  color: #e8d0b0; font: inherit; font-size: .66rem; cursor: grab; user-select: none; touch-action: none;
+  color: #e8d0b0; font: inherit; font-size: .74rem; line-height: 1.2; text-align: center; max-width: 7.2rem; cursor: grab; user-select: none; touch-action: none;
 }
 .tomb-statue-svg { width: 2.8rem; height: 4.2rem; display: block; transition: filter .12s; }
 .tomb-zone .tomb-statue-svg { width: 2.4rem; height: 3.5rem; }
@@ -658,7 +658,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-statue:focus-visible { outline: none; }
 .tomb-statue.is-picked .tomb-statue-svg { filter: drop-shadow(0 0 3px #ffd27a) drop-shadow(0 0 6px #ffd27a); }
 .tomb-statue.is-dragging { position: fixed; z-index: 100; margin: 0; cursor: grabbing; opacity: .92; pointer-events: none; }
-.tomb-statue-label { font-family: 'Cinzel', serif; letter-spacing: .05em; }
+.tomb-statue-label { font: 600 .9rem/1.15 'Cinzel', serif; letter-spacing: .03em; color: #ffe0b8; }
 .tomb-statue i { color: #b8a080; }
 .tomb-msg { margin: 0; color: #e8b08a; font-style: italic; }
 .tomb-room.is-open .tomb-msg { color: #ffe0b8; }
@@ -669,7 +669,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-pad-picks { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
 .tomb-pad-pick {
   display: flex; flex-direction: column; align-items: center; background: none; border: 1px solid transparent;
-  color: #e8d0b0; font: inherit; font-size: .7rem; padding: .2rem .4rem; cursor: pointer;
+  color: #ffe0b8; font: 600 .9rem/1.15 'Cinzel', serif; max-width: 7rem; text-align: center; padding: .2rem .4rem; cursor: pointer;
 }
 .tomb-pad-pick:hover, .tomb-pad-pick:focus-visible { border-color: #3cb8b0; outline: none; }
 .tomb-pad-pick.is-on { border-color: #6ee6e0; background: rgba(110,230,224,.08); }

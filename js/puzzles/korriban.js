@@ -1,9 +1,9 @@
 /**
  * Room 5 — Korriban, the Valley of the Dark Lords.
  *
- * A tomb seal over a pyramid of six plinths (1 / 2 / 3) and five unnamed
- * statues of Sith lords. The inscriptions on the seal say who stands where;
- * one base plinth stays empty. The legends are not in the puzzle: the Jedi
+ * A tomb seal over a pyramid of six plinths (1 / 2 / 3) and five statues of
+ * Sith lords, each labelled with its lord's name. The inscriptions on the seal
+ * say who stands where by deed, not by name; one base plinth stays empty. The legends are not in the puzzle: the Jedi
  * out in the valley reads them off his datapad when you click him
  * (jediDatapad, opened from the scene).
  *
@@ -46,17 +46,17 @@ export const opens = (placed) => SLOTS.every((k) => (placed[k] || null) === ANSW
 
 /** The Jedi's datapad, opened by clicking him in the scene: pick a statue, hear its legend. */
 export function jediDatapad() {
-  const line = el('p', { class: 'tomb-line' }, '“Look at this. They stacked their lords like a pyramid, and left the names off. My datapad can read the old legends. Which one?”');
+  const line = el('p', { class: 'tomb-line' }, '“Look at this. They stacked their lords like a pyramid. Names are easy. My datapad can read what they did. Which one?”');
   const pad = el('div', { class: 'tomb-pad' },
     el('div', { class: 'tomb-pad-head' }, 'LORE TRANSLATOR v0.3'),
     el('p', { class: 'tomb-pad-dim' }, 'Pick a statue.'));
   const picks = el('div', { class: 'tomb-pad-picks' }, ...STATUES.map((s) => {
-    const b = el('button', { class: 'tomb-pad-pick', type: 'button', 'aria-label': `Statue ${s.id}, holding ${s.holds}`, html: statueGlyph(s.id) },
-      el('span', {}, `Statue ${s.id}`));
+    const b = el('button', { class: 'tomb-pad-pick', type: 'button', 'aria-label': `${s.lord}, holding ${s.holds}`, html: statueGlyph(s.id) },
+      el('span', {}, s.lord));
     b.addEventListener('click', () => {
       picks.querySelectorAll('.is-on').forEach((n) => n.classList.remove('is-on'));
       b.classList.add('is-on');
-      pad.innerHTML = `<div class="tomb-pad-head">SCAN · STATUE ${s.id}</div>
+      pad.innerHTML = `<div class="tomb-pad-head">SCAN · ${s.lord.toUpperCase()}</div>
         <p>HOLDS: ${s.holds}</p><p>LEGEND MATCH:<br>${s.legend}</p>`;
       line.textContent = `“${s.says}”`;
     });
@@ -69,7 +69,7 @@ export default {
   id: 'korriban',
   title: 'The Tomb Seal',
   hotspotLabel: 'Read the seal',
-  brief: 'Six plinths stacked like a pyramid in front of the tomb, and five stone lords with no names lying in the sand beside them.',
+  brief: 'Six plinths stacked like a pyramid in front of the tomb, and five stone lords lying in the sand beside them, a name cut into each base.',
   hints: [
     'Ask the Jedi about every statue: his datapad reads their legends. They tell you who ruled longest, who wore the mask, who came first, and who fought over the crown.',
     'The top is named outright: the one who ruled a hundred years. Then the masked one goes below him on the right. The two who fought over the crown take the two ends of the base.',
@@ -79,7 +79,7 @@ export default {
   render(api) {
     const saved = api.load();
     const placed = { ...(saved.placed || {}) };          // slot -> statue id
-        let picked = null;                                    // statue id picked up by click/keyboard
+    let picked = null;                                    // statue id picked up by click/keyboard
     let done = false;
 
     const root = el('div', { class: 'puzzle-grid tomb-room' });
@@ -96,10 +96,10 @@ export default {
     const statueBtn = (s) => {
       const b = el('button', {
         class: `tomb-statue${picked === s.id ? ' is-picked' : ''}`,
-        type: 'button', 'data-id': s.id, 'aria-label': `Statue ${s.id}, holding ${s.holds}`,
+        type: 'button', 'data-id': s.id, 'aria-label': `${s.lord}, holding ${s.holds}`,
         html: statueGlyph(s.id),
       });
-      b.append(el('span', { class: 'tomb-statue-label' }, `Statue ${s.id}`), el('i', {}, s.short));
+      b.append(el('span', { class: 'tomb-statue-label' }, s.lord), el('i', {}, s.short));
       return b;
     };
 
@@ -121,7 +121,7 @@ export default {
         const s = placed[slot] && byId(placed[slot]);
         zone.replaceChildren(s ? statueBtn(s) : el('span', { class: 'tomb-empty' }, 'plinth'));
         zone.classList.toggle('is-target', !!picked && placed[slot] !== picked);
-        epitaph.innerHTML = s ? `<b>${s.lord.toUpperCase()}</b><br>${s.epitaph}` : '';
+        epitaph.textContent = s ? s.epitaph : '';
       });
       const loose = STATUES.filter((s) => !slotOf(s.id));
       pool.replaceChildren(...(loose.length ? loose.map(statueBtn) : [el('span', { class: 'tomb-empty' }, 'all five are up')]));

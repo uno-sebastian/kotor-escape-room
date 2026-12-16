@@ -8,8 +8,9 @@
  *
  * A firaxan sharks' nest sits across the short line. Drifting into it sends
  * you back to where that move began. The sub's stun pulse stays hidden until
- * the first hint names it: it scatters the sharks, and also knocks out a
- * Selkath survey beacon. Both routes solve the room; which one you took
+ * the first hint names it: it scatters the sharks, and also knocks out the
+ * two Selkath survey beacons. One stands right beside the first moves of
+ * both routes, so players see it blinking and then see it go dark. Both routes solve the room; which one you took
  * changes the last line. Nothing here is a failure.
  *
  *   short line, with the pulse:  U R U          (3 moves)
@@ -26,7 +27,7 @@ export const MAP = [
   '..##...D..',
   '......B...',
   '#.....NN.#',
-  '#.........',
+  '#..B......',
   '........#.',
   'S....#....',
 ];
@@ -141,7 +142,7 @@ export default {
       resetBtn.disabled = true;
       say(`Docked in ${moves} moves. The clamps take hold.`);
       log.after(el('p', { class: 'sea-after' }, pulsed
-        ? 'Survey beacon offline. The Selkath will want to know why.'
+        ? 'Survey beacons offline. The Selkath will want to know why.'
         : 'The sharks never knew you were there.'));
       setTimeout(() => api.solve(), 2400);
     }
@@ -154,18 +155,18 @@ export default {
       sea.classList.remove('is-pulse'); void sea.offsetWidth; sea.classList.add('is-pulse');
       drawCells(); placeSub(...pos);
       persist();
-      say('The pulse rolls out. The sharks scatter. A Selkath survey beacon flickers and goes dark.');
+      say('The pulse rolls out. The sharks scatter. Two Selkath survey beacons flicker and go dark.');
     });
 
     resetBtn.addEventListener('click', () => {
       if (busy || done) return;
       api.sfx.click();
-      // the pulse can't be taken back: the beacon stays dark
+      // the pulse can't be taken back: the beacons stay dark
       pos = [...START]; moves = 0; facing = 'U';
       count.textContent = '0';
       placeSub(...pos);
       persist();
-      say(pulsed ? 'Back to the top of the rift. The beacon is still dark.' : 'Back to the top of the rift.');
+      say(pulsed ? 'Back to the top of the rift. The beacons are still dark.' : 'Back to the top of the rift.');
     });
 
     const arrows = el('div', { class: 'sea-arrows' },

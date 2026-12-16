@@ -622,7 +622,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 @keyframes tomb-glow { to { opacity: .55; } }
 
 .tomb-room { background: linear-gradient(180deg, #2a1a10, #150d08); border: 1px solid #5a3a22; padding: 1rem; }
-.tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem; gap: 1rem; align-items: start; }
+.tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1rem; align-items: start; }
 @media (max-width: 44rem) { .tomb-layout { grid-template-columns: 1fr; } }
 .tomb-main { display: grid; gap: .6rem; }
 .tomb-face {
@@ -636,7 +636,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-inscr { margin: 0 0 .2rem; font-size: var(--step--1); line-height: 1.45; color: #e0b890; text-align: center; font-style: italic; }
 .tomb-seal-wall { display: grid; gap: .2rem; }
 .tomb-tier { display: flex; gap: .5rem; justify-content: center; }
-.tomb-plinth { width: 7.6rem; display: flex; flex-direction: column; align-items: center; }
+.tomb-plinth { width: 8.4rem; display: flex; flex-direction: column; align-items: center; }
 .tomb-zone {
   width: 100%; min-height: 5.8rem; display: flex; align-items: center; justify-content: center;
   border: 1px dashed #6a5040; background: rgba(0,0,0,.18); transition: background .12s, border-color .12s; cursor: pointer;
@@ -645,7 +645,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-zone.is-target, .tomb-pool.is-target { border-color: #c09060; }
 .tomb-zone.is-over, .tomb-pool.is-over { background: rgba(240,176,96,.16); border-color: #ffd08a; }
 .tomb-base { width: 100%; height: .6rem; background: #5a3e26; border: 1px solid #1f1208; }
-.tomb-epitaph { min-height: 2.9em; font-size: .66rem; line-height: 1.25; color: #e8b88a; text-align: center; padding-top: .2rem; }
+.tomb-epitaph { min-height: 2.6em; font-size: .78rem; font-style: italic; line-height: 1.25; color: #e8b88a; text-align: center; padding-top: .2rem; }
 .tomb-epitaph b { font-family: 'Cinzel', serif; letter-spacing: .06em; color: #ffe0b8; }
 .tomb-empty { color: #6a5040; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
 
@@ -658,10 +658,10 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-pool .tomb-empty { grid-column: 1 / -1; align-self: center; padding-top: 7rem; }
 .tomb-note { margin: 0; font-size: .72rem; }
 
-/* a statue: no box, just its silhouette, with its letter under it */
+/* a statue: no box, just its silhouette, with its lord's name under it */
 .tomb-statue {
   display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; background: none; border: 0;
-  color: #e8d0b0; font: inherit; font-size: .66rem; cursor: grab; user-select: none; touch-action: none;
+  color: #e8d0b0; font: inherit; font-size: .74rem; line-height: 1.2; text-align: center; max-width: 7.2rem; cursor: grab; user-select: none; touch-action: none;
 }
 .tomb-statue-svg { width: 2.8rem; height: 4.2rem; display: block; transition: filter .12s; }
 .tomb-zone .tomb-statue-svg { width: 2.4rem; height: 3.5rem; }
@@ -669,7 +669,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-statue:focus-visible { outline: none; }
 .tomb-statue.is-picked .tomb-statue-svg { filter: drop-shadow(0 0 3px #ffd27a) drop-shadow(0 0 6px #ffd27a); }
 .tomb-statue.is-dragging { position: fixed; z-index: 100; margin: 0; cursor: grabbing; opacity: .92; pointer-events: none; }
-.tomb-statue-label { font-family: 'Cinzel', serif; letter-spacing: .05em; }
+.tomb-statue-label { font: 600 .9rem/1.15 'Cinzel', serif; letter-spacing: .03em; color: #ffe0b8; }
 .tomb-statue i { color: #b8a080; }
 .tomb-msg { margin: 0; color: #e8b08a; font-style: italic; }
 .tomb-room.is-open .tomb-msg { color: #ffe0b8; }
@@ -680,7 +680,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-pad-picks { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
 .tomb-pad-pick {
   display: flex; flex-direction: column; align-items: center; background: none; border: 1px solid transparent;
-  color: #e8d0b0; font: inherit; font-size: .7rem; padding: .2rem .4rem; cursor: pointer;
+  color: #ffe0b8; font: 600 .9rem/1.15 'Cinzel', serif; max-width: 7rem; text-align: center; padding: .2rem .4rem; cursor: pointer;
 }
 .tomb-pad-pick:hover, .tomb-pad-pick:focus-visible { border-color: #3cb8b0; outline: none; }
 .tomb-pad-pick.is-on { border-color: #6ee6e0; background: rgba(110,230,224,.08); }
@@ -1425,7 +1425,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   <path d="M290 470 V360 Q355 280 420 360 V470 Z" fill="#241911" ${edge}/>
   <path d="M322 470 V384 Q355 336 388 384 V470 Z" fill="#f4e2b6"/>
   <path d="M322 452 Q355 436 388 448 V470 H322 Z" fill="#d9b673"/>
-  ${mine(306, 424, 0)}${mine(310, 386, 0.5)}${mine(404, 406, 0.25)}${mine(402, 450, 0.75)}
+  ${sealed ? "" : `${mine(306, 424, 0)}${mine(310, 386, 0.5)}${mine(404, 406, 0.25)}${mine(402, 450, 0.75)}`}
   <path d="M322 470 L250 620 H460 L388 470 Z" fill="#f4e2b6" opacity=".12"/>
   ${sealed ? `<g class="cave-rubble">
   ${rock("296,470 300,420 330,400 354,412 352,470", "#4e3826")}
@@ -1765,25 +1765,31 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const GOLD = "#c89a3a";
     const GOLD_DK = "#8a6422";
     const SUIT = "#3a3e46";
+    const SUIT_DK = "#2c2f36";
     const SKIN = "#d8cfc6";
+    const MARK = "#3f74d8";
     return `<g>
-    <rect x="-13" y="-10" width="11" height="10" rx="2" fill="${GOLD_DK}" ${edge4}/>
-    <rect x="2" y="-10" width="11" height="10" rx="2" fill="${GOLD_DK}" ${edge4}/>
-    <polygon points="-18,-96 18,-96 20,-8 -20,-8" fill="${SUIT}" ${edge4}/>
-    <polygon points="-6,-90 6,-90 7,-10 -7,-10" fill="${GOLD}" ${edge4}/>
-    <rect x="-18" y="-62" width="36" height="6" fill="${GOLD_DK}" ${edge4}/>
-    <rect x="-5" y="-63" width="10" height="8" fill="${GOLD}" ${edge4}/>
-    <polygon points="-18,-94 -28,-90 -30,-52 -21,-52 -18,-78" fill="${SUIT}" ${edge4}/>
-    <polygon points="18,-94 28,-90 30,-60 22,-60 18,-78" fill="${SUIT}" ${edge4}/>
-    <rect x="-31" y="-62" width="10" height="10" fill="${GOLD}" ${edge4}/>
-    <rect x="21" y="-70" width="10" height="10" fill="${GOLD}" ${edge4}/>
-    <circle cx="-26" cy="-48" r="4" fill="${SKIN}" ${edge4}/>
-    <circle cx="26" cy="-56" r="4" fill="${SKIN}" ${edge4}/>
+    <rect x="-14" y="-10" width="12" height="10" rx="2" fill="#24262c" ${edge4}/>
+    <rect x="2" y="-10" width="12" height="10" rx="2" fill="#24262c" ${edge4}/>
+    <polygon points="-16,-56 -1,-56 -2,-10 -13,-10" fill="${SUIT}" ${edge4}/>
+    <polygon points="1,-56 16,-56 13,-10 2,-10" fill="${SUIT_DK}" ${edge4}/>
+    <polygon points="-18,-96 18,-96 17,-54 -17,-54" fill="${SUIT}" ${edge4}/>
+    <path d="M0 -88 V-58" stroke="${SUIT_DK}" stroke-width="2"/>
+    <rect x="-18" y="-60" width="36" height="6" fill="${GOLD_DK}" ${edge4}/>
+    <rect x="-5" y="-61" width="10" height="8" fill="${GOLD}" ${edge4}/>
+    <polygon points="-18,-94 -27,-90 -29,-52 -21,-52 -18,-78" fill="${SUIT}" ${edge4}/>
+    <polygon points="18,-94 27,-90 29,-60 21,-60 18,-78" fill="${SUIT}" ${edge4}/>
+    <rect x="-30" y="-60" width="10" height="8" fill="${GOLD}" ${edge4}/>
+    <rect x="20" y="-68" width="10" height="8" fill="${GOLD}" ${edge4}/>
+    <circle cx="-25" cy="-48" r="4" fill="${SKIN}" ${edge4}/>
+    <circle cx="25" cy="-56" r="4" fill="${SKIN}" ${edge4}/>
     <rect x="22" y="-72" width="14" height="18" rx="2" fill="#2a3436" ${edge4} transform="rotate(14 29 -63)"/>
     <rect class="tomb-pad-glow" x="25" y="-69" width="8" height="11" fill="#6ee6e0" transform="rotate(14 29 -63)"/>
-    <path d="M-22 -92 L-14 -100 L14 -100 L22 -92 L14 -88 L-14 -88 Z" fill="${GOLD}" ${edge4}/>
+    <path d="M-24 -92 L-14 -100 L14 -100 L24 -92 L14 -88 L-14 -88 Z" fill="${GOLD}" ${edge4}/>
     <rect x="-8" y="-106" width="16" height="10" fill="${GOLD}" ${edge4}/>
-    <circle cx="0" cy="-114" r="11" fill="${SKIN}" ${edge4}/>
+    <circle cx="0" cy="-116" r="11.5" fill="${SKIN}" ${edge4}/>
+    <path d="M0 -127 V-119 M-5 -126 Q-7.5 -120 -9 -113 M5 -126 Q7.5 -120 9 -113"
+      fill="none" stroke="${MARK}" stroke-width="1.3" stroke-linecap="round"/>
   </g>`;
   }
   function giant() {
@@ -1795,32 +1801,34 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     <path d="M-14 -44 L-4 -40 M4 -26 L14 -22" stroke="#5a4028" stroke-width="2"/>
   </g>`;
   }
-  function plinths(solved) {
-    const order = [[["B", 0]], [["C", -34], ["A", 34]], [["D", -68], [null, 0], ["E", 68]]];
-    return order.map((tier, row) => tier.map(([id, x]) => `<g transform="translate(${690 + x} ${420 + row * 46})">
-      <rect x="-22" y="0" width="44" height="10" fill="#5a3e26" ${edge4}/>
-      ${solved && id ? `<g transform="scale(.46)">${statueSilhouette(id)}</g>` : ""}
-    </g>`).join("")).join("");
-  }
   function valley({ solved = false } = {}) {
+    const VX = 500;
+    const VY = 330;
+    const at = (s) => VY + 130 * s;
     const dust = Array.from({ length: 10 }, (_, i) => {
       const x = (i * 191 + 40) % 1e3;
       const y = 450 + i * 61 % 140;
       return `<ellipse class="kor-dust" style="animation-delay:${i % 5 * 1.3}s" cx="${x}" cy="${y}" rx="${30 + i % 4 * 12}" ry="3" fill="#f0c878" opacity=".14"/>`;
     }).join("");
     const cracks = [
-      "M80 560 L140 548 L170 566 L230 556",
-      "M300 600 L350 586 L372 598",
-      "M520 520 L560 512 L590 526",
-      "M120 470 L170 462 L196 474",
-      "M600 600 L660 588 L700 604 L760 596",
-      "M380 470 L420 462"
+      "M40 560 L100 548 L130 566 L190 556",
+      "M860 600 L910 586 L940 598",
+      "M720 470 L760 462 L790 476",
+      "M60 470 L110 462 L136 474",
+      "M430 600 L470 590 L500 602",
+      "M520 500 L556 494"
     ].map((d) => `<path d="${d}" fill="none" stroke="#4a3220" stroke-width="1.5" opacity=".7"/>`).join("");
-    const rock = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-16 0 L-12 -10 L2 -14 L14 -6 L16 0 Z" fill="#5a4028" ${edge4}/>`;
-    const pillar = (x, top, w) => `<g>
-    <rect x="${x}" y="${top}" width="${w}" height="${380 - top}" fill="#2e2620" ${edge4}/>
-    ${[0.2, 0.4, 0.6, 0.8].map((k) => `<path d="M${x + 6} ${top + (380 - top) * k} h${w - 12}" stroke="#4a3e30" stroke-width="2" stroke-dasharray="5 3"/>`).join("")}
-  </g>`;
+    const rock = (x, y, sc) => `<path transform="translate(${x} ${y}) scale(${sc})" d="M-16 0 L-12 -10 L2 -14 L14 -6 L16 0 Z" fill="#5a4028" ${edge4}/>`;
+    const depths = [0.16, 0.26, 0.42, 0.66, 1.02, 1.55, 2.3];
+    const giants = depths.map((d) => {
+      const y = at(d).toFixed(1);
+      const dx = (150 * d).toFixed(1);
+      const k = (1.55 * d).toFixed(3);
+      return `<g transform="translate(${VX - dx} ${y}) scale(${k})">${giant()}</g>
+    <g transform="translate(${VX + Number(dx)} ${y}) scale(-${k} ${k})">${giant()}</g>`;
+    }).join("");
+    const edgeS = (620 - VY) / 130;
+    const half = 62 * edgeS;
     return `
   <defs>
     <linearGradient id="kor-sky" x1="0" y1="0" x2="0" y2="1">
@@ -1829,58 +1837,53 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     <linearGradient id="kor-ground" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#9a7448"/><stop offset="1" stop-color="#5e4228"/>
     </linearGradient>
+    <linearGradient id="kor-road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c49a62"/><stop offset="1" stop-color="#8a6640"/>
+    </linearGradient>
     <radialGradient id="kor-sun" cx="50%" cy="50%" r="50%">
       <stop offset="0" stop-color="#fff0b8" stop-opacity=".8"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="kor-door" cx="50%" cy="80%" r="70%">
-      <stop offset="0" stop-color="#ff5a3a" stop-opacity=".6"/><stop offset="1" stop-color="#ff5a3a" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ff7a4a" stop-opacity=".95"/><stop offset="1" stop-color="#ff5a3a" stop-opacity=".2"/>
     </radialGradient>
   </defs>
   <rect width="1000" height="340" fill="url(#kor-sky)"/>
-  <ellipse cx="520" cy="300" rx="220" ry="90" fill="url(#kor-sun)"/>
+  <ellipse cx="${VX}" cy="290" rx="260" ry="110" fill="url(#kor-sun)"/>
 
   <!-- long clouds, dark above and lit along the bottom -->
   <path d="M60 90 Q240 60 460 84 Q330 104 120 110 Z" fill="#3a2414" opacity=".55"/>
-  <path d="M420 150 Q620 120 860 146 Q700 166 460 166 Z" fill="#3a2414" opacity=".45"/>
-  <path d="M180 200 Q330 186 480 202 Q360 212 200 212 Z" fill="#ffe0a0" opacity=".35"/>
-  <path d="M560 220 Q700 206 820 222 Q720 230 580 230 Z" fill="#ffe0a0" opacity=".3"/>
+  <path d="M540 120 Q740 92 960 118 Q800 138 580 138 Z" fill="#3a2414" opacity=".45"/>
+  <path d="M120 200 Q270 186 400 202 Q300 212 140 212 Z" fill="#ffe0a0" opacity=".35"/>
+  <path d="M600 196 Q740 182 880 198 Q760 208 620 208 Z" fill="#ffe0a0" opacity=".3"/>
 
   <!-- far hills -->
-  <path d="M0 330 L90 300 L200 318 L320 296 L440 316 L560 300 L700 318 L1000 296 V340 H0 Z" fill="#7a5030"/>
+  <path d="M0 330 L90 300 L200 318 L320 296 L400 312 L600 312 L700 298 L820 318 L1000 296 V340 H0 Z" fill="#7a5030"/>
 
-  <!-- the ground -->
-  <rect y="330" width="1000" height="290" fill="url(#kor-ground)"/>
-  ${cracks}
-
-  <!-- the giant statues, getting smaller down the valley -->
-  <g transform="translate(560 336) scale(.62)">${giant()}</g>
-  <g transform="translate(470 344) scale(1)">${giant()}</g>
-  <g transform="translate(330 360) scale(1.9)">${giant()}</g>
-  ${rock(420, 370, 1.2)}${rock(250, 380, 1.6)}${rock(600, 352, 0.9)}
-
-  <!-- carved pillars on the left -->
-  ${pillar(40, 150, 64)}${pillar(140, 200, 48)}
-
-  <!-- the great tomb wall on the right: banded courses, a frieze, the door -->
+  <!-- the great tomb, at the end of the road -->
   <g>
-    <polygon points="760,100 1000,30 1000,480 760,420" fill="#7a5034" ${edge4}/>
-    <polygon points="760,150 1000,96 1000,124 760,172" fill="#5a3a24"/>
-    <polygon points="760,196 1000,152 1000,196 760,232" fill="#8e6440" ${edge4}/>
-    <path d="${Array.from({ length: 13 }, (_, i) => {
-      const x = 762 + i * 19.6;
-      return `${i ? "L" : "M"}${x.toFixed(1)} ${(214 - (x - 760) * 0.17 + (i % 2 ? -7 : 7)).toFixed(1)}`;
-    }).join(" ")}" fill="none" stroke="#4a2e1a" stroke-width="2.5"/>
-    <polygon points="760,380 1000,420 1000,446 760,400" fill="#5a3a24"/>
-    <polygon points="800,268 872,254 872,430 800,416" fill="${solved ? "#160806" : "#3a2416"}" ${edge4}/>
-    ${solved ? '<polygon points="800,268 872,254 872,430 800,416" fill="url(#kor-door)"/>' : `<path d="M836 262 V422" stroke="#b0302a" stroke-width="3"/>
-         <circle cx="836" cy="340" r="12" fill="none" stroke="#b0302a" stroke-width="3"/>`}
+    <polygon points="404,331 412,246 588,246 596,331" fill="#7a5034" ${edge4}/>
+    <polygon points="430,246 440,214 560,214 570,246" fill="#6a442a" ${edge4}/>
+    <polygon points="456,214 466,192 534,192 544,214" fill="#5a3a24" ${edge4}/>
+    <path d="M412 262 H588 M408 300 H592" stroke="#5a3a24" stroke-width="3"/>
+    <path d="M444 234 L452 226 L460 234 L468 226 L476 234 L484 226 L492 234 L500 226 L508 234 L516 226 L524 234 L532 226 L540 234 L548 226 L556 234" fill="none" stroke="#4a2e1a" stroke-width="2"/>
+    <polygon points="482,331 482,276 518,276 518,331" fill="${solved ? "#160806" : "#3a2416"}" ${edge4}/>
+    ${solved ? `<polygon points="482,331 482,276 518,276 518,331" fill="url(#kor-door)"/>
+         <polygon points="482,331 518,331 600,420 400,420" fill="#ff7a4a" opacity=".16"/>` : `<path d="M500 278 V329" stroke="#b0302a" stroke-width="2.5"/>
+         <circle cx="500" cy="302" r="8" fill="none" stroke="#b0302a" stroke-width="2.5"/>`}
   </g>
 
-  <!-- the plinths in front of the door -->
-  ${plinths(solved)}
+  <!-- the ground and the road -->
+  <rect y="330" width="1000" height="290" fill="url(#kor-ground)"/>
+  <polygon points="${VX - 4},${VY} ${VX + 4},${VY} ${VX + half},620 ${VX - half},620" fill="url(#kor-road)"/>
+  <path d="M${VX - 4} ${VY} L${VX - half} 620 M${VX + 4} ${VY} L${VX + half} 620" stroke="#5e4228" stroke-width="2"/>
+  ${cracks}
+  ${rock(90, 400, 1.4)}${rock(930, 420, 1.6)}${rock(800, 360, 0.8)}
+
+  <!-- the giant statues, in mirrored pairs down the road -->
+  ${giants}
 
   <!-- the Jedi, with his datapad -->
-  <g transform="translate(430 592) scale(1.35)">${jediFigure()}</g>
+  <g transform="translate(430 600) scale(1.3)">${jediFigure()}</g>
 
   ${dust}
   <text x="500" y="44" text-anchor="middle" fill="#f4d8a0" font-family="Cinzel, serif" font-size="16" letter-spacing="5" opacity=".75">KORRIBAN \xB7 VALLEY OF THE DARK LORDS</text>`;
@@ -2622,10 +2625,26 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           persist();
           speak();
           const last = step > QUESTIONS.length;
-          talk.replaceChildren(line(q.right), last ? finale() : go("Next question", () => {
+          if (last) {
+            talk.replaceChildren(line(q.right), finale());
+            return;
+          }
+          const next = go("Next question", () => {
             api.sfx.click();
             ask();
-          }));
+          });
+          talk.replaceChildren(line(q.right), next);
+          const onKey = (e) => {
+            if (!next.isConnected) {
+              document.removeEventListener("keydown", onKey);
+              return;
+            }
+            if (e.key !== "Enter" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+            e.preventDefault();
+            document.removeEventListener("keydown", onKey);
+            next.click();
+          };
+          document.addEventListener("keydown", onKey);
           return;
         }
         fight(q, value);
@@ -2673,7 +2692,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     "..##...D..",
     "......B...",
     "#.....NN.#",
-    "#.........",
+    "#..B......",
     "........#.",
     "S....#...."
   ];
@@ -2795,7 +2814,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         pulseBtn.disabled = true;
         resetBtn.disabled = true;
         say(`Docked in ${moves} moves. The clamps take hold.`);
-        log.after(el("p", { class: "sea-after" }, pulsed ? "Survey beacon offline. The Selkath will want to know why." : "The sharks never knew you were there."));
+        log.after(el("p", { class: "sea-after" }, pulsed ? "Survey beacons offline. The Selkath will want to know why." : "The sharks never knew you were there."));
         setTimeout(() => api.solve(), 2400);
       }
       pulseBtn.addEventListener("click", () => {
@@ -2809,7 +2828,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         drawCells();
         placeSub(...pos);
         persist();
-        say("The pulse rolls out. The sharks scatter. A Selkath survey beacon flickers and goes dark.");
+        say("The pulse rolls out. The sharks scatter. Two Selkath survey beacons flicker and go dark.");
       });
       resetBtn.addEventListener("click", () => {
         if (busy || done) return;
@@ -2820,7 +2839,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         count.textContent = "0";
         placeSub(...pos);
         persist();
-        say(pulsed ? "Back to the top of the rift. The beacon is still dark." : "Back to the top of the rift.");
+        say(pulsed ? "Back to the top of the rift. The beacons are still dark." : "Back to the top of the rift.");
       });
       const arrows = el(
         "div",
@@ -2919,7 +2938,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   var byId = (id) => STATUES.find((s) => s.id === id);
   var opens = (placed) => SLOTS.every((k) => (placed[k] || null) === ANSWER[k]);
   function jediDatapad() {
-    const line = el("p", { class: "tomb-line" }, "\u201CLook at this. They stacked their lords like a pyramid, and left the names off. My datapad can read the old legends. Which one?\u201D");
+    const line = el("p", { class: "tomb-line" }, "\u201CLook at this. They stacked their lords like a pyramid. Names are easy. My datapad can read what they did. Which one?\u201D");
     const pad = el(
       "div",
       { class: "tomb-pad" },
@@ -2929,13 +2948,13 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const picks = el("div", { class: "tomb-pad-picks" }, ...STATUES.map((s) => {
       const b = el(
         "button",
-        { class: "tomb-pad-pick", type: "button", "aria-label": `Statue ${s.id}, holding ${s.holds}`, html: statueGlyph(s.id) },
-        el("span", {}, `Statue ${s.id}`)
+        { class: "tomb-pad-pick", type: "button", "aria-label": `${s.lord}, holding ${s.holds}`, html: statueGlyph(s.id) },
+        el("span", {}, s.lord)
       );
       b.addEventListener("click", () => {
         picks.querySelectorAll(".is-on").forEach((n) => n.classList.remove("is-on"));
         b.classList.add("is-on");
-        pad.innerHTML = `<div class="tomb-pad-head">SCAN \xB7 STATUE ${s.id}</div>
+        pad.innerHTML = `<div class="tomb-pad-head">SCAN \xB7 ${s.lord.toUpperCase()}</div>
         <p>HOLDS: ${s.holds}</p><p>LEGEND MATCH:<br>${s.legend}</p>`;
         line.textContent = `\u201C${s.says}\u201D`;
       });
@@ -2947,7 +2966,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     id: "korriban",
     title: "The Tomb Seal",
     hotspotLabel: "Read the seal",
-    brief: "Six plinths stacked like a pyramid in front of the tomb, and five stone lords with no names lying in the sand beside them.",
+    brief: "Six plinths stacked like a pyramid in front of the tomb, and five stone lords lying in the sand beside them, a name cut into each base.",
     hints: [
       "Ask the Jedi about every statue: his datapad reads their legends. They tell you who ruled longest, who wore the mask, who came first, and who fought over the crown.",
       "The top is named outright: the one who ruled a hundred years. Then the masked one goes below him on the right. The two who fought over the crown take the two ends of the base.",
@@ -2970,10 +2989,10 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           class: `tomb-statue${picked === s.id ? " is-picked" : ""}`,
           type: "button",
           "data-id": s.id,
-          "aria-label": `Statue ${s.id}, holding ${s.holds}`,
+          "aria-label": `${s.lord}, holding ${s.holds}`,
           html: statueGlyph(s.id)
         });
-        b.append(el("span", { class: "tomb-statue-label" }, `Statue ${s.id}`), el("i", {}, s.short));
+        b.append(el("span", { class: "tomb-statue-label" }, s.lord), el("i", {}, s.short));
         return b;
       };
       const zones = {};
@@ -2993,7 +3012,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           const s = placed[slot] && byId(placed[slot]);
           zone.replaceChildren(s ? statueBtn(s) : el("span", { class: "tomb-empty" }, "plinth"));
           zone.classList.toggle("is-target", !!picked && placed[slot] !== picked);
-          epitaph.innerHTML = s ? `<b>${s.lord.toUpperCase()}</b><br>${s.epitaph}` : "";
+          epitaph.textContent = s ? s.epitaph : "";
         });
         const loose = STATUES.filter((s) => !slotOf(s.id));
         pool.replaceChildren(...loose.length ? loose.map(statueBtn) : [el("span", { class: "tomb-empty" }, "all five are up")]);
@@ -3579,16 +3598,16 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       rewardDelay: 500,
       caption: "A dead valley of tombs at dusk. The Sith buried their lords here, and nobody has ever been sure they stayed buried. The Jedi with you hasn\u2019t stopped smiling since you landed.",
       hotspots: [
-        { x: 62, y: 38, w: 30, h: 46, label: "The tomb seal", action: "puzzle" },
+        { x: 39, y: 30, w: 22, h: 25, label: "The tomb seal", action: "puzzle" },
         { x: 38, y: 66, w: 10, h: 30, label: "The Jedi", action: "panel", panel: jediDatapad },
         {
-          x: 24,
-          y: 20,
-          w: 36,
-          h: 40,
+          x: 2,
+          y: 34,
+          w: 30,
+          h: 50,
           label: "The giant statues",
           action: "flavour",
-          text: "Lords nobody remembers, worn down by the wind until they are barely people any more. They still line the road to the tombs, every one of them looking the same way."
+          text: "Lords nobody remembers, worn down by the wind until they are barely people any more. They still line both sides of the road to the tomb, facing each other across it."
         }
       ],
       reward: {

@@ -109,10 +109,10 @@ export const ROOMS = [
     rewardDelay: 500,
     caption: 'A dead valley of tombs at dusk. The Sith buried their lords here, and nobody has ever been sure they stayed buried. The Jedi with you hasn’t stopped smiling since you landed.',
     hotspots: [
-      { x: 62, y: 38, w: 30, h: 46, label: 'The tomb seal', action: 'puzzle' },
+      { x: 39, y: 30, w: 22, h: 25, label: 'The tomb seal', action: 'puzzle' },
       { x: 38, y: 66, w: 10, h: 30, label: 'The Jedi', action: 'panel', panel: jediDatapad },
-      { x: 24, y: 20, w: 36, h: 40, label: 'The giant statues', action: 'flavour',
-        text: 'Lords nobody remembers, worn down by the wind until they are barely people any more. They still line the road to the tombs, every one of them looking the same way.' },
+      { x: 2, y: 34, w: 30, h: 50, label: 'The giant statues', action: 'flavour',
+        text: 'Lords nobody remembers, worn down by the wind until they are barely people any more. They still line both sides of the road to the tomb, facing each other across it.' },
     ],
     reward: {
       title: 'The Tomb Opens',

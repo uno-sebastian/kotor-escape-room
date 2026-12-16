@@ -115,7 +115,12 @@ await enter('2'); await nextQuestion();
 await enter('3');
 check('warning Telos is rejected', txt($('#overlay-body .holo-fight')).includes('warned Telos'));
 click(findByText('#overlay-body button', 'Face the hologram')); await sleep(5);
-await enter('7'); await nextQuestion();
+// the keyboard: digits, Enter to submit, then Enter for "Next question"
+const press = (k) => dom.window.document.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+press('7'); press('Enter'); await sleep(5);
+check('Enter on the keyboard submits the answer', txt(body()).includes('pattern did the arithmetic'));
+press('Enter'); await sleep(5);
+check('Enter presses Next question', txt(body()).includes('How many rations'));
 await enter('10');
 check('the hologram welcomes you back', txt(body()).includes('Welcome back'));
 await sleep(3700);
@@ -129,6 +134,7 @@ console.log('\n— manaan —');
 check('moved to Manaan', txt($('#hud-room')) === 'Manaan — The Rift');
 await openPuzzleHere();
 check('the rift is a 10 x 8 grid', $$('#overlay-body .sea-cell').length === 80);
+check('two survey beacons on the map', $$('#overlay-body .sea-cell.is-beacon').length === 2);
 check('no stun pulse before a hint', !findByText('#overlay-body button', 'stun pulse'));
 const steer = async (d) => { click($('#overlay-body .sea-arrow.is-' + d)); await sleep(900); };
 const seaLog = () => txt($('#overlay-body .sea-log'));
@@ -158,6 +164,7 @@ click($$('.hotspot').find((h) => txt(h) === 'The Jedi')); await sleep(20);
 check('the jedi opens his datapad', $$('#overlay-body .tomb-pad-pick').length === 5);
 click($$('#overlay-body .tomb-pad-pick')[2]); await sleep(5);
 check('the datapad reads a legend', txt($('#overlay-body .tomb-pad')).includes('first to call himself') && txt($('#overlay-body .tomb-line')).includes('He was a Jedi. Like us.'));
+check('the datapad names the lords', txt($('#overlay-body .tomb-pad-picks')).includes('Naga Sadow'));
 check('nobody is named Revan or Malak', !/Revan|Malak/.test(txt(body())));
 click($('.overlay-close')); await sleep(30);
 await openPuzzleHere();
@@ -175,7 +182,7 @@ await seal();
 check('the seal wants every lord up', txt($('#overlay-body .tomb-msg')).includes('Every lord needs a plinth'));
 // wrong: Kressh and Sadow swapped at the base, everything else right
 await place('B', 'T'); await place('C', 'ML'); await place('A', 'MR'); await place('E', 'BL'); await place('D', 'BR');
-check('a placed statue shows its name', txt(plinth('T').parentElement).includes('MARKA RAGNOS'));
+check('a placed statue shows its name and epitaph', txt(plinth('T').parentElement).includes('Marka Ragnos') && txt(plinth('T').parentElement).includes('hundred years'));
 await seal();
 check('a wrong order holds the seal', txt($('#overlay-body .tomb-msg')).includes('grinds'));
 // swap: pick Sadow up off BR and drop him on BL; Kressh goes to BR

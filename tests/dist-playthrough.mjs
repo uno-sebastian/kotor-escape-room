@@ -135,7 +135,7 @@ click(findByText('#overlay-body button', 'stun pulse')); await sleep(10);
 check('the pulse clears the nest', $$('#overlay-body .sea-cell.is-nest').length === 0);
 for (const d of 'URU') await steer(d);
 check('docked the short way', txt($('#overlay-body .sea-log')).includes('Docked in 3 moves'));
-check('the beacon went dark', txt(body()).includes('beacon offline'));
+check('the beacons went dark', txt(body()).includes('beacons offline'));
 await sleep(2600);
 check('manaan map taken', $$('.inv-slot.is-held').length === 4);
 check('the ruin opens as the reward', (await rewardText()).includes('The Ruin Opens'));

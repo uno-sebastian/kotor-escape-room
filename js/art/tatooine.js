@@ -100,7 +100,7 @@ export const FIGURES = { you: figureYou, tech: figureTech, krayt: figureKrayt, c
  * the Star Map on its stone plinth, a heap of fallen rock, and the tunnel out:
  * the only bright thing in the room, daylight and sand at the far end, with
  * the Czerka mines along its sides. `sealed` fills the tunnel with rubble,
- * once the chamber has come down. The floor line is about y 470.
+ * once the chamber has come down; the mines have gone off by then, so they are not drawn. The floor line is about y 470.
  */
 export function caveChamber({ sealed = false } = {}) {
   const rock = (pts, fill = '#5e4330') => `<polygon points="${pts}" fill="${fill}" ${edge}/>`;
@@ -131,7 +131,7 @@ export function caveChamber({ sealed = false } = {}) {
   <path d="M290 470 V360 Q355 280 420 360 V470 Z" fill="#241911" ${edge}/>
   <path d="M322 470 V384 Q355 336 388 384 V470 Z" fill="#f4e2b6"/>
   <path d="M322 452 Q355 436 388 448 V470 H322 Z" fill="#d9b673"/>
-  ${mine(306, 424, 0)}${mine(310, 386, 0.5)}${mine(404, 406, 0.25)}${mine(402, 450, 0.75)}
+  ${sealed ? '' : `${mine(306, 424, 0)}${mine(310, 386, 0.5)}${mine(404, 406, 0.25)}${mine(402, 450, 0.75)}`}
   <path d="M322 470 L250 620 H460 L388 470 Z" fill="#f4e2b6" opacity=".12"/>
   ${sealed ? `<g class="cave-rubble">
   ${rock('296,470 300,420 330,400 354,412 352,470', '#4e3826')}
