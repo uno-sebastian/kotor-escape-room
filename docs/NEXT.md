@@ -1,7 +1,7 @@
 # Next steps
 
 Updated 2026-12-16. The reskin away from the Mansion is done, and the
-wireframes are deleted (`00e813c`). Nothing is pushed. After each step:
+wireframes are deleted (`00e813c`). Everything up to `d2c1688` is pushed. After each step:
 `npm run build`, `npm test`, check it in the browser, and commit. Don't push
 without asking.
 
