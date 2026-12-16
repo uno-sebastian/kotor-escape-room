@@ -11,18 +11,26 @@ const LINE = '#1d1611';
 const edge = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
 
 /**
- * You: an abstract, ungendered pictogram: a plain round head and one rounded
- * body shape in a hooded traveller's cloak colour, no hair, no face, no
- * tailoring. About 100 tall.
+ * You: an ungendered figure in light Jedi robes: a straight cream tunic that
+ * crosses at the front, a plain sash, wide sleeves and an oatmeal outer robe
+ * with its hood down. No hair, no face, no tailoring at the waist. The head
+ * and hands have no fixed colour: .you-skin slowly shifts them through a
+ * range of skin tones (styles.css). About 100 tall.
  */
 export function figureYou() {
   return `<g>
-    <rect x="-9" y="-36" width="7" height="36" rx="3.5" fill="#3e3128" ${edge}/>
-    <rect x="2" y="-36" width="7" height="36" rx="3.5" fill="#3e3128" ${edge}/>
-    <rect x="-23" y="-74" width="8" height="32" rx="4" fill="#6e5236" ${edge}/>
-    <rect x="15" y="-74" width="8" height="32" rx="4" fill="#6e5236" ${edge}/>
-    <path d="M-15 -30 V-66 Q-15 -78 0 -78 Q15 -78 15 -66 V-30 Z" fill="#8a6a48" ${edge}/>
-    <circle cx="0" cy="-90" r="10" fill="#b08868" ${edge}/>
+    <rect x="-10" y="-8" width="8" height="8" rx="2" fill="#4a3826" ${edge}/>
+    <rect x="2" y="-8" width="8" height="8" rx="2" fill="#4a3826" ${edge}/>
+    <polygon points="-19,-78 19,-78 25,-6 -25,-6" fill="#cdb894" ${edge}/>
+    <polygon points="-12,-78 12,-78 13,-6 -13,-6" fill="#efe4cc" ${edge}/>
+    <path d="M-12 -78 L5 -56 M12 -78 L-3 -61" fill="none" stroke="${LINE}" stroke-width="1.4"/>
+    <rect x="-13" y="-52" width="26" height="7" fill="#a88e62" ${edge}/>
+    <polygon points="-19,-77 -29,-42 -17,-42 -12,-66" fill="#dccaa6" ${edge}/>
+    <polygon points="19,-77 29,-42 17,-42 12,-66" fill="#dccaa6" ${edge}/>
+    <circle class="you-skin" cx="-23" cy="-39" r="3.5" fill="#b5835c" ${edge}/>
+    <circle class="you-skin" cx="23" cy="-39" r="3.5" fill="#b5835c" ${edge}/>
+    <path d="M-14 -79 Q-12 -86 0 -85 Q12 -86 14 -79 Q0 -73 -14 -79 Z" fill="#bca47c" ${edge}/>
+    <circle class="you-skin" cx="0" cy="-91" r="10" fill="#b5835c" ${edge}/>
   </g>`;
 }
 
