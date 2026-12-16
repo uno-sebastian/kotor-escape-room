@@ -4,7 +4,7 @@
  * the mansion feels like one continuous house rather than six unrelated images.
  */
 
-import { ruinConsole, ruinDroid } from './art/ruins.js';
+import { ruinConsole, ruinDroid, ruinHall } from './art/ruins.js';
 
 const VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
 
@@ -78,25 +78,18 @@ export const SCENES = {
 
   dantooine: (st) => { const lit = !!st?.solved?.includes('dantooine'); return `<svg ${VB}>
     <defs>
-      <linearGradient id="ruin-wall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#2b2925"/><stop offset="1" stop-color="#171614"/>
-      </linearGradient>
-      <linearGradient id="ruin-floor" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#25231f"/><stop offset="1" stop-color="#0d0c0b"/>
-      </linearGradient>
       <radialGradient id="ruin-glow" cx="50%" cy="70%" r="60%">
         <stop offset="0" stop-color="#5fd6c4" stop-opacity=".16"/>
         <stop offset="1" stop-color="#5fd6c4" stop-opacity="0"/>
       </radialGradient>
-      <pattern id="ruin-blocks" width="120" height="60" patternUnits="userSpaceOnUse">
-        <path d="M0 0H120M0 30H120M0 0V30M60 30V60" stroke="#1a1916" stroke-width="2" fill="none"/>
-      </pattern>
+      <!-- cold, faint light from above, pooling on the middle of the floor -->
+      <radialGradient id="ruin-light" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#9aa0d8" stop-opacity=".16"/>
+        <stop offset="1" stop-color="#9aa0d8" stop-opacity="0"/>
+      </radialGradient>
     </defs>
-    <rect width="1000" height="620" fill="url(#ruin-wall)"/>
-    <rect width="1000" height="430" fill="url(#ruin-blocks)" opacity=".8"/>
-    <rect y="430" width="1000" height="190" fill="url(#ruin-floor)"/>
-    ${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 125} 620 L${380 + i * 33} 430" stroke="#0a0908" stroke-width="1.4" opacity=".7"/>`).join('')}
-    <ellipse cx="500" cy="470" rx="560" ry="260" fill="url(#ruin-glow)"/>
+    ${ruinHall()}
+    <ellipse cx="500" cy="500" rx="420" ry="150" fill="url(#ruin-light)"/>
 
     <!-- floor channels: one from each console to the seam in the middle; lit once the room is solved -->
     ${[[330, 1], [670, -1]].map(([x, dir]) => `
@@ -118,7 +111,7 @@ export const SCENES = {
       <g transform="scale(1.15)">${ruinDroid()}</g>
     </g>
 
-    <text x="500" y="70" text-anchor="middle" fill="#6d665c" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE · THE RUINS</text>
+    <text x="500" y="117" text-anchor="middle" fill="#5d5b76" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE · THE RUINS</text>
   </svg>`; },
 
   lab: () => `<svg ${VB}>${DEFS}${backdrop(450)}
