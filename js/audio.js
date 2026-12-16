@@ -145,6 +145,7 @@ export const sfx = {
   solved:  () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => tone(f, { type: 'triangle', peak: 0.16, decay: 0.7 }), i * 110)); },
   hint:    () => { noise({ decay: 0.9, peak: 0.1, freq: 700 }); tone(233, { peak: 0.09, decay: 0.9, glide: 466 }); },
   item:    () => { tone(880, { type: 'sine', peak: 0.14, decay: 0.5 }); setTimeout(() => tone(1174, { type: 'sine', peak: 0.1, decay: 0.8 }), 90); },
+  thud:    () => { noise({ decay: 0.16, peak: 0.32, freq: 320 }); tone(72, { type: 'sine', peak: 0.28, decay: 0.22, glide: 40 }); },
   tick:    () => tone(1200, { type: 'square', peak: 0.03, decay: 0.03 }),
   thunder: () => { noise({ decay: 2.4, peak: 0.5, freq: 260 }); tone(48, { type: 'sawtooth', peak: 0.3, decay: 2.2 }); },
   victory: () => { [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => tone(f, { type: 'triangle', peak: 0.18, decay: 1.4 }), i * 150)); },

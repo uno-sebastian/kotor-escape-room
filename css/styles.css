@@ -332,16 +332,55 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --- puzzle: Dantooine ruins --------------------------------------------- */
 
-.datapad {
-  background: linear-gradient(180deg, #0f2421, #0a1716); color: #bff3ea;
-  border: 2px solid #4a4740; border-radius: 6px; padding: .8rem 1rem;
-  font-family: Consolas, 'Lucida Console', monospace; font-size: var(--step--1); line-height: 1.5;
-  box-shadow: inset 0 0 18px rgba(95,214,196,.12), 0 10px 26px rgba(0,0,0,.55);
+/* a console in use: a rusted metal frame round a deep blue screen, with a
+   bordered text box over the world tiles and a numbered list of choices */
+.terminal {
+  --term-ink: #c9cffa; --term-line: #5b67d6; --term-glass: #0a0f2e; --term-pick: #f2e14c;
+  max-width: 42rem; margin: 0 auto; padding: .7rem .9rem 1rem;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.35), transparent 8%, transparent 92%, rgba(0,0,0,.35)),
+    linear-gradient(180deg, #5a4535, #3b2d24 40%, #4a392c);
+  border: 2px solid #1d1611; border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255,220,180,.12), inset 0 0 22px rgba(0,0,0,.55), 0 14px 30px rgba(0,0,0,.6);
 }
-.datapad p { margin: 0 0 .5rem; }
-.datapad p:last-child { margin-bottom: 0; }
-.datapad-head { color: #5fd6c4; letter-spacing: .12em; font-size: .7rem; border-bottom: 1px solid #24433f; padding-bottom: .35rem; margin-bottom: .5rem; }
-.datapad-console { max-width: 40rem; margin: 0 auto; }
+.terminal.kicked { animation: shake .45s var(--ease); }
+.term-vents {
+  height: .9rem; margin: 0 18% .6rem; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #1d1611 0 6px, #4a392c 6px 11px);
+  box-shadow: inset 0 0 0 1px #1d1611;
+}
+.term-screen {
+  background: var(--term-glass); color: var(--term-ink);
+  border: 2px solid #1d1611; outline: 1px solid #6b5444; outline-offset: 2px;
+  padding: .9rem; font-family: Consolas, 'Lucida Console', monospace; font-size: var(--step--1); line-height: 1.5;
+  box-shadow: inset 0 0 26px rgba(70,90,230,.22);
+  background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
+}
+.term-text { border: 1px solid var(--term-line); padding: .6rem .8rem; min-height: 6.5rem; }
+.term-text p { margin: 0 0 .45rem; }
+.term-head { color: #8f9bff; letter-spacing: .12em; font-size: .7rem; margin-bottom: .45rem; }
+.term-reply { color: var(--term-pick); min-height: 1.5em; margin: 0 !important; }
+.term-choices {
+  position: relative; margin: 0; padding: .45rem 1.6rem .45rem 2.9rem;
+  border: 1px solid var(--term-line); border-radius: 3px;
+}
+.term-choices::before, .term-choices::after {
+  content: ''; position: absolute; top: -5px; bottom: -5px; width: 1rem;
+  border: 2px solid var(--term-line); background: rgba(91,103,214,.18);
+}
+.term-choices::before { left: -.55rem; border-right: 0; border-radius: 1rem 0 0 1rem; }
+.term-choices::after { right: -.55rem; border-left: 0; border-radius: 0 1rem 1rem 0; }
+.term-choices li { color: var(--term-ink); padding-left: .2rem; }
+.term-choices li::marker { color: var(--term-ink); }
+.term-choices li:has(.term-choice:hover), .term-choices li:has(.term-choice:focus-visible),
+.term-choices li:has(.term-choice:hover)::marker, .term-choices li:has(.term-choice:focus-visible)::marker { color: var(--term-pick); }
+.term-choice { background: none; border: 0; padding: .1rem 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.term-choice:hover, .term-choice:focus-visible { color: var(--term-pick); outline: none; }
+.terminal .world-grid { margin: .8rem 0; }
+.terminal .world-card { background: #0d1440; border-color: #2c357a; color: var(--term-ink); }
+.terminal .world-pick:hover, .terminal .world-pick:focus-visible { border-color: var(--term-line); }
+.terminal .world-name { font-family: Consolas, 'Lucida Console', monospace; color: var(--term-ink); }
+.terminal .world-note { color: #8e95c8; }
 
 .console-pair {
   display: grid; grid-template-columns: 1fr .7fr 1fr; gap: .5rem; align-items: end;

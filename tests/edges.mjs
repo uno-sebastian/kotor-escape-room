@@ -47,15 +47,23 @@ const DEATH = ['barren', 'desert', 'volcanic'];
 $$('.hotspot')[0].click(); await sleep(20);
 check('two consoles, no datapads', $$('#overlay-body .console').length === 2 && !$('#overlay-body .datapads'));
 consoleBtn('left').click(); await sleep(10);
-check('the left console asks for life', txt($('#overlay-body .datapad-console')).includes('gave life'));
+check('the left console asks for life', txt($('#overlay-body .term-text')).includes('gave life'));
 check('pictures shown after the first hint', $$('#overlay-body .world-art').length === 6);
+check('the screen offers three numbered choices', $$('#overlay-body .term-choices li').length === 3);
 await enter();
-check('an empty answer is refused without a reset', txt($('#overlay-body .verdict')).includes('at least one') && $$('#overlay-body .world-pick').length === 6);
+check('an empty answer is refused without a reset', txt($('#overlay-body .term-reply')).includes('at least one') && $$('#overlay-body .world-pick').length === 6);
+await pick(['grassland']);
+$$('#overlay-body .term-choice').find((n) => txt(n) === 'Kick the computer.').click(); await sleep(10);
+check('kicking the computer hurts', txt($('#overlay-body .term-reply')) === 'You kick the computer. Your foot hurts.');
+check('kicking changes nothing else', $$('#overlay-body .world-pick').length === 6
+  && $('#overlay-body .world-pick[data-world="grassland"]').getAttribute('aria-pressed') === 'true'
+  && !txt($('#overlay-body .verdict')).includes('Error'));
+await pick(['grassland']); // undo the pick before the real answer
 await pick(LIFE); await enter();
 check('a correct console closes', consoleBtn('left').disabled === true && !$('#overlay-body .world-pick'));
 check('its progress is saved', S.puzzleState('dantooine').done.life === true);
 consoleBtn('right').click(); await sleep(10);
-check('the right console asks for death', txt($('#overlay-body .datapad-console')).includes('ended'));
+check('the right console asks for death', txt($('#overlay-body .term-text')).includes('ended'));
 await pick(['barren', 'desert']); await enter(); // one short
 check('a wrong answer shows an error', txt($('#overlay-body .verdict')).includes('Error'));
 check('a wrong answer resets BOTH consoles', !consoleBtn('left').disabled && !consoleBtn('right').disabled);
@@ -73,7 +81,7 @@ await pick(['volcanic']);
 $('.overlay-close').click(); await sleep(10);
 $$('.hotspot')[0].click(); await sleep(20);
 check('reopening returns to the open console', $$('#overlay-body .world-pick').length === 6 && $('#overlay-body .world-pick[data-world="volcanic"]').getAttribute('aria-pressed') === 'true');
-$$('#overlay-body button').find((n) => txt(n) === 'Step back').click(); await sleep(10);
+$$('#overlay-body button').find((n) => txt(n) === 'Step back.').click(); await sleep(10);
 check('the finished console stays closed', consoleBtn('left').disabled === true);
 
 // now solve it properly

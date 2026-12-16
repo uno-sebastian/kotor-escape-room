@@ -343,16 +343,55 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --- puzzle: Dantooine ruins --------------------------------------------- */
 
-.datapad {
-  background: linear-gradient(180deg, #0f2421, #0a1716); color: #bff3ea;
-  border: 2px solid #4a4740; border-radius: 6px; padding: .8rem 1rem;
-  font-family: Consolas, 'Lucida Console', monospace; font-size: var(--step--1); line-height: 1.5;
-  box-shadow: inset 0 0 18px rgba(95,214,196,.12), 0 10px 26px rgba(0,0,0,.55);
+/* a console in use: a rusted metal frame round a deep blue screen, with a
+   bordered text box over the world tiles and a numbered list of choices */
+.terminal {
+  --term-ink: #c9cffa; --term-line: #5b67d6; --term-glass: #0a0f2e; --term-pick: #f2e14c;
+  max-width: 42rem; margin: 0 auto; padding: .7rem .9rem 1rem;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.35), transparent 8%, transparent 92%, rgba(0,0,0,.35)),
+    linear-gradient(180deg, #5a4535, #3b2d24 40%, #4a392c);
+  border: 2px solid #1d1611; border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255,220,180,.12), inset 0 0 22px rgba(0,0,0,.55), 0 14px 30px rgba(0,0,0,.6);
 }
-.datapad p { margin: 0 0 .5rem; }
-.datapad p:last-child { margin-bottom: 0; }
-.datapad-head { color: #5fd6c4; letter-spacing: .12em; font-size: .7rem; border-bottom: 1px solid #24433f; padding-bottom: .35rem; margin-bottom: .5rem; }
-.datapad-console { max-width: 40rem; margin: 0 auto; }
+.terminal.kicked { animation: shake .45s var(--ease); }
+.term-vents {
+  height: .9rem; margin: 0 18% .6rem; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #1d1611 0 6px, #4a392c 6px 11px);
+  box-shadow: inset 0 0 0 1px #1d1611;
+}
+.term-screen {
+  background: var(--term-glass); color: var(--term-ink);
+  border: 2px solid #1d1611; outline: 1px solid #6b5444; outline-offset: 2px;
+  padding: .9rem; font-family: Consolas, 'Lucida Console', monospace; font-size: var(--step--1); line-height: 1.5;
+  box-shadow: inset 0 0 26px rgba(70,90,230,.22);
+  background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px);
+}
+.term-text { border: 1px solid var(--term-line); padding: .6rem .8rem; min-height: 6.5rem; }
+.term-text p { margin: 0 0 .45rem; }
+.term-head { color: #8f9bff; letter-spacing: .12em; font-size: .7rem; margin-bottom: .45rem; }
+.term-reply { color: var(--term-pick); min-height: 1.5em; margin: 0 !important; }
+.term-choices {
+  position: relative; margin: 0; padding: .45rem 1.6rem .45rem 2.9rem;
+  border: 1px solid var(--term-line); border-radius: 3px;
+}
+.term-choices::before, .term-choices::after {
+  content: ''; position: absolute; top: -5px; bottom: -5px; width: 1rem;
+  border: 2px solid var(--term-line); background: rgba(91,103,214,.18);
+}
+.term-choices::before { left: -.55rem; border-right: 0; border-radius: 1rem 0 0 1rem; }
+.term-choices::after { right: -.55rem; border-left: 0; border-radius: 0 1rem 1rem 0; }
+.term-choices li { color: var(--term-ink); padding-left: .2rem; }
+.term-choices li::marker { color: var(--term-ink); }
+.term-choices li:has(.term-choice:hover), .term-choices li:has(.term-choice:focus-visible),
+.term-choices li:has(.term-choice:hover)::marker, .term-choices li:has(.term-choice:focus-visible)::marker { color: var(--term-pick); }
+.term-choice { background: none; border: 0; padding: .1rem 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.term-choice:hover, .term-choice:focus-visible { color: var(--term-pick); outline: none; }
+.terminal .world-grid { margin: .8rem 0; }
+.terminal .world-card { background: #0d1440; border-color: #2c357a; color: var(--term-ink); }
+.terminal .world-pick:hover, .terminal .world-pick:focus-visible { border-color: var(--term-line); }
+.terminal .world-name { font-family: Consolas, 'Lucida Console', monospace; color: var(--term-ink); }
+.terminal .world-note { color: #8e95c8; }
 
 .console-pair {
   display: grid; grid-template-columns: 1fr .7fr 1fr; gap: .5rem; align-items: end;
@@ -916,6 +955,10 @@ ul { margin: 0; padding: 0; list-style: none; }
       tone(880, { type: "sine", peak: 0.14, decay: 0.5 });
       setTimeout(() => tone(1174, { type: "sine", peak: 0.1, decay: 0.8 }), 90);
     },
+    thud: () => {
+      noise({ decay: 0.16, peak: 0.32, freq: 320 });
+      tone(72, { type: "sine", peak: 0.28, decay: 0.22, glide: 40 });
+    },
     tick: () => tone(1200, { type: "square", peak: 0.03, decay: 0.03 }),
     thunder: () => {
       noise({ decay: 2.4, peak: 0.5, freq: 260 });
@@ -1025,45 +1068,130 @@ ul { margin: 0; padding: 0; list-style: none; }
   }
 
   // js/art/ruins.js
+  var LINE = "#151413";
+  var GLYPHS = [
+    (w, h) => `<path d="M${w * 0.25} ${h * 0.75} A${w * 0.3} ${w * 0.3} 0 0 1 ${w * 0.75} ${h * 0.4}"/><path d="M${w * 0.5} ${h * 0.3} V${h * 0.8}"/>`,
+    (w, h) => `<path d="M${w * 0.2} ${h * 0.3} H${w * 0.8} M${w * 0.2} ${h * 0.5} H${w * 0.65} M${w * 0.2} ${h * 0.7} H${w * 0.8}"/>`,
+    (w, h) => `<circle cx="${w / 2}" cy="${h * 0.55}" r="${Math.min(w, h) * 0.22}"/><path d="M${w / 2} ${h * 0.2} V${h * 0.35}"/>`,
+    (w, h) => `<path d="M${w * 0.2} ${h * 0.3} H${w * 0.5} V${h * 0.7} H${w * 0.8} M${w * 0.7} ${h * 0.3} H${w * 0.8}"/>`
+  ];
+  function screenPanel(x, y, w, h, glyph, on) {
+    return `<g transform="translate(${x} ${y})">
+    <rect x="-1.4" y="-1.4" width="${w + 2.8}" height="${h + 2.8}" fill="${LINE}"/>
+    <rect width="${w}" height="${h}" fill="${on ? "#062522" : "#0a0c0b"}"/>
+    ${on ? `<rect width="${w}" height="${h}" fill="#5fd6c4" opacity=".12"/>` : ""}
+    <g fill="none" stroke="${on ? "#8ff0e0" : "#26302e"}" stroke-width="1.2" stroke-linecap="round">${GLYPHS[glyph % GLYPHS.length](w, h)}</g>
+  </g>`;
+  }
   function ruinConsole({ screen = "on", mirror = false } = {}) {
     const on = screen === "on";
-    const glyph = on ? "#7fe6d6" : "#34413f";
-    const dots = [45, 135, 225, 315].map((a) => {
-      const r = a * Math.PI / 180;
-      return `<circle cx="${(Math.cos(r) * 14.5).toFixed(2)}" cy="${(Math.sin(r) * 14.5).toFixed(2)}" r="3.1"/>`;
-    }).join("");
-    return `<g transform="${mirror ? "scale(-1 1) " : ""}skewY(-9)">
-    <!-- pedestal -->
-    <path d="M-15 -58 L-24 -64 L-17 -5 L-10 0 Z" fill="#26231f" stroke="#171513" stroke-width="1.4"/>
-    <path d="M-15 -58 L15 -58 L10 0 L-10 0 Z" fill="#3b3731" stroke="#171513" stroke-width="1.4"/>
-    <path d="M-8 -48 H8 M-7 -34 H7 M-6 -20 H6" stroke="#29261f" stroke-width="1.4"/>
-    <!-- shell: left side, top, then the front rim -->
-    <path d="M-42 -118 L-53 -127 L-35 -66 L-25 -59 Z" fill="#3c3832" stroke="#171513" stroke-width="1.4"/>
-    <path d="M-42 -118 L-53 -127 L31 -127 L42 -118 Z" fill="#6a645a" stroke="#171513" stroke-width="1.4"/>
-    <path d="M-42 -118 L42 -118 L25 -59 L-25 -59 Z" fill="#544f46" stroke="#171513" stroke-width="1.4"/>
-    <!-- recessed face -->
-    <path d="M-32 -111 L32 -111 L19 -66 L-19 -66 Z" fill="${on ? "#0d1f1c" : "#090a09"}" stroke="#25221e" stroke-width="1.2"/>
-    ${on ? '<path d="M-32 -111 L32 -111 L19 -66 L-19 -66 Z" fill="#5fd6c4" opacity=".07"/>' : ""}
-    <!-- emblem -->
-    <g transform="translate(0 -89)" fill="none" stroke="${glyph}" stroke-width="1.7" opacity="${on ? 0.95 : 0.7}">
-      <circle r="7"/>${dots}
-    </g>
+    const stone = { lit: "#8d856f", mid: "#6c6553", dark: "#45402f", deep: "#2a2720" };
+    const vents = (x, dir) => [0, 6, 12].map((dy) => `<path d="M${x} ${-110 + dy} l${dir * 7} ${-2}" />`).join("");
+    return `<g transform="${mirror ? "scale(-1 1) " : ""}skewY(-6)">
+    <!-- stand: an open frame, wide under the shell and narrow at the foot -->
+    <path d="M-30 -62 L-22 -62 L-6 -9 L-12 -9 Z" fill="${stone.dark}" stroke="${LINE}" stroke-width="1.3"/>
+    <path d="M30 -62 L22 -62 L6 -9 L12 -9 Z" fill="${stone.mid}" stroke="${LINE}" stroke-width="1.3"/>
+    <path d="M-15 -10 H15 L13 0 H-13 Z" fill="${stone.mid}" stroke="${LINE}" stroke-width="1.3"/>
+    <path d="M-13 -7 H13" stroke="${stone.lit}" stroke-width="1" opacity=".6"/>
+    <!-- underside of the shell -->
+    <path d="M-42 -84 Q0 -60 42 -84 L30 -62 Q0 -48 -30 -62 Z" fill="${stone.deep}" stroke="${LINE}" stroke-width="1.3"/>
+    <!-- outer flanks of the horns -->
+    <path d="M-60 -137 L-53 -135 L-43 -86 L-49 -80 Z" fill="${stone.dark}" stroke="${LINE}" stroke-width="1.3"/>
+    <path d="M60 -137 L53 -135 L43 -86 L49 -80 Z" fill="${stone.dark}" stroke="${LINE}" stroke-width="1.3"/>
+    <!-- inner wall of the bowl, where the screens sit -->
+    <path d="M-53 -135 Q0 -99 53 -135 L43 -86 Q0 -66 -43 -86 Z" fill="${stone.lit}" stroke="${LINE}" stroke-width="1.3"/>
+    <path d="M-53 -135 Q0 -99 53 -135" fill="none" stroke="#a69d85" stroke-width="1.6"/>
+    <!-- top edge of the shell, horn to horn -->
+    <path d="M-60 -137 L-53 -135 Q0 -99 53 -135 L60 -137 Q0 -103 -60 -137 Z" fill="${stone.mid}" stroke="${LINE}" stroke-width="1.1"/>
+    <!-- vent slits on the inner flanks -->
+    <g stroke="${stone.deep}" stroke-width="1.6" stroke-linecap="round">${vents(-43, 1)}${vents(43, -1)}</g>
+    <!-- glyph screens: three along the top, a ledge, two below -->
+    ${on ? '<ellipse cx="0" cy="-100" rx="34" ry="16" fill="#5fd6c4" opacity=".14"/>' : ""}
+    ${screenPanel(-31, -118, 14, 12, 0, on)}
+    ${screenPanel(-7, -114, 14, 12, 1, on)}
+    ${screenPanel(17, -118, 14, 12, 0, on)}
+    <path d="M-30 -97 Q0 -93 30 -97 L30 -93.5 Q0 -89.5 -30 -93.5 Z" fill="${stone.dark}" stroke="${LINE}" stroke-width="1"/>
+    <path d="M-30 -93.5 Q0 -89.5 30 -93.5" fill="none" stroke="${stone.deep}" stroke-width="2.4" opacity=".6"/>
+    ${screenPanel(-15, -88, 13, 9, 2, on)}
+    ${screenPanel(2, -88, 13, 9, 3, on)}
+    <!-- the bowl's floor, in the shadow of the front rim -->
+    <path d="M-44 -84 Q0 -64 44 -84 L43 -86 Q0 -70 -43 -86 Z" fill="${stone.deep}" opacity=".7"/>
+    <!-- front rim, the near edge of the bowl -->
+    <path d="M-49 -80 L-43 -86 Q0 -66 43 -86 L49 -80 Q0 -56 -49 -80 Z" fill="${stone.mid}" stroke="${LINE}" stroke-width="1.3"/>
+    <path d="M-43 -86 Q0 -66 43 -86" fill="none" stroke="#a69d85" stroke-width="1.2" opacity=".8"/>
+  </g>`;
+  }
+  function leg([hx, hy], [kx, ky], [ax, ay], [tx, ty], { tone: tone2, light, w }) {
+    const dx = tx - ax;
+    const dy = ty - ay;
+    const len = Math.hypot(dx, dy);
+    const nx = -dy / len * w * 0.75;
+    const ny = dx / len * w * 0.75;
+    const mx = ax + dx * 0.3;
+    const my = ay + dy * 0.3;
+    const blade = `M${ax} ${ay} L${(mx + nx).toFixed(1)} ${(my + ny).toFixed(1)} L${tx} ${ty} L${(mx - nx).toFixed(1)} ${(my - ny).toFixed(1)} Z`;
+    return `<g>
+    <path d="M${hx} ${hy} L${kx} ${ky} L${ax} ${ay}" fill="none" stroke="${LINE}" stroke-width="${w + 2.2}" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M${hx} ${hy} L${kx} ${ky} L${ax} ${ay}" fill="none" stroke="${tone2}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M${hx} ${hy} L${kx} ${ky} L${ax} ${ay}" fill="none" stroke="${light}" stroke-width="1" opacity=".55"/>
+    <path d="${blade}" fill="${tone2}" stroke="${LINE}" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="${kx}" cy="${ky}" r="${w * 0.7}" fill="${LINE}"/>
+    <circle cx="${((kx + ax) / 2).toFixed(1)}" cy="${((ky + ay) / 2).toFixed(1)}" r="${w * 0.55}" fill="${LINE}"/>
+    <circle cx="${ax}" cy="${ay}" r="${w * 0.6}" fill="${LINE}"/>
   </g>`;
   }
   function ruinDroid() {
+    const metal = { lit: "#8a8b90", mid: "#5c5d62", dark: "#3a3b3f", deep: "#242528" };
+    const rust = { lit: "#8f5236", mid: "#6a3a26" };
+    const back = { tone: metal.dark, light: metal.mid, w: 3.6 };
+    const front = { tone: metal.mid, light: metal.lit, w: 4.4 };
+    const teeth = Array.from({ length: 7 }, (_, i) => {
+      const x = -15 + i * 5;
+      return `M${x} -98 L${x + 2.5} -91 L${x + 5} -98`;
+    }).join(" ");
     return `<g>
-    <!-- back legs -->
-    <path d="M-7 -96 Q-30 -128 -36 -4 M7 -96 Q30 -128 36 -4" stroke="#24211d" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <!-- front legs -->
-    <path d="M-11 -90 Q-54 -122 -60 0 M11 -90 Q54 -122 60 0" stroke="#3a3630" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-    <path d="M-64 0 H-56 M56 0 H64 M-39 -4 H-33 M33 -4 H39" stroke="#3a3630" stroke-width="3" stroke-linecap="round"/>
-    <!-- lower pod -->
-    <path d="M-12 -82 L12 -82 L8 -58 L-8 -58 Z" fill="#2c2924" stroke="#171513" stroke-width="1.8"/>
-    <!-- body -->
-    <path d="M0 -178 C11 -178 16 -156 16 -126 C16 -100 12 -86 0 -82 C-12 -86 -16 -100 -16 -126 C-16 -156 -11 -178 0 -178 Z" fill="#3e3a33" stroke="#171513" stroke-width="2"/>
-    <path d="M-15 -128 Q0 -122 15 -128" stroke="#25221e" stroke-width="1.6" fill="none"/>
-    <path d="M-6 -170 Q-11 -150 -10 -132" stroke="#5a554c" stroke-width="1.4" fill="none" opacity=".7"/>
-    <circle cx="0" cy="-160" r="2.6" fill="#e0602a"><animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"/></circle>
+    <!-- back legs, further off and darker -->
+    ${leg([-8, -104], [-38, -130], [-48, -60], [-50, -10], back)}
+    ${leg([8, -104], [38, -130], [48, -60], [50, -10], back)}
+    <!-- the pod under the body: an upturned cone with a toothed rim -->
+    <path d="M-18 -98 L18 -98 L9 -70 L-9 -70 Z" fill="${metal.dark}" stroke="${LINE}" stroke-width="1.6"/>
+    <path d="M-9 -70 L9 -70" stroke="${metal.lit}" stroke-width="1.2" opacity=".5"/>
+    <path d="M-6 -96 L-3 -72" stroke="${metal.lit}" stroke-width="1.6" opacity=".45"/>
+    <path d="${teeth}" fill="#cfcfc8" stroke="${LINE}" stroke-width=".8"/>
+    <!-- the hip ring, where the legs meet the body -->
+    <ellipse cx="0" cy="-104" rx="22" ry="5" fill="${rust.mid}" stroke="${LINE}" stroke-width="1.4"/>
+    <rect x="-11" y="-114" width="22" height="10" fill="${metal.deep}" stroke="${LINE}" stroke-width="1.4"/>
+    <path d="M-11 -110 H11" stroke="${metal.mid}" stroke-width="1"/>
+    <!-- body: a drum, a little wider at the bottom, with a rust band and vents -->
+    <path d="M-25 -152 L25 -152 L31 -114 L-31 -114 Z" fill="${metal.mid}" stroke="${LINE}" stroke-width="1.8"/>
+    <path d="M-25 -152 L25 -152 L27 -139 L-27 -139 Z" fill="${rust.mid}" stroke="${LINE}" stroke-width="1.4"/>
+    <path d="M-25 -150 H25" stroke="${rust.lit}" stroke-width="1.2" opacity=".7"/>
+    <path d="M-29 -122 H29" stroke="${LINE}" stroke-width="1.2"/>
+    <g fill="${metal.deep}">
+      <rect x="-19" y="-134" width="5" height="9"/><rect x="-9" y="-134" width="5" height="9"/>
+      <rect x="4" y="-134" width="5" height="9"/><rect x="14" y="-134" width="5" height="9"/>
+    </g>
+    <path d="M-21 -137 L-26 -116" stroke="${metal.lit}" stroke-width="2" opacity=".45"/>
+    <!-- neck, with the gun barrel off one side and the eye off the other -->
+    <rect x="-5" y="-160" width="10" height="8" fill="${metal.deep}" stroke="${LINE}" stroke-width="1.2"/>
+    <rect x="-28" y="-159" width="40" height="4" fill="${metal.dark}" stroke="${LINE}" stroke-width="1"/>
+    <rect x="-34" y="-158.5" width="8" height="3" fill="${metal.deep}" stroke="${LINE}" stroke-width=".8"/>
+    <rect x="-22" y="-163" width="8" height="4" fill="${metal.deep}" stroke="${LINE}" stroke-width=".8"/>
+    <circle cx="16" cy="-157" r="5.4" fill="${metal.deep}" stroke="${LINE}" stroke-width="1.2"/>
+    <circle cx="16" cy="-157" r="9" fill="#ffd23a" opacity=".16"/>
+    <circle cx="16" cy="-157" r="3.4" fill="#ffd23a"><animate attributeName="opacity" values="1;.45;1" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="15" cy="-158.2" r="1" fill="#fff6c8"/>
+    <!-- head: a ribbed lampshade with a flat cap -->
+    <path d="M-15 -162 L15 -162 L9 -188 L-9 -188 Z" fill="${metal.mid}" stroke="${LINE}" stroke-width="1.6"/>
+    <g stroke="${metal.dark}" stroke-width="1.1">
+      <path d="M-9 -162 L-5 -188 M-3 -162 L-1.5 -188 M3 -162 L1.5 -188 M9 -162 L5 -188"/>
+    </g>
+    <path d="M-12 -164 L-7.5 -186" stroke="${metal.lit}" stroke-width="1.6" opacity=".6"/>
+    <ellipse cx="0" cy="-188" rx="9" ry="2.2" fill="${metal.lit}" stroke="${LINE}" stroke-width="1.2"/>
+    <path d="M-15 -162 L15 -162" stroke="${LINE}" stroke-width="2"/>
+    <!-- front legs, nearer and lighter -->
+    ${leg([-14, -106], [-60, -136], [-76, -62], [-80, 0], front)}
+    ${leg([14, -106], [60, -136], [76, -62], [80, 0], front)}
   </g>`;
   }
 
@@ -1576,7 +1704,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   ];
   var answerFor = (fate) => WORLDS.filter((w) => w.fate === fate).map((w) => w.id).sort();
   var consoleSvg = ({ lit, mirror }) => `
-  <svg viewBox="-58 -140 116 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <svg viewBox="-64 -150 128 166" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect x="-54" y="4" width="108" height="10" rx="2" fill="#24221f"/>
     <rect x="-44" y="7" width="88" height="4" rx="2" fill="${lit ? "#5fd6c4" : "#151412"}"/>
     ${lit ? '<rect x="-50" y="5" width="100" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ""}
@@ -1676,11 +1804,16 @@ ul { margin: 0; padding: 0; list-style: none; }
       }
       function drawConsole() {
         const c = CONSOLES.find((x) => x.fate === open);
-        const inscription = el(
+        const reply = el("p", { class: "term-reply", "aria-live": "polite" });
+        const answerBack = (text) => {
+          reply.textContent = text;
+        };
+        const textBox = el(
           "div",
-          { class: "datapad datapad-console" },
-          el("div", { class: "datapad-head" }, `${c.label.toUpperCase()} \u2014 TRANSLATED`),
-          ...c.lines.map((l) => el("p", {}, l))
+          { class: "term-text" },
+          el("div", { class: "term-head" }, `${c.label.toUpperCase()} \u2014 TRANSLATED`),
+          ...c.lines.map((l) => el("p", {}, l)),
+          reply
         );
         const grid = el("div", { class: `world-grid${showArt ? "" : " names-only"}` });
         for (const w of WORLDS) {
@@ -1698,17 +1831,19 @@ ul { margin: 0; padding: 0; list-style: none; }
             showArt ? el("div", { class: "world-note" }, w.note) : null
           );
           card.addEventListener("click", () => {
-            picks = on ? picks.filter((id) => id !== w.id) : [...picks, w.id];
+            const was = picks.includes(w.id);
+            picks = was ? picks.filter((id) => id !== w.id) : [...picks, w.id];
             persist();
             api.sfx.pick();
-            drawConsole();
+            card.classList.toggle("is-on", !was);
+            card.classList.toggle(`is-${c.fate}`, !was);
+            card.setAttribute("aria-pressed", String(!was));
           });
           grid.append(card);
         }
-        const enter = el("button", { class: "btn btn-primary", type: "button" }, "Enter");
-        enter.addEventListener("click", () => {
+        const enterSelection = () => {
           if (!picks.length) {
-            say(false, "The console waits. Choose at least one world.");
+            answerBack("The console waits. Choose at least one world.");
             return;
           }
           const want = answerFor(c.fate);
@@ -1724,16 +1859,41 @@ ul { margin: 0; padding: 0; list-style: none; }
           } else {
             fail();
           }
-        });
-        const back = el("button", { class: "btn", type: "button" }, "Step back");
-        back.addEventListener("click", () => {
+        };
+        const kick = () => {
+          api.sfx.thud?.();
+          answerBack("You kick the computer. Your foot hurts.");
+          frame.classList.remove("kicked");
+          void frame.offsetWidth;
+          frame.classList.add("kicked");
+        };
+        const stepBack = () => {
           open = null;
           picks = [];
           persist();
           say(true, " ");
           draw();
-        });
-        stageHost.replaceChildren(inscription, grid, el("div", { class: "stack" }, enter, back));
+        };
+        const choices = el(
+          "ol",
+          { class: "term-choices" },
+          ...[
+            ["Enter the chosen worlds.", enterSelection],
+            ["Kick the computer.", kick],
+            ["Step back.", stepBack]
+          ].map(([label, act]) => {
+            const b = el("button", { class: "term-choice", type: "button" }, label);
+            b.addEventListener("click", act);
+            return el("li", {}, b);
+          })
+        );
+        const frame = el(
+          "div",
+          { class: "terminal" },
+          el("div", { class: "term-vents", "aria-hidden": "true" }),
+          el("div", { class: "term-screen" }, textBox, grid, choices)
+        );
+        stageHost.replaceChildren(frame);
       }
       function draw() {
         if (open && !done[open]) drawConsole();

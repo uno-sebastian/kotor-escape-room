@@ -7,6 +7,8 @@
  * room. Any wrong answer resets BOTH consoles.
  *
  * Only the world names show by default; the first hint reveals the pictures.
+ * Each console's screen ends in a short numbered list of choices, one of
+ * which is to kick it. Kicking does nothing but hurt.
  */
 
 import { el } from '../ui.js';
@@ -51,7 +53,7 @@ const answerFor = (fate) => WORLDS.filter((w) => w.fate === fate).map((w) => w.i
 
 /* the console as it stands in the chamber, with its floor channel under it */
 const consoleSvg = ({ lit, mirror }) => `
-  <svg viewBox="-58 -140 116 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <svg viewBox="-64 -150 128 166" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect x="-54" y="4" width="108" height="10" rx="2" fill="#24221f"/>
     <rect x="-44" y="7" width="88" height="4" rx="2" fill="${lit ? '#5fd6c4' : '#151412'}"/>
     ${lit ? '<rect x="-50" y="5" width="100" height="8" rx="4" fill="#5fd6c4" opacity=".22"/>' : ''}
@@ -167,9 +169,14 @@ export default {
     function drawConsole() {
       const c = CONSOLES.find((x) => x.fate === open);
 
-      const inscription = el('div', { class: 'datapad datapad-console' },
-        el('div', { class: 'datapad-head' }, `${c.label.toUpperCase()} — TRANSLATED`),
-        ...c.lines.map((l) => el('p', {}, l)));
+      // the console's own replies show in its text box, under the inscription
+      const reply = el('p', { class: 'term-reply', 'aria-live': 'polite' });
+      const answerBack = (text) => { reply.textContent = text; };
+
+      const textBox = el('div', { class: 'term-text' },
+        el('div', { class: 'term-head' }, `${c.label.toUpperCase()} — TRANSLATED`),
+        ...c.lines.map((l) => el('p', {}, l)),
+        reply);
 
       const grid = el('div', { class: `world-grid${showArt ? '' : ' names-only'}` });
       for (const w of WORLDS) {
@@ -184,18 +191,20 @@ export default {
         el('div', { class: 'world-name' }, w.name),
         showArt ? el('div', { class: 'world-note' }, w.note) : null);
         card.addEventListener('click', () => {
-          picks = on ? picks.filter((id) => id !== w.id) : [...picks, w.id];
+          const was = picks.includes(w.id);
+          picks = was ? picks.filter((id) => id !== w.id) : [...picks, w.id];
           persist();
           api.sfx.pick();
-          drawConsole();
+          card.classList.toggle('is-on', !was);
+          card.classList.toggle(`is-${c.fate}`, !was);
+          card.setAttribute('aria-pressed', String(!was));
         });
         grid.append(card);
       }
 
-      const enter = el('button', { class: 'btn btn-primary', type: 'button' }, 'Enter');
-      enter.addEventListener('click', () => {
+      const enterSelection = () => {
         if (!picks.length) {
-          say(false, 'The console waits. Choose at least one world.');
+          answerBack('The console waits. Choose at least one world.');
           return;
         }
         const want = answerFor(c.fate);
@@ -211,18 +220,40 @@ export default {
         } else {
           fail();
         }
-      });
+      };
 
-      const back = el('button', { class: 'btn', type: 'button' }, 'Step back');
-      back.addEventListener('click', () => {
+      const kick = () => {
+        api.sfx.thud?.();
+        answerBack('You kick the computer. Your foot hurts.');
+        frame.classList.remove('kicked');
+        void frame.offsetWidth; // restart the jolt if kicked again
+        frame.classList.add('kicked');
+      };
+
+      const stepBack = () => {
         open = null;
         picks = [];
         persist();
         say(true, ' ');
         draw();
-      });
+      };
 
-      stageHost.replaceChildren(inscription, grid, el('div', { class: 'stack' }, enter, back));
+      const choices = el('ol', { class: 'term-choices' },
+        ...[
+          ['Enter the chosen worlds.', enterSelection],
+          ['Kick the computer.', kick],
+          ['Step back.', stepBack],
+        ].map(([label, act]) => {
+          const b = el('button', { class: 'term-choice', type: 'button' }, label);
+          b.addEventListener('click', act);
+          return el('li', {}, b);
+        }));
+
+      const frame = el('div', { class: 'terminal' },
+        el('div', { class: 'term-vents', 'aria-hidden': 'true' }),
+        el('div', { class: 'term-screen' }, textBox, grid, choices));
+
+      stageHost.replaceChildren(frame);
     }
 
     function draw() {
