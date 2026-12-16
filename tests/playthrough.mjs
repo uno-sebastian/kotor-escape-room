@@ -74,19 +74,28 @@ check('the main room shows the channels lit', $$('#scene .ruin-channel').length 
 await sleep(1100);
 check('the Star Map is the reward', (await rewardText()).includes('Star Map'));
 await dismissReward();
-check('moved to the laboratory', txt($('#hud-room')) === "Pugsley's Laboratory");
+check('moved to Tatooine', txt($('#hud-room')) === 'Tatooine — The Dune Sea');
 
-/* ---------------- room 2: the elixir ---------------- */
-console.log('\n— the laboratory —');
+/* ---------------- room 2: Tatooine, solution A ---------------- */
+console.log('\n— tatooine —');
 await openPuzzleHere();
-const bottle = (label) => $$('#overlay-body .bottle').find((b) => txt(b).includes(label));
-click(bottle("Widow's Blood")); await sleep(5);
-click(bottle('Extract of Sunshine')); await sleep(5);
-click(bottle('Extract of Sunshine')); await sleep(5);
-check('flask log reads back the pours', txt($('#overlay-body .pour-log')).includes('2×'));
-click(findByText('#overlay-body button', 'Stopper'));
-await sleep(30);
-check('elixir taken', $$('.inv-slot.is-held').length === 2);
+const verdictNow = () => txt($('#overlay-body .verdict'));
+const trip = async (who) => {
+  if (who) { click($(`#overlay-body .dune-fig[data-who="${who}"]`)); await sleep(3); }
+  click(findByText('#overlay-body button', 'Go through the tunnel')); await sleep(5);
+};
+check('three to lead out, plus you', $$('#overlay-body .dune-side[data-side="in"] .dune-fig').length === 4);
+await trip('krayt'); await trip(null); await trip('tech');
+check('the cub bleats when first left alone', verdictNow().includes('bleats for its herd'));
+await trip('krayt');
+check('the tech objects to the hatchling going back in', verdictNow().includes('back in there'));
+await trip('cub'); await trip(null); await trip('krayt');
+check('everyone is out on the sand', $$('#overlay-body .dune-side[data-side="out"] .dune-fig').length === 4);
+await sleep(1200);
+check('tatooine solved', $$('.inv-slot.is-held').length === 2);
+check('the cave mouth is sealed in the scene', $$('#scene .cave-rubble').length === 1);
+await sleep(1300);
+check('the chamber seals as the reward', (await rewardText()).includes('The Chamber Seals') && $$('.inv-slot.is-held').length === 2);
 await dismissReward();
 
 /* ---------------- room 3: the cipher ---------------- */

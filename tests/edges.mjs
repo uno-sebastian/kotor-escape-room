@@ -102,11 +102,59 @@ check('reload restores solved rooms', S.get().solved.includes('dantooine'));
 check('reload restores the inventory', S.get().items.includes('map_dantooine'));
 check('reload restores the clock', S.get().secondsLeft === 1234);
 check('reload holds the clock rather than resuming it', S.get().running === false);
-check('lab puzzle state survives independently', typeof S.puzzleState('lab') === 'object');
+
+console.log('\n— tatooine: failures, safe pairs, reload, solution B —');
+const Game = await import('../js/game.js');
+Game.goTo('tatooine'); await sleep(20);
+check('standing in Tatooine', txt($('#hud-room')) === 'Tatooine — The Dune Sea');
+const openTunnel = async () => { $$('.hotspot').find((h) => txt(h).includes('tunnel')).click(); await sleep(20); };
+await openTunnel();
+const fig = (who) => $(`#overlay-body .dune-fig[data-who="${who}"]`);
+const sideOf = (who) => fig(who)?.closest('.dune-side')?.dataset.side;
+const verdictNow = () => $('#overlay-body .verdict');
+const trip = async (who) => {
+  if (who) { fig(who).click(); await sleep(3); }
+  findByText('#overlay-body button', 'Go through the tunnel').click(); await sleep(5);
+};
+const allInside = () => ['you', 'tech', 'krayt', 'cub'].every((w) => sideOf(w) === 'in');
+const failedWith = (frag) => verdictNow().classList.contains('is-no') && txt(verdictNow()).includes(frag) && allInside();
+check('everyone starts inside', allInside());
+await trip(null);
+check('all three left together fail', failedWith('mines go for everyone'));
+await trip('cub');
+check('tech + hatchling fail', failedWith('A net snaps out'));
+await trip('tech');
+check('hatchling + cub fail', failedWith('very full hatchling'));
+check('a failure resets the trips', S.puzzleState('tatooine').trips === 0 && txt($('#overlay-body .dune-trips')) === 'Trips: 0');
+check('still unsolved after failures', !S.get().solved.includes('tatooine'));
+fig('tech').click(); await sleep(3);
+check('picking someone marks them', fig('tech').getAttribute('aria-pressed') === 'true');
+fig('krayt').click(); await sleep(3);
+check('only one passenger at a time', fig('krayt').getAttribute('aria-pressed') === 'true' && fig('tech').getAttribute('aria-pressed') === 'false');
+fig('krayt').click(); await sleep(3);
+check('clicking again unpicks', fig('krayt').getAttribute('aria-pressed') === 'false');
+await trip('krayt');
+check('tech + cub left together are safe', sideOf('tech') === 'in' && sideOf('cub') === 'in' && sideOf('krayt') === 'out' && !verdictNow().classList.contains('is-no'));
+check('the trip counter counts', txt($('#overlay-body .dune-trips')) === 'Trips: 1');
+check('people on the far side cannot be picked', fig('tech').disabled === true && fig('krayt').disabled === false);
+await trip(null); await trip('cub'); await trip('krayt');
+check('the cub bleats when first left alone (solution B)', txt(verdictNow()).includes('bleats for its herd'));
+check('no objection when the tech is still inside', !txt(verdictNow()).includes('back in there'));
+
+$('.overlay-close').click(); await sleep(10);
+await sleep(320); // let the debounced write land
+S.puzzleState('tatooine', { where: { tech: 'out', krayt: 'out', cub: 'out' }, you: 'out' }); // scribble over memory only
+S.load();
+await openTunnel();
+check('reload keeps who is where', sideOf('you') === 'in' && sideOf('tech') === 'in' && sideOf('krayt') === 'in' && sideOf('cub') === 'out');
+check('reload keeps the trip count', txt($('#overlay-body .dune-trips')) === 'Trips: 4');
+await trip('tech'); await trip(null); await trip('krayt');
+await sleep(1200 + 1300);
+check('solution B solves the room', S.get().solved.includes('tatooine') && S.get().items.includes('map_tatooine'));
+$('.overlay-close').click(); await sleep(20);
 
 console.log('\n— running out of time —');
 S.update({ secondsLeft: 2 });
-const Game = await import('../js/game.js');
 Game.startClock();
 await sleep(2400);
 check('the trapped ending fires', $('#screen-end').classList.contains('is-active'));

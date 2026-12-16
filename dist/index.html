@@ -432,18 +432,36 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes ruin-bloom { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ruin-channel, .ruin-bloom { animation: none; stroke-dashoffset: 0; opacity: 1; } }
 
-/* --- puzzle: laboratory --------------------------------------------------- */
+/* --- puzzle: Tatooine ------------------------------------------------------ */
 
-.bench { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.bottle { text-align: center; cursor: pointer; background: none; border: 0; color: inherit; font: inherit; padding: .4rem; }
-.bottle svg { width: 4.6rem; height: auto; }
-.bottle-label { font-size: .68rem; color: var(--bone-dim); display: block; max-width: 7rem; }
-.bottle:hover .bottle-label { color: var(--brass); }
-.flask-row { display: flex; gap: 2rem; align-items: flex-end; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
-.flask-col { text-align: center; }
-.flask-col svg { width: 6.5rem; height: auto; }
-.swatch { width: 4.5rem; height: 4.5rem; border: 1px solid var(--edge); margin: 0 auto; }
-.pour-log { font-size: .72rem; color: #6f6560; margin-top: .4rem; }
+.dune-rules {
+  margin: 0; padding: .8rem 1rem .8rem 2.2rem; font-size: var(--step--1);
+  background: #2a2018; border: 1px solid #5a4430; color: #e6d6b4;
+}
+.dune-rules li + li { margin-top: .25rem; }
+.dune-sides { display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; align-items: stretch; margin-top: .5rem; }
+@media (max-width: 36rem) { .dune-sides { grid-template-columns: 1fr; } }
+.dune-side { padding: .6rem; border: 2px solid #1d1611; min-height: 12rem; }
+.dune-side h5 { margin: 0 0 .4rem; font-family: 'Cinzel', serif; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+.dune-side.is-in { background: #2b2521; color: #c8b89a; }
+.dune-side.is-out { background: #d9b673; color: #3a2614; }
+.dune-side.is-here { box-shadow: inset 0 0 0 2px #e8c27a; }
+.dune-figs { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+.dune-fig {
+  width: 6.2rem; padding: .3rem .2rem; text-align: center; color: inherit; font: inherit;
+  background: none; border: 2px solid transparent; border-radius: 50% 50% 8px 8px;
+}
+button.dune-fig { cursor: pointer; transition: transform .18s var(--ease), border-color .18s var(--ease); }
+button.dune-fig:not(:disabled):hover, button.dune-fig:not(:disabled):focus-visible { transform: translateY(-3px); border-color: rgba(232,194,122,.6); }
+button.dune-fig:disabled { cursor: default; opacity: .8; }
+.dune-fig.is-picked { border-color: #e8c27a; box-shadow: 0 0 12px rgba(232,194,122,.7); }
+.dune-fig svg { width: 100%; height: auto; display: block; }
+.dune-name { display: block; font-size: .7rem; letter-spacing: .04em; }
+.dune-empty { font-style: italic; font-size: var(--step--1); opacity: .7; }
+.dune-tunnel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; max-width: 11rem; text-align: center; }
+.dune-bore { width: 100%; height: 1.4rem; background: #120d09; border: 2px solid #1d1611; border-radius: .7rem; box-shadow: inset 0 3px 0 #4a3626; }
+.dune-plan { margin: 0; font-size: var(--step--1); color: var(--bone); }
+.dune-trips { margin: 0; font-size: .72rem; color: #8a8478; }
 
 /* --- puzzle: library ------------------------------------------------------ */
 
@@ -1073,13 +1091,13 @@ ul { margin: 0; padding: 0; list-style: none; }
     const on = screen === "on";
     const stone = { top: "#8d856f", face: "#766f5b", dark: "#4a4535" };
     const glass = on ? "#5fd6c4" : "#1a1c1b";
-    const edge = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
+    const edge2 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
     return `<g${mirror ? ' transform="scale(-1 1)"' : ""}>
-    <polygon points="-28,-66 -18,-66 -6,0 -16,0" fill="${stone.dark}" ${edge}/>
-    <polygon points="28,-66 18,-66 6,0 16,0" fill="${stone.dark}" ${edge}/>
-    <polygon points="-60,-136 -24,-122 24,-122 60,-136 46,-78 22,-64 -22,-64 -46,-78" fill="${stone.face}" ${edge}/>
-    <polygon points="-60,-136 -24,-122 24,-122 60,-136 24,-128 -24,-128" fill="${stone.top}" ${edge}/>
-    <g fill="${glass}" ${edge}>
+    <polygon points="-28,-66 -18,-66 -6,0 -16,0" fill="${stone.dark}" ${edge2}/>
+    <polygon points="28,-66 18,-66 6,0 16,0" fill="${stone.dark}" ${edge2}/>
+    <polygon points="-60,-136 -24,-122 24,-122 60,-136 46,-78 22,-64 -22,-64 -46,-78" fill="${stone.face}" ${edge2}/>
+    <polygon points="-60,-136 -24,-122 24,-122 60,-136 24,-128 -24,-128" fill="${stone.top}" ${edge2}/>
+    <g fill="${glass}" ${edge2}>
       <rect x="-31" y="-114" width="14" height="11"/><rect x="-7" y="-114" width="14" height="11"/><rect x="17" y="-114" width="14" height="11"/>
       <rect x="-16" y="-94" width="13" height="9"/><rect x="3" y="-94" width="13" height="9"/>
     </g>
@@ -1088,17 +1106,17 @@ ul { margin: 0; padding: 0; list-style: none; }
   function ruinDroid() {
     const metal = { lit: "#6e6f74", dark: "#3e3f43" };
     const rust = "#6a3a26";
-    const edge = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
+    const edge2 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
     const leg = (pts, tone2) => `<polyline points="${pts}" fill="none" stroke="${LINE}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
     <polyline points="${pts}" fill="none" stroke="${tone2}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
     return `<g>
     ${leg("-8,-104 -38,-130 -50,-10", metal.dark)}
     ${leg("8,-104 38,-130 50,-10", metal.dark)}
-    <polygon points="-18,-112 18,-112 9,-74 -9,-74" fill="${metal.dark}" ${edge}/>
-    <polygon points="-25,-152 25,-152 31,-112 -31,-112" fill="${metal.lit}" ${edge}/>
-    <polygon points="-25,-152 25,-152 27,-140 -27,-140" fill="${rust}" ${edge}/>
-    <polygon points="-15,-152 15,-152 9,-184 -9,-184" fill="${metal.lit}" ${edge}/>
-    <circle cx="13" cy="-160" r="4" fill="#ffd23a" ${edge}/>
+    <polygon points="-18,-112 18,-112 9,-74 -9,-74" fill="${metal.dark}" ${edge2}/>
+    <polygon points="-25,-152 25,-152 31,-112 -31,-112" fill="${metal.lit}" ${edge2}/>
+    <polygon points="-25,-152 25,-152 27,-140 -27,-140" fill="${rust}" ${edge2}/>
+    <polygon points="-15,-152 15,-152 9,-184 -9,-184" fill="${metal.lit}" ${edge2}/>
+    <circle cx="13" cy="-160" r="4" fill="#ffd23a" ${edge2}/>
     ${leg("-14,-106 -60,-136 -80,0", metal.lit)}
     ${leg("14,-106 60,-136 80,0", metal.lit)}
   </g>`;
@@ -1138,6 +1156,100 @@ ul { margin: 0; padding: 0; list-style: none; }
   <g transform="translate(1000 0) scale(-1 1)">${side}</g>
   ${pillar}
   <g transform="translate(1000 0) scale(-1 1)">${pillar}</g>`;
+  }
+
+  // js/art/tatooine.js
+  var LINE2 = "#1d1611";
+  var edge = `stroke="${LINE2}" stroke-width="1.5" stroke-linejoin="round"`;
+  function figureYou() {
+    return `<g>
+    <rect x="-10" y="-40" width="8" height="40" fill="#3e3128" ${edge}/>
+    <rect x="2" y="-40" width="8" height="40" fill="#3e3128" ${edge}/>
+    <polygon points="-17,-76 -23,-72 -23,-44 -17,-46" fill="#6e5236" ${edge}/>
+    <polygon points="17,-76 23,-72 23,-44 17,-46" fill="#6e5236" ${edge}/>
+    <polygon points="-16,-80 16,-80 15,-36 -15,-36" fill="#8a6a48" ${edge}/>
+    <rect x="-15" y="-52" width="30" height="5" fill="#4a3826" ${edge}/>
+    <circle cx="0" cy="-90" r="10" fill="#c89a72" ${edge}/>
+    <path d="M-10 -92 Q-9 -102 0 -101 Q10 -102 10 -92 L6 -96 L-6 -96 Z" fill="#3a2a1e" ${edge}/>
+  </g>`;
+  }
+  function figureTech() {
+    return `<g>
+    <polygon points="-24,-80 -40,-62 -36,-34 -18,-30" fill="#c9b98a" ${edge}/>
+    <path d="M-36 -66 L-20 -36 M-30 -74 L-38 -44 M-38 -56 L-20 -50" stroke="${LINE2}" stroke-width="1.2" fill="none"/>
+    <rect x="-10" y="-40" width="8" height="40" fill="#465560" ${edge}/>
+    <rect x="2" y="-40" width="8" height="40" fill="#465560" ${edge}/>
+    <polygon points="17,-76 23,-72 23,-44 17,-46" fill="#465560" ${edge}/>
+    <polygon points="-15,-80 15,-80 14,-36 -14,-36" fill="#5d6f7a" ${edge}/>
+    <polygon points="-15,-80 -2,-80 -16,-62" fill="#7a5a2a" ${edge}/>
+    <rect x="-14" y="-50" width="28" height="4" fill="#d8a23a" ${edge}/>
+    <circle cx="0" cy="-88" r="10" fill="#b8825e" ${edge}/>
+    <path d="M-10 -90 Q-8 -100 0 -99 Q9 -99 10 -90 L4 -94 L-8 -92 Z" fill="#5a3a22" ${edge}/>
+    <polygon points="-9,-94 -18,-88 -16,-76 -10,-86" fill="#5a3a22" ${edge}/>
+  </g>`;
+  }
+  function figureKrayt() {
+    return `<g>
+    <polygon points="-30,-30 -66,-14 -64,-10 -30,-16" fill="#9c8457" ${edge}/>
+    <rect x="-24" y="-18" width="8" height="18" fill="#7d6a45" ${edge}/>
+    <rect x="12" y="-18" width="8" height="18" fill="#7d6a45" ${edge}/>
+    <polygon points="-32,-34 22,-36 30,-24 24,-14 -30,-14" fill="#b39a6a" ${edge}/>
+    <polygon points="-30,-20 24,-20 24,-14 -30,-14" fill="#8c7650" ${edge}/>
+    <polygon points="22,-38 44,-34 50,-26 42,-20 26,-22" fill="#b39a6a" ${edge}/>
+    <circle cx="38" cy="-31" r="2" fill="${LINE2}"/>
+    <g fill="#d8c08a" ${edge}>
+      <polygon points="-26,-34 -21,-42 -16,-34"/><polygon points="-12,-35 -7,-44 -2,-35"/>
+      <polygon points="2,-35 7,-44 12,-36"/><polygon points="14,-36 19,-43 23,-36"/>
+    </g>
+    <rect x="-16" y="-16" width="8" height="16" fill="#9c8457" ${edge}/>
+    <rect x="20" y="-16" width="8" height="16" fill="#9c8457" ${edge}/>
+  </g>`;
+  }
+  function figureCub() {
+    return `<g>
+    <rect x="-24" y="-16" width="9" height="16" fill="#4a3424" ${edge}/>
+    <rect x="12" y="-16" width="9" height="16" fill="#4a3424" ${edge}/>
+    <polygon points="-34,-40 -24,-58 14,-60 30,-44 28,-20 20,-12 12,-18 4,-11 -4,-18 -12,-11 -20,-18 -28,-12 -36,-24"
+      fill="#7a5a3c" ${edge}/>
+    <rect x="-18" y="-16" width="9" height="16" fill="#5a4028" ${edge}/>
+    <rect x="6" y="-16" width="9" height="16" fill="#5a4028" ${edge}/>
+    <polygon points="22,-58 42,-56 48,-40 40,-28 26,-32" fill="#6a4c32" ${edge}/>
+    <circle cx="40" cy="-47" r="2" fill="${LINE2}"/>
+    <path d="M28 -58 q-6 -8 2 -11 q5 -1 4 5" fill="none" stroke="#e0cfa8" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M38 -58 q0 -9 7 -8 q4 2 1 6" fill="none" stroke="#e0cfa8" stroke-width="3.5" stroke-linecap="round"/>
+  </g>`;
+  }
+  var FIGURES = { you: figureYou, tech: figureTech, krayt: figureKrayt, cub: figureCub };
+  function duneSea({ sealed = false } = {}) {
+    const rock = (pts, fill = "#a8743f") => `<polygon points="${pts}" fill="${fill}" ${edge}/>`;
+    return `
+  <rect width="1000" height="620" fill="#ecdcb4"/>
+  <rect width="1000" height="200" fill="#f2e6c6"/>
+  <circle cx="770" cy="112" r="34" fill="#fff4d0" ${edge}/>
+  <circle cx="846" cy="156" r="21" fill="#ffe7a6" ${edge}/>
+
+  <path d="M0 330 Q140 280 300 318 T620 300 T1000 314 V620 H0 Z" fill="#dcbc80"/>
+  <path d="M0 410 Q200 370 420 404 T800 396 T1000 404 V620 H0 Z" fill="#cfa966"/>
+
+  <!-- the rock face, its shaded side, and the cave mouth -->
+  <polygon points="90,470 120,250 190,170 330,140 470,160 560,230 600,470" fill="#b8834f" ${edge}/>
+  <polygon points="470,160 560,230 600,470 520,470 500,250" fill="#9a6a3e" ${edge}/>
+  <polygon points="120,250 190,170 330,140 300,190 180,230" fill="#c99560" ${edge}/>
+  <path d="M290 470 V360 Q355 280 420 360 V470 Z" fill="#1d140e" ${edge}/>
+  ${sealed ? `<g class="cave-rubble">
+  ${rock("296,470 300,420 330,400 354,412 352,470", "#9a6a3e")}
+  ${rock("346,470 350,396 380,380 414,400 416,470")}
+  ${rock("306,410 318,372 348,350 372,366 360,402 330,404", "#8a5c34")}</g>` : ""}
+
+  <!-- fallen rocks round the mouth -->
+  ${rock("250,470 262,446 290,440 300,470")}
+  ${rock("420,470 428,444 452,438 470,452 466,470", "#9a6a3e")}
+  ${rock("470,470 478,458 496,456 500,470")}
+
+  <path d="M0 470 Q300 458 600 470 T1000 466 V620 H0 Z" fill="#d9b673"/>
+  <path d="M0 540 Q260 520 520 544 T1000 536 V620 H0 Z" fill="#cba25f"/>
+
+  <text x="320" y="262" text-anchor="middle" fill="#6a4426" font-family="Cinzel, serif" font-size="16" letter-spacing="5">TATOOINE \xB7 THE DUNE SEA</text>`;
   }
 
   // js/scenes.js
@@ -1228,32 +1340,16 @@ ul { margin: 0; padding: 0; list-style: none; }
     <text x="500" y="117" text-anchor="middle" fill="#5d5b76" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE \xB7 THE RUINS</text>
   </svg>`;
     },
-    lab: () => `<svg ${VB}>${DEFS}${backdrop(450)}
-    <rect x="60" y="150" width="380" height="10" fill="url(#wood)"/>
-    <rect x="60" y="250" width="380" height="10" fill="url(#wood)"/>
-    ${[90, 150, 210, 270, 330, 380].map((x, i) => `
-      <rect x="${x}" y="${108 - i % 3 * 8}" width="26" height="${42 + i % 3 * 8}" rx="4"
-            fill="${["#3d2430", "#22402f", "#3f3a1c", "#2b2340", "#402226", "#1f3340"][i]}" stroke="#6a5a48" stroke-width="1.2"/>`).join("")}
-    ${[100, 170, 240, 310, 370].map((x, i) => `
-      <rect x="${x}" y="${212 - i % 2 * 6}" width="22" height="${40 + i % 2 * 6}" rx="3"
-            fill="${["#2d3f22", "#3a2230", "#3b3520", "#24354a", "#3a2440"][i]}" stroke="#6a5a48" stroke-width="1.1"/>`).join("")}
-    <rect x="240" y="360" width="620" height="18" fill="url(#wood)"/>
-    <rect x="260" y="378" width="580" height="80" fill="#1a1016" opacity=".85"/>
-    <g transform="translate(560 250)">
-      <path d="M-26 0h52l-14 60a14 14 0 0 1-24 0Z" fill="#101a12" stroke="#7a6a52" stroke-width="2"/>
-      <path d="M-19 40h38l-6 22a12 12 0 0 1-26 0Z" fill="#7fa05f" opacity=".9"/>
-      <circle cx="-6" cy="52" r="4" fill="#cfe6b4" opacity=".7"><animate attributeName="cy" values="60;24" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.6s" repeatCount="indefinite"/></circle>
-      <circle cx="8" cy="52" r="3" fill="#cfe6b4" opacity=".6"><animate attributeName="cy" values="58;20" dur="3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3.4s" repeatCount="indefinite"/></circle>
-      <rect x="-9" y="-16" width="18" height="18" fill="none" stroke="#7a6a52" stroke-width="2"/>
-    </g>
-    <g transform="translate(720 300)">
-      <path d="M0 0h70M0 0v-40" stroke="#5a4a3a" stroke-width="3" fill="none"/>
-      <rect x="54" y="-56" width="32" height="42" rx="4" fill="#2a2340" stroke="#6a5a48" stroke-width="1.5"/>
-    </g>
-    ${candle(880, 360, 1)}
-    ${cobweb(1e3, 60, 130, -1)}
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE LABORATORY</text>
-  </svg>`,
+    tatooine: (st) => {
+      const sealed = !!st?.solved?.includes("tatooine");
+      return `<svg ${VB}>
+    ${duneSea({ sealed })}
+    <!-- the three of them, waiting by the cave mouth -->
+    <g transform="translate(554 482) scale(1.3)">${figureTech()}</g>
+    <g transform="translate(680 482) scale(1.3)">${figureKrayt()}</g>
+    <g transform="translate(838 482) scale(1.3)">${figureCub()}</g>
+  </svg>`;
+    },
     library: () => `<svg ${VB}>${DEFS}${backdrop(470)}
     <rect x="80" y="70" width="600" height="400" fill="#100a14" stroke="#3a2618" stroke-width="10"/>
     ${[150, 250, 350, 450].map((y) => `<rect x="80" y="${y}" width="600" height="12" fill="url(#wood)"/>`).join("")}
@@ -1356,14 +1452,14 @@ ul { margin: 0; padding: 0; list-style: none; }
       <circle cx="28" cy="25" r="1.3" fill="#bff3ea"/><circle cx="31" cy="18" r="1.6" fill="#ffd27a"/>
     `)
     },
-    elixir: {
-      name: "Elixir of Chaos",
+    map_tatooine: {
+      name: "Star Map \u2014 Tatooine",
       icon: wrap(`
-      <path d="M20 7h8v9l6 16a5 5 0 0 1-5 7H19a5 5 0 0 1-5-7l6-16Z" fill="#0f1a10" stroke="#8d7a52" stroke-width="1.6"/>
-      <path d="M16.5 26h15l2.5 6a5 5 0 0 1-5 7H19a5 5 0 0 1-5-7Z" fill="#7fa05f"/>
-      <path d="M18 8h12" stroke="#c8a24a" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="22" cy="32" r="1.6" fill="#b6d69a" opacity=".8"/>
-      <circle cx="27" cy="35" r="1.1" fill="#b6d69a" opacity=".7"/>
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a2016" stroke="#8a6a44" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#2a2214" stroke="#e8c27a" stroke-width="1.2"/>
+      <path d="M16 21 21 27 27 22 32 29" fill="none" stroke="#e8c27a" stroke-width="1.3"/>
+      <circle cx="16" cy="21" r="1.3" fill="#fff0c8"/><circle cx="21" cy="27" r="1.3" fill="#fff0c8"/>
+      <circle cx="27" cy="22" r="1.6" fill="#fff0c8"/><circle cx="32" cy="29" r="1.6" fill="#ffd27a"/>
     `)
     },
     leaf: {
@@ -1398,7 +1494,7 @@ ul { margin: 0; padding: 0; list-style: none; }
     `)
     }
   };
-  var ITEM_ORDER = ["map_dantooine", "elixir", "leaf", "spider", "rose"];
+  var ITEM_ORDER = ["map_dantooine", "map_tatooine", "leaf", "spider", "rose"];
 
   // js/puzzles/ritual.js
   var POINTS = [
@@ -1843,123 +1939,170 @@ ul { margin: 0; padding: 0; list-style: none; }
     }
   };
 
-  // js/puzzles/lab.js
-  var BOTTLES = [
-    { key: "a", label: "Tears of Joy", truth: "blood", rgb: [0.55, 0.13, 0.19], glass: "#8d2230" },
-    { key: "b", label: "Extract of Sunshine", truth: "sun", rgb: [0.91, 0.79, 0.23], glass: "#e8c93a" },
-    { key: "c", label: "Widow's Blood", truth: "tears", rgb: [0.18, 0.44, 0.82], glass: "#2f6fd0" }
+  // js/puzzles/tatooine.js
+  var CREW = [
+    { id: "tech", name: "The Czerka tech" },
+    { id: "krayt", name: "The hatchling" },
+    { id: "cub", name: "The bantha cub" }
   ];
-  var byTruth = (t) => BOTTLES.find((b) => b.truth === t);
-  function mix(counts) {
-    const total = Object.values(counts).reduce((a, b) => a + b, 0);
-    if (!total) return null;
-    return [0, 1, 2].map((ch) => {
-      let acc = 0;
-      for (const b of BOTTLES) {
-        const n = counts[b.key] || 0;
-        if (!n) continue;
-        acc += n / total * Math.log(Math.max(b.rgb[ch], 0.02));
-      }
-      return Math.exp(acc);
-    });
+  var FAILS = {
+    all: "The hatchling goes for the cub, the tech\u2019s net goes for the hatchling, and the mines go for everyone. Start again.",
+    "tech+krayt": "A net snaps out, a very small, very angry roar answers it, and something in the tunnel wall clicks. The mines go off. When the dust clears, the way out is gone. Start again.",
+    "krayt+cub": "You come back to a lot of dust, one very full hatchling and no cub. Start again."
+  };
+  function verdictFor(group) {
+    const has = (id) => group.includes(id);
+    if (has("tech") && has("krayt") && has("cub")) return "all";
+    if (has("tech") && has("krayt")) return "tech+krayt";
+    if (has("krayt") && has("cub")) return "krayt+cub";
+    return null;
   }
-  var css = (rgb) => `rgb(${rgb.map((v) => Math.round(Math.min(1, Math.max(0, v)) * 255)).join(",")})`;
-  var TARGET = mix({ [byTruth("tears").key]: 1, [byTruth("sun").key]: 2 });
-  var bottleSvg = (color) => `
-  <svg viewBox="0 0 60 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="24" y="4" width="12" height="16" fill="#6b5a3a"/>
-    <path d="M22 20h16l10 22v56a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8V42Z" fill="#101016" stroke="#7a6a52" stroke-width="2"/>
-    <path d="M13 56h34v42a8 8 0 0 1-8 8H21a8 8 0 0 1-8-8Z" fill="${color}" opacity=".9"/>
-    <path d="M17 62q13 6 26 0" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/>
+  var START = () => ({ tech: "in", krayt: "in", cub: "in" });
+  var SIDES = [
+    { id: "in", label: "Inside" },
+    { id: "out", label: "Outside" }
+  ];
+  var figureSvg = (id) => `
+  <svg viewBox="-70 -110 140 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="0" cy="1" rx="34" ry="4" fill="#000" opacity=".25"/>
+    ${FIGURES[id]()}
   </svg>`;
-  var flaskSvg = (color, fill) => `
-  <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M46 8h28v44l26 58a14 14 0 0 1-13 22H33a14 14 0 0 1-13-22l26-58Z" fill="#0f0a14" stroke="#7a6a52" stroke-width="2.5"/>
-    ${fill > 0 ? `<path d="M${34 - fill * 6} ${118 - fill * 30}h${52 + fill * 12}l4 8a14 14 0 0 1-13 6H33a14 14 0 0 1-13-6Z" fill="${color}"/>` : ""}
-    <path d="M42 8h36" stroke="#c8a24a" stroke-width="4" stroke-linecap="round"/>
-  </svg>`;
-  var lab_default = {
-    id: "lab",
-    title: "Pugsley's Laboratory",
-    hotspotLabel: "Work the bench",
-    brief: "A recipe, three bottles and an empty flask. The recipe is honest. The bottles are not.",
+  var tatooine_default = {
+    id: "tatooine",
+    title: "Out Before the Roof Comes Down",
+    hotspotLabel: "The tunnel",
+    brief: "One safe path through the rockfall, past the Czerka mines, and only you can read it. It holds for you and one other, then the dust starts falling again. Get everyone out to the sand.",
     hints: [
-      "Read the recipe again. It asks for substances \u2014 the labels only claim to describe them.",
-      "Pugsley's diary is on the bench, behind the burner. Something has been swapped, and it is not the sunshine.",
-      "Pour one part from the bottle marked \u201CWidow\u2019s Blood\u201D and two parts from \u201CExtract of Sunshine\u201D."
+      "The trouble always comes down to one of them. Which one can\u2019t be left with either of the others?",
+      "The hatchling has to make the first trip out, and the last. And nobody said every trip has to end outside.",
+      "Hatchling out. Back alone. Tech out. Hatchling back in. Cub out. Back alone. Hatchling out."
     ],
     render(api) {
       const saved = api.load();
-      let counts = saved.counts || { a: 0, b: 0, c: 0 };
-      const root = el("div", { class: "puzzle-grid" });
-      const recipe = el("div", { class: "vellum", html: `
-      <h4>To synthesise Chaos</h4>
-      <p>Normalcy is a disease. We must brew the cure.</p>
-      <p>Take <em>one part Tears of Joy</em>. Add <em>two parts Extract of Sunshine</em>.
-      Stopper it the moment it turns the colour of greed.</p>
-      <p class="muted-note">Diary, same bench, under the burner: \u201CWednesday has been at my labels
-      again. Whatever claims to weep is in fact bleeding, and whatever claims to bleed is only crying.
-      The sunshine she left alone. She says it was already a lie.\u201D</p>` });
-      const bench = el("div", { class: "bench" });
-      for (const b of BOTTLES) {
-        const node = el("button", { class: "bottle", type: "button" });
-        node.innerHTML = `${bottleSvg(b.glass)}<span class="bottle-label">${b.label}</span>`;
-        node.addEventListener("click", () => {
-          counts = { ...counts, [b.key]: (counts[b.key] || 0) + 1 };
-          api.save({ counts });
-          api.sfx.place();
+      let where = { ...START(), ...saved.where || {} };
+      let you = saved.you === "out" ? "out" : "in";
+      let trips = Number.isInteger(saved.trips) ? saved.trips : 0;
+      let seen = { back: false, cub: false, ...saved.seen || {} };
+      let passenger = null;
+      const root = el("div", { class: "puzzle-grid dune" });
+      const verdict = el("p", { class: "verdict" }, " ");
+      const board = el("div");
+      const persist = () => api.save({ where, you, trips, seen });
+      const say = (ok, message) => {
+        verdict.className = `verdict ${ok ? "is-ok" : "is-no"}`;
+        verdict.textContent = message;
+      };
+      const rules = el(
+        "ul",
+        { class: "dune-rules" },
+        el("li", {}, "The tunnel takes you and one other at a time."),
+        el("li", {}, "Leave the tech alone with the hatchling, and she\u2019ll net it. The mines won\u2019t like that."),
+        el("li", {}, "Leave the hatchling alone with the cub, and the cub is lunch."),
+        el("li", {}, "The tech won\u2019t touch the cub. Its bleating would bring the Sand People.")
+      );
+      let solving = false;
+      function travel() {
+        if (solving) return;
+        const from = you;
+        const to = from === "in" ? "out" : "in";
+        const rider = passenger;
+        if (rider) where = { ...where, [rider]: to };
+        you = to;
+        trips += 1;
+        passenger = null;
+        api.sfx.place();
+        const left = CREW.map((c) => c.id).filter((id) => where[id] === from);
+        const bad = verdictFor(left);
+        if (bad) {
+          where = START();
+          you = "in";
+          trips = 0;
+          persist();
+          say(false, FAILS[bad]);
+          root.classList.add("shake");
+          setTimeout(() => root.classList.remove("shake"), 450);
+          api.wrong();
           draw();
-        });
-        bench.append(node);
-      }
-      const flaskCol = el("div", { class: "flask-col" });
-      const targetCol = el("div", { class: "flask-col" }, el("div", {
-        class: "swatch",
-        style: `background:${css(TARGET)}`
-      }), el("p", { class: "pour-log" }, "The wax seal"));
-      const log = el("p", { class: "pour-log" });
-      const verdict = el("p", { class: "verdict" }, "\xA0");
-      function draw() {
-        const total = counts.a + counts.b + counts.c;
-        const current = mix(counts);
-        flaskCol.innerHTML = flaskSvg(current ? css(current) : "transparent", Math.min(3, total));
-        flaskCol.append(log);
-        log.textContent = total ? BOTTLES.filter((b) => counts[b.key]).map((b) => `${counts[b.key]}\xD7 ${b.label}`).join("  \xB7  ") : "Empty";
-      }
-      const drain = el("button", { class: "btn", type: "button" }, "Tip it down the sink");
-      drain.addEventListener("click", () => {
-        counts = { a: 0, b: 0, c: 0 };
-        api.save({ counts });
-        api.sfx.click();
-        verdict.textContent = "\xA0";
-        verdict.className = "verdict";
-        draw();
-      });
-      const stopper = el("button", { class: "btn btn-primary", type: "button" }, "Stopper the flask");
-      stopper.addEventListener("click", () => {
-        const current = mix(counts);
-        if (!current) {
-          verdict.className = "verdict is-no";
-          verdict.textContent = "There is nothing in it but disappointment.";
           return;
         }
-        const off = current.reduce((m, v, i) => Math.max(m, Math.abs(v - TARGET[i])), 0);
-        if (off < 0.02) {
-          api.solve();
-        } else {
-          verdict.className = "verdict is-no";
-          verdict.textContent = off < 0.13 ? "Close. The colour is wrong in the way a polite lie is wrong." : "It curdles, hisses, and refuses to be that colour.";
-          api.wrong();
+        const notes = [];
+        if (rider === "krayt" && to === "in" && !seen.back && where.tech === "out") {
+          seen = { ...seen, back: true };
+          notes.push("The tech, from outside: \u201CYou\u2019re taking it back in there?\u201D");
         }
-      });
+        if (left.length === 1 && left[0] === "cub" && !seen.cub) {
+          seen = { ...seen, cub: true };
+          notes.push("The cub plants its feet and bleats for its herd. The tech flinches at the sound.");
+        }
+        persist();
+        if (CREW.every((c) => where[c.id] === "out")) {
+          solving = true;
+          say(true, "The last of you scrambles out onto the sand, and the chamber roars shut behind you.");
+          draw();
+          setTimeout(() => api.solve(), 1100);
+          return;
+        }
+        say(true, notes.join(" ") || " ");
+        draw();
+      }
+      function drawSide(side) {
+        const mine = you === side.id;
+        const crew = CREW.filter((c) => where[c.id] === side.id);
+        const figs = crew.map((c) => {
+          const picked = passenger === c.id;
+          const btn = el("button", {
+            class: `dune-fig${picked ? " is-picked" : ""}`,
+            type: "button",
+            "data-who": c.id,
+            disabled: !mine || solving,
+            "aria-pressed": String(picked),
+            "aria-label": `${c.name}${picked ? ", coming with you" : ""}`,
+            html: `${figureSvg(c.id)}<span class="dune-name">${c.name.replace(/^The /, "")}</span>`
+          });
+          btn.addEventListener("click", () => {
+            passenger = passenger === c.id ? null : c.id;
+            api.sfx.pick();
+            draw();
+          });
+          return btn;
+        });
+        if (mine) {
+          figs.unshift(el("div", {
+            class: "dune-fig is-you",
+            "data-who": "you",
+            html: `${figureSvg("you")}<span class="dune-name">You</span>`
+          }));
+        }
+        return el(
+          "section",
+          { class: `dune-side is-${side.id}${mine ? " is-here" : ""}`, "data-side": side.id },
+          el("h5", {}, side.label),
+          el("div", { class: "dune-figs" }, ...figs.length ? figs : [el("p", { class: "dune-empty" }, "Nobody.")])
+        );
+      }
+      function draw() {
+        const rider = CREW.find((c) => c.id === passenger);
+        const go = el(
+          "button",
+          { class: "btn btn-primary dune-go", type: "button", disabled: solving },
+          "Go through the tunnel"
+        );
+        go.addEventListener("click", travel);
+        const tunnel = el(
+          "div",
+          { class: `dune-tunnel to-${you === "in" ? "out" : "in"}` },
+          el("div", { class: "dune-bore", "aria-hidden": "true" }),
+          el("p", { class: "dune-plan" }, rider ? `You and ${rider.name.replace(/^The /, "the ")}` : "You, alone"),
+          go,
+          el("p", { class: "dune-trips" }, `Trips: ${trips}`)
+        );
+        board.replaceChildren(
+          el("p", { class: "muted-note" }, "Click someone on your side to take them with you. Click again to leave them."),
+          el("div", { class: "dune-sides" }, drawSide(SIDES[0]), tunnel, drawSide(SIDES[1]))
+        );
+      }
       draw();
-      root.append(
-        recipe,
-        el("div", {}, el("p", { class: "muted-note" }, "Click a bottle to pour one part."), bench),
-        el("div", { class: "flask-row" }, flaskCol, targetCol),
-        el("div", { class: "stack" }, stopper, drain),
-        verdict
-      );
+      root.append(rules, board, verdict);
       return root;
     }
   };
@@ -2469,29 +2612,47 @@ ul { margin: 0; padding: 0; list-style: none; }
       }
     },
     {
-      id: "lab",
-      name: "Pugsley's Laboratory",
-      scene: SCENES.lab,
-      puzzle: lab_default,
-      item: "elixir",
-      line: CURSE[1],
-      caption: "Something on the burner has been simmering since the summer. It is still optimistic.",
+      id: "tatooine",
+      name: "Tatooine \u2014 The Dune Sea",
+      scene: SCENES.tatooine,
+      puzzle: tatooine_default,
+      item: "map_tatooine",
+      rewardDelay: 1200,
+      caption: "The Star Map chamber under the Dune Sea. The map has given up its route. Now the ceiling is giving up too.",
       hotspots: [
-        { x: 24, y: 55, w: 62, h: 22, label: "Work the bench", action: "puzzle" },
+        { x: 28, y: 44, w: 15, h: 33, label: "The tunnel", action: "puzzle" },
         {
-          x: 6,
-          y: 14,
-          w: 40,
-          h: 31,
-          label: "The shelves",
+          x: 50,
+          y: 56,
+          w: 9,
+          h: 22,
+          label: "The Czerka tech",
           action: "flavour",
-          text: "Two dozen bottles, every one of them labelled in the same neat hand. Pugsley writes beautifully and lies constantly."
+          text: "Clipboard, capture net, and the look of someone already spending the bonus. She keeps glancing at the hatchling, and keeps well away from the cub."
+        },
+        {
+          x: 59,
+          y: 67,
+          w: 16,
+          h: 11,
+          label: "The baby krayt dragon",
+          action: "flavour",
+          text: "About the size of a large dog and twice as bad-tempered. It hasn\u2019t let you out of its sight since it woke up, and it hasn\u2019t taken its eyes off the cub either."
+        },
+        {
+          x: 79,
+          y: 62,
+          w: 11,
+          h: 16,
+          label: "The bantha cub",
+          action: "flavour",
+          text: "Shaggy, lost, and mostly made of knees. Every so often it lets out a long, mournful bleat for a herd that isn\u2019t here."
         }
       ],
       reward: {
-        title: "Bottled, stoppered, sealed",
-        text: "The flask turns the exact green of a held grudge. You decant it and a tag floats up out of nowhere.",
-        clue: "Seek your next ingredient where knowledge rots on the vine."
+        title: "The Chamber Seals",
+        text: "The roof comes down behind you, and the ruin is sealed for good. No one will raid it again. Out on the sand, the Czerka tech finally springs her net. The hatchling snatches her pearl necklace, swallows it whole, tears straight through the net and trots off into a dune cave to grow up. Somewhere inside it, a krayt pearl has just begun.",
+        clue: "The second route on the map leads to a world of giant trees, where the ground is a long way down and the people who live in the branches are not free. Czerka has been there too."
       }
     },
     {

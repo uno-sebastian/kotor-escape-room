@@ -3,7 +3,7 @@
 import { SCENES } from './scenes.js';
 import { CURSE } from './puzzles/ritual.js';
 import dantooine from './puzzles/dantooine.js';
-import lab from './puzzles/lab.js';
+import tatooine from './puzzles/tatooine.js';
 import library from './puzzles/library.js';
 import dining from './puzzles/dining.js';
 import generator from './puzzles/generator.js';
@@ -36,22 +36,26 @@ export const ROOMS = [
     },
   },
   {
-    id: 'lab',
-    name: "Pugsley's Laboratory",
-    scene: SCENES.lab,
-    puzzle: lab,
-    item: 'elixir',
-    line: CURSE[1],
-    caption: 'Something on the burner has been simmering since the summer. It is still optimistic.',
+    id: 'tatooine',
+    name: 'Tatooine — The Dune Sea',
+    scene: SCENES.tatooine,
+    puzzle: tatooine,
+    item: 'map_tatooine',
+    rewardDelay: 1200,
+    caption: 'The Star Map chamber under the Dune Sea. The map has given up its route. Now the ceiling is giving up too.',
     hotspots: [
-      { x: 24, y: 55, w: 62, h: 22, label: 'Work the bench', action: 'puzzle' },
-      { x: 6, y: 14, w: 40, h: 31, label: 'The shelves', action: 'flavour',
-        text: 'Two dozen bottles, every one of them labelled in the same neat hand. Pugsley writes beautifully and lies constantly.' },
+      { x: 28, y: 44, w: 15, h: 33, label: 'The tunnel', action: 'puzzle' },
+      { x: 50, y: 56, w: 9, h: 22, label: 'The Czerka tech', action: 'flavour',
+        text: 'Clipboard, capture net, and the look of someone already spending the bonus. She keeps glancing at the hatchling, and keeps well away from the cub.' },
+      { x: 59, y: 67, w: 16, h: 11, label: 'The baby krayt dragon', action: 'flavour',
+        text: 'About the size of a large dog and twice as bad-tempered. It hasn’t let you out of its sight since it woke up, and it hasn’t taken its eyes off the cub either.' },
+      { x: 79, y: 62, w: 11, h: 16, label: 'The bantha cub', action: 'flavour',
+        text: 'Shaggy, lost, and mostly made of knees. Every so often it lets out a long, mournful bleat for a herd that isn’t here.' },
     ],
     reward: {
-      title: 'Bottled, stoppered, sealed',
-      text: 'The flask turns the exact green of a held grudge. You decant it and a tag floats up out of nowhere.',
-      clue: 'Seek your next ingredient where knowledge rots on the vine.',
+      title: 'The Chamber Seals',
+      text: 'The roof comes down behind you, and the ruin is sealed for good. No one will raid it again. Out on the sand, the Czerka tech finally springs her net. The hatchling snatches her pearl necklace, swallows it whole, tears straight through the net and trots off into a dune cave to grow up. Somewhere inside it, a krayt pearl has just begun.',
+      clue: 'The second route on the map leads to a world of giant trees, where the ground is a long way down and the people who live in the branches are not free. Czerka has been there too.',
     },
   },
   {

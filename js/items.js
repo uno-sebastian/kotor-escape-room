@@ -13,14 +13,14 @@ export const ITEMS = {
       <circle cx="28" cy="25" r="1.3" fill="#bff3ea"/><circle cx="31" cy="18" r="1.6" fill="#ffd27a"/>
     `),
   },
-  elixir: {
-    name: 'Elixir of Chaos',
+  map_tatooine: {
+    name: 'Star Map — Tatooine',
     icon: wrap(`
-      <path d="M20 7h8v9l6 16a5 5 0 0 1-5 7H19a5 5 0 0 1-5-7l6-16Z" fill="#0f1a10" stroke="#8d7a52" stroke-width="1.6"/>
-      <path d="M16.5 26h15l2.5 6a5 5 0 0 1-5 7H19a5 5 0 0 1-5-7Z" fill="#7fa05f"/>
-      <path d="M18 8h12" stroke="#c8a24a" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="22" cy="32" r="1.6" fill="#b6d69a" opacity=".8"/>
-      <circle cx="27" cy="35" r="1.1" fill="#b6d69a" opacity=".7"/>
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a2016" stroke="#8a6a44" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#2a2214" stroke="#e8c27a" stroke-width="1.2"/>
+      <path d="M16 21 21 27 27 22 32 29" fill="none" stroke="#e8c27a" stroke-width="1.3"/>
+      <circle cx="16" cy="21" r="1.3" fill="#fff0c8"/><circle cx="21" cy="27" r="1.3" fill="#fff0c8"/>
+      <circle cx="27" cy="22" r="1.6" fill="#fff0c8"/><circle cx="32" cy="29" r="1.6" fill="#ffd27a"/>
     `),
   },
   leaf: {
@@ -56,4 +56,4 @@ export const ITEMS = {
   },
 };
 
-export const ITEM_ORDER = ['map_dantooine', 'elixir', 'leaf', 'spider', 'rose'];
+export const ITEM_ORDER = ['map_dantooine', 'map_tatooine', 'leaf', 'spider', 'rose'];

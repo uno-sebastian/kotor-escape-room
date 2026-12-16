@@ -5,6 +5,7 @@
  */
 
 import { ruinConsole, ruinDroid, ruinHall } from './art/ruins.js';
+import { duneSea, figureTech, figureKrayt, figureCub } from './art/tatooine.js';
 
 const VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
 
@@ -114,32 +115,13 @@ export const SCENES = {
     <text x="500" y="117" text-anchor="middle" fill="#5d5b76" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE · THE RUINS</text>
   </svg>`; },
 
-  lab: () => `<svg ${VB}>${DEFS}${backdrop(450)}
-    <rect x="60" y="150" width="380" height="10" fill="url(#wood)"/>
-    <rect x="60" y="250" width="380" height="10" fill="url(#wood)"/>
-    ${[90, 150, 210, 270, 330, 380].map((x, i) => `
-      <rect x="${x}" y="${108 - (i % 3) * 8}" width="26" height="${42 + (i % 3) * 8}" rx="4"
-            fill="${['#3d2430', '#22402f', '#3f3a1c', '#2b2340', '#402226', '#1f3340'][i]}" stroke="#6a5a48" stroke-width="1.2"/>`).join('')}
-    ${[100, 170, 240, 310, 370].map((x, i) => `
-      <rect x="${x}" y="${212 - (i % 2) * 6}" width="22" height="${40 + (i % 2) * 6}" rx="3"
-            fill="${['#2d3f22', '#3a2230', '#3b3520', '#24354a', '#3a2440'][i]}" stroke="#6a5a48" stroke-width="1.1"/>`).join('')}
-    <rect x="240" y="360" width="620" height="18" fill="url(#wood)"/>
-    <rect x="260" y="378" width="580" height="80" fill="#1a1016" opacity=".85"/>
-    <g transform="translate(560 250)">
-      <path d="M-26 0h52l-14 60a14 14 0 0 1-24 0Z" fill="#101a12" stroke="#7a6a52" stroke-width="2"/>
-      <path d="M-19 40h38l-6 22a12 12 0 0 1-26 0Z" fill="#7fa05f" opacity=".9"/>
-      <circle cx="-6" cy="52" r="4" fill="#cfe6b4" opacity=".7"><animate attributeName="cy" values="60;24" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.6s" repeatCount="indefinite"/></circle>
-      <circle cx="8" cy="52" r="3" fill="#cfe6b4" opacity=".6"><animate attributeName="cy" values="58;20" dur="3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3.4s" repeatCount="indefinite"/></circle>
-      <rect x="-9" y="-16" width="18" height="18" fill="none" stroke="#7a6a52" stroke-width="2"/>
-    </g>
-    <g transform="translate(720 300)">
-      <path d="M0 0h70M0 0v-40" stroke="#5a4a3a" stroke-width="3" fill="none"/>
-      <rect x="54" y="-56" width="32" height="42" rx="4" fill="#2a2340" stroke="#6a5a48" stroke-width="1.5"/>
-    </g>
-    ${candle(880, 360, 1)}
-    ${cobweb(1000, 60, 130, -1)}
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE LABORATORY</text>
-  </svg>`,
+  tatooine: (st) => { const sealed = !!st?.solved?.includes('tatooine'); return `<svg ${VB}>
+    ${duneSea({ sealed })}
+    <!-- the three of them, waiting by the cave mouth -->
+    <g transform="translate(554 482) scale(1.3)">${figureTech()}</g>
+    <g transform="translate(680 482) scale(1.3)">${figureKrayt()}</g>
+    <g transform="translate(838 482) scale(1.3)">${figureCub()}</g>
+  </svg>`; },
 
   library: () => `<svg ${VB}>${DEFS}${backdrop(470)}
     <rect x="80" y="70" width="600" height="400" fill="#100a14" stroke="#3a2618" stroke-width="10"/>

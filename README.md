@@ -38,8 +38,8 @@ that (see *Building* below), or just push to GitHub Pages.
 
 | # | Room | Mechanic | Reward |
 |---|------|----------|--------|
-| 1 | The Portrait Gallery | Ordering puzzle — sort four ancestors by date of death. Roman numerals, one plaque hung backwards, one date that has to be derived from a sibling's birth year | Grave dust |
-| 2 | Pugsley's Laboratory | Colour mixing against a target swatch, with a subtractive pigment model. Two of the three labels have been swapped, so following the recipe literally gives you orange instead of green | Elixir of Chaos |
+| 1 | Dantooine — The Ancient Ruins | Two consoles, either order: one wants the worlds the builders gave life, the other the worlds they ended. Pictures only appear after the first hint, and one wrong answer resets both | Star Map — Dantooine |
+| 2 | Tatooine — The Dune Sea | A river crossing under a collapsing roof. Lead a Czerka tech, a baby krayt dragon and a bantha cub out through a tunnel that takes you and one other per trip, without ever leaving the hatchling alone with either of the others. The trick is bringing someone back *in* | Star Map — Tatooine |
 | 3 | Wednesday's Library | A working Caesar cipher wheel. Decoding the note only gets you a second instruction: count the black bindings, then count that far from the left. One title is planted to be miscounted | Deadly nightshade |
 | 4 | The Dining Room | A constraint puzzle. Fourteen spiders, three plates, four rules with exactly one solution. The portions read out as a three-digit combination | The widow |
 | 5 | The Cellar | Two stages: a combination lock, then a 5×5 conduit-rotation puzzle. Live wires light up as you connect them | The black rose |
