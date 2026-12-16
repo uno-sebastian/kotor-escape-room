@@ -1,7 +1,7 @@
 /**
  * Every room is drawn as inline SVG — no bitmaps, no external art.
  * Each scene shares a backdrop (wall, wainscot, floorboards, candle glow) so
- * the mansion feels like one continuous house rather than six unrelated images.
+ * the worlds hang together rather than reading as six unrelated images.
  */
 
 import { ruinConsole, ruinDroid, ruinHall } from './art/ruins.js';
@@ -121,7 +121,7 @@ export const SCENES = {
       <g transform="scale(1.15)">${ruinDroid()}</g>
     </g>
 
-    <text x="500" y="117" text-anchor="middle" fill="#5d5b76" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE · THE RUINS</text>
+    <text x="500" y="117" text-anchor="middle" fill="#5d5b76" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">DANTOOINE · THE RUINS</text>
   </svg>`; },
 
   tatooine: (st, { intro = false } = {}) => { const sealed = !!st?.solved?.includes('tatooine'); return `<svg ${VB}${intro ? ' class="cave-shake"' : ''}>
@@ -155,6 +155,6 @@ export const SCENES = {
       <circle cx="12" cy="10" r="3" fill="#c8a24a" opacity=".7"><animate attributeName="opacity" values=".7;.15;.7" dur="4s" repeatCount="indefinite"/></circle>
     </g>
     ${cobweb(0, 0, 190)} ${cobweb(1000, 0, 190, -1)}
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE SÉANCE PARLOUR</text>
+    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">THE SÉANCE PARLOUR</text>
   </svg>`,
 };

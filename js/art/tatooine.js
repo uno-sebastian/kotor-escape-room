@@ -95,9 +95,9 @@ export function figureCub() {
 export const FIGURES = { you: figureYou, tech: figureTech, krayt: figureKrayt, cub: figureCub };
 
 /**
- * The Star Map chamber under the Dune Sea, seen from inside, for the full
+ * The pillar chamber under the Dune Sea, seen from inside, for the full
  * 1000 x 620 scene: dark sandstone walls, a cracked ceiling shedding dust,
- * the Star Map on its stone plinth, a heap of fallen rock, and the tunnel out:
+ * the pillar on its stone plinth, a heap of fallen rock, and the tunnel out:
  * the only bright thing in the room, daylight and sand at the far end, with
  * the Czerka mines along its sides. `sealed` fills the tunnel with rubble,
  * once the chamber has come down; the mines have gone off by then, so they are not drawn. The floor line is about y 470.
@@ -150,7 +150,7 @@ export function caveChamber({ sealed = false } = {}) {
   ${rock('900,470 920,420 970,404 1000,420 1000,470', '#4e3826')}
   ${rock('440,470 452,446 480,440 496,470')}
 
-  <text x="560" y="214" text-anchor="middle" fill="#a8875e" font-family="Cinzel, serif" font-size="16" letter-spacing="5">TATOOINE · THE DUNE SEA</text>`;
+  <text x="560" y="214" text-anchor="middle" fill="#a8875e" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5">TATOOINE · THE DUNE SEA</text>`;
 }
 
 /**

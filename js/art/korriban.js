@@ -202,5 +202,5 @@ export function valley({ solved = false } = {}) {
   <g transform="translate(430 600) scale(1.3)">${jediFigure()}</g>
 
   ${dust}
-  <text x="500" y="44" text-anchor="middle" fill="#f4d8a0" font-family="Cinzel, serif" font-size="16" letter-spacing="5" opacity=".75">KORRIBAN · VALLEY OF THE DARK LORDS</text>`;
+  <text x="500" y="44" text-anchor="middle" fill="#f4d8a0" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5" opacity=".75">KORRIBAN · VALLEY OF THE DARK LORDS</text>`;
 }

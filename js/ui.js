@@ -123,3 +123,19 @@ export function makeSelector() {
     },
   };
 }
+
+/* --- medpacs (the hint counters) ------------------------------------------ */
+
+// Two white hexagonal halves with red panels and a dark slot between them.
+const MEDPAC = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M11 2.5H6.6L3 6.8v10.4l3.6 4.3H11Z" fill="#f2f0ea" stroke="#8c8a86" stroke-width=".8" stroke-linejoin="round"/>
+  <path d="M13 2.5h4.4L21 6.8v10.4l-3.6 4.3H13Z" fill="#f2f0ea" stroke="#8c8a86" stroke-width=".8" stroke-linejoin="round"/>
+  <path d="M9.8 5.6H7.5L5.4 8.1v7.8l2.1 2.5h2.3Z" fill="#d8322a"/>
+  <path d="M14.2 5.6h2.3l2.1 2.5v7.8l-2.1 2.5h-2.3Z" fill="#d8322a"/>
+  <rect x="11" y="8" width="2" height="8" fill="#2a1210"/>
+  <rect x="11.5" y="10" width="1" height="4" fill="#ff5a3c"/>
+</svg>`;
+
+/** One medpac per hint; spent ones go grey. */
+export const medpacs = (max, used) => Array.from({ length: max }, (_, i) =>
+  el('span', { class: `medpack${i < used ? ' is-spent' : ''}`, html: MEDPAC }));

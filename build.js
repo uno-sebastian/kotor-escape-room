@@ -1,5 +1,5 @@
 /**
- * Bundles the whole mansion into a single self-contained dist/index.html.
+ * Bundles the whole game into a single self-contained dist/index.html.
  *
  *   npm install && npm run build
  *

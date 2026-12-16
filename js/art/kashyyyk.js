@@ -157,5 +157,5 @@ export function shadowlands({ solved = false } = {}) {
   ${tufts}
   <rect class="kas-fog" x="-60" y="540" width="1120" height="90" fill="url(#kas-mist)" opacity=".7"/>
 
-  <text x="500" y="56" text-anchor="middle" fill="#6f8a84" font-family="Cinzel, serif" font-size="16" letter-spacing="5">KASHYYYK · THE SHADOWLANDS</text>`;
+  <text x="500" y="56" text-anchor="middle" fill="#6f8a84" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5">KASHYYYK · THE SHADOWLANDS</text>`;
 }

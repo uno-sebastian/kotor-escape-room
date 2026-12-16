@@ -27,7 +27,7 @@ check('title screen is active', $('#screen-title').classList.contains('is-active
 
 click($('#btn-begin'));
 await sleep(30);
-check('story screen shows the first beat', txt($('.story-line')).startsWith('Cousin Itt'));
+check('story screen shows the first beat', txt($('.story-line')).startsWith('Dantooine.'));
 click($('#btn-story-next')); await sleep(10);
 click($('#btn-story-next')); await sleep(10);
 click($('#btn-story-next')); await sleep(30);
@@ -68,7 +68,7 @@ await sleep(1200);
 check('dantooine solved', $$('.inv-slot.is-held').length === 1);
 check('the main room shows the channels lit', $$('#scene .ruin-channel').length === 2);
 await sleep(1100);
-check('the Star Map is the reward', (await rewardText()).includes('Star Map'));
+check('the coordinates are the reward', (await rewardText(), txt($('#overlay-title'))).includes('Coordinates — Dantooine'));
 await dismissReward();
 check('moved to Tatooine', txt($('#hud-room')) === 'Tatooine — The Dune Sea');
 

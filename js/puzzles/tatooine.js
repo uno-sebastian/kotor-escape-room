@@ -1,5 +1,5 @@
 /**
- * Room 2 — Tatooine, the Star Map chamber under the Dune Sea.
+ * Room 2 — Tatooine, the pillar chamber under the Dune Sea.
  *
  * A river-crossing puzzle. You lead the tech, the baby krayt dragon and the
  * bantha cub out through a tunnel that takes you and one other per trip.

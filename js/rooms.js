@@ -1,4 +1,4 @@
-/** The mansion, room by room. Rooms unlock in order; the parlour needs all five offerings. */
+/** The worlds, one by one. They unlock in order; the last room needs all five sets of coordinates. */
 
 import { SCENES } from './scenes.js';
 import dantooine from './puzzles/dantooine.js';
@@ -9,9 +9,9 @@ import korriban, { jediDatapad } from './puzzles/korriban.js';
 import ritual from './puzzles/ritual.js';
 
 export const STORY = [
-  'Cousin Itt went to answer the door at half past eight and has not been seen since. Neither has the door.',
-  'Grandmama says he is caught between two dimensions, which is no excuse for the state of the hallway.',
-  'Five offerings. Five lines of the Ancestral Curse. Bring them to the parlour floor and pull him back — before the house decides you would make better company.',
+  'Dantooine. The Jedi Council has sent you down into a ruin under the hills, one they have kept sealed for longer than anyone can remember.',
+  'Since the night you woke on their enclave floor, the same dream keeps coming back: a chamber like this one, two figures in robes, and a voice you almost know.',
+  'Whatever the builders left down here points somewhere else. Follow it, world by world, and find out why every step of the way feels familiar.',
 ];
 
 export const ROOMS = [
@@ -29,8 +29,8 @@ export const ROOMS = [
         text: 'Spindly, scored, and older than anything on this planet has a right to be. It paces the same circle, over and over, and ignores you completely.' },
     ],
     reward: {
-      title: 'The Star Map opens',
-      text: 'The floor splits along a seam you had not seen. A tall stone pillar rises out of it and opens like a flower, and inside, a slow-turning map of the stars. Most of it is dark. One route glows.',
+      title: 'The Pillar Opens',
+      text: 'The floor splits along a seam you had not seen. A tall stone pillar rises out of it and opens like a flower, and inside, a slow-turning sphere of light, full of points like stars. Most of them are dark. One route glows.',
       clue: 'The lit route points to a world of twin suns and endless sand, where water is worth more than credits and the Sand People take what they want.',
     },
   },
@@ -41,8 +41,8 @@ export const ROOMS = [
     puzzle: tatooine,
     item: 'map_tatooine',
     rewardDelay: 1200,
-    intro: 'The Star Map is yours, but Czerka’s mines just brought the ruin down around you. There are more of them in the tunnel out.',
-    caption: 'The Star Map chamber under the Dune Sea. The map has given up its route. Now the ceiling is giving up too.',
+    intro: 'The pillar has given you its coordinates, but Czerka’s mines just brought the ruin down around you. There are more of them in the tunnel out.',
+    caption: 'The pillar chamber under the Dune Sea. The pillar has given up its route. Now the ceiling is giving up too.',
     hotspots: [
       { x: 28, y: 44, w: 15, h: 33, label: 'The tunnel', action: 'puzzle' },
       { x: 50, y: 56, w: 9, h: 22, label: 'The Czerka tech', action: 'flavour', who: 'tech',
@@ -73,7 +73,7 @@ export const ROOMS = [
     ],
     reward: {
       title: 'The Machine Opens',
-      text: 'The hologram flickers out. Panels along the dome slide back one after another, and inside, the third Star Map turns slowly in the dark. For a moment, the whole clearing feels familiar.',
+      text: 'The hologram flickers out. Panels along the dome slide back one after another, and inside, a third pillar of light turns slowly in the dark. For a moment, the whole clearing feels familiar.',
       clue: 'The next route on the map leads to a world with no land at all, only ocean, where the Selkath keep the peace and something huge moves in the deep water.',
     },
   },
@@ -96,7 +96,7 @@ export const ROOMS = [
     ],
     reward: {
       title: 'The Ruin Opens',
-      text: 'The dock clamps on with a long groan. Behind the hatch the air is dry and cold, and the fourth Star Map is turning slowly in the dark, as if it had been waiting for you.',
+      text: 'The dock clamps on with a long groan. Behind the hatch the air is dry and cold, and a fourth pillar of light is turning slowly in the dark, as if it had been waiting for you.',
       clue: 'The last route on the map leads to a dead red world of tombs, where the Sith buried their lords and their academy still trains new ones.',
     },
   },
@@ -116,8 +116,8 @@ export const ROOMS = [
     ],
     reward: {
       title: 'The Tomb Opens',
-      text: 'The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth Star Map is turning in the dark. The Jedi goes in first.',
-      clue: 'Five maps, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star.',
+      text: 'The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth pillar of light is turning in the dark. The Jedi goes in first.',
+      clue: 'Five pillars, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star.',
     },
   },
   {

@@ -1,7 +1,7 @@
 /**
  * Room 3 — Kashyyyk, the Shadowlands.
  *
- * A Rakatan machine on the forest floor guards the third Star Map. Its
+ * A Rakatan machine on the forest floor guards the third pillar. Its
  * hologram asks three questions and wants each answered the way one stored
  * mind would answer it. (The mind is yours, from before; the game never says
  * so. The last line, "Welcome back", is the only hint.)
@@ -18,7 +18,7 @@
 import { el } from '../ui.js';
 import { hologram, holoPad } from '../art/kashyyyk.js';
 
-export const INTRO = 'A Star Map is sealed here. Only one mind may open it. Answer as it would. Stray from the pattern, and my defenses wake.';
+export const INTRO = 'What the builders knew is sealed here. Only one mind may open it. Answer as it would. Stray from the pattern, and my defenses wake.';
 
 export const QUESTIONS = [
   {

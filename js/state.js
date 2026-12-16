@@ -1,6 +1,6 @@
 /**
  * Single source of truth for a run. Everything the UI draws comes from here,
- * and every change is persisted so a refresh mid-séance is survivable.
+ * and every change is persisted so a refresh mid-run is survivable.
  */
 
 const KEY = 'kotor-escape-run-v1';
@@ -67,11 +67,20 @@ export function hasSave() {
   } catch { return false; }
 }
 
+/** Saves from before the reskin carry the old journal titles; bring them up to date. */
+function retitle(entry) {
+  const title = entry.title
+    .replace(/ — the house whispers$/, ' — through the Force')
+    .replace(/^The Star Map opens$/, 'The Pillar Opens');
+  return title === entry.title ? entry : { ...entry, title };
+}
+
 export function load() {
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY));
     if (parsed && parsed.v === 1) {
       state = { ...blank(), ...parsed, running: false };
+      state.journal = state.journal.map(retitle);
       emit();
       return true;
     }

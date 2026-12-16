@@ -3,34 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Addams Mansion — A Cryptic Quest</title>
-<meta name="description" content="A point-and-click escape room set in the Addams family séance parlour. Five rituals, one locked house, forty-five minutes.">
+<title>Echoes of the Old Republic</title>
+<meta name="description" content="A point-and-click escape room across five worlds of the Old Republic. Five ancient locks, one trail, forty-five minutes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<div class="candlelight" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <!-- ───────────────── Title screen ───────────────── -->
 <section id="screen-title" class="screen is-active">
   <div class="title-plate">
-    <p class="title-kicker">Westfield, New Jersey — a house that does not want you to leave</p>
-    <h1 class="title-name">The Addams Mansion</h1>
+    <p class="title-kicker">Four thousand years before the Empire</p>
+    <h1 class="title-name">Echoes of the Old Republic</h1>
     <p class="title-blurb">
-      Cousin Itt has slipped between two dimensions and taken the front door with him.
-      Gather the five ritual offerings, remember the Ancestral Curse, and draw him back
-      before the clock runs out of patience.
+      Under the hills of Dantooine the Jedi have found a ruin older than the Republic,
+      and a lock that seems to know you. Follow what it shows you across five worlds,
+      and learn what its builders knew before the trail goes cold.
     </p>
     <div class="title-actions">
-      <button id="btn-begin" class="btn btn-primary">Enter the mansion</button>
-      <button id="btn-resume" class="btn" hidden>Resume your séance</button>
+      <button id="btn-begin" class="btn btn-primary">Enter the ruins</button>
+      <button id="btn-resume" class="btn" hidden>Resume your journey</button>
     </div>
     <p class="title-foot">
-      <span id="title-clock-note">45 minutes · 3 hints · no rush, the dead are patient</span>
+      <span id="title-clock-note">45 minutes · 3 medpacs · patience, the Force is with you</span>
     </p>
     <button id="btn-gm" class="link-quiet">Open game-master timer</button>
   </div>
@@ -49,7 +49,7 @@
 
   <header class="hud">
     <div class="hud-left">
-      <h2 class="hud-house">The Addams Mansion</h2>
+      <h2 class="hud-house">Echoes of the Old Republic</h2>
       <p id="hud-room" class="hud-room">The Portrait Gallery</p>
     </div>
     <div class="hud-clock">
@@ -57,7 +57,7 @@
       <span id="clock-state" class="clock-state">Running</span>
     </div>
     <div class="hud-right">
-      <div id="skulls" class="skulls" role="img" aria-label="Hints remaining"></div>
+      <div id="medpacks" class="medpacks" role="img" aria-label="Hints remaining"></div>
       <button id="btn-sound" class="icon-btn" aria-pressed="false" title="Sound on or off">
         <span class="icon-sound" aria-hidden="true"></span><span class="sr-only">Sound</span>
       </button>
@@ -81,12 +81,12 @@
 
   <footer class="tray">
     <div class="tray-items">
-      <span class="tray-label">Offerings</span>
+      <span class="tray-label">Coordinates</span>
       <ul id="inventory" class="inventory"></ul>
     </div>
     <div class="tray-actions">
       <button id="btn-journal" class="btn btn-small">Journal <span id="journal-count" class="pip">0</span></button>
-      <button id="btn-hint" class="btn btn-small btn-bone">Ask the house <span class="cost">−3:00</span></button>
+      <button id="btn-hint" class="btn btn-small btn-bone">Use the Force <span class="cost">−3:00</span></button>
     </div>
   </footer>
 </section>
@@ -129,7 +129,7 @@
       <button id="gm-hint" class="btn btn-bone">Hint <span class="cost">−3:00</span></button>
       <button id="gm-reset" class="btn">Reset</button>
     </div>
-    <div id="gm-skulls" class="skulls skulls-lg" role="img" aria-label="Hints remaining"></div>
+    <div id="gm-medpacks" class="medpacks medpacks-lg" role="img" aria-label="Hints remaining"></div>
     <button id="gm-back" class="link-quiet">Back to the game</button>
   </div>
 </section>

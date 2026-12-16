@@ -1,7 +1,7 @@
 {
-  "name": "addams-mansion-escape",
+  "name": "echoes-of-the-old-republic",
   "version": "1.0.0",
-  "description": "A point-and-click escape room set in the Addams family séance parlour.",
+  "description": "A point-and-click escape room across five worlds of the Old Republic.",
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8080",

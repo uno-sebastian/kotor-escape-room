@@ -3,29 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Addams Mansion — A Cryptic Quest</title>
-<meta name="description" content="A point-and-click escape room set in the Addams family séance parlour. Five rituals, one locked house, forty-five minutes.">
+<title>Echoes of the Old Republic</title>
+<meta name="description" content="A point-and-click escape room across five worlds of the Old Republic. Five ancient locks, one trail, forty-five minutes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=News+Cycle:wght@400;700&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   The Addams Mansion — a séance parlour, lit by one candle.
-   Palette: plum-black ground, bone text, candle brass for anything you can
-   touch. Brass is never decorative: if it glows, it is interactive.
+   Echoes of the Old Republic — deep space, lit like an opening crawl.
+   Palette: black ground with a red-to-orange glow, warm ivory text, crawl
+   yellow for anything you can touch. Yellow is never decorative: if it
+   glows, it is interactive.
    ========================================================================== */
 
 :root {
-  --ink:      #0c0710;   /* deepest shadow, page ground */
-  --velvet:   #1d1022;   /* plum velvet, panels */
-  --velvet-2: #2b1832;   /* raised plum */
-  --bone:     #e9e0cd;   /* aged ivory, primary text */
-  --bone-dim: #a2988a;   /* secondary text */
-  --brass:    #c8a24a;   /* candle brass, interactive */
-  --brass-lo: #8a6f30;
-  --oxblood:  #8d2230;   /* urgency, failure */
-  --absinthe: #7fa05f;   /* the elixir, success */
-  --edge:     #3a2740;
+  --ink:      #07060a;   /* deep space, page ground */
+  --velvet:   #1a100a;   /* panels */
+  --velvet-2: #2a170c;   /* raised panels */
+  --bone:     #f4ead0;   /* warm ivory, primary text */
+  --bone-dim: #b3a58a;   /* secondary text */
+  --brass:    #ffd23a;   /* crawl yellow, interactive */
+  --brass-lo: #c8741c;   /* crawl orange */
+  --oxblood:  #e0401e;   /* crawl red: urgency, failure */
+  --absinthe: #8cc46a;   /* success */
+  --edge:     #4a2a14;
+  --faint:    #8a7760;   /* quiet text */
 
   --shadow-deep: 0 24px 60px rgba(0,0,0,.72);
   --ease: cubic-bezier(.2,.7,.3,1);
@@ -45,14 +47,14 @@ body {
   margin: 0;
   background: var(--ink);
   color: var(--bone);
-  font-family: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  font-family: 'News Cycle', 'Arial Narrow', Arial, sans-serif;
   font-size: var(--step-0);
   line-height: 1.6;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { margin: 0; font-weight: 400; }
+h1, h2, h3 { margin: 0; font-weight: 500; }
 p { margin: 0 0 1rem; }
 ul { margin: 0; padding: 0; list-style: none; }
 
@@ -63,22 +65,33 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --- ambience ------------------------------------------------------------ */
 
-.candlelight {
+.sky {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(120% 90% at 50% 8%, rgba(200,162,74,.14), transparent 58%),
-    radial-gradient(100% 100% at 50% 60%, rgba(45,22,52,.55), var(--ink) 78%);
-  animation: flicker 7s ease-in-out infinite;
+    radial-gradient(1px 1px at 12% 18%, #fff8, transparent 2px),
+    radial-gradient(1px 1px at 27% 64%, #fff6, transparent 2px),
+    radial-gradient(1.5px 1.5px at 41% 9%, #fff9, transparent 2px),
+    radial-gradient(1px 1px at 58% 33%, #fff5, transparent 2px),
+    radial-gradient(1px 1px at 69% 12%, #fff8, transparent 2px),
+    radial-gradient(1.5px 1.5px at 83% 47%, #fff7, transparent 2px),
+    radial-gradient(1px 1px at 91% 22%, #fff5, transparent 2px),
+    radial-gradient(1px 1px at 6% 52%, #fff6, transparent 2px),
+    radial-gradient(1px 1px at 36% 38%, #fff4, transparent 2px),
+    radial-gradient(1px 1px at 75% 71%, #fff4, transparent 2px),
+    radial-gradient(130% 70% at 50% 115%, rgba(224,64,30,.32), transparent 62%),
+    radial-gradient(90% 50% at 50% 108%, rgba(255,170,40,.18), transparent 60%),
+    var(--ink);
 }
-@keyframes flicker {
-  0%, 100% { opacity: 1; }
-  42%      { opacity: .93; }
-  47%      { opacity: 1; }
-  71%      { opacity: .89; }
+/* the start screen burns brighter: crawl yellow into orange into red */
+#screen-title {
+  background:
+    radial-gradient(70% 45% at 50% 100%, rgba(255,210,58,.30), transparent 70%),
+    radial-gradient(110% 70% at 50% 100%, rgba(240,120,28,.34), transparent 72%),
+    radial-gradient(160% 95% at 50% 100%, rgba(190,40,20,.38), transparent 78%);
 }
 
 .grain {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .14;
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .08;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
@@ -103,28 +116,29 @@ ul { margin: 0; padding: 0; list-style: none; }
 .title-plate {
   max-width: 44rem; text-align: center;
   padding: clamp(1.75rem, 5vw, 3.5rem);
-  border: 1px solid var(--edge);
-  background: linear-gradient(180deg, rgba(43,24,50,.62), rgba(12,7,16,.82));
-  box-shadow: var(--shadow-deep);
+  border: 1px solid rgba(255,210,58,.35);
+  background: linear-gradient(180deg, rgba(10,8,12,.78), rgba(26,12,6,.86));
+  box-shadow: var(--shadow-deep), 0 0 60px rgba(240,120,28,.18);
 }
 .title-kicker {
-  font-style: italic; color: var(--bone-dim); font-size: var(--step--1);
-  margin-bottom: .75rem; letter-spacing: .02em;
+  color: #8fb8ff; font-size: var(--step--1);
+  margin-bottom: .9rem; letter-spacing: .06em;
 }
 .title-name {
-  font-family: 'Cinzel', serif; font-weight: 500;
-  font-size: var(--step-3); line-height: .95; letter-spacing: .06em;
-  color: var(--bone);
-  text-shadow: 0 0 28px rgba(200,162,74,.25), 0 6px 0 rgba(0,0,0,.6);
+  font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-weight: 500;
+  font-size: var(--step-3); line-height: 1; letter-spacing: .04em;
+  font-weight: 700; text-transform: uppercase;
+  color: var(--brass);
+  text-shadow: 0 0 30px rgba(255,170,40,.35), 0 4px 0 rgba(120,40,10,.8);
   margin-bottom: 1.25rem;
 }
 .title-blurb { max-width: 34rem; margin: 0 auto 1.75rem; color: var(--bone-dim); }
 .title-actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
-.title-foot { margin: 1.5rem 0 0; font-size: var(--step--1); color: #6f6560; font-style: italic; }
+.title-foot { margin: 1.5rem 0 0; font-size: var(--step--1); color: var(--faint); font-style: italic; }
 
 .link-quiet {
   margin-top: .75rem; background: none; border: 0; cursor: pointer;
-  color: #6f6560; font-family: inherit; font-size: var(--step--1);
+  color: var(--faint); font-family: inherit; font-size: var(--step--1);
   text-decoration: underline; text-underline-offset: 4px;
 }
 .link-quiet:hover { color: var(--brass); }
@@ -132,21 +146,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* --- buttons ------------------------------------------------------------- */
 
 .btn {
-  font-family: 'Cinzel', serif; font-size: var(--step--1); letter-spacing: .08em;
-  color: var(--bone); background: rgba(58,39,64,.4);
+  font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: var(--step--1); letter-spacing: .08em;
+  color: var(--bone); background: rgba(74,42,20,.35);
   border: 1px solid var(--edge); padding: .7rem 1.35rem; cursor: pointer;
   transition: background .2s var(--ease), border-color .2s var(--ease), transform .12s var(--ease);
 }
-.btn:hover:not(:disabled) { background: rgba(90,62,98,.5); border-color: var(--brass-lo); }
+.btn:hover:not(:disabled) { background: rgba(110,60,24,.5); border-color: var(--brass-lo); }
 .btn:active:not(:disabled) { transform: translateY(1px); }
 .btn:disabled { opacity: .35; cursor: not-allowed; }
 
 .btn-primary {
-  color: #1a1008; border-color: var(--brass);
-  background: linear-gradient(180deg, #e0bd68, var(--brass));
-  box-shadow: 0 0 26px rgba(200,162,74,.22);
+  color: #1a0c02; border-color: var(--brass); font-weight: 600;
+  background: linear-gradient(180deg, #ffe27a, var(--brass) 55%, #f0a52a);
+  box-shadow: 0 0 26px rgba(255,190,50,.25);
 }
-.btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #f0d180, #d4ae55); border-color: #f0d180; }
+.btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #fff0a8, #ffdc5a 55%, #f7b33c); border-color: #fff0a8; }
 
 .btn-bone { border-color: var(--brass-lo); color: var(--brass); }
 .btn-small { padding: .5rem .9rem; font-size: .72rem; }
@@ -180,29 +194,29 @@ ul { margin: 0; padding: 0; list-style: none; }
   flex: 0 0 auto;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
   padding: .75rem clamp(.75rem, 3vw, 2rem);
-  border-bottom: 1px solid var(--edge);
-  background: linear-gradient(180deg, rgba(29,16,34,.9), rgba(12,7,16,.5));
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--oxblood) 15%, var(--brass-lo) 40%, var(--brass) 50%, var(--brass-lo) 60%, var(--oxblood) 85%, transparent) 1;
+  background: linear-gradient(180deg, rgba(40,16,6,.92), rgba(10,6,4,.6));
 }
-.hud-house { font-family: 'Cinzel', serif; font-size: var(--step--1); letter-spacing: .18em; color: var(--bone-dim); }
-.hud-room { margin: 0; font-style: italic; color: var(--brass); font-size: var(--step-0); }
+.hud-house { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: var(--step--1); letter-spacing: .16em; text-transform: uppercase; color: var(--brass); }
+.hud-room { margin: 0; color: var(--bone); font-size: var(--step-0); }
 .hud-clock { text-align: center; }
 .clock {
-  display: block; font-family: 'Cinzel', serif; font-weight: 600;
+  display: block; font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-weight: 600;
   font-size: var(--step-2); letter-spacing: .06em;
   font-variant-numeric: tabular-nums; color: var(--bone);
   transition: color .4s var(--ease);
 }
 .clock.is-urgent { color: var(--oxblood); animation: pulse 1.1s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .55; } }
-.clock-state { font-size: .65rem; letter-spacing: .2em; color: #6f6560; font-family: 'Cinzel', serif; }
+.clock-state { font-size: .65rem; letter-spacing: .2em; color: var(--faint); font-family: 'Oxanium', 'Arial Narrow', sans-serif; }
 .hud-right { display: flex; align-items: center; justify-content: flex-end; gap: .4rem; }
 
-.skulls { display: flex; gap: .3rem; margin-right: .5rem; }
-.skull { width: 16px; height: 16px; background: var(--brass); opacity: .9;
-  -webkit-mask: var(--m-skull) center/contain no-repeat; mask: var(--m-skull) center/contain no-repeat; }
-.skull.is-spent { background: var(--bone-dim); opacity: .2; }
-.skulls-lg .skull { width: 24px; height: 24px; }
-:root { --m-skull: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 2C7 2 3.5 5.4 3.5 10c0 2.6 1.2 4.4 2.5 5.5V19a1 1 0 0 0 1 1h2v-2h2v2h2v-2h2v2h2a1 1 0 0 0 1-1v-3.5c1.3-1.1 2.5-2.9 2.5-5.5C20.5 5.4 17 2 12 2Zm-3.3 9.6a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Zm6.6 0a1.9 1.9 0 1 1 0-3.8 1.9 1.9 0 0 1 0 3.8Z'/%3E%3C/svg%3E"); }
+.medpacks { display: flex; gap: .3rem; margin-right: .5rem; }
+.medpack { width: 20px; height: 20px; display: block; transition: opacity .3s var(--ease), filter .3s var(--ease); }
+.medpack svg { width: 100%; height: 100%; display: block; }
+.medpack.is-spent { filter: grayscale(1) brightness(.6); opacity: .3; }
+.medpacks-lg .medpack { width: 30px; height: 30px; }
 
 /* --- stage --------------------------------------------------------------- */
 
@@ -211,16 +225,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .roomnav {
   flex: 0 0 auto; display: flex; flex-direction: column; gap: .4rem;
   padding: 1rem .55rem; border-right: 1px solid var(--edge);
-  background: rgba(12,7,16,.5); overflow-y: auto;
+  background: rgba(8,6,6,.5); overflow-y: auto;
 }
 .room-seal {
   width: 2.6rem; height: 2.6rem; display: grid; place-items: center; cursor: pointer;
-  border: 1px solid var(--edge); background: rgba(43,24,50,.5);
-  color: var(--bone-dim); font-family: 'Cinzel', serif; font-size: .9rem;
+  border: 1px solid var(--edge); background: rgba(42,22,10,.5);
+  color: var(--bone-dim); font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: .9rem;
   transition: all .2s var(--ease); position: relative;
 }
 .room-seal:hover:not(:disabled) { border-color: var(--brass-lo); color: var(--brass); }
-.room-seal[aria-current="true"] { border-color: var(--brass); color: var(--brass); background: rgba(200,162,74,.1); }
+.room-seal[aria-current="true"] { border-color: var(--brass); color: var(--brass); background: rgba(255,200,58,.1); }
 .room-seal:disabled { opacity: .25; cursor: not-allowed; }
 .room-seal.is-solved::after {
   content: ''; position: absolute; inset: auto 3px 3px auto;
@@ -241,13 +255,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .hotspot::before {
   content: ''; position: absolute; inset: 0;
-  box-shadow: inset 0 0 0 1px rgba(200,162,74,0); transition: box-shadow .25s var(--ease);
+  box-shadow: inset 0 0 0 1px rgba(255,200,58,0); transition: box-shadow .25s var(--ease);
 }
-.hotspot:hover::before, .hotspot:focus-visible::before { box-shadow: inset 0 0 26px rgba(200,162,74,.28), inset 0 0 0 1px rgba(200,162,74,.5); }
+.hotspot:hover::before, .hotspot:focus-visible::before { box-shadow: inset 0 0 26px rgba(255,200,58,.28), inset 0 0 0 1px rgba(255,200,58,.5); }
 .hotspot-label {
-  font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .12em;
+  font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: .62rem; letter-spacing: .12em;
   color: var(--brass); opacity: 0; transform: translateY(4px);
-  transition: all .25s var(--ease); background: rgba(12,7,16,.82); padding: .15rem .45rem;
+  transition: all .25s var(--ease); background: rgba(8,6,6,.82); padding: .15rem .45rem;
   pointer-events: none; white-space: nowrap;
 }
 .hotspot:hover .hotspot-label, .hotspot:focus-visible .hotspot-label { opacity: 1; transform: translateY(0); }
@@ -257,7 +271,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
   padding: .9rem clamp(1rem, 4vw, 3rem); text-align: center;
   font-style: italic; color: var(--bone-dim); font-size: var(--step--1);
-  background: linear-gradient(0deg, rgba(12,7,16,.92), transparent);
+  background: linear-gradient(0deg, rgba(8,6,6,.92), transparent);
   pointer-events: none;
 }
 
@@ -267,20 +281,22 @@ ul { margin: 0; padding: 0; list-style: none; }
   flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between;
   gap: 1rem; flex-wrap: wrap;
   padding: .6rem clamp(.75rem, 3vw, 2rem);
-  border-top: 1px solid var(--edge); background: rgba(12,7,16,.75);
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, var(--oxblood) 15%, var(--brass-lo) 40%, var(--brass) 50%, var(--brass-lo) 60%, var(--oxblood) 85%, transparent) 1;
+  background: linear-gradient(0deg, rgba(40,16,6,.92), rgba(10,6,4,.7));
 }
 .tray-items { display: flex; align-items: center; gap: .8rem; min-width: 0; }
-.tray-label { font-family: 'Cinzel', serif; font-size: .62rem; letter-spacing: .18em; color: #6f6560; }
+.tray-label { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: .62rem; letter-spacing: .18em; color: var(--faint); }
 .inventory { display: flex; gap: .4rem; }
 .inv-slot {
   width: 2.5rem; height: 2.5rem; border: 1px solid var(--edge); display: grid; place-items: center;
-  background: rgba(29,16,34,.6); position: relative;
+  background: rgba(26,14,8,.6); position: relative;
 }
 .inv-slot svg { width: 60%; height: 60%; opacity: .18; }
-.inv-slot.is-held { border-color: var(--brass-lo); background: rgba(200,162,74,.08); }
+.inv-slot.is-held { border-color: var(--brass-lo); background: rgba(255,200,58,.08); }
 .inv-slot.is-held svg { opacity: 1; }
 .inv-slot.just-got { animation: got .9s var(--ease); }
-@keyframes got { 0% { box-shadow: 0 0 0 0 rgba(200,162,74,.7); } 100% { box-shadow: 0 0 0 18px rgba(200,162,74,0); } }
+@keyframes got { 0% { box-shadow: 0 0 0 0 rgba(255,200,58,.7); } 100% { box-shadow: 0 0 0 18px rgba(255,200,58,0); } }
 .tray-actions { display: flex; gap: .5rem; }
 .pip {
   display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem;
@@ -292,10 +308,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .overlay { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1rem; }
 .overlay[hidden] { display: none; }
-.overlay-scrim { position: absolute; inset: 0; background: rgba(6,3,8,.82); backdrop-filter: blur(3px); }
+.overlay-scrim { position: absolute; inset: 0; background: rgba(4,3,3,.82); backdrop-filter: blur(3px); }
 .overlay-panel {
   position: relative; width: min(58rem, 100%); max-height: 88vh; display: flex; flex-direction: column;
-  border: 1px solid var(--edge); background: linear-gradient(180deg, #241530, #130a19);
+  border: 1px solid var(--edge); background: linear-gradient(180deg, #22130a, #0e0906);
   box-shadow: var(--shadow-deep); animation: rise .35s var(--ease);
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } }
@@ -303,7 +319,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: .85rem 1.2rem; border-bottom: 1px solid var(--edge);
 }
-.overlay-head h3 { font-family: 'Cinzel', serif; font-size: var(--step-1); letter-spacing: .04em; color: var(--bone); }
+.overlay-head h3 { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: var(--step-1); letter-spacing: .04em; color: var(--bone); }
 .overlay-body { padding: 1.4rem clamp(1rem, 3vw, 2rem) 1.8rem; overflow-y: auto; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -313,15 +329,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* --- shared puzzle furniture --------------------------------------------- */
 
 .vellum {
-  background:
-    radial-gradient(120% 140% at 20% 0%, #efe4c7, #d9caa6 60%, #c9b88f);
-  color: #2a2116; border: 1px solid #8d7a52; padding: 1.4rem 1.6rem;
+  background: linear-gradient(180deg, #1e130a, #120b06);
+  color: var(--bone); border: 1px solid #6a3e18; border-top: 2px solid var(--brass-lo); padding: 1.4rem 1.6rem;
   box-shadow: 0 14px 40px rgba(0,0,0,.6);
   font-size: var(--step-0);
 }
-.vellum h4 { font-family: 'Cinzel', serif; margin: 0 0 .6rem; font-size: var(--step-1); letter-spacing: .04em; }
+.vellum h4 { font-family: 'Oxanium', 'Arial Narrow', sans-serif; margin: 0 0 .6rem; font-size: var(--step-1); letter-spacing: .04em; color: var(--brass); }
 .vellum p:last-child { margin-bottom: 0; }
-.vellum em { color: #5c3b1f; }
+.vellum em { color: #ffb347; }
 
 .story-vellum { max-width: 40rem; text-align: center; }
 .story-line { font-size: var(--step-1); line-height: 1.7; min-height: 6rem; }
@@ -339,7 +354,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .picked { outline: 2px solid var(--brass); outline-offset: 2px; }
 
 .stack { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
-.muted-note { color: #6f6560; font-size: var(--step--1); font-style: italic; }
+.muted-note { color: var(--faint); font-size: var(--step--1); font-style: italic; }
 
 /* --- puzzle: Dantooine ruins --------------------------------------------- */
 
@@ -422,7 +437,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .world-card.is-life { border-color: #5fd6c4; box-shadow: 0 0 14px rgba(95,214,196,.25); }
 .world-card.is-death { border-color: var(--oxblood); box-shadow: 0 0 14px rgba(141,34,48,.35); }
 .world-art svg { width: 5rem; height: 5rem; display: block; margin: 0 auto .3rem; }
-.world-name { font-family: 'Cinzel', serif; font-size: .8rem; color: var(--bone); letter-spacing: .04em; }
+.world-name { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: .8rem; color: var(--bone); letter-spacing: .04em; }
 .world-note { font-size: .72rem; color: var(--bone-dim); min-height: 2.2rem; margin: .2rem 0 .5rem; }
 
 /* the main room lights up once both consoles are done */
@@ -474,7 +489,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .dune-sides { display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; align-items: stretch; margin-top: .5rem; }
 @media (max-width: 36rem) { .dune-sides { grid-template-columns: 1fr; } }
 .dune-side { padding: .6rem; border: 2px solid #1d1611; min-height: 12rem; }
-.dune-side h5 { margin: 0 0 .4rem; font-family: 'Cinzel', serif; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+.dune-side h5 { margin: 0 0 .4rem; font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
 .dune-side.is-in { background: #2b2521; color: #c8b89a; }
 .dune-side.is-out { background: #d9b673; color: #3a2614; }
 .dune-side.is-here { box-shadow: inset 0 0 0 2px #e8c27a; }
@@ -629,7 +644,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .6rem .6rem;
   border: 1px solid #4a3020; background: linear-gradient(#2e1e14, #1a100a);
 }
-.tomb-seal, .tomb-door { font: 600 .68rem/1 'Cinzel', serif; letter-spacing: .25em; padding: .3rem 1.2rem; }
+.tomb-seal, .tomb-door { font: 600 .68rem/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .25em; padding: .3rem 1.2rem; }
 .tomb-seal { border: 2px solid #b0302a; color: #e87a62; }
 .tomb-room.is-open .tomb-seal { border-color: #ffb08a; color: #ffd8c0; box-shadow: 0 0 14px rgba(255,90,58,.6); }
 .tomb-door { border: 2px solid #6a5040; color: #9a8070; }
@@ -646,7 +661,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-zone.is-over, .tomb-pool.is-over { background: rgba(240,176,96,.16); border-color: #ffd08a; }
 .tomb-base { width: 100%; height: .6rem; background: #5a3e26; border: 1px solid #1f1208; }
 .tomb-epitaph { min-height: 2.6em; font-size: .78rem; font-style: italic; line-height: 1.25; color: #e8b88a; text-align: center; padding-top: .2rem; }
-.tomb-epitaph b { font-family: 'Cinzel', serif; letter-spacing: .06em; color: #ffe0b8; }
+.tomb-epitaph b { font-family: 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .06em; color: #ffe0b8; }
 .tomb-empty { color: #6a5040; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
 
 .tomb-side { display: grid; gap: .5rem; align-content: start; }
@@ -669,7 +684,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-statue:focus-visible { outline: none; }
 .tomb-statue.is-picked .tomb-statue-svg { filter: drop-shadow(0 0 3px #ffd27a) drop-shadow(0 0 6px #ffd27a); }
 .tomb-statue.is-dragging { position: fixed; z-index: 100; margin: 0; cursor: grabbing; opacity: .92; pointer-events: none; }
-.tomb-statue-label { font: 600 .9rem/1.15 'Cinzel', serif; letter-spacing: .03em; color: #ffe0b8; }
+.tomb-statue-label { font: 600 .9rem/1.15 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .03em; color: #ffe0b8; }
 .tomb-statue i { color: #b8a080; }
 .tomb-msg { margin: 0; color: #e8b08a; font-style: italic; }
 .tomb-room.is-open .tomb-msg { color: #ffe0b8; }
@@ -680,7 +695,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-pad-picks { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
 .tomb-pad-pick {
   display: flex; flex-direction: column; align-items: center; background: none; border: 1px solid transparent;
-  color: #ffe0b8; font: 600 .9rem/1.15 'Cinzel', serif; max-width: 7rem; text-align: center; padding: .2rem .4rem; cursor: pointer;
+  color: #ffe0b8; font: 600 .9rem/1.15 'Oxanium', 'Arial Narrow', sans-serif; max-width: 7rem; text-align: center; padding: .2rem .4rem; cursor: pointer;
 }
 .tomb-pad-pick:hover, .tomb-pad-pick:focus-visible { border-color: #3cb8b0; outline: none; }
 .tomb-pad-pick.is-on { border-color: #6ee6e0; background: rgba(110,230,224,.08); }
@@ -701,15 +716,15 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .pentagram svg { width: 100%; height: 100%; }
 .point {
   position: absolute; width: 3.6rem; height: 3.6rem; transform: translate(-50%, -50%);
-  border: 1px dashed var(--edge); border-radius: 50%; background: rgba(12,7,16,.7);
+  border: 1px dashed var(--edge); border-radius: 50%; background: rgba(8,6,6,.7);
   display: grid; place-items: center; cursor: pointer; color: #5b5158; font-size: .7rem;
 }
 .point:hover { border-color: var(--brass); }
-.point.filled { border-style: solid; border-color: var(--brass); background: rgba(200,162,74,.1); }
+.point.filled { border-style: solid; border-color: var(--brass); background: rgba(255,200,58,.1); }
 .point svg { width: 62%; height: 62%; }
 .offer-row { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem; }
 .offer {
-  width: 3.4rem; height: 3.4rem; border: 1px solid var(--edge); background: rgba(29,16,34,.7);
+  width: 3.4rem; height: 3.4rem; border: 1px solid var(--edge); background: rgba(26,14,8,.7);
   cursor: pointer; padding: .4rem;
 }
 .offer svg { width: 100%; height: 100%; }
@@ -718,25 +733,25 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .curse-lines { display: grid; gap: .5rem; max-width: 34rem; margin: 0 auto; }
 .curse-line {
   display: flex; align-items: center; gap: .7rem; text-align: left; cursor: pointer;
-  border: 1px solid var(--edge); background: rgba(29,16,34,.65); color: var(--bone);
+  border: 1px solid var(--edge); background: rgba(26,14,8,.65); color: var(--bone);
   padding: .6rem .9rem; font-family: inherit; font-size: var(--step-0); font-style: italic;
 }
 .curse-line:hover { border-color: var(--brass-lo); }
-.curse-ord { font-family: 'Cinzel', serif; color: var(--brass); font-size: .8rem; min-width: 1.2rem; }
+.curse-ord { font-family: 'Oxanium', 'Arial Narrow', sans-serif; color: var(--brass); font-size: .8rem; min-width: 1.2rem; }
 
 /* --- journal -------------------------------------------------------------- */
 
 .journal-list { display: grid; gap: 1rem; }
 .journal-entry { border-left: 2px solid var(--brass-lo); padding: .3rem 0 .3rem 1rem; }
-.journal-entry h4 { font-family: 'Cinzel', serif; font-size: .78rem; letter-spacing: .1em; color: var(--brass); margin: 0 0 .2rem; }
+.journal-entry h4 { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: .78rem; letter-spacing: .1em; color: var(--brass); margin: 0 0 .2rem; }
 .journal-entry p { margin: 0; color: var(--bone-dim); }
-.journal-empty { color: #6f6560; font-style: italic; }
+.journal-empty { color: var(--faint); font-style: italic; }
 
 /* --- toast ---------------------------------------------------------------- */
 
 .toast {
   position: fixed; left: 50%; bottom: 6.5rem; transform: translate(-50%, 18px); z-index: 60;
-  padding: .7rem 1.2rem; border: 1px solid var(--brass-lo); background: rgba(12,7,16,.95);
+  padding: .7rem 1.2rem; border: 1px solid var(--brass-lo); background: rgba(8,6,6,.95);
   color: var(--bone); font-style: italic; opacity: 0; pointer-events: none;
   transition: opacity .3s var(--ease), transform .3s var(--ease); max-width: min(30rem, 90vw); text-align: center;
 }
@@ -746,23 +761,23 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 
 .end-plate, .gm-plate {
   max-width: 40rem; text-align: center; padding: clamp(1.75rem, 5vw, 3rem);
-  border: 1px solid var(--edge); background: linear-gradient(180deg, rgba(43,24,50,.7), rgba(12,7,16,.85));
+  border: 1px solid var(--edge); background: linear-gradient(180deg, rgba(42,22,10,.7), rgba(8,6,6,.85));
   box-shadow: var(--shadow-deep);
 }
-.end-title { font-family: 'Cinzel', serif; font-size: var(--step-2); letter-spacing: .06em; margin-bottom: .8rem; }
+.end-title { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: var(--step-2); letter-spacing: .06em; margin-bottom: .8rem; }
 .end-blurb { color: var(--bone-dim); margin-bottom: 1.6rem; }
 .end-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 1rem; margin: 0 0 1.8rem; }
 .end-stats div { border-top: 1px solid var(--edge); padding-top: .5rem; }
-.end-stats dt { font-size: .62rem; letter-spacing: .16em; color: #6f6560; font-family: 'Cinzel', serif; }
-.end-stats dd { margin: .2rem 0 0; font-family: 'Cinzel', serif; font-size: var(--step-1); color: var(--brass); }
+.end-stats dt { font-size: .62rem; letter-spacing: .16em; color: var(--faint); font-family: 'Oxanium', 'Arial Narrow', sans-serif; }
+.end-stats dd { margin: .2rem 0 0; font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: var(--step-1); color: var(--brass); }
 
 .gm-kicker { font-style: italic; color: var(--bone-dim); font-size: var(--step--1); }
-.gm-clock { display: block; font-family: 'Cinzel', serif; font-weight: 600; font-size: var(--step-3);
+.gm-clock { display: block; font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-weight: 600; font-size: var(--step-3);
   font-variant-numeric: tabular-nums; letter-spacing: .04em; }
 .gm-clock.is-urgent { color: var(--oxblood); animation: pulse 1.1s ease-in-out infinite; }
-.gm-status { font-family: 'Cinzel', serif; letter-spacing: .2em; font-size: .7rem; color: var(--bone-dim); margin-bottom: 1.5rem; }
+.gm-status { font-family: 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .2em; font-size: .7rem; color: var(--bone-dim); margin-bottom: 1.5rem; }
 .gm-buttons { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.4rem; }
-.gm-plate .skulls { justify-content: center; margin: 0 0 1rem; }
+.gm-plate .medpacks { justify-content: center; margin: 0 0 1rem; }
 
 /* --- narrow screens ------------------------------------------------------- */
 
@@ -782,25 +797,25 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 </head>
 <body>
 
-<div class="candlelight" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <!-- ───────────────── Title screen ───────────────── -->
 <section id="screen-title" class="screen is-active">
   <div class="title-plate">
-    <p class="title-kicker">Westfield, New Jersey — a house that does not want you to leave</p>
-    <h1 class="title-name">The Addams Mansion</h1>
+    <p class="title-kicker">Four thousand years before the Empire</p>
+    <h1 class="title-name">Echoes of the Old Republic</h1>
     <p class="title-blurb">
-      Cousin Itt has slipped between two dimensions and taken the front door with him.
-      Gather the five ritual offerings, remember the Ancestral Curse, and draw him back
-      before the clock runs out of patience.
+      Under the hills of Dantooine the Jedi have found a ruin older than the Republic,
+      and a lock that seems to know you. Follow what it shows you across five worlds,
+      and learn what its builders knew before the trail goes cold.
     </p>
     <div class="title-actions">
-      <button id="btn-begin" class="btn btn-primary">Enter the mansion</button>
-      <button id="btn-resume" class="btn" hidden>Resume your séance</button>
+      <button id="btn-begin" class="btn btn-primary">Enter the ruins</button>
+      <button id="btn-resume" class="btn" hidden>Resume your journey</button>
     </div>
     <p class="title-foot">
-      <span id="title-clock-note">45 minutes · 3 hints · no rush, the dead are patient</span>
+      <span id="title-clock-note">45 minutes · 3 medpacs · patience, the Force is with you</span>
     </p>
     <button id="btn-gm" class="link-quiet">Open game-master timer</button>
   </div>
@@ -819,7 +834,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 
   <header class="hud">
     <div class="hud-left">
-      <h2 class="hud-house">The Addams Mansion</h2>
+      <h2 class="hud-house">Echoes of the Old Republic</h2>
       <p id="hud-room" class="hud-room">The Portrait Gallery</p>
     </div>
     <div class="hud-clock">
@@ -827,7 +842,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       <span id="clock-state" class="clock-state">Running</span>
     </div>
     <div class="hud-right">
-      <div id="skulls" class="skulls" role="img" aria-label="Hints remaining"></div>
+      <div id="medpacks" class="medpacks" role="img" aria-label="Hints remaining"></div>
       <button id="btn-sound" class="icon-btn" aria-pressed="false" title="Sound on or off">
         <span class="icon-sound" aria-hidden="true"></span><span class="sr-only">Sound</span>
       </button>
@@ -851,12 +866,12 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 
   <footer class="tray">
     <div class="tray-items">
-      <span class="tray-label">Offerings</span>
+      <span class="tray-label">Coordinates</span>
       <ul id="inventory" class="inventory"></ul>
     </div>
     <div class="tray-actions">
       <button id="btn-journal" class="btn btn-small">Journal <span id="journal-count" class="pip">0</span></button>
-      <button id="btn-hint" class="btn btn-small btn-bone">Ask the house <span class="cost">−3:00</span></button>
+      <button id="btn-hint" class="btn btn-small btn-bone">Use the Force <span class="cost">−3:00</span></button>
     </div>
   </footer>
 </section>
@@ -899,7 +914,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       <button id="gm-hint" class="btn btn-bone">Hint <span class="cost">−3:00</span></button>
       <button id="gm-reset" class="btn">Reset</button>
     </div>
-    <div id="gm-skulls" class="skulls skulls-lg" role="img" aria-label="Hints remaining"></div>
+    <div id="gm-medpacks" class="medpacks medpacks-lg" role="img" aria-label="Hints remaining"></div>
     <button id="gm-back" class="link-quiet">Back to the game</button>
   </div>
 </section>
@@ -975,11 +990,16 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       return false;
     }
   }
+  function retitle(entry) {
+    const title = entry.title.replace(/ — the house whispers$/, " \u2014 through the Force").replace(/^The Star Map opens$/, "The Pillar Opens");
+    return title === entry.title ? entry : { ...entry, title };
+  }
   function load() {
     try {
       const parsed = JSON.parse(localStorage.getItem(KEY));
       if (parsed && parsed.v === 1) {
         state = { ...blank(), ...parsed, running: false };
+        state.journal = state.journal.map(retitle);
         emit();
         return true;
       }
@@ -1255,6 +1275,15 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const s = Math.max(0, Math.floor(totalSeconds));
     return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
   }
+  var MEDPAC = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M11 2.5H6.6L3 6.8v10.4l3.6 4.3H11Z" fill="#f2f0ea" stroke="#8c8a86" stroke-width=".8" stroke-linejoin="round"/>
+  <path d="M13 2.5h4.4L21 6.8v10.4l-3.6 4.3H13Z" fill="#f2f0ea" stroke="#8c8a86" stroke-width=".8" stroke-linejoin="round"/>
+  <path d="M9.8 5.6H7.5L5.4 8.1v7.8l2.1 2.5h2.3Z" fill="#d8322a"/>
+  <path d="M14.2 5.6h2.3l2.1 2.5v7.8l-2.1 2.5h-2.3Z" fill="#d8322a"/>
+  <rect x="11" y="8" width="2" height="8" fill="#2a1210"/>
+  <rect x="11.5" y="10" width="1" height="4" fill="#ff5a3c"/>
+</svg>`;
+  var medpacs = (max, used) => Array.from({ length: max }, (_, i) => el("span", { class: `medpack${i < used ? " is-spent" : ""}`, html: MEDPAC }));
 
   // js/art/ruins.js
   var LINE = "#151413";
@@ -1444,7 +1473,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   ${rock("900,470 920,420 970,404 1000,420 1000,470", "#4e3826")}
   ${rock("440,470 452,446 480,440 496,470")}
 
-  <text x="560" y="214" text-anchor="middle" fill="#a8875e" font-family="Cinzel, serif" font-size="16" letter-spacing="5">TATOOINE \xB7 THE DUNE SEA</text>`;
+  <text x="560" y="214" text-anchor="middle" fill="#a8875e" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5">TATOOINE \xB7 THE DUNE SEA</text>`;
   }
   function caveCrumble() {
     const pieces = [
@@ -1594,7 +1623,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   ${tufts}
   <rect class="kas-fog" x="-60" y="540" width="1120" height="90" fill="url(#kas-mist)" opacity=".7"/>
 
-  <text x="500" y="56" text-anchor="middle" fill="#6f8a84" font-family="Cinzel, serif" font-size="16" letter-spacing="5">KASHYYYK \xB7 THE SHADOWLANDS</text>`;
+  <text x="500" y="56" text-anchor="middle" fill="#6f8a84" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5">KASHYYYK \xB7 THE SHADOWLANDS</text>`;
   }
 
   // js/art/manaan.js
@@ -1708,7 +1737,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   ${solved ? `<g transform="translate(592 310) scale(.8)">${submersible({ light: false })}</g>` : `<g class="sea-bob"><g transform="translate(260 230) scale(1.1)">${submersible()}</g></g>`}
 
   ${bubbles}
-  <text x="500" y="56" text-anchor="middle" fill="#6f98aa" font-family="Cinzel, serif" font-size="16" letter-spacing="5">MANAAN \xB7 THE RIFT</text>`;
+  <text x="500" y="56" text-anchor="middle" fill="#6f98aa" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5">MANAAN \xB7 THE RIFT</text>`;
   }
 
   // js/art/korriban.js
@@ -1886,7 +1915,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   <g transform="translate(430 600) scale(1.3)">${jediFigure()}</g>
 
   ${dust}
-  <text x="500" y="44" text-anchor="middle" fill="#f4d8a0" font-family="Cinzel, serif" font-size="16" letter-spacing="5" opacity=".75">KORRIBAN \xB7 VALLEY OF THE DARK LORDS</text>`;
+  <text x="500" y="44" text-anchor="middle" fill="#f4d8a0" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5" opacity=".75">KORRIBAN \xB7 VALLEY OF THE DARK LORDS</text>`;
   }
 
   // js/scenes.js
@@ -1978,7 +2007,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       <g transform="scale(1.15)">${ruinDroid()}</g>
     </g>
 
-    <text x="500" y="117" text-anchor="middle" fill="#5d5b76" font-family="Cinzel, serif" font-size="17" letter-spacing="7">DANTOOINE \xB7 THE RUINS</text>
+    <text x="500" y="117" text-anchor="middle" fill="#5d5b76" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">DANTOOINE \xB7 THE RUINS</text>
   </svg>`;
     },
     tatooine: (st, { intro = false } = {}) => {
@@ -2011,7 +2040,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       <circle cx="12" cy="10" r="3" fill="#c8a24a" opacity=".7"><animate attributeName="opacity" values=".7;.15;.7" dur="4s" repeatCount="indefinite"/></circle>
     </g>
     ${cobweb(0, 0, 190)} ${cobweb(1e3, 0, 190, -1)}
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE S\xC9ANCE PARLOUR</text>
+    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">THE S\xC9ANCE PARLOUR</text>
   </svg>`
   };
 
@@ -2466,7 +2495,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   };
 
   // js/puzzles/kashyyyk.js
-  var INTRO = "A Star Map is sealed here. Only one mind may open it. Answer as it would. Stray from the pattern, and my defenses wake.";
+  var INTRO = "What the builders knew is sealed here. Only one mind may open it. Answer as it would. Stray from the pattern, and my defenses wake.";
   var QUESTIONS = [
     {
       id: "captured",
@@ -3210,7 +3239,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   var wrap = (inner) => `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
   var ITEMS = {
     map_dantooine: {
-      name: "Star Map \u2014 Dantooine",
+      name: "Coordinates \u2014 Dantooine",
       icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#1c1b18" stroke="#6d665c" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#0f2522" stroke="#5fd6c4" stroke-width="1.2"/>
@@ -3220,7 +3249,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     `)
     },
     map_tatooine: {
-      name: "Star Map \u2014 Tatooine",
+      name: "Coordinates \u2014 Tatooine",
       icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a2016" stroke="#8a6a44" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#2a2214" stroke="#e8c27a" stroke-width="1.2"/>
@@ -3230,7 +3259,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     `)
     },
     map_kashyyyk: {
-      name: "Star Map \u2014 Kashyyyk",
+      name: "Coordinates \u2014 Kashyyyk",
       icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#161d18" stroke="#4e6a56" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#10201c" stroke="#7fe6ff" stroke-width="1.2"/>
@@ -3240,7 +3269,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     `)
     },
     map_manaan: {
-      name: "Star Map \u2014 Manaan",
+      name: "Coordinates \u2014 Manaan",
       icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#12202a" stroke="#3f6a80" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#0c2030" stroke="#6ec3ff" stroke-width="1.2"/>
@@ -3250,7 +3279,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     `)
     },
     map_korriban: {
-      name: "Star Map \u2014 Korriban",
+      name: "Coordinates \u2014 Korriban",
       icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a1414" stroke="#7a3a2a" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#2a100c" stroke="#ff7a5a" stroke-width="1.2"/>
@@ -3439,9 +3468,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 
   // js/rooms.js
   var STORY = [
-    "Cousin Itt went to answer the door at half past eight and has not been seen since. Neither has the door.",
-    "Grandmama says he is caught between two dimensions, which is no excuse for the state of the hallway.",
-    "Five offerings. Five lines of the Ancestral Curse. Bring them to the parlour floor and pull him back \u2014 before the house decides you would make better company."
+    "Dantooine. The Jedi Council has sent you down into a ruin under the hills, one they have kept sealed for longer than anyone can remember.",
+    "Since the night you woke on their enclave floor, the same dream keeps coming back: a chamber like this one, two figures in robes, and a voice you almost know.",
+    "Whatever the builders left down here points somewhere else. Follow it, world by world, and find out why every step of the way feels familiar."
   ];
   var ROOMS = [
     {
@@ -3466,8 +3495,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         }
       ],
       reward: {
-        title: "The Star Map opens",
-        text: "The floor splits along a seam you had not seen. A tall stone pillar rises out of it and opens like a flower, and inside, a slow-turning map of the stars. Most of it is dark. One route glows.",
+        title: "The Pillar Opens",
+        text: "The floor splits along a seam you had not seen. A tall stone pillar rises out of it and opens like a flower, and inside, a slow-turning sphere of light, full of points like stars. Most of them are dark. One route glows.",
         clue: "The lit route points to a world of twin suns and endless sand, where water is worth more than credits and the Sand People take what they want."
       }
     },
@@ -3478,8 +3507,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       puzzle: tatooine_default,
       item: "map_tatooine",
       rewardDelay: 1200,
-      intro: "The Star Map is yours, but Czerka\u2019s mines just brought the ruin down around you. There are more of them in the tunnel out.",
-      caption: "The Star Map chamber under the Dune Sea. The map has given up its route. Now the ceiling is giving up too.",
+      intro: "The pillar has given you its coordinates, but Czerka\u2019s mines just brought the ruin down around you. There are more of them in the tunnel out.",
+      caption: "The pillar chamber under the Dune Sea. The pillar has given up its route. Now the ceiling is giving up too.",
       hotspots: [
         { x: 28, y: 44, w: 15, h: 33, label: "The tunnel", action: "puzzle" },
         {
@@ -3541,7 +3570,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       ],
       reward: {
         title: "The Machine Opens",
-        text: "The hologram flickers out. Panels along the dome slide back one after another, and inside, the third Star Map turns slowly in the dark. For a moment, the whole clearing feels familiar.",
+        text: "The hologram flickers out. Panels along the dome slide back one after another, and inside, a third pillar of light turns slowly in the dark. For a moment, the whole clearing feels familiar.",
         clue: "The next route on the map leads to a world with no land at all, only ocean, where the Selkath keep the peace and something huge moves in the deep water."
       }
     },
@@ -3585,7 +3614,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       ],
       reward: {
         title: "The Ruin Opens",
-        text: "The dock clamps on with a long groan. Behind the hatch the air is dry and cold, and the fourth Star Map is turning slowly in the dark, as if it had been waiting for you.",
+        text: "The dock clamps on with a long groan. Behind the hatch the air is dry and cold, and a fourth pillar of light is turning slowly in the dark, as if it had been waiting for you.",
         clue: "The last route on the map leads to a dead red world of tombs, where the Sith buried their lords and their academy still trains new ones."
       }
     },
@@ -3612,8 +3641,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       ],
       reward: {
         title: "The Tomb Opens",
-        text: "The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth Star Map is turning in the dark. The Jedi goes in first.",
-        clue: "Five maps, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star."
+        text: "The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth pillar of light is turning in the dark. The Jedi goes in first.",
+        clue: "Five pillars, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star."
       }
     },
     {
@@ -3663,7 +3692,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       }
       if (left === 300 && !warned) {
         warned = true;
-        toast("Five minutes. The house has started counting out loud.");
+        toast("Five minutes left. The trail is going cold.");
         sfx.doom();
       }
       update({ secondsLeft: left }, { silent: true });
@@ -3687,8 +3716,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const room = roomById(st.currentRoom) || ROOMS[0];
     paintClock();
     $("#hud-room").textContent = room.name;
-    const skulls = $("#skulls");
-    skulls.replaceChildren(...Array.from({ length: MAX_HINTS }, (_, i) => el("span", { class: `skull${i < st.hintsUsed ? " is-spent" : ""}` })));
+    $("#medpacks").replaceChildren(...medpacs(MAX_HINTS, st.hintsUsed));
     $("#btn-hint").disabled = hintsLeft() <= 0 || !!st.finished;
     const nav = $("#roomnav");
     nav.replaceChildren(...ROOMS.map((r, i) => {
@@ -3770,7 +3798,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       openOverlay(room.puzzle.title, el(
         "div",
         { class: "vellum" },
-        el("p", {}, "Done, and the house has not forgotten it. There is nothing left here for you.")
+        el("p", {}, "Done. The ruin has given up what it knew, and there is nothing left here for you.")
       ));
       return;
     }
@@ -3843,7 +3871,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       });
       body.append(el("div", { class: "stack", style: "justify-content:center; margin-top:1.2rem" }, go));
     }
-    openOverlay(`${ITEMS[room.item].name} \u2014 taken`, body);
+    openOverlay(`Learned: ${ITEMS[room.item].name}`, body);
   }
   function takeHint() {
     const st = get();
@@ -3859,14 +3887,14 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       hintsUsed: st.hintsUsed + 1,
       secondsLeft: Math.max(0, st.secondsLeft - HINT_PENALTY),
       hintTier: { ...st.hintTier, [room.id]: tier + 1 },
-      journal: [...st.journal, { id: `${room.id}-hint-${tier}`, title: `${room.name} \u2014 the house whispers`, text }]
+      journal: [...st.journal, { id: `${room.id}-hint-${tier}`, title: `${room.name} \u2014 through the Force`, text }]
     });
     sfx.hint();
-    openOverlay("The house whispers", el(
+    openOverlay("Through the Force", el(
       "div",
       { class: "vellum" },
       el("p", {}, text),
-      el("p", { class: "muted-note" }, "Three minutes, gone. It always charges.")
+      el("p", { class: "muted-note" }, "Three minutes, gone. Even the Force takes its time.")
     ));
   }
   function openJournal() {
@@ -3888,7 +3916,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       list.append(el(
         "div",
         { class: "journal-entry" },
-        el("h4", {}, "The Ancestral Curse, so far"),
+        el("h4", {}, "Lines remembered, so far"),
         ...st.lines.map((l) => el("p", {}, el("em", {}, l)))
       ));
     }
@@ -3903,8 +3931,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const spent = START_SECONDS - st.secondsLeft;
     const escaped = how === "escaped";
     escaped ? sfx.victory() : sfx.thunder();
-    $("#end-title").textContent = escaped ? "Cousin Itt is back, and so is the door" : "The candles go out together";
-    $("#end-blurb").textContent = escaped ? "He steps through the circle, shakes himself like a wet dog, and says something nobody catches. The front door reappears in the hall, slightly offended. Morticia offers you tea. It would be rude to refuse, but you have a train." : "Time runs out mid-syllable. The pentagram closes like an eye, and the house adds five more places to the dinner table. You are welcome to try again \u2014 the Addamses are very forgiving about that sort of thing.";
+    $("#end-title").textContent = escaped ? "Cousin Itt is back, and so is the door" : "The trail goes cold";
+    $("#end-blurb").textContent = escaped ? "He steps through the circle, shakes himself like a wet dog, and says something nobody catches. The front door reappears in the hall, slightly offended. Morticia offers you tea. It would be rude to refuse, but you have a train." : "The clock runs out. Somewhere out there the routes still glow in the dark, but whoever comes looking next will have to start again from Dantooine. You are welcome to be the one who does.";
     $("#end-stats").replaceChildren(
       el("div", {}, el("dt", {}, "Time taken"), el("dd", {}, mmss(spent))),
       el("div", {}, el("dt", {}, "Hints used"), el("dd", {}, `${st.hintsUsed} of ${MAX_HINTS}`)),
@@ -3914,11 +3942,11 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     showScreen("screen-end");
   }
   function rank(escaped, spent, hints) {
-    if (!escaped) return "Houseguest";
-    if (spent <= 15 * 60 && hints === 0) return "Family";
-    if (spent <= 25 * 60 && hints <= 1) return "Kin";
-    if (hints <= 2) return "Invited";
-    return "Tolerated";
+    if (!escaped) return "Stranded";
+    if (spent <= 15 * 60 && hints === 0) return "Jedi Master";
+    if (spent <= 25 * 60 && hints <= 1) return "Jedi Knight";
+    if (hints <= 2) return "Padawan";
+    return "Initiate";
   }
   function openMenu(onQuit) {
     const body = el(
@@ -3927,9 +3955,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       el(
         "div",
         { class: "vellum" },
-        el("h4", {}, "How the house works"),
-        el("p", {}, "Click anything that glows. Rooms open one at a time, and each one gives you an offering and a line of the curse. Your progress is saved as you go."),
-        el("p", {}, "Asking the house for help costs three minutes and gives you a nudge for the room you are standing in \u2014 three nudges per room, each one plainer than the last.")
+        el("h4", {}, "How this works"),
+        el("p", {}, "Click anything that glows. Worlds open one at a time, and each one teaches you a set of coordinates. Your progress is saved as you go."),
+        el("p", {}, "Using the Force costs a medpac and three minutes, and gives you a nudge for the world you are standing on: up to three per world, each one plainer than the last.")
       ),
       el(
         "div",
@@ -4033,7 +4061,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     clock.classList.toggle("is-urgent", gm.left <= 300 && !gm.ended);
     $("#gm-toggle").textContent = gm.running ? "Pause" : "Start";
     $("#gm-status").textContent = gm.ended === "escaped" ? "Escaped" : gm.ended === "out" ? "Time is up" : gm.running ? "Running" : "Ready";
-    $("#gm-skulls").replaceChildren(...Array.from({ length: MAX_HINTS }, (_, i) => el("span", { class: `skull${i < gm.hints ? " is-spent" : ""}` })));
+    $("#gm-medpacks").replaceChildren(...medpacs(MAX_HINTS, gm.hints));
     $("#gm-hint").disabled = gm.hints >= MAX_HINTS || !!gm.ended;
   }
   function gmStop() {

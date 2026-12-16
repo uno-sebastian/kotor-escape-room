@@ -2,7 +2,7 @@
 
 import * as S from './state.js';
 import * as A from './audio.js';
-import { $, el, showScreen, initOverlay, closeOverlay, toast, mmss } from './ui.js';
+import { $, showScreen, initOverlay, closeOverlay, toast, mmss, medpacs } from './ui.js';
 import { STORY } from './rooms.js';
 import * as Game from './game.js';
 
@@ -104,8 +104,7 @@ function gmPaint() {
   $('#gm-status').textContent = gm.ended === 'escaped' ? 'Escaped'
     : gm.ended === 'out' ? 'Time is up'
     : gm.running ? 'Running' : 'Ready';
-  $('#gm-skulls').replaceChildren(...Array.from({ length: S.MAX_HINTS }, (_, i) =>
-    el('span', { class: `skull${i < gm.hints ? ' is-spent' : ''}` })));
+  $('#gm-medpacks').replaceChildren(...medpacs(S.MAX_HINTS, gm.hints));
   $('#gm-hint').disabled = gm.hints >= S.MAX_HINTS || !!gm.ended;
 }
 

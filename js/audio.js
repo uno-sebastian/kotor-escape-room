@@ -1,5 +1,5 @@
 /**
- * Every sound in the mansion is generated at runtime with the Web Audio API,
+ * Every sound in the game is generated at runtime with the Web Audio API,
  * so the project ships with no binary assets at all. The ambience is a slow
  * detuned drone plus an occasional harpsichord-ish pluck; effects are short
  * envelopes on oscillators and filtered noise.

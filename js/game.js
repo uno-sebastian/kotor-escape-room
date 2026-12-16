@@ -2,7 +2,7 @@
 
 import * as S from './state.js';
 import * as A from './audio.js';
-import { $, el, showScreen, openOverlay, closeOverlay, overlayIsOpen, toast, mmss } from './ui.js';
+import { $, el, showScreen, openOverlay, closeOverlay, overlayIsOpen, toast, mmss, medpacs } from './ui.js';
 import { ROOMS, roomById, roomIndex } from './rooms.js';
 import { ITEMS, ITEM_ORDER } from './items.js';
 import { stillInside } from './scenes.js';
@@ -33,7 +33,7 @@ export function startClock() {
       finish('trapped');
       return;
     }
-    if (left === 300 && !warned) { warned = true; toast('Five minutes. The house has started counting out loud.'); A.sfx.doom(); }
+    if (left === 300 && !warned) { warned = true; toast('Five minutes left. The trail is going cold.'); A.sfx.doom(); }
     S.update({ secondsLeft: left }, { silent: true });
     paintClock();
   }, 1000);
@@ -63,9 +63,7 @@ export function paint() {
   $('#hud-room').textContent = room.name;
 
   // hints
-  const skulls = $('#skulls');
-  skulls.replaceChildren(...Array.from({ length: S.MAX_HINTS }, (_, i) =>
-    el('span', { class: `skull${i < st.hintsUsed ? ' is-spent' : ''}` })));
+  $('#medpacks').replaceChildren(...medpacs(S.MAX_HINTS, st.hintsUsed));
   $('#btn-hint').disabled = S.hintsLeft() <= 0 || !!st.finished;
 
   // room seals
@@ -158,7 +156,7 @@ function openPuzzle(room) {
   const st = S.get();
   if (st.solved.includes(room.id)) {
     openOverlay(room.puzzle.title, el('div', { class: 'vellum' },
-      el('p', {}, 'Done, and the house has not forgotten it. There is nothing left here for you.')));
+      el('p', {}, 'Done. The ruin has given up what it knew, and there is nothing left here for you.')));
     return;
   }
 
@@ -218,7 +216,7 @@ function showReward(room) {
     body.append(el('div', { class: 'stack', style: 'justify-content:center; margin-top:1.2rem' }, go));
   }
 
-  openOverlay(`${ITEMS[room.item].name} — taken`, body);
+  openOverlay(`Learned: ${ITEMS[room.item].name}`, body);
 }
 
 /* --- hints ---------------------------------------------------------------- */
@@ -239,12 +237,12 @@ export function takeHint() {
     hintsUsed: st.hintsUsed + 1,
     secondsLeft: Math.max(0, st.secondsLeft - S.HINT_PENALTY),
     hintTier: { ...st.hintTier, [room.id]: tier + 1 },
-    journal: [...st.journal, { id: `${room.id}-hint-${tier}`, title: `${room.name} — the house whispers`, text }],
+    journal: [...st.journal, { id: `${room.id}-hint-${tier}`, title: `${room.name} — through the Force`, text }],
   });
   A.sfx.hint();
-  openOverlay('The house whispers', el('div', { class: 'vellum' },
+  openOverlay('Through the Force', el('div', { class: 'vellum' },
     el('p', {}, text),
-    el('p', { class: 'muted-note' }, 'Three minutes, gone. It always charges.')));
+    el('p', { class: 'muted-note' }, 'Three minutes, gone. Even the Force takes its time.')));
 }
 
 /* --- journal -------------------------------------------------------------- */
@@ -262,7 +260,7 @@ export function openJournal() {
   }
   if (st.lines.length) {
     list.append(el('div', { class: 'journal-entry' },
-      el('h4', {}, 'The Ancestral Curse, so far'),
+      el('h4', {}, 'Lines remembered, so far'),
       ...st.lines.map((l) => el('p', {}, el('em', {}, l)))));
   }
   openOverlay('Journal', list);
@@ -281,10 +279,10 @@ export function finish(how) {
   const escaped = how === 'escaped';
   escaped ? A.sfx.victory() : A.sfx.thunder();
 
-  $('#end-title').textContent = escaped ? 'Cousin Itt is back, and so is the door' : 'The candles go out together';
+  $('#end-title').textContent = escaped ? 'Cousin Itt is back, and so is the door' : 'The trail goes cold';
   $('#end-blurb').textContent = escaped
     ? 'He steps through the circle, shakes himself like a wet dog, and says something nobody catches. The front door reappears in the hall, slightly offended. Morticia offers you tea. It would be rude to refuse, but you have a train.'
-    : 'Time runs out mid-syllable. The pentagram closes like an eye, and the house adds five more places to the dinner table. You are welcome to try again — the Addamses are very forgiving about that sort of thing.';
+    : 'The clock runs out. Somewhere out there the routes still glow in the dark, but whoever comes looking next will have to start again from Dantooine. You are welcome to be the one who does.';
 
   $('#end-stats').replaceChildren(
     el('div', {}, el('dt', {}, 'Time taken'), el('dd', {}, mmss(spent))),
@@ -296,11 +294,11 @@ export function finish(how) {
 }
 
 function rank(escaped, spent, hints) {
-  if (!escaped) return 'Houseguest';
-  if (spent <= 15 * 60 && hints === 0) return 'Family';
-  if (spent <= 25 * 60 && hints <= 1) return 'Kin';
-  if (hints <= 2) return 'Invited';
-  return 'Tolerated';
+  if (!escaped) return 'Stranded';
+  if (spent <= 15 * 60 && hints === 0) return 'Jedi Master';
+  if (spent <= 25 * 60 && hints <= 1) return 'Jedi Knight';
+  if (hints <= 2) return 'Padawan';
+  return 'Initiate';
 }
 
 /* --- menu ----------------------------------------------------------------- */
@@ -308,9 +306,9 @@ function rank(escaped, spent, hints) {
 export function openMenu(onQuit) {
   const body = el('div', {},
     el('div', { class: 'vellum' },
-      el('h4', {}, 'How the house works'),
-      el('p', {}, 'Click anything that glows. Rooms open one at a time, and each one gives you an offering and a line of the curse. Your progress is saved as you go.'),
-      el('p', {}, 'Asking the house for help costs three minutes and gives you a nudge for the room you are standing in — three nudges per room, each one plainer than the last.')),
+      el('h4', {}, 'How this works'),
+      el('p', {}, 'Click anything that glows. Worlds open one at a time, and each one teaches you a set of coordinates. Your progress is saved as you go.'),
+      el('p', {}, 'Using the Force costs a medpac and three minutes, and gives you a nudge for the world you are standing on: up to three per world, each one plainer than the last.')),
     el('div', { class: 'stack', style: 'justify-content:center; margin-top:1.2rem' },
       el('button', { class: 'btn', type: 'button', onClick: () => { closeOverlay(); S.update({ running: !S.get().running }); paintClock(); toast(S.get().running ? 'The clock resumes.' : 'The clock is held.'); } },
         S.get().running ? 'Hold the clock' : 'Resume the clock'),

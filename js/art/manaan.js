@@ -145,5 +145,5 @@ export function rift({ solved = false, beaconOn = true } = {}) {
     : `<g class="sea-bob"><g transform="translate(260 230) scale(1.1)">${submersible()}</g></g>`}
 
   ${bubbles}
-  <text x="500" y="56" text-anchor="middle" fill="#6f98aa" font-family="Cinzel, serif" font-size="16" letter-spacing="5">MANAAN · THE RIFT</text>`;
+  <text x="500" y="56" text-anchor="middle" fill="#6f98aa" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5">MANAAN · THE RIFT</text>`;
 }
