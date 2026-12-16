@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Korriban — puzzle wireframe</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: #111; color: #ddd;
+         display: flex; justify-content: center; padding: 24px; }
+  .frame { width: 800px; border: 2px dashed #555; padding: 16px; position: relative; overflow: hidden; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444;
+           padding-bottom: 8px; margin-bottom: 14px; }
+  .clock { font: 700 26px monospace; }
+  .label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #888; }
+  .card { border: 1px solid #555; padding: 10px; background: #1a1a1a; }
+  .say { color: #e99; font-style: italic; }
+  button { font: inherit; background: #2a2a2a; color: #ddd; border: 1px solid #666; padding: 8px; cursor: pointer; }
+  button:hover { background: #333; } button.go { border-color: #c66; color: #e88; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  .stage { display: grid; grid-template-columns: 1fr 210px; gap: 14px; }
+
+  /* the pyramid: 1 / 2 / 3 plinths */
+  .tomb { border: 1px solid #444; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+          background: linear-gradient(#1c1212, #141414); }
+  .seal { border: 2px solid #c66; color: #e88; font-size: 11px; letter-spacing: .2em; padding: 3px 18px; }
+  .inscr { font-size: 12.5px; line-height: 1.6; color: #caa; text-align: center; }
+  .tier { display: flex; gap: 10px; justify-content: center; }
+  .plinth { width: 122px; display: flex; flex-direction: column; align-items: center; }
+  .zone { width: 122px; min-height: 108px; border: 1px dashed #666; display: flex; align-items: center;
+          justify-content: center; color: #555; font-size: 11px; transition: background .1s, border-color .1s; }
+  .zone.over { background: #2a1a1a; border-color: #e88; }
+  .base { width: 122px; height: 10px; background: #333; border: 1px solid #555; }
+  .epitaph { min-height: 2.6em; font-size: 10.5px; color: #e99; text-align: center; padding-top: 2px; line-height: 1.25; }
+  .door { border: 2px solid #777; color: #999; font-size: 11px; letter-spacing: .2em; padding: 3px 18px; }
+
+  /* statues */
+  .pool { display: flex; gap: 8px; min-height: 112px; padding: 6px; border: 1px dashed #444; flex-wrap: wrap; margin-top: 12px; }
+  .pool.over { background: #1d1d1d; border-color: #888; }
+  .statue { width: 92px; border: 1px solid #777; background: #222; color: #ddd; padding: 6px; text-align: center;
+            font-size: 11px; display: flex; flex-direction: column; gap: 4px; align-items: center; cursor: grab;
+            user-select: none; touch-action: none; }
+  .statue.dragging { position: fixed; z-index: 10; cursor: grabbing; box-shadow: 0 6px 20px #000; opacity: .9;
+                     pointer-events: none; }
+  .statue.scanned { border-color: #4cc; }
+  .fig { width: 24px; height: 42px; border: 2px solid #888; border-radius: 12px 12px 3px 3px; }
+
+  /* Malak + datapad */
+  .malak { display: flex; flex-direction: column; gap: 8px; }
+  .who { display: flex; gap: 10px; align-items: flex-end; }
+  .body { width: 46px; height: 92px; border: 2px solid #b97; border-radius: 22px 22px 6px 6px; position: relative; }
+  .body::after { content: ""; position: absolute; right: -16px; top: 46px; width: 18px; height: 24px;
+                 border: 2px solid #4cc; background: #0a2a2a; }  /* the datapad in his hand */
+  .line { color: #dcb; font-style: italic; font-size: 13px; min-height: 3.8em; margin-left: 14px; }
+  .pad { border: 2px solid #4cc; background: #071a1c; color: #9ee; font: 12px/1.5 monospace; padding: 8px; min-height: 190px; }
+  .pad .t { color: #4cc; border-bottom: 1px solid #275; margin-bottom: 6px; padding-bottom: 2px; }
+  .msg { min-height: 1.5em; }
+
+  .overlay { position: absolute; inset: 0; background: rgba(30,0,0,.95); display: none; flex-direction: column;
+             align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 40px; z-index: 20; }
+  .overlay.on { display: flex; }
+  .notes { margin-top: 14px; border-top: 1px solid #333; padding-top: 8px; font-size: 12px; color: #777; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <div><span class="label">Room 5</span><br><b>KORRIBAN · VALLEY OF THE DARK LORDS</b></div>
+    <div class="row"><button id="hintBtn">Hint</button><div class="clock" id="clock">45:00</div></div>
+  </header>
+
+  <div class="stage">
+    <div>
+      <div class="tomb" id="tomb">
+        <div class="seal">SEAL</div>
+        <div class="inscr">
+          Only one rules. She who leashed kings stands alone at the top.<br>
+          She who burned her master stands directly above the first lord.<br>
+          The hungry one and the first lord hold the two ends of the base.<br>
+          The masked one stands below the ruler, on the right as you face the seal.
+        </div>
+        <div class="tier" data-tier="0"></div>
+        <div class="tier" data-tier="1"></div>
+        <div class="tier" data-tier="2"></div>
+        <div class="door">DOOR</div>
+      </div>
+      <div class="pool" id="pool"></div>
+      <div class="row" style="margin-top:10px"><button class="go" id="check">Break the seal</button><span class="msg" id="msg"></span></div>
+    </div>
+
+    <div class="malak">
+      <div class="label">Malak</div>
+      <div class="who"><div class="body"></div><div class="line" id="line"></div></div>
+      <div class="label">His datapad</div>
+      <div class="pad" id="pad"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="win">
+    <div class="label" style="color:#e99">The seal opens</div>
+    <div>Five lords. Six plinths. The one in the middle of the base is still empty.</div>
+    <div class="line" style="min-height:0">Malak: “There's room for one more.”</div>
+    <div class="card">[ STAR MAP UNLOCKED ]</div>
+    <button class="go" id="again">Play again</button>
+  </div>
+
+  <div class="overlay" id="hint" style="background:rgba(20,10,10,.95)">
+    <div class="label" style="color:#e99">Hint</div>
+    <div class="card" id="hintText" style="text-align:left;max-width:460px"></div>
+    <button id="hintClose">Close</button>
+  </div>
+
+  <div class="notes">Wireframe. Click a statue: Malak scans it, and the datapad shows what it holds and its legend.
+    Drag statues onto plinths (mouse or touch); a full plinth swaps. A placed statue shows its name and epitaph.
+    Six plinths, five lords: one stays empty. One answer only: Selm top; Ithra, Vosk middle; Daruun, (empty), Oruth base.
+    Lords are original, not the game's.
+    <button id="restart" style="padding:2px 8px;font-size:12px">restart</button></div>
+</div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+// statues in shuffled order
+const STATUES = [
+  { id: 'A', lord: 'Vosk', holds: 'a smith\'s hammer', epitaph: 'who wore no face',
+    legend: 'Every face in the crowd knew his. He beat iron over it at the forge. After that, no one could find him to kill him.',
+    malak: 'No face, no grave. That\'s not cowardice, Revan. That\'s planning.' },
+  { id: 'B', lord: 'Selm', holds: 'a ring of keys', epitaph: 'who leashed kings',
+    legend: 'Kings brought her gifts. She gave each a collar. They knelt, and she kept every key.',
+    malak: 'Kings on leashes. Think what we could have done with a fleet like that.' },
+  { id: 'C', lord: 'Daruun', holds: 'a broken hull plate with a fleet crest', epitaph: 'who sat first',
+    legend: 'No lord had sat the throne before him. His fleet burned and fell. He walked out of the wreck carrying the prow.',
+    malak: 'The first one. Lost everything and still walked out. I like him.' },
+  { id: 'D', lord: 'Ithra', holds: 'an oil lamp', epitaph: 'who burned her master',
+    legend: 'She knelt as an apprentice. She tipped a lamp against her master\'s robes. She sat in his chair while the ash was warm.',
+    malak: 'She burned her own master. …And then she was the master. Huh.' },
+  { id: 'E', lord: 'Oruth', holds: 'a cup', epitaph: 'the hungry',
+    legend: 'He drank a green world dry and was not full. He turned to the next.',
+    malak: 'A whole world, and it wasn\'t enough. I almost get that.' },
+];
+const SLOTS = [['T'], ['ML', 'MR'], ['BL', 'BM', 'BR']];
+const ANSWER = { T: 'Selm', ML: 'Ithra', MR: 'Vosk', BL: 'Daruun', BM: null, BR: 'Oruth' };
+
+const statueEl = s => `<div class="statue" data-id="${s.id}"><div class="fig"></div>
+  <div>Statue ${s.id}<br><i>${s.holds}</i></div></div>`;
+const byId = id => STATUES.find(s => s.id === id);
+
+function malakSays(t) { $('#line').textContent = '“' + t + '”'; }
+
+// ---- scan (click) ----
+function scan(el) {
+  const s = byId(el.dataset.id);
+  el.classList.add('scanned');
+  $('#pad').innerHTML = `<div class="t">SCAN · STATUE ${s.id}</div>
+    HOLDS: ${s.holds}<br><br>LEGEND MATCH:<br>${s.legend}`;
+  malakSays(s.malak);
+}
+
+// ---- drag and drop (pointer events: mouse + touch). A press without movement is a click → scan. ----
+let press = null, drag = null;
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.statue');
+  if (!el || e.button > 0) return;
+  e.preventDefault();
+  press = { el, x: e.clientX, y: e.clientY };
+});
+document.addEventListener('pointermove', e => {
+  if (press && !drag && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 5) startDrag(e);
+  if (drag) moveTo(e);
+});
+document.addEventListener('pointerup', e => {
+  if (press && !drag) scan(press.el);
+  if (drag) endDrag(e);
+  press = null;
+});
+function startDrag(e) {
+  const el = press.el, r = el.getBoundingClientRect();
+  drag = { el, from: el.parentElement, dx: press.x - r.left, dy: press.y - r.top, ph: document.createElement('div') };
+  drag.ph.style.cssText = `width:${r.width}px;height:${r.height}px;visibility:hidden`;
+  el.after(drag.ph);
+  el.style.width = r.width + 'px';
+  el.classList.add('dragging');
+}
+function moveTo(e) {
+  drag.el.style.left = (e.clientX - drag.dx) + 'px';
+  drag.el.style.top = (e.clientY - drag.dy) + 'px';
+  const t = dropTarget(e);
+  $$('.over').forEach(z => z !== t && z.classList.remove('over'));
+  t && t.classList.add('over');
+}
+function endDrag(e) {
+  const target = dropTarget(e), { el, from, ph } = drag;
+  el.classList.remove('dragging'); el.style.cssText = '';
+  if (target && target !== from) {
+    const occupant = target.classList.contains('zone') && $('.statue', target);
+    if (occupant) ph.replaceWith(occupant); else ph.remove();   // swap: occupant goes where this one came from
+    target.appendChild(el);
+  } else ph.replaceWith(el);
+  $$('.over').forEach(z => z.classList.remove('over'));
+  drag = null;
+  refresh();
+}
+function dropTarget(e) {
+  const hit = document.elementFromPoint(e.clientX, e.clientY);
+  return hit && hit.closest('.zone, .pool');
+}
+function refresh() {   // epitaph under each filled plinth; prompt in empty ones
+  $$('.plinth').forEach(p => {
+    const st = $('.statue', p), s = st && byId(st.dataset.id);
+    $('.empty', p).hidden = !!st;
+    $('.epitaph', p).innerHTML = s ? `<b>${s.lord.toUpperCase()}</b><br>${s.epitaph}` : '';
+  });
+}
+
+// ---- build ----
+function build() {
+  $$('.tier').forEach((t, i) => t.innerHTML = SLOTS[i].map(id =>
+    `<div class="plinth"><div class="zone" data-slot="${id}"><span class="empty">plinth</span></div>
+     <div class="base"></div><div class="epitaph"></div></div>`).join(''));
+  $('#pool').innerHTML = STATUES.map(statueEl).join('');
+  $('#pad').innerHTML = '<div class="t">LORE TRANSLATOR v0.3</div>Point it at a statue.<br><br>(Click a statue to scan it.)';
+  malakSays('Revan, look at this. They stacked their lords like a pyramid. My datapad can read the old legends. Point me at one.');
+  $('#msg').textContent = '';
+  $('#win').classList.remove('on');
+  refresh();
+}
+
+$('#check').onclick = () => {
+  const placed = Object.fromEntries($$('.zone').map(z => [z.dataset.slot, $('.statue', z) && byId($('.statue', z).dataset.id).lord]));
+  if (Object.values(placed).filter(Boolean).length < 5) return $('#msg').textContent = 'Every lord needs a plinth.';
+  if (SLOTS.flat().every(k => (placed[k] || null) === ANSWER[k])) $('#win').classList.add('on');
+  else { $('#msg').textContent = 'The seal grinds, then holds.'; malakSays('Not right. Read it again. They cared a lot about who stood over whom.'); }
+};
+
+$('#hintBtn').onclick = () => {
+  $('#hintText').innerHTML = '· Scan every statue. The legends tell you which one is “masked”, “hungry” and the rest.<br>' +
+    '· The top is named outright. Start there, then the masked one.<br>' +
+    '· “Directly above” means touching from the row above. One plinth on the base stays empty.';
+  $('#hint').classList.add('on');
+};
+$('#hintClose').onclick = () => $('#hint').classList.remove('on');
+$('#again').onclick = build;
+$('#restart').onclick = () => { secs = 45 * 60; build(); };
+
+let secs = 45 * 60;
+setInterval(() => { if (secs > 0) secs--;
+  $('#clock').textContent = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0'); }, 1000);
+
+build();
+</script>
+</body>
+</html>
