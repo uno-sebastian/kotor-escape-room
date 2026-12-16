@@ -5,7 +5,7 @@
  */
 
 import { ruinConsole, ruinDroid, ruinHall } from './art/ruins.js';
-import { duneSea, figureTech, figureKrayt, figureCub } from './art/tatooine.js';
+import { caveChamber, figureTech, figureKrayt, figureCub } from './art/tatooine.js';
 
 const VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
 
@@ -116,8 +116,8 @@ export const SCENES = {
   </svg>`; },
 
   tatooine: (st) => { const sealed = !!st?.solved?.includes('tatooine'); return `<svg ${VB}>
-    ${duneSea({ sealed })}
-    <!-- the three of them, waiting by the cave mouth -->
+    ${caveChamber({ sealed })}
+    <!-- the three of them, waiting in the chamber -->
     <g transform="translate(554 482) scale(1.3)">${figureTech()}</g>
     <g transform="translate(680 482) scale(1.3)">${figureKrayt()}</g>
     <g transform="translate(838 482) scale(1.3)">${figureCub()}</g>
