@@ -114,7 +114,7 @@ check('warning Telos is rejected', txt($('#overlay-body .holo-fight')).includes(
 click(findByText('#overlay-body button', 'Face the hologram')); await sleep(5);
 await enter('7'); await nextQuestion();
 await enter('10');
-check('the hologram welcomes you back', txt(body()).includes('Welcome back'));
+check('the hologram says proceed, conqueror', txt(body()).includes('Proceed, conqueror'));
 await sleep(3700);
 check('kashyyyk map taken', $$('.inv-slot.is-held').length === 3);
 check('the machine opens as the reward', (await rewardText()).includes('The Machine Opens'));

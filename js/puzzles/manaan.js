@@ -9,8 +9,9 @@
  * A firaxan sharks' nest sits across the short line. Drifting into it sends
  * you back to where that move began. The sub's stun pulse stays hidden until
  * the first hint names it: it scatters the sharks, and also knocks out the
- * two Selkath survey beacons. One stands right beside the first moves of
- * both routes, so players see it blinking and then see it go dark. Both routes solve the room; which one you took
+ * two Selkath survey beacons, which blink as they ping the rift to map its
+ * currents. One sits right of the start, so the first move Right bumps into
+ * it; players see it blinking and then see it go dark. Both routes solve the room; which one you took
  * changes the last line. Nothing here is a failure.
  *
  *   short line, with the pulse:  U R U          (3 moves)
@@ -27,9 +28,9 @@ export const MAP = [
   '..##...D..',
   '......B...',
   '#.....NN.#',
-  '#..B......',
+  '#.........',
   '........#.',
-  'S....#....',
+  'S....B....',
 ];
 const W = 10;
 const H = 8;
@@ -60,7 +61,7 @@ export default {
   id: 'manaan',
   title: 'The Rift',
   hotspotLabel: 'Take the submersible down',
-  brief: 'The rift drops away under the sub. Somewhere below is a Rakatan ruin with an old dock. The currents down here grab hold and don’t let go.',
+  brief: 'The rift drops away under the sub. Somewhere below is a Rakatan ruin with an old dock. The currents down here grab hold and don’t let go. Selkath survey beacons blink on the rift floor, pinging the water to map those currents.',
   hints: [
     'Your sub carries a stun pulse, and it is armed now. It will scatter the sharks, but it is loud. Or leave them alone and find the long way round. Either way: the dock can’t stop you on its own. Something right behind it has to.',
     'Work backwards from the dock: you can only arrive moving up, with the rock above it to stop you. The firaxan nest blocks the short way to that column. Clear it with the pulse, or go around.',
@@ -87,6 +88,12 @@ export default {
 
     const persist = () => api.save({ pos, moves, pulsed, facing });
     const say = (t) => { log.textContent = t; };
+    // a live beacon just ahead stopped the sub
+    const atBeacon = ([x, y], d) => {
+      const [dx, dy] = DIRS[d];
+      return !pulsed && MAP[y + dy]?.[x + dx] === 'B';
+    };
+    const BUMP = 'You bump a Selkath survey beacon. It keeps blinking, pinging the currents.';
 
     function drawCells() {
       sea.replaceChildren(...MAP.flatMap((row, y) => [...row].map((ch, x) => {
@@ -106,7 +113,7 @@ export default {
       if (busy || done) return;
       const result = drift(pos, d, pulsed);
       facing = d;
-      if (!result.path.length) { placeSub(...pos); say('Rock. The sub won’t go that way.'); return; }
+      if (!result.path.length) { placeSub(...pos); say(atBeacon(pos, d) ? BUMP : 'Rock. The sub won’t go that way.'); return; }
       busy = true;
       moves += 1;
       count.textContent = String(moves);
@@ -130,7 +137,7 @@ export default {
         busy = false;
         persist();
         if (pos[0] === DOCK[0] && pos[1] === DOCK[1]) dock();
-        else say(result.overDock ? 'You drift straight over the dock. Nothing there to stop you.' : 'The current lets go.');
+        else say(result.overDock ? 'You drift straight over the dock. Nothing there to stop you.' : atBeacon(pos, d) ? BUMP : 'The current lets go.');
       }, STEP_MS);
     }
 

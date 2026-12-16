@@ -4,7 +4,7 @@
  * A Rakatan machine on the forest floor guards the third pillar. Its
  * hologram asks three questions and wants each answered the way one stored
  * mind would answer it. (The mind is yours, from before; the game never says
- * so. The last line, "Welcome back", is the only hint.)
+ * so. The last line, "Proceed, conqueror", is the only hint.)
  *
  * Every answer is a number on the keypad. Each question has two honest
  * numbers, the kind one and the pattern's:
@@ -202,7 +202,7 @@ export default {
 
     function finale() {
       solving = true;
-      const back = line('…Welcome back.', 'holo-welcome');
+      const back = line('…Proceed, conqueror.', 'holo-welcome');
       setTimeout(() => { speak(); back.classList.add('is-shown'); }, 1400);
       setTimeout(() => api.solve(), 3600);
       return el('div', {}, line('Pattern match.'), back);

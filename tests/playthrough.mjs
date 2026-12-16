@@ -122,7 +122,7 @@ check('Enter on the keyboard submits the answer', txt(body()).includes('pattern 
 press('Enter'); await sleep(5);
 check('Enter presses Next question', txt(body()).includes('How many rations'));
 await enter('10');
-check('the hologram welcomes you back', txt(body()).includes('Welcome back'));
+check('the hologram says proceed, conqueror', txt(body()).includes('Proceed, conqueror'));
 await sleep(3700);
 check('kashyyyk map taken', $$('.inv-slot.is-held').length === 3);
 check('the machine opens as the reward', (await rewardText()).includes('The Machine Opens'));

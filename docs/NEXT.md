@@ -1,7 +1,7 @@
 # Next steps
 
 Updated 2026-12-16. The reskin away from the Mansion is done, and the
-wireframes are deleted (`00e813c`). Everything up to `d2c1688` is pushed. After each step:
+wireframes are deleted (`00e813c`). Everything up to `d0bf72b` is pushed; later commits are not. After each step:
 `npm run build`, `npm test`, check it in the browser, and commit. Don't push
 without asking.
 
@@ -39,21 +39,15 @@ The local server caches hard: after editing, fetch changed files with
 - README screenshots in `docs/screenshots/` still show the Addams version;
   retake them once the last room is done.
 
-## New feedback (user, 2026-12-16)
+## Feedback round 4 (done)
 
-- **Kashyyyk: drop "Welcome back."** (`js/puzzles/kashyyyk.js` l.205, also
-  the comment at l.7). It says Revan has been there before, which contradicts
-  this being their first visit. Maybe something like "the dark side is in
-  there" instead. The user still likes teasing some bit of info, but hasn't
-  decided what: offer a few options before changing it.
-- **A blinking node the player can hit right away.** Put one in the
-  bottom-most spot, or the bottom-left one, so the player can test it
-  immediately. Most likely Manaan (the beacons are the blinking things,
-  `sea-blink` in `js/art/manaan.js`), but confirm the room. The user also
-  asks: why is it blinking, what is it supposed to be? Give it a reason in
-  the fiction (and say so in the text) or stop the blinking.
-- **Malak's head lines.** Reference: `refs/malak-head-lines.png`. Pale bald
-  head; one broad blue-grey/lilac stripe from the middle of the forehead
-  straight back over the crown; a thinner stripe from each temple sweeping
-  back above the ear. Redraw as simple original SVG wherever Malak appears
-  (check with the user where that is; Korriban's head lines were round 3).
+- Kashyyyk's last line is now "…Proceed, conqueror." (user's pick; was
+  "Welcome back", which implied a return visit).
+- Manaan: the beacon from row 6/col 4 moved to the bottom row, right of the
+  start, so the first move Right bumps into it. They blink because they are
+  Selkath survey beacons pinging the rift to map the currents; the brief and
+  a bump message say so. Routes unchanged (URU with pulse, RURDRDLU without).
+- Malak (the Jedi on Korriban, `jediFigure` in `js/art/korriban.js`): head
+  lines redrawn from `refs/malak-head-lines.png` in lilac-grey: one broad
+  stripe from mid-forehead over the crown, a thin one from each temple
+  sweeping back.
