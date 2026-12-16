@@ -10,6 +10,9 @@
 const LINE = '#1d1611';
 const edge = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
 
+/** Length of the .you-skin cycle in styles.css, in seconds. */
+const SKIN_CYCLE = 16;
+
 /**
  * You: an ungendered figure in light Jedi robes: a straight cream tunic that
  * crosses at the front, a plain sash, wide sleeves and an oatmeal outer robe
@@ -18,6 +21,9 @@ const edge = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
  * range of skin tones (styles.css). About 100 tall.
  */
 export function figureYou() {
+  // the puzzle redraws figures on every click; a negative delay taken from
+  // the clock picks the cycle up where it was instead of restarting it
+  const phase = `animation-delay:-${((Date.now() / 1000) % SKIN_CYCLE).toFixed(2)}s`;
   return `<g>
     <rect x="-10" y="-8" width="8" height="8" rx="2" fill="#4a3826" ${edge}/>
     <rect x="2" y="-8" width="8" height="8" rx="2" fill="#4a3826" ${edge}/>
@@ -27,10 +33,10 @@ export function figureYou() {
     <rect x="-13" y="-52" width="26" height="7" fill="#a88e62" ${edge}/>
     <polygon points="-19,-77 -29,-42 -17,-42 -12,-66" fill="#dccaa6" ${edge}/>
     <polygon points="19,-77 29,-42 17,-42 12,-66" fill="#dccaa6" ${edge}/>
-    <circle class="you-skin" cx="-23" cy="-39" r="3.5" fill="#b5835c" ${edge}/>
-    <circle class="you-skin" cx="23" cy="-39" r="3.5" fill="#b5835c" ${edge}/>
+    <circle class="you-skin" style="${phase}" cx="-23" cy="-39" r="3.5" fill="#b5835c" ${edge}/>
+    <circle class="you-skin" style="${phase}" cx="23" cy="-39" r="3.5" fill="#b5835c" ${edge}/>
     <path d="M-14 -79 Q-12 -86 0 -85 Q12 -86 14 -79 Q0 -73 -14 -79 Z" fill="#bca47c" ${edge}/>
-    <circle class="you-skin" cx="0" cy="-91" r="10" fill="#b5835c" ${edge}/>
+    <circle class="you-skin" style="${phase}" cx="0" cy="-91" r="10" fill="#b5835c" ${edge}/>
   </g>`;
 }
 

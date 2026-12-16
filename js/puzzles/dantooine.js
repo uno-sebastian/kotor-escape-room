@@ -238,12 +238,13 @@ export default {
         draw();
       };
 
+      const options = [
+        ['Enter the chosen worlds.', enterSelection],
+        ['Kick the computer.', kick],
+        ['Step back.', stepBack],
+      ];
       const choices = el('ol', { class: 'term-choices' },
-        ...[
-          ['Enter the chosen worlds.', enterSelection],
-          ['Kick the computer.', kick],
-          ['Step back.', stepBack],
-        ].map(([label, act]) => {
+        ...options.map(([label, act]) => {
           const b = el('button', { class: 'term-choice', type: 'button' }, label);
           b.addEventListener('click', act);
           return el('li', {}, b);
@@ -254,6 +255,18 @@ export default {
         el('div', { class: 'term-screen' }, textBox, grid, choices));
 
       stageHost.replaceChildren(frame);
+
+      // the number keys pick the numbered choices, as long as this screen is up
+      const onKey = (e) => {
+        if (!frame.isConnected) { document.removeEventListener('keydown', onKey); return; }
+        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+        const n = Number(e.key);
+        if (!Number.isInteger(n) || n < 1 || n > options.length) return;
+        e.preventDefault();
+        api.sfx.click?.();
+        options[n - 1][1]();
+      };
+      document.addEventListener('keydown', onKey);
     }
 
     function draw() {

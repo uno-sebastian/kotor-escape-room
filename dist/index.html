@@ -433,10 +433,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) { .ruin-channel, .ruin-bloom { animation: none; stroke-dashoffset: 0; opacity: 1; } }
 
 /* "You" has no fixed skin colour: head and hands drift slowly through many tones */
-.you-skin { animation: you-skin 14s ease-in-out infinite; }
+.you-skin { animation: you-skin 16s ease-in-out infinite; }
 @keyframes you-skin {
-  0%, 100% { fill: #f3d5b8; } 17% { fill: #e0b48e; } 33% { fill: #c48d63; }
-  50% { fill: #9a6440; } 67% { fill: #6e4329; } 83% { fill: #c9976c; }
+  0%, 100% { fill: #f3d5b8; } 14% { fill: #e0b48e; } 28% { fill: #c48d63; } 42% { fill: #9a6440; }
+  57% { fill: #6e4329; } 71% { fill: #34201a; } 86% { fill: #c9976c; }
 }
 @media (prefers-reduced-motion: reduce) { .you-skin { animation: none; } }
 
@@ -1195,7 +1195,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   // js/art/tatooine.js
   var LINE2 = "#1d1611";
   var edge = `stroke="${LINE2}" stroke-width="1.5" stroke-linejoin="round"`;
+  var SKIN_CYCLE = 16;
   function figureYou() {
+    const phase = `animation-delay:-${(Date.now() / 1e3 % SKIN_CYCLE).toFixed(2)}s`;
     return `<g>
     <rect x="-10" y="-8" width="8" height="8" rx="2" fill="#4a3826" ${edge}/>
     <rect x="2" y="-8" width="8" height="8" rx="2" fill="#4a3826" ${edge}/>
@@ -1205,10 +1207,10 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     <rect x="-13" y="-52" width="26" height="7" fill="#a88e62" ${edge}/>
     <polygon points="-19,-77 -29,-42 -17,-42 -12,-66" fill="#dccaa6" ${edge}/>
     <polygon points="19,-77 29,-42 17,-42 12,-66" fill="#dccaa6" ${edge}/>
-    <circle class="you-skin" cx="-23" cy="-39" r="3.5" fill="#b5835c" ${edge}/>
-    <circle class="you-skin" cx="23" cy="-39" r="3.5" fill="#b5835c" ${edge}/>
+    <circle class="you-skin" style="${phase}" cx="-23" cy="-39" r="3.5" fill="#b5835c" ${edge}/>
+    <circle class="you-skin" style="${phase}" cx="23" cy="-39" r="3.5" fill="#b5835c" ${edge}/>
     <path d="M-14 -79 Q-12 -86 0 -85 Q12 -86 14 -79 Q0 -73 -14 -79 Z" fill="#bca47c" ${edge}/>
-    <circle class="you-skin" cx="0" cy="-91" r="10" fill="#b5835c" ${edge}/>
+    <circle class="you-skin" style="${phase}" cx="0" cy="-91" r="10" fill="#b5835c" ${edge}/>
   </g>`;
   }
   function figureTech() {
@@ -1330,6 +1332,10 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   }
 
   // js/scenes.js
+  function stillInside(st, id) {
+    if (st?.solved?.includes("tatooine")) return false;
+    return (st?.puzzles?.tatooine?.where?.[id] ?? "in") === "in";
+  }
   var VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
   var DEFS = `
 <defs>
@@ -1421,10 +1427,10 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       const sealed = !!st?.solved?.includes("tatooine");
       return `<svg ${VB}${intro ? ' class="cave-shake"' : ""}>
     ${caveChamber({ sealed })}
-    <!-- the three of them, waiting in the chamber -->
-    <g transform="translate(554 482) scale(1.3)">${figureTech()}</g>
-    <g transform="translate(680 482) scale(1.3)">${figureKrayt()}</g>
-    <g transform="translate(838 482) scale(1.3)">${figureCub()}</g>
+    <!-- whoever is still in the chamber; the tunnel puzzle moves them out -->
+    ${stillInside(st, "tech") ? `<g transform="translate(554 482) scale(1.3)">${figureTech()}</g>` : ""}
+    ${stillInside(st, "krayt") ? `<g transform="translate(680 482) scale(1.3)">${figureKrayt()}</g>` : ""}
+    ${stillInside(st, "cub") ? `<g transform="translate(838 482) scale(1.3)">${figureCub()}</g>` : ""}
     ${intro ? caveCrumble() : ""}
   </svg>`;
     },
@@ -1986,14 +1992,15 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           say(true, " ");
           draw();
         };
+        const options = [
+          ["Enter the chosen worlds.", enterSelection],
+          ["Kick the computer.", kick],
+          ["Step back.", stepBack]
+        ];
         const choices = el(
           "ol",
           { class: "term-choices" },
-          ...[
-            ["Enter the chosen worlds.", enterSelection],
-            ["Kick the computer.", kick],
-            ["Step back.", stepBack]
-          ].map(([label, act]) => {
+          ...options.map(([label, act]) => {
             const b = el("button", { class: "term-choice", type: "button" }, label);
             b.addEventListener("click", act);
             return el("li", {}, b);
@@ -2006,6 +2013,19 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           el("div", { class: "term-screen" }, textBox, grid, choices)
         );
         stageHost.replaceChildren(frame);
+        const onKey = (e) => {
+          if (!frame.isConnected) {
+            document.removeEventListener("keydown", onKey);
+            return;
+          }
+          if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+          const n = Number(e.key);
+          if (!Number.isInteger(n) || n < 1 || n > options.length) return;
+          e.preventDefault();
+          api.sfx.click?.();
+          options[n - 1][1]();
+        };
+        document.addEventListener("keydown", onKey);
       }
       function draw() {
         if (open && !done[open]) drawConsole();
@@ -2707,6 +2727,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           h: 22,
           label: "The Czerka tech",
           action: "flavour",
+          who: "tech",
           text: "Clipboard, capture net, and the look of someone already spending the bonus. She keeps glancing at the hatchling, and keeps well away from the cub."
         },
         {
@@ -2716,6 +2737,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           h: 11,
           label: "The baby krayt dragon",
           action: "flavour",
+          who: "krayt",
           text: "About the size of a large dog and twice as bad-tempered. It hasn\u2019t let you out of its sight since it woke up, and it hasn\u2019t taken its eyes off the cub either."
         },
         {
@@ -2725,6 +2747,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           h: 16,
           label: "The bantha cub",
           action: "flavour",
+          who: "cub",
           text: "Shaggy, lost, and mostly made of knees. Every so often it lets out a long, mournful bleat for a herd that isn\u2019t here."
         }
       ],
@@ -2917,7 +2940,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     $("#scene").innerHTML = room.scene(st, { intro });
     $("#scene-caption").textContent = room.caption;
     const layer = $("#hotspots");
-    layer.replaceChildren(...room.hotspots.map((h) => {
+    const shown = room.hotspots.filter((h) => !h.who || stillInside(st, h.who));
+    layer.replaceChildren(...shown.map((h) => {
       const done = h.action === "puzzle" && st.solved.includes(room.id);
       const spot = el("button", {
         class: `hotspot${done ? " is-done" : ""}`,
@@ -2986,7 +3010,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       el("p", { class: "puzzle-brief" }, room.puzzle.brief),
       room.puzzle.render(api)
     );
-    openOverlay(room.puzzle.title, body);
+    openOverlay(room.puzzle.title, body, { onClose: () => paintScene(roomById(get().currentRoom)) });
   }
   function solveRoom(room) {
     const st = get();

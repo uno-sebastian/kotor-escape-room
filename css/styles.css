@@ -422,10 +422,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) { .ruin-channel, .ruin-bloom { animation: none; stroke-dashoffset: 0; opacity: 1; } }
 
 /* "You" has no fixed skin colour: head and hands drift slowly through many tones */
-.you-skin { animation: you-skin 14s ease-in-out infinite; }
+.you-skin { animation: you-skin 16s ease-in-out infinite; }
 @keyframes you-skin {
-  0%, 100% { fill: #f3d5b8; } 17% { fill: #e0b48e; } 33% { fill: #c48d63; }
-  50% { fill: #9a6440; } 67% { fill: #6e4329; } 83% { fill: #c9976c; }
+  0%, 100% { fill: #f3d5b8; } 14% { fill: #e0b48e; } 28% { fill: #c48d63; } 42% { fill: #9a6440; }
+  57% { fill: #6e4329; } 71% { fill: #34201a; } 86% { fill: #c9976c; }
 }
 @media (prefers-reduced-motion: reduce) { .you-skin { animation: none; } }
 

@@ -46,11 +46,11 @@ export const ROOMS = [
     caption: 'The Star Map chamber under the Dune Sea. The map has given up its route. Now the ceiling is giving up too.',
     hotspots: [
       { x: 28, y: 44, w: 15, h: 33, label: 'The tunnel', action: 'puzzle' },
-      { x: 50, y: 56, w: 9, h: 22, label: 'The Czerka tech', action: 'flavour',
+      { x: 50, y: 56, w: 9, h: 22, label: 'The Czerka tech', action: 'flavour', who: 'tech',
         text: 'Clipboard, capture net, and the look of someone already spending the bonus. She keeps glancing at the hatchling, and keeps well away from the cub.' },
-      { x: 59, y: 67, w: 16, h: 11, label: 'The baby krayt dragon', action: 'flavour',
+      { x: 59, y: 67, w: 16, h: 11, label: 'The baby krayt dragon', action: 'flavour', who: 'krayt',
         text: 'About the size of a large dog and twice as bad-tempered. It hasn’t let you out of its sight since it woke up, and it hasn’t taken its eyes off the cub either.' },
-      { x: 79, y: 62, w: 11, h: 16, label: 'The bantha cub', action: 'flavour',
+      { x: 79, y: 62, w: 11, h: 16, label: 'The bantha cub', action: 'flavour', who: 'cub',
         text: 'Shaggy, lost, and mostly made of knees. Every so often it lets out a long, mournful bleat for a herd that isn’t here.' },
     ],
     reward: {

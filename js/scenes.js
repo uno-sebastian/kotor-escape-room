@@ -7,6 +7,12 @@
 import { ruinConsole, ruinDroid, ruinHall } from './art/ruins.js';
 import { caveChamber, caveCrumble, figureTech, figureKrayt, figureCub } from './art/tatooine.js';
 
+/** Is this Tatooine figure still in the chamber? Nobody is, once the room is solved. */
+export function stillInside(st, id) {
+  if (st?.solved?.includes('tatooine')) return false;
+  return (st?.puzzles?.tatooine?.where?.[id] ?? 'in') === 'in';
+}
+
 const VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
 
 const DEFS = `
@@ -117,10 +123,10 @@ export const SCENES = {
 
   tatooine: (st, { intro = false } = {}) => { const sealed = !!st?.solved?.includes('tatooine'); return `<svg ${VB}${intro ? ' class="cave-shake"' : ''}>
     ${caveChamber({ sealed })}
-    <!-- the three of them, waiting in the chamber -->
-    <g transform="translate(554 482) scale(1.3)">${figureTech()}</g>
-    <g transform="translate(680 482) scale(1.3)">${figureKrayt()}</g>
-    <g transform="translate(838 482) scale(1.3)">${figureCub()}</g>
+    <!-- whoever is still in the chamber; the tunnel puzzle moves them out -->
+    ${stillInside(st, 'tech') ? `<g transform="translate(554 482) scale(1.3)">${figureTech()}</g>` : ''}
+    ${stillInside(st, 'krayt') ? `<g transform="translate(680 482) scale(1.3)">${figureKrayt()}</g>` : ''}
+    ${stillInside(st, 'cub') ? `<g transform="translate(838 482) scale(1.3)">${figureCub()}</g>` : ''}
     ${intro ? caveCrumble() : ''}
   </svg>`; },
 

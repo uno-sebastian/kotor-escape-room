@@ -5,6 +5,7 @@ import * as A from './audio.js';
 import { $, el, showScreen, openOverlay, closeOverlay, overlayIsOpen, toast, mmss } from './ui.js';
 import { ROOMS, roomById, roomIndex } from './rooms.js';
 import { ITEMS, ITEM_ORDER } from './items.js';
+import { stillInside } from './scenes.js';
 
 let ticker = null;
 let warned = false;
@@ -106,7 +107,9 @@ function paintScene(room) {
   $('#scene-caption').textContent = room.caption;
 
   const layer = $('#hotspots');
-  layer.replaceChildren(...room.hotspots.map((h) => {
+  // a hotspot tied to a figure goes when the figure has left the scene
+  const shown = room.hotspots.filter((h) => !h.who || stillInside(st, h.who));
+  layer.replaceChildren(...shown.map((h) => {
     const done = h.action === 'puzzle' && st.solved.includes(room.id);
     const spot = el('button', {
       class: `hotspot${done ? ' is-done' : ''}`,
@@ -171,7 +174,7 @@ function openPuzzle(room) {
   const body = el('div', {},
     el('p', { class: 'puzzle-brief' }, room.puzzle.brief),
     room.puzzle.render(api));
-  openOverlay(room.puzzle.title, body);
+  openOverlay(room.puzzle.title, body, { onClose: () => paintScene(roomById(S.get().currentRoom)) });
 }
 
 function solveRoom(room) {
