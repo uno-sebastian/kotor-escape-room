@@ -38,3 +38,22 @@ The local server caches hard: after editing, fetch changed files with
   test check ("Cousin Itt is back"). Rewrite it together with the last room.
 - README screenshots in `docs/screenshots/` still show the Addams version;
   retake them once the last room is done.
+
+## New feedback (user, 2026-12-16)
+
+- **Kashyyyk: drop "Welcome back."** (`js/puzzles/kashyyyk.js` l.205, also
+  the comment at l.7). It says Revan has been there before, which contradicts
+  this being their first visit. Maybe something like "the dark side is in
+  there" instead. The user still likes teasing some bit of info, but hasn't
+  decided what: offer a few options before changing it.
+- **A blinking node the player can hit right away.** Put one in the
+  bottom-most spot, or the bottom-left one, so the player can test it
+  immediately. Most likely Manaan (the beacons are the blinking things,
+  `sea-blink` in `js/art/manaan.js`), but confirm the room. The user also
+  asks: why is it blinking, what is it supposed to be? Give it a reason in
+  the fiction (and say so in the text) or stop the blinking.
+- **Malak's head lines.** Reference: `refs/malak-head-lines.png`. Pale bald
+  head; one broad blue-grey/lilac stripe from the middle of the forehead
+  straight back over the crown; a thinner stripe from each temple sweeping
+  back above the ear. Redraw as simple original SVG wherever Malak appears
+  (check with the user where that is; Korriban's head lines were round 3).
