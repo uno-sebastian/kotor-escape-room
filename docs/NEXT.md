@@ -11,6 +11,9 @@ afterwards. The save changes between sessions because the game gets played.
 The local server caches hard: after editing, fetch changed files with
 `{cache: 'reload'}` (including `/`) before reloading the page.
 
+Answers for every room: `docs/SOLUTIONS.md`. Keep it up to date when a
+puzzle changes.
+
 ## Waiting on the user
 
 - **Korriban solved scene.** The plinths are gone from the valley, and the
@@ -51,3 +54,6 @@ The local server caches hard: after editing, fetch changed files with
   mark redrawn after the user's own mock-up (not the ref photo), lilac-grey,
   clipped to the head, nothing in the middle: each side a block with two
   triangles flaring at its foot, plus a slanted bar at the temple; mirrored.
+- Tatooine: the Czerka tech wears the Czerka colours (user's reference):
+  orange sleeve and sides, black front panel and collar, brown belt, black
+  trousers and boots.
