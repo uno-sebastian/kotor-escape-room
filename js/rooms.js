@@ -4,7 +4,7 @@ import { SCENES } from './scenes.js';
 import { CURSE } from './puzzles/ritual.js';
 import dantooine from './puzzles/dantooine.js';
 import tatooine from './puzzles/tatooine.js';
-import library from './puzzles/library.js';
+import kashyyyk from './puzzles/kashyyyk.js';
 import dining from './puzzles/dining.js';
 import generator from './puzzles/generator.js';
 import ritual from './puzzles/ritual.js';
@@ -60,22 +60,22 @@ export const ROOMS = [
     },
   },
   {
-    id: 'library',
-    name: "Wednesday's Library",
-    scene: SCENES.library,
-    puzzle: library,
-    item: 'leaf',
-    line: CURSE[2],
-    caption: 'Four hundred books. One of them is not a book.',
+    id: 'kashyyyk',
+    name: 'Kashyyyk — The Shadowlands',
+    scene: SCENES.kashyyyk,
+    puzzle: kashyyyk,
+    item: 'map_kashyyyk',
+    rewardDelay: 500,
+    caption: 'The forest floor, a long way under the Wookiee villages. Hardly any daylight gets down here, but the old machine in the clearing is still running.',
     hotspots: [
-      { x: 68, y: 48, w: 26, h: 26, label: 'The reading desk', action: 'puzzle' },
-      { x: 8, y: 11, w: 52, h: 60, label: 'The shelves', action: 'flavour',
-        text: 'The bindings are colour-sorted by somebody with a system and no intention of explaining it.' },
+      { x: 18, y: 34, w: 47, h: 43, label: 'The hologram', action: 'puzzle' },
+      { x: 61, y: 79, w: 29, h: 12, label: 'A dead Czerka surveyor', action: 'flavour',
+        text: 'Czerka grey, a long time dead, half sunk in the grass. One hand still grips a datapad. The last entry reads: “The machine wants a mind it already knows. Not a good one. A winning one. I told it I’d save the city. The droids came.”' },
     ],
     reward: {
-      title: 'Hollowed out, quite recently',
-      text: 'The cover lifts on a hinge of dried glue. A single black leaf lies inside, pressed flat, still faintly damp.',
-      clue: 'The solitary leaf has been plucked. Now join the family for a feast — find the widows who wait for dinner.',
+      title: 'The Machine Opens',
+      text: 'The hologram flickers out. Panels along the dome slide back one after another, and inside, the third Star Map turns slowly in the dark. For a moment, the whole clearing feels familiar.',
+      clue: 'The next route on the map leads to a world with no land at all, only ocean, where the Selkath keep the peace and something huge moves in the deep water.',
     },
   },
   {

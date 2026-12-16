@@ -484,23 +484,71 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .dune-plan { margin: 0; font-size: var(--step--1); color: var(--bone); }
 .dune-trips { margin: 0; font-size: .72rem; color: #8a8478; }
 
-/* --- puzzle: library ------------------------------------------------------ */
+/* --- puzzle: Kashyyyk ---------------------------------------------------- */
 
-.shelf { display: flex; gap: 3px; align-items: flex-end; padding: .8rem .8rem 0;
-  background: linear-gradient(180deg, #120c17, #1d1022); border-bottom: 10px solid #3a2a18; overflow-x: auto; }
-.spine {
-  flex: 0 0 auto; width: 1.9rem; cursor: pointer; border: 0; border-radius: 2px 2px 0 0;
-  writing-mode: vertical-rl; text-orientation: mixed; padding: .5rem .15rem;
-  font-family: 'IM Fell English', serif; font-size: .58rem; line-height: 1.1;
-  transition: transform .18s var(--ease); text-align: left;
+/* scene: blinking machine lights, the surveyor's datapad, drifting fog */
+.kas-light { animation: kas-light 2.6s steps(1) infinite; }
+@keyframes kas-light { 60% { opacity: .25; } }
+.kas-pad-blink { animation: kas-pad 3.2s ease-in-out infinite; }
+@keyframes kas-pad { 50% { opacity: .2; } }
+.kas-fog { animation: kas-fog 14s ease-in-out infinite alternate; }
+@keyframes kas-fog { to { transform: translateX(40px); } }
+
+/* the hologram, in the scene and in the puzzle */
+.holo-fig { animation: holo-flicker 5s infinite; }
+@keyframes holo-flicker {
+  0%, 92%, 100% { opacity: .92; transform: none; }
+  93% { opacity: .45; transform: translateX(3px); }
+  95% { opacity: .85; transform: translateX(-2px); }
+  97% { opacity: .55; }
 }
-.spine:hover { transform: translateY(-9px); }
-.wheel-wrap { display: grid; place-items: center; gap: .6rem; }
-.wheel { position: relative; width: 15rem; height: 15rem; max-width: 70vw; }
-.wheel svg { width: 100%; height: 100%; }
-.wheel-ring { transition: transform .3s var(--ease); transform-origin: 50% 50%; }
-.cipher-out { font-family: 'Cinzel', serif; letter-spacing: .12em; font-size: .92rem;
-  word-spacing: .3em; line-height: 1.9; color: var(--brass); }
+.holo-stage.is-speaking .holo-fig { animation: holo-speak .5s ease-out, holo-flicker 5s .5s infinite; }
+@keyframes holo-speak { 0% { opacity: .3; } 30% { opacity: 1; } 60% { opacity: .6; } 100% { opacity: .92; } }
+.holo-stage.is-hostile svg { filter: hue-rotate(160deg) saturate(2.2); }
+
+.holo-room { background: linear-gradient(180deg, #121b1a, #0b100f); border: 1px solid #2a3a36; padding: 1rem; }
+.holo-layout { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: 1.2rem; align-items: start; }
+@media (max-width: 36rem) { .holo-layout { grid-template-columns: 1fr; } .holo-stage { max-width: 10rem; margin: 0 auto; } }
+.holo-stage svg { width: 100%; height: auto; display: block; }
+.holo-talk { display: grid; gap: .7rem; align-content: start; color: #cfe6e2; }
+.holo-talk .btn { justify-self: start; }
+.holo-count, .holo-label { margin: 0; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #6f8a84; }
+.holo-say { margin: 0; color: #9eeefc; font-style: italic; }
+.holo-say.is-hostile { color: #ff8a7a; }
+.holo-welcome { opacity: 0; transition: opacity 2s ease; }
+.holo-welcome.is-shown { opacity: 1; }
+.holo-ask { margin: 0; font-weight: 600; color: var(--bone); }
+.holo-card { border: 1px solid #2f5a5e; background: rgba(127,230,255,.05); padding: .6rem .8rem; font-size: var(--step--1); }
+.holo-list { margin: .3rem 0 0; padding-left: 1.1rem; }
+.holo-list li + li { margin-top: .2rem; }
+.holo-table { border-collapse: collapse; width: 100%; margin-top: .35rem; }
+.holo-table th, .holo-table td { border: 1px solid #2f5a5e; padding: .25rem .4rem; text-align: center; }
+.holo-table td { font-family: Consolas, 'Lucida Console', monospace; color: #cfe6e2; }
+.holo-card b { font-family: Consolas, 'Lucida Console', monospace; color: #9eeefc; }
+.holo-table th { font-weight: 600; color: #9eeefc; }
+.holo-entry { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.holo-display {
+  display: block; min-width: 6.5rem; min-height: 2.6rem; padding: .3rem .7rem;
+  font: 700 1.6rem/1.3 Consolas, 'Lucida Console', monospace; color: #9eeefc;
+  background: #081011; border: 1px solid #2f5a5e;
+}
+.holo-pad { display: grid; grid-template-columns: repeat(3, 2.9rem); gap: .35rem; }
+.holo-key {
+  height: 2.5rem; font: 600 1rem Consolas, 'Lucida Console', monospace; color: #cfe6e2; cursor: pointer;
+  background: #1a2426; border: 1px solid #3a4a4c; border-radius: 3px;
+}
+.holo-key:hover, .holo-key:focus-visible { border-color: #7fe6ff; color: #fff; outline: none; }
+.holo-key.is-enter { color: #7fe6ff; border-color: #2f5a5e; }
+.holo-fight { display: grid; gap: .5rem; padding: .8rem; border: 1px solid #8d2230; background: rgba(141,34,48,.18); animation: holo-alarm .5s ease-out; }
+.holo-fight p { margin: 0; }
+@keyframes holo-alarm { from { background: rgba(255,60,50,.55); } }
+.holo-bolts { width: 100%; max-width: 18rem; height: 2.6rem; }
+.holo-bolts path { stroke: #ff6a4a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 60 400; stroke-dashoffset: 460; animation: holo-bolt .5s ease-in 3 both; }
+@keyframes holo-bolt { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .kas-light, .kas-pad-blink, .kas-fog, .holo-fig, .holo-fight, .holo-bolts path { animation: none !important; }
+  .holo-welcome { transition: none; }
+}
 
 /* --- puzzle: dining ------------------------------------------------------- */
 

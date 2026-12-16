@@ -95,19 +95,31 @@ await sleep(1300);
 check('the chamber seals as the reward', (await rewardText()).includes('The Chamber Seals') && $$('.inv-slot.is-held').length === 2);
 await dismissReward();
 
-/* ---------------- room 3: the cipher ---------------- */
-console.log('\n— the library —');
+/* ---------------- room 3: Kashyyyk ---------------- */
+console.log('\n— kashyyyk —');
+check('moved to Kashyyyk', txt($('#hud-room')) === 'Kashyyyk — The Shadowlands');
+check('the hologram is in the scene', $$('#scene .holo-fig').length === 1);
 await openPuzzleHere();
-check('ciphertext is on the desk', txt($('#overlay-body .cipher-out')).startsWith('FRXQW'));
-for (let i = 0; i < 3; i++) { click(findByText('#overlay-body button', 'turn on')); await sleep(5); }
-const decoded = $$('#overlay-body .cipher-out')[1];
-check('wheel at 3 decodes the note', txt(decoded).startsWith('COUNT THE SPINES'), txt(decoded).slice(0, 34));
-const wrongSpine = $$('#overlay-body .spine')[0];
-click(wrongSpine); await sleep(10);
-check('wrong book is rejected', txt($('#overlay-body .verdict')).includes('hollow'));
-click($$('#overlay-body .spine').find((s) => txt(s).includes('Hemlock')));
-await sleep(30);
-check('nightshade taken', $$('.inv-slot.is-held').length === 3);
+const key = (k) => click($$('#overlay-body .holo-key').find((b) => txt(b) === k));
+const enter = async (v) => { for (const c of v) key(c); key('↵'); await sleep(5); };
+const nextQuestion = async () => { click(findByText('#overlay-body button', 'Next question')); await sleep(5); };
+click(findByText('#overlay-body button', 'Begin')); await sleep(5);
+check('question 1 asks for years', txt(body()).includes('How many years'));
+await enter('1');
+check('a loyal answer starts a fight', txt($('#overlay-body .holo-fight')).includes('Loyalty'));
+click(findByText('#overlay-body button', 'Face the hologram')); await sleep(5);
+check('the same question comes back', txt(body()).includes('How many years'));
+await enter('2'); await nextQuestion();
+await enter('3');
+check('warning Telos is rejected', txt($('#overlay-body .holo-fight')).includes('warned Telos'));
+click(findByText('#overlay-body button', 'Face the hologram')); await sleep(5);
+await enter('7'); await nextQuestion();
+await enter('10');
+check('the hologram welcomes you back', txt(body()).includes('Welcome back'));
+await sleep(3700);
+check('kashyyyk map taken', $$('.inv-slot.is-held').length === 3);
+check('the machine opens as the reward', (await rewardText()).includes('The Machine Opens'));
+check('the hologram is gone from the scene', $$('#scene .holo-fig').length === 0);
 await dismissReward();
 
 /* ---------------- room 4: the table ---------------- */

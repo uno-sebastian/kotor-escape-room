@@ -6,6 +6,7 @@
 
 import { ruinConsole, ruinDroid, ruinHall } from './art/ruins.js';
 import { caveChamber, caveCrumble, figureTech, figureKrayt, figureCub } from './art/tatooine.js';
+import { shadowlands } from './art/kashyyyk.js';
 
 /** Is this Tatooine figure still in the chamber? Nobody is, once the room is solved. */
 export function stillInside(st, id) {
@@ -130,28 +131,7 @@ export const SCENES = {
     ${intro ? caveCrumble() : ''}
   </svg>`; },
 
-  library: () => `<svg ${VB}>${DEFS}${backdrop(470)}
-    <rect x="80" y="70" width="600" height="400" fill="#100a14" stroke="#3a2618" stroke-width="10"/>
-    ${[150, 250, 350, 450].map((y) => `<rect x="80" y="${y}" width="600" height="12" fill="url(#wood)"/>`).join('')}
-    ${[0, 1, 2, 3].map((row) => Array.from({ length: 22 }, (_, i) => {
-      const colors = ['#3a1f28', '#243a2a', '#3a3320', '#26223f', '#3a2440', '#1f3140', '#432a1c'];
-      const h = 62 + ((i * 7 + row * 5) % 18);
-      const x = 96 + i * 26;
-      return `<rect x="${x}" y="${150 + row * 100 - h}" width="${18 + (i % 3)}" height="${h}" fill="${colors[(i + row) % 7]}" stroke="#0b060c" stroke-width="1"/>`;
-    }).join('')).join('')}
-    <g transform="translate(760 330)">
-      <rect x="-70" y="0" width="230" height="16" fill="url(#wood)"/>
-      <rect x="-56" y="16" width="14" height="120" fill="#2a1c12"/>
-      <rect x="132" y="16" width="14" height="120" fill="#2a1c12"/>
-      <g transform="rotate(-8 20 -10)">
-        <rect x="-20" y="-16" width="86" height="18" fill="#c9b88f" stroke="#8d7a52"/>
-        ${[0, 1, 2].map((i) => `<path d="M-12 ${-11 + i * 5}h70" stroke="#6b5a3a" stroke-width="1"/>`).join('')}
-      </g>
-    </g>
-    ${candle(880, 330, 0.95)}
-    ${cobweb(0, 40, 160)}
-    <text x="500" y="45" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE LIBRARY</text>
-  </svg>`,
+  kashyyyk: (st) => `<svg ${VB}>${shadowlands({ solved: !!st?.solved?.includes('kashyyyk') })}</svg>`,
 
   dining: () => `<svg ${VB}>${DEFS}${backdrop(400)}
     <path d="M110 420 L890 420 L960 600 L40 600Z" fill="#c9b88f" opacity=".14"/>

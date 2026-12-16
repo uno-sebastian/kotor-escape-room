@@ -23,12 +23,14 @@ export const ITEMS = {
       <circle cx="27" cy="22" r="1.6" fill="#fff0c8"/><circle cx="32" cy="29" r="1.6" fill="#ffd27a"/>
     `),
   },
-  leaf: {
-    name: 'Deadly Nightshade',
+  map_kashyyyk: {
+    name: 'Star Map — Kashyyyk',
     icon: wrap(`
-      <path d="M24 42C9 34 9 15 24 6c15 9 15 28 0 36Z" fill="#1a0f1e" stroke="#8d7a52" stroke-width="1.6"/>
-      <path d="M24 8v32" stroke="#c8a24a" stroke-width="1.4"/>
-      <path d="M24 16 16 13M24 22l-10-2M24 29l-9 1M24 16l8-3M24 22l10-2M24 29l9 1" stroke="#6b5a3a" stroke-width="1.1" fill="none"/>
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#161d18" stroke="#4e6a56" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#10201c" stroke="#7fe6ff" stroke-width="1.2"/>
+      <path d="M16 27 21 19 26 28 32 21" fill="none" stroke="#7fe6ff" stroke-width="1.3"/>
+      <circle cx="16" cy="27" r="1.3" fill="#d8fbff"/><circle cx="21" cy="19" r="1.3" fill="#d8fbff"/>
+      <circle cx="26" cy="28" r="1.6" fill="#d8fbff"/><circle cx="32" cy="21" r="1.6" fill="#ffd27a"/>
     `),
   },
   spider: {
@@ -56,4 +58,4 @@ export const ITEMS = {
   },
 };
 
-export const ITEM_ORDER = ['map_dantooine', 'map_tatooine', 'leaf', 'spider', 'rose'];
+export const ITEM_ORDER = ['map_dantooine', 'map_tatooine', 'map_kashyyyk', 'spider', 'rose'];

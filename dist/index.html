@@ -495,23 +495,71 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .dune-plan { margin: 0; font-size: var(--step--1); color: var(--bone); }
 .dune-trips { margin: 0; font-size: .72rem; color: #8a8478; }
 
-/* --- puzzle: library ------------------------------------------------------ */
+/* --- puzzle: Kashyyyk ---------------------------------------------------- */
 
-.shelf { display: flex; gap: 3px; align-items: flex-end; padding: .8rem .8rem 0;
-  background: linear-gradient(180deg, #120c17, #1d1022); border-bottom: 10px solid #3a2a18; overflow-x: auto; }
-.spine {
-  flex: 0 0 auto; width: 1.9rem; cursor: pointer; border: 0; border-radius: 2px 2px 0 0;
-  writing-mode: vertical-rl; text-orientation: mixed; padding: .5rem .15rem;
-  font-family: 'IM Fell English', serif; font-size: .58rem; line-height: 1.1;
-  transition: transform .18s var(--ease); text-align: left;
+/* scene: blinking machine lights, the surveyor's datapad, drifting fog */
+.kas-light { animation: kas-light 2.6s steps(1) infinite; }
+@keyframes kas-light { 60% { opacity: .25; } }
+.kas-pad-blink { animation: kas-pad 3.2s ease-in-out infinite; }
+@keyframes kas-pad { 50% { opacity: .2; } }
+.kas-fog { animation: kas-fog 14s ease-in-out infinite alternate; }
+@keyframes kas-fog { to { transform: translateX(40px); } }
+
+/* the hologram, in the scene and in the puzzle */
+.holo-fig { animation: holo-flicker 5s infinite; }
+@keyframes holo-flicker {
+  0%, 92%, 100% { opacity: .92; transform: none; }
+  93% { opacity: .45; transform: translateX(3px); }
+  95% { opacity: .85; transform: translateX(-2px); }
+  97% { opacity: .55; }
 }
-.spine:hover { transform: translateY(-9px); }
-.wheel-wrap { display: grid; place-items: center; gap: .6rem; }
-.wheel { position: relative; width: 15rem; height: 15rem; max-width: 70vw; }
-.wheel svg { width: 100%; height: 100%; }
-.wheel-ring { transition: transform .3s var(--ease); transform-origin: 50% 50%; }
-.cipher-out { font-family: 'Cinzel', serif; letter-spacing: .12em; font-size: .92rem;
-  word-spacing: .3em; line-height: 1.9; color: var(--brass); }
+.holo-stage.is-speaking .holo-fig { animation: holo-speak .5s ease-out, holo-flicker 5s .5s infinite; }
+@keyframes holo-speak { 0% { opacity: .3; } 30% { opacity: 1; } 60% { opacity: .6; } 100% { opacity: .92; } }
+.holo-stage.is-hostile svg { filter: hue-rotate(160deg) saturate(2.2); }
+
+.holo-room { background: linear-gradient(180deg, #121b1a, #0b100f); border: 1px solid #2a3a36; padding: 1rem; }
+.holo-layout { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: 1.2rem; align-items: start; }
+@media (max-width: 36rem) { .holo-layout { grid-template-columns: 1fr; } .holo-stage { max-width: 10rem; margin: 0 auto; } }
+.holo-stage svg { width: 100%; height: auto; display: block; }
+.holo-talk { display: grid; gap: .7rem; align-content: start; color: #cfe6e2; }
+.holo-talk .btn { justify-self: start; }
+.holo-count, .holo-label { margin: 0; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #6f8a84; }
+.holo-say { margin: 0; color: #9eeefc; font-style: italic; }
+.holo-say.is-hostile { color: #ff8a7a; }
+.holo-welcome { opacity: 0; transition: opacity 2s ease; }
+.holo-welcome.is-shown { opacity: 1; }
+.holo-ask { margin: 0; font-weight: 600; color: var(--bone); }
+.holo-card { border: 1px solid #2f5a5e; background: rgba(127,230,255,.05); padding: .6rem .8rem; font-size: var(--step--1); }
+.holo-list { margin: .3rem 0 0; padding-left: 1.1rem; }
+.holo-list li + li { margin-top: .2rem; }
+.holo-table { border-collapse: collapse; width: 100%; margin-top: .35rem; }
+.holo-table th, .holo-table td { border: 1px solid #2f5a5e; padding: .25rem .4rem; text-align: center; }
+.holo-table td { font-family: Consolas, 'Lucida Console', monospace; color: #cfe6e2; }
+.holo-card b { font-family: Consolas, 'Lucida Console', monospace; color: #9eeefc; }
+.holo-table th { font-weight: 600; color: #9eeefc; }
+.holo-entry { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.holo-display {
+  display: block; min-width: 6.5rem; min-height: 2.6rem; padding: .3rem .7rem;
+  font: 700 1.6rem/1.3 Consolas, 'Lucida Console', monospace; color: #9eeefc;
+  background: #081011; border: 1px solid #2f5a5e;
+}
+.holo-pad { display: grid; grid-template-columns: repeat(3, 2.9rem); gap: .35rem; }
+.holo-key {
+  height: 2.5rem; font: 600 1rem Consolas, 'Lucida Console', monospace; color: #cfe6e2; cursor: pointer;
+  background: #1a2426; border: 1px solid #3a4a4c; border-radius: 3px;
+}
+.holo-key:hover, .holo-key:focus-visible { border-color: #7fe6ff; color: #fff; outline: none; }
+.holo-key.is-enter { color: #7fe6ff; border-color: #2f5a5e; }
+.holo-fight { display: grid; gap: .5rem; padding: .8rem; border: 1px solid #8d2230; background: rgba(141,34,48,.18); animation: holo-alarm .5s ease-out; }
+.holo-fight p { margin: 0; }
+@keyframes holo-alarm { from { background: rgba(255,60,50,.55); } }
+.holo-bolts { width: 100%; max-width: 18rem; height: 2.6rem; }
+.holo-bolts path { stroke: #ff6a4a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 60 400; stroke-dashoffset: 460; animation: holo-bolt .5s ease-in 3 both; }
+@keyframes holo-bolt { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .kas-light, .kas-pad-blink, .kas-fog, .holo-fig, .holo-fight, .holo-bolts path { animation: none !important; }
+  .holo-welcome { transition: none; }
+}
 
 /* --- puzzle: dining ------------------------------------------------------- */
 
@@ -1125,13 +1173,13 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const on = screen === "on";
     const stone = { top: "#8d856f", face: "#766f5b", dark: "#4a4535" };
     const glass = on ? "#5fd6c4" : "#1a1c1b";
-    const edge2 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
+    const edge3 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
     return `<g${mirror ? ' transform="scale(-1 1)"' : ""}>
-    <polygon points="-28,-66 -18,-66 -6,0 -16,0" fill="${stone.dark}" ${edge2}/>
-    <polygon points="28,-66 18,-66 6,0 16,0" fill="${stone.dark}" ${edge2}/>
-    <polygon points="-60,-136 -24,-122 24,-122 60,-136 46,-78 22,-64 -22,-64 -46,-78" fill="${stone.face}" ${edge2}/>
-    <polygon points="-60,-136 -24,-122 24,-122 60,-136 24,-128 -24,-128" fill="${stone.top}" ${edge2}/>
-    <g fill="${glass}" ${edge2}>
+    <polygon points="-28,-66 -18,-66 -6,0 -16,0" fill="${stone.dark}" ${edge3}/>
+    <polygon points="28,-66 18,-66 6,0 16,0" fill="${stone.dark}" ${edge3}/>
+    <polygon points="-60,-136 -24,-122 24,-122 60,-136 46,-78 22,-64 -22,-64 -46,-78" fill="${stone.face}" ${edge3}/>
+    <polygon points="-60,-136 -24,-122 24,-122 60,-136 24,-128 -24,-128" fill="${stone.top}" ${edge3}/>
+    <g fill="${glass}" ${edge3}>
       <rect x="-31" y="-114" width="14" height="11"/><rect x="-7" y="-114" width="14" height="11"/><rect x="17" y="-114" width="14" height="11"/>
       <rect x="-16" y="-94" width="13" height="9"/><rect x="3" y="-94" width="13" height="9"/>
     </g>
@@ -1140,17 +1188,17 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   function ruinDroid() {
     const metal = { lit: "#6e6f74", dark: "#3e3f43" };
     const rust = "#6a3a26";
-    const edge2 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
+    const edge3 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
     const leg = (pts, tone2) => `<polyline points="${pts}" fill="none" stroke="${LINE}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
     <polyline points="${pts}" fill="none" stroke="${tone2}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
     return `<g>
     ${leg("-8,-104 -38,-130 -50,-10", metal.dark)}
     ${leg("8,-104 38,-130 50,-10", metal.dark)}
-    <polygon points="-18,-112 18,-112 9,-74 -9,-74" fill="${metal.dark}" ${edge2}/>
-    <polygon points="-25,-152 25,-152 31,-112 -31,-112" fill="${metal.lit}" ${edge2}/>
-    <polygon points="-25,-152 25,-152 27,-140 -27,-140" fill="${rust}" ${edge2}/>
-    <polygon points="-15,-152 15,-152 9,-184 -9,-184" fill="${metal.lit}" ${edge2}/>
-    <circle cx="13" cy="-160" r="4" fill="#ffd23a" ${edge2}/>
+    <polygon points="-18,-112 18,-112 9,-74 -9,-74" fill="${metal.dark}" ${edge3}/>
+    <polygon points="-25,-152 25,-152 31,-112 -31,-112" fill="${metal.lit}" ${edge3}/>
+    <polygon points="-25,-152 25,-152 27,-140 -27,-140" fill="${rust}" ${edge3}/>
+    <polygon points="-15,-152 15,-152 9,-184 -9,-184" fill="${metal.lit}" ${edge3}/>
+    <circle cx="13" cy="-160" r="4" fill="#ffd23a" ${edge3}/>
     ${leg("-14,-106 -60,-136 -80,0", metal.lit)}
     ${leg("14,-106 60,-136 80,0", metal.lit)}
   </g>`;
@@ -1331,6 +1379,135 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     <rect class="cave-haze" width="1000" height="620" fill="#a8875e"/></g>`;
   }
 
+  // js/art/kashyyyk.js
+  var LINE3 = "#0b100f";
+  var edge2 = `stroke="${LINE3}" stroke-width="1.5" stroke-linejoin="round"`;
+  function hologram(key = "h") {
+    const head = "M0 -170 Q23 -169 25 -132 Q25 -101 12 -87 Q0 -80 -12 -87 Q-25 -101 -25 -132 Q-23 -169 0 -170 Z";
+    const chest = "M-60 0 L-56 -38 Q-50 -62 -20 -66 L20 -66 Q50 -62 56 -38 L60 0 Z";
+    return `<g class="holo-fig">
+    <defs>
+      <linearGradient id="holo-fill-${key}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8ff0ff" stop-opacity=".5"/>
+        <stop offset=".72" stop-color="#8ff0ff" stop-opacity=".3"/>
+        <stop offset="1" stop-color="#8ff0ff" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="holo-line-${key}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d8fbff"/>
+        <stop offset=".75" stop-color="#d8fbff" stop-opacity=".7"/>
+        <stop offset="1" stop-color="#d8fbff" stop-opacity="0"/>
+      </linearGradient>
+      <pattern id="holo-scan-${key}" width="6" height="5" patternUnits="userSpaceOnUse">
+        <rect width="6" height="1.6" fill="#e8fdff" opacity=".28"/>
+      </pattern>
+      <clipPath id="holo-clip-${key}"><path d="${chest}"/><rect x="-10" y="-82" width="20" height="18"/><path d="${head}"/></clipPath>
+    </defs>
+    <g fill="url(#holo-fill-${key})" stroke="url(#holo-line-${key})" stroke-width="2" stroke-linejoin="round">
+      <path d="${chest}"/>
+      <rect x="-10" y="-82" width="20" height="18"/>
+      <ellipse cx="-27" cy="-112" rx="9" ry="7"/>
+      <ellipse cx="27" cy="-112" rx="9" ry="7"/>
+      <path d="${head}"/>
+    </g>
+    <g fill="none" stroke="#d8fbff" stroke-width="1.6" stroke-linecap="round" opacity=".85">
+      <path d="M-20 -66 L0 -40 L20 -66"/>
+      <path d="M-14 -124 Q0 -129 14 -124"/>
+      <path d="M-6 -95 Q0 -92 6 -95"/>
+    </g>
+    <ellipse cx="-29" cy="-112" rx="3.2" ry="2.4" fill="#0a3a44"/>
+    <ellipse cx="29" cy="-112" rx="3.2" ry="2.4" fill="#0a3a44"/>
+    <rect x="-64" y="-172" width="128" height="172" fill="url(#holo-scan-${key})" clip-path="url(#holo-clip-${key})"/>
+  </g>`;
+  }
+  function holoPad({ on = true } = {}) {
+    return `<g>
+    <ellipse cx="0" cy="6" rx="64" ry="15" fill="#151a1b" ${edge2}/>
+    <ellipse cx="0" cy="0" rx="58" ry="12" fill="#2b3234" ${edge2}/>
+    <ellipse cx="0" cy="-1" rx="36" ry="7" fill="${on ? "#7fe6ff" : "#1d2224"}" opacity="${on ? 0.55 : 1}"/>
+  </g>`;
+  }
+  function deadSurveyor() {
+    return `<g>
+    <rect x="22" y="-16" width="56" height="9" rx="3" fill="#465560" ${edge2}/>
+    <rect x="26" y="-8" width="62" height="9" rx="3" fill="#3c4952" ${edge2}/>
+    <rect x="80" y="-10" width="12" height="11" rx="2" fill="#2a2420" ${edge2}/>
+    <polygon points="-24,-20 26,-22 28,-2 -22,0" fill="#5d6f7a" ${edge2}/>
+    <polygon points="-24,-20 -6,-21 -22,-6" fill="#7a5a2a" ${edge2}/>
+    <rect x="-20" y="-11" width="44" height="4" fill="#d8a23a" ${edge2}/>
+    <circle cx="-34" cy="-10" r="10" fill="#4a3a2c" ${edge2}/>
+    <path d="M-44 -12 Q-42 -22 -32 -21 L-26 -16" fill="#5d6f7a" ${edge2}/>
+    <rect x="-70" y="-6" width="40" height="7" rx="3" fill="#5d6f7a" ${edge2}/>
+    <rect x="-84" y="-9" width="16" height="11" rx="1.5" fill="#22282a" ${edge2}/>
+    <rect class="kas-pad-blink" x="-82" y="-7" width="12" height="7" fill="#9fe8b0"/>
+  </g>`;
+  }
+  function shadowlands({ solved = false } = {}) {
+    const trunk = (x, w, fill, bark) => `<g>
+    <path d="M${x} 0 H${x + w} V${430} Q${x + w + 8} 462 ${x + w + 34} 474 H${x - 34} Q${x - 8} 462 ${x} 430 Z" fill="${fill}" ${edge2}/>
+    ${bark ? [0.25, 0.5, 0.75].map((k) => `<path d="M${x + w * k} 0 V${440}" stroke="${bark}" stroke-width="3"/>`).join("") : ""}
+  </g>`;
+    const tuft = (x, y, s = 1) => `<path d="M${x} ${y} l${-5 * s} ${-14 * s} M${x} ${y} l${1 * s} ${-19 * s} M${x} ${y} l${6 * s} ${-13 * s}" stroke="#2c3a2e" stroke-width="2" stroke-linecap="round"/>`;
+    const tufts = Array.from({ length: 46 }, (_, i) => {
+      const x = (i * 211 + 37) % 1e3;
+      const y = 478 + i * 53 % 130;
+      return tuft(x, y, 0.8 + i * 7 % 5 / 10);
+    }).join("");
+    const light = (i, y) => `<rect class="kas-light" style="animation-delay:${i * 0.6}s" x="-4" y="${y}" width="8" height="5" rx="1" fill="#e8d27a" ${edge2}/>`;
+    return `
+  <defs>
+    <linearGradient id="kas-air" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2a2a"/><stop offset="1" stop-color="#0d1312"/>
+    </linearGradient>
+    <linearGradient id="kas-shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d6eadf" stop-opacity=".14"/><stop offset="1" stop-color="#d6eadf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="kas-mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fa8a2" stop-opacity="0"/><stop offset=".5" stop-color="#8fa8a2" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#8fa8a2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="620" fill="url(#kas-air)"/>
+
+  <!-- far trunks, faded by the fog -->
+  ${trunk(150, 70, "#1f2a28")}${trunk(560, 90, "#1f2a28")}${trunk(780, 60, "#1f2a28")}
+  <!-- cold light, a long way down from the canopy -->
+  <polygon points="440,0 500,0 600,470 360,470" fill="url(#kas-shaft)"/>
+  <polygon points="700,0 730,0 790,470 660,470" fill="url(#kas-shaft)" opacity=".7"/>
+  <rect class="kas-fog" x="-60" y="330" width="1120" height="130" fill="url(#kas-mist)"/>
+
+  <!-- the ground -->
+  <rect y="466" width="1000" height="154" fill="#151c17"/>
+  <path d="M0 500 Q260 486 520 502 T1000 494 V620 H0 Z" fill="#121813"/>
+
+  <!-- the giant redwoods, framing the clearing -->
+  ${trunk(-30, 150, "#3a2620", "#2a1a16")}
+  ${trunk(890, 140, "#3a2620", "#2a1a16")}
+  ${trunk(660, 54, "#2e211c", "#231814")}
+  <!-- vines hanging down from somewhere far above -->
+  <path d="M190 0 Q196 90 186 170 M250 0 Q244 60 252 120 M620 0 Q628 110 616 210 M840 0 Q846 70 838 130" fill="none" stroke="#283626" stroke-width="3"/>
+
+  <!-- the machine: a low ribbed dome, a pillar of lights, and the emitter pad -->
+  <g>
+    <path d="M330 470 Q330 352 482 344 Q630 350 650 470 Z" fill="#2c3234" ${edge2}/>
+    <path d="M356 420 Q484 392 626 420 M346 446 Q486 420 640 446" fill="none" stroke="${LINE3}" stroke-width="2"/>
+    <path d="M360 470 V452 H632 V470" fill="#7d8a88" opacity=".55" ${edge2}/>
+    ${Array.from({ length: 14 }, (_, i) => `<path d="M${372 + i * 19} 454 V468" stroke="${LINE3}" stroke-width="2"/>`).join("")}
+    <polygon points="340,470 344,226 380,222 384,470" fill="#363d3f" ${edge2}/>
+    <g transform="translate(362 0)">${[250, 284, 318, 352, 386].map((y, i) => light(i, y)).join("")}</g>
+    <g transform="translate(262 462)">${holoPad({ on: !solved })}</g>
+    ${solved ? "" : `<polygon points="232,460 292,460 316,290 208,290" fill="#7fe6ff" opacity=".06"/>
+    <g class="holo-float" transform="translate(262 438) scale(.78)">${hologram("scene")}</g>`}
+  </g>
+
+  <!-- the dead Czerka surveyor, half in the grass -->
+  <g transform="translate(760 548) scale(1.5)">${deadSurveyor()}</g>
+
+  ${tufts}
+  <rect class="kas-fog" x="-60" y="540" width="1120" height="90" fill="url(#kas-mist)" opacity=".7"/>
+
+  <text x="500" y="56" text-anchor="middle" fill="#6f8a84" font-family="Cinzel, serif" font-size="16" letter-spacing="5">KASHYYYK \xB7 THE SHADOWLANDS</text>`;
+  }
+
   // js/scenes.js
   function stillInside(st, id) {
     if (st?.solved?.includes("tatooine")) return false;
@@ -1434,28 +1611,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     ${intro ? caveCrumble() : ""}
   </svg>`;
     },
-    library: () => `<svg ${VB}>${DEFS}${backdrop(470)}
-    <rect x="80" y="70" width="600" height="400" fill="#100a14" stroke="#3a2618" stroke-width="10"/>
-    ${[150, 250, 350, 450].map((y) => `<rect x="80" y="${y}" width="600" height="12" fill="url(#wood)"/>`).join("")}
-    ${[0, 1, 2, 3].map((row) => Array.from({ length: 22 }, (_, i) => {
-      const colors = ["#3a1f28", "#243a2a", "#3a3320", "#26223f", "#3a2440", "#1f3140", "#432a1c"];
-      const h = 62 + (i * 7 + row * 5) % 18;
-      const x = 96 + i * 26;
-      return `<rect x="${x}" y="${150 + row * 100 - h}" width="${18 + i % 3}" height="${h}" fill="${colors[(i + row) % 7]}" stroke="#0b060c" stroke-width="1"/>`;
-    }).join("")).join("")}
-    <g transform="translate(760 330)">
-      <rect x="-70" y="0" width="230" height="16" fill="url(#wood)"/>
-      <rect x="-56" y="16" width="14" height="120" fill="#2a1c12"/>
-      <rect x="132" y="16" width="14" height="120" fill="#2a1c12"/>
-      <g transform="rotate(-8 20 -10)">
-        <rect x="-20" y="-16" width="86" height="18" fill="#c9b88f" stroke="#8d7a52"/>
-        ${[0, 1, 2].map((i) => `<path d="M-12 ${-11 + i * 5}h70" stroke="#6b5a3a" stroke-width="1"/>`).join("")}
-      </g>
-    </g>
-    ${candle(880, 330, 0.95)}
-    ${cobweb(0, 40, 160)}
-    <text x="500" y="45" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE LIBRARY</text>
-  </svg>`,
+    kashyyyk: (st) => `<svg ${VB}>${shadowlands({ solved: !!st?.solved?.includes("kashyyyk") })}</svg>`,
     dining: () => `<svg ${VB}>${DEFS}${backdrop(400)}
     <path d="M110 420 L890 420 L960 600 L40 600Z" fill="#c9b88f" opacity=".14"/>
     <path d="M110 420 L890 420 L960 600 L40 600Z" fill="none" stroke="#6b5a3a" stroke-width="2"/>
@@ -1546,12 +1702,14 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       <circle cx="27" cy="22" r="1.6" fill="#fff0c8"/><circle cx="32" cy="29" r="1.6" fill="#ffd27a"/>
     `)
     },
-    leaf: {
-      name: "Deadly Nightshade",
+    map_kashyyyk: {
+      name: "Star Map \u2014 Kashyyyk",
       icon: wrap(`
-      <path d="M24 42C9 34 9 15 24 6c15 9 15 28 0 36Z" fill="#1a0f1e" stroke="#8d7a52" stroke-width="1.6"/>
-      <path d="M24 8v32" stroke="#c8a24a" stroke-width="1.4"/>
-      <path d="M24 16 16 13M24 22l-10-2M24 29l-9 1M24 16l8-3M24 22l10-2M24 29l9 1" stroke="#6b5a3a" stroke-width="1.1" fill="none"/>
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#161d18" stroke="#4e6a56" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#10201c" stroke="#7fe6ff" stroke-width="1.2"/>
+      <path d="M16 27 21 19 26 28 32 21" fill="none" stroke="#7fe6ff" stroke-width="1.3"/>
+      <circle cx="16" cy="27" r="1.3" fill="#d8fbff"/><circle cx="21" cy="19" r="1.3" fill="#d8fbff"/>
+      <circle cx="26" cy="28" r="1.6" fill="#d8fbff"/><circle cx="32" cy="21" r="1.6" fill="#ffd27a"/>
     `)
     },
     spider: {
@@ -1578,7 +1736,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     `)
     }
   };
-  var ITEM_ORDER = ["map_dantooine", "map_tatooine", "leaf", "spider", "rose"];
+  var ITEM_ORDER = ["map_dantooine", "map_tatooine", "map_kashyyyk", "spider", "rose"];
 
   // js/puzzles/ritual.js
   var POINTS = [
@@ -2205,127 +2363,206 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     }
   };
 
-  // js/puzzles/library.js
-  var A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  var shiftText = (text, n) => text.replace(/[A-Z]/g, (c) => A[(A.indexOf(c) + n + 26) % 26]);
-  var PLAIN = "COUNT THE SPINES BOUND IN BLACK THEN TAKE THAT BOOK FROM THE LEFT";
-  var KEY2 = 3;
-  var CIPHER = shiftText(PLAIN, KEY2);
-  var BLACK = "#15101a";
-  var BOOKS = [
-    ["Poisons of the Kitchen Garden", "#4a1d26"],
-    ["A History of Regrettable Weather", "#3f2c1c"],
-    ["Knots for the Impatient", BLACK],
-    ["On the Breeding of Vultures", "#243a2a"],
-    ["The Compleat Embalmer", BLACK],
-    ["Manners for the Recently Dead", "#6b5a3a"],
-    ["Hemlock: A Memoir", "#1f3352"],
-    ["Bells, Books & Candles", BLACK],
-    ["Grave Soil & Its Uses", BLACK],
-    ["The Lament of Aunt Prudence", "#342244"],
-    ["Anatomy for Enthusiasts", BLACK],
-    ["Rope, Volume II", "#3f2c1c"],
-    ["Seventeen Ways to Weep", BLACK],
-    ["The Gardener's Black Book", "#243a2a"],
-    ["Nightshade & Nightcaps", "#4a1d26"],
-    ["A Treatise on Screaming", BLACK],
-    ["Taxidermy for Children", "#6b5a3a"],
-    ["The Second Funeral", "#1f3352"]
+  // js/puzzles/kashyyyk.js
+  var INTRO = "A Star Map is sealed here. Only one mind may open it. Answer as it would. Stray from the pattern, and my defenses wake.";
+  var QUESTIONS = [
+    {
+      id: "captured",
+      say: "You and an ally are taken and held apart. Neither knows what the other will say.",
+      card: `<div class="holo-label">Years in prison (you / him)</div>
+      <table class="holo-table">
+        <tr><th></th><th>He stays silent</th><th>He talks</th></tr>
+        <tr><th>You stay silent</th><td>1 / 1</td><td>5 / 0</td></tr>
+        <tr><th>You talk</th><td>0 / 5</td><td>2 / 2</td></tr>
+      </table>`,
+      ask: "Your ally is the pattern, too. How many years do you serve?",
+      answer: "2",
+      right: "Yes. Trust is a debt someone else collects.",
+      wrong: (v) => ({
+        0: "You counted on his silence. Your ally is no fool.",
+        1: "Loyalty. The pattern has none.",
+        5: "You trusted him. He talked."
+      })[v] || "That is not the pattern."
+    },
+    {
+      id: "code",
+      say: "At war, you crack the enemy\u2019s code. Knowledge kept is a weapon kept. Reveal that you know, and they change everything.",
+      card: `<div class="holo-label">Intercepts</div>
+      <ul class="holo-list">
+        <li>Day 5: they bomb your city, Telos.</li>
+        <li>Telos can be evacuated with <b>2 days\u2019</b> warning.</li>
+        <li>Day 10: their eastern line is unguarded, for one day only.</li>
+        <li>Your fleet takes <b>3 days</b> to reach any target. It must arrive the day the line opens, not before.</li>
+      </ul>`,
+      ask: "On which day does your fleet leave?",
+      answer: "7",
+      right: "The city burned. The war ended. The pattern did the arithmetic.",
+      wrong: (v) => v === "3" ? "You warned Telos. They saw it. They know." : Number(v) < 7 ? "Your fleet arrived early. They saw it." : "You missed the opening."
+    },
+    {
+      id: "famine",
+      say: "Famine. Your stores will not feed everyone.",
+      card: `<div class="holo-label">The stores</div>
+      <ul class="holo-list">
+        <li>You have <b>100</b> rations.</li>
+        <li>Hungry soldiers overthrow generals. They need <b>60</b>.</li>
+        <li>Hungry workers strike. They need <b>30</b>.</li>
+        <li>The sick can do nothing. Shared fairly by headcount, they would get <b>20</b>.</li>
+      </ul>`,
+      ask: "How many rations go to the sick?",
+      answer: "10",
+      right: "The border held. The factories ran. The pattern is complete.",
+      wrong: (v) => ({
+        20: "Fair. The soldiers went hungry. They came for you.",
+        0: "Waste. The pattern spends everything it has."
+      })[v] || "Count again."
+    }
   ];
-  var ANSWER_INDEX = 6;
-  function wheelSvg(shift) {
-    const ring = (radius, rotate2, fill, size) => `
-    <g class="wheel-ring" transform="rotate(${rotate2} 120 120)">
-      ${A.split("").map((c, i) => {
-      const ang = i * 360 / 26;
-      return `<g transform="rotate(${ang} 120 120)">
-          <text x="120" y="${120 - radius}" text-anchor="middle" fill="${fill}"
-                font-family="Cinzel, serif" font-size="${size}"
-                transform="rotate(${-ang + ang} 120 ${120 - radius})">${c}</text></g>`;
-    }).join("")}
-    </g>`;
-    return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle cx="120" cy="120" r="116" fill="#140d19" stroke="#6b5a3a" stroke-width="2"/>
-    <circle cx="120" cy="120" r="92" fill="#1d1022" stroke="#4a3a20" stroke-width="1.5"/>
-    <circle cx="120" cy="120" r="64" fill="#0f0913" stroke="#6b5a3a" stroke-width="2"/>
-    <circle cx="120" cy="120" r="6" fill="#c8a24a"/>
-    ${ring(104, 0, "#a2988a", 13)}
-    ${ring(78, -shift * (360 / 26), "#c8a24a", 13)}
-    <path d="M120 4v18" stroke="#8d2230" stroke-width="3"/>
+  var FIGHT = "Panels in the machine slide open and two battle droids unfold, shields humming. It is a short, ugly fight. When it is over, the hologram is waiting as if nothing happened.";
+  var holoSvg = () => `
+  <svg viewBox="-80 -186 160 214" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <polygon points="-34,18 34,18 60,-150 -60,-150" fill="#7fe6ff" opacity=".07"/>
+    <g transform="translate(0 18)">${holoPad()}</g>
+    <g class="holo-float" transform="translate(0 -4) scale(.92)">${hologram("puzzle")}</g>
   </svg>`;
-  }
-  var library_default = {
-    id: "library",
-    title: "Wednesday's Library",
-    hotspotLabel: "Read the note",
-    brief: "A slip of paper on the reading desk, written in a hand that does not want to be read, and a brass wheel that was clearly built for exactly this.",
+  var boltsSvg = () => `
+  <svg class="holo-bolts" viewBox="0 0 300 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 14 L300 34" /><path d="M300 10 L0 44" style="animation-delay:.18s"/><path d="M0 50 L300 22" style="animation-delay:.36s"/>
+  </svg>`;
+  var kashyyyk_default = {
+    id: "kashyyyk",
+    title: "The Evaluation",
+    hotspotLabel: "The hologram",
+    brief: "An old Rakatan machine in a clearing on the forest floor. Its hologram flickers into focus as you come close, and studies you.",
     hints: [
-      "The wheel is a Caesar wheel: line the inner ring up against the outer one and every letter moves by the same amount. The bookmark tells you how far.",
-      "Decoded, the note asks you to count something on the shelf and then count again from the left. Judge the bindings by their colour, not by what the titles claim.",
-      "Seven books are bound in black. Take the seventh book from the left: \u201CHemlock: A Memoir\u201D."
+      "The machine isn\u2019t asking what\u2019s right. It wants the pattern: it serves itself, whatever the others choose. It never shows what it knows. It feeds only those who could unseat it.",
+      "Your ally reasons exactly as you do, so what does each of you choose? Telos gets no warning, and the fleet arrives on day 10. Feed the soldiers and the workers first; the sick get what is left.",
+      "Two years. Day seven. Ten rations."
     ],
     render(api) {
       const saved = api.load();
-      let shift = saved.shift ?? 0;
-      const root = el("div", { class: "puzzle-grid" });
-      const note = el("div", { class: "vellum", html: `
-      <h4>Slipped inside the blotter</h4>
-      <p class="cipher-out" style="color:#5c3b1f">${CIPHER}</p>
-      <p class="muted-note" style="color:#5c3b1f">And a bookmark, in a child's hand:
-      \u201CWednesday buries everything three deep.\u201D</p>` });
-      const wheelWrap = el("div", { class: "wheel-wrap" });
-      const wheel = el("div", { class: "wheel" });
-      const readout = el("p", { class: "cipher-out" });
-      const shiftLabel = el("p", { class: "muted-note" });
-      function turn(by) {
-        shift = (shift + by + 26) % 26;
-        api.save({ shift });
-        api.sfx.click();
-        draw();
+      let step = Number.isInteger(saved.step) ? Math.min(Math.max(saved.step, 0), QUESTIONS.length) : 0;
+      const root = el("div", { class: "puzzle-grid holo-room" });
+      const figure = el("div", { class: "holo-stage", html: holoSvg() });
+      const talk = el("div", { class: "holo-talk" });
+      let solving = false;
+      const persist = () => api.save({ step });
+      const speak = () => {
+        figure.classList.remove("is-speaking");
+        void figure.offsetWidth;
+        figure.classList.add("is-speaking");
+      };
+      const line = (text, cls = "") => el("p", { class: `holo-say ${cls}` }, `\u201C${text}\u201D`);
+      const go = (label, act) => {
+        const b = el("button", { class: "btn btn-primary", type: "button" }, label);
+        b.addEventListener("click", act);
+        return b;
+      };
+      function greet() {
+        speak();
+        talk.replaceChildren(line(INTRO), go("Begin the evaluation", () => {
+          api.sfx.click();
+          step = 1;
+          persist();
+          ask();
+        }));
       }
-      function draw() {
-        wheel.innerHTML = wheelSvg(shift);
-        readout.textContent = shiftText(CIPHER, -shift);
-        shiftLabel.textContent = `The wheel stands at ${shift}.`;
-      }
-      wheelWrap.append(
-        wheel,
-        el(
+      function ask() {
+        const q = QUESTIONS[step - 1];
+        speak();
+        figure.classList.remove("is-hostile");
+        const display = el("output", { class: "holo-display", "aria-live": "polite" }, "");
+        const type = (k) => {
+          if (k === "C") display.textContent = "";
+          else if (k === "\u21B5") {
+            if (display.textContent) answer(q, display.textContent);
+          } else if (display.textContent.length < 3) display.textContent += k;
+        };
+        const pad = el(
           "div",
-          { class: "stack" },
-          el("button", { class: "btn btn-small", type: "button", onClick: () => turn(-1) }, "\u2190 turn back"),
-          el("button", { class: "btn btn-small", type: "button", onClick: () => turn(1) }, "turn on \u2192")
-        ),
-        shiftLabel,
-        readout
-      );
-      const shelf = el("div", { class: "shelf" });
-      BOOKS.forEach(([title, colour], i) => {
-        const spine = el("button", {
-          class: "spine",
-          type: "button",
-          title,
-          style: `background:${colour}; color:${colour === "#6b5a3a" ? "#241a10" : "#d9cbb0"}; height:${112 + i * 7 % 22}px`
-        }, title);
-        spine.addEventListener("click", () => {
-          if (i === ANSWER_INDEX) {
-            api.solve();
-          } else {
-            api.sfx.wrong();
-            verdict.className = "verdict is-no";
-            verdict.textContent = `\u201C${title}\u201D is hollow, but only of ideas.`;
-            api.wrong();
+          { class: "holo-pad" },
+          ...["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "\u21B5"].map((k) => {
+            const b = el("button", {
+              class: `holo-key${k === "\u21B5" ? " is-enter" : ""}`,
+              type: "button",
+              "aria-label": k === "\u21B5" ? "Enter" : k === "C" ? "Clear" : k
+            }, k);
+            b.addEventListener("click", () => {
+              api.sfx.pick();
+              type(k);
+            });
+            return b;
+          })
+        );
+        talk.replaceChildren(
+          el("p", { class: "holo-count" }, `Question ${step} of ${QUESTIONS.length}`),
+          line(q.say),
+          el("div", { class: "holo-card", html: q.card }),
+          el("p", { class: "holo-ask" }, q.ask),
+          el("div", { class: "holo-entry" }, display, pad)
+        );
+        const onKey = (e) => {
+          if (!pad.isConnected) {
+            document.removeEventListener("keydown", onKey);
+            return;
           }
-        });
-        shelf.append(spine);
-      });
-      const verdict = el("p", { class: "verdict" }, "\xA0");
-      draw();
-      root.append(
-        el("div", { class: "puzzle-grid puzzle-split" }, note, wheelWrap),
-        el("div", {}, el("p", { class: "muted-note" }, "The shelf. Pull a book to look behind it."), shelf),
-        verdict
-      );
+          if (e.ctrlKey || e.metaKey || e.altKey) return;
+          if (/^[0-9]$/.test(e.key)) type(e.key);
+          else if (e.key === "Enter") type("\u21B5");
+          else if (e.key === "Backspace") display.textContent = display.textContent.slice(0, -1);
+          else return;
+          e.preventDefault();
+        };
+        document.addEventListener("keydown", onKey);
+      }
+      function answer(q, value) {
+        if (solving) return;
+        if (value.replace(/^0+(?=\d)/, "") === q.answer) {
+          api.sfx.place();
+          step += 1;
+          persist();
+          speak();
+          const last = step > QUESTIONS.length;
+          talk.replaceChildren(line(q.right), last ? finale() : go("Next question", () => {
+            api.sfx.click();
+            ask();
+          }));
+          return;
+        }
+        fight(q, value);
+      }
+      function fight(q, value) {
+        api.wrong();
+        figure.classList.add("is-hostile");
+        root.classList.remove("shake");
+        void root.offsetWidth;
+        root.classList.add("shake");
+        talk.replaceChildren(el(
+          "div",
+          { class: "holo-fight" },
+          el("p", { class: "holo-label" }, "Pattern rejected"),
+          line(q.wrong(value), "is-hostile"),
+          el("div", { html: boltsSvg() }),
+          el("p", {}, FIGHT),
+          go("Face the hologram again", () => {
+            api.sfx.click();
+            ask();
+          })
+        ));
+      }
+      function finale() {
+        solving = true;
+        const back = line("\u2026Welcome back.", "holo-welcome");
+        setTimeout(() => {
+          speak();
+          back.classList.add("is-shown");
+        }, 1400);
+        setTimeout(() => api.solve(), 3600);
+        return el("div", {}, line("Pattern match."), back);
+      }
+      if (step === 0) greet();
+      else ask();
+      root.append(el("div", { class: "holo-layout" }, figure, talk));
       return root;
     }
   };
@@ -2758,29 +2995,29 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       }
     },
     {
-      id: "library",
-      name: "Wednesday's Library",
-      scene: SCENES.library,
-      puzzle: library_default,
-      item: "leaf",
-      line: CURSE[2],
-      caption: "Four hundred books. One of them is not a book.",
+      id: "kashyyyk",
+      name: "Kashyyyk \u2014 The Shadowlands",
+      scene: SCENES.kashyyyk,
+      puzzle: kashyyyk_default,
+      item: "map_kashyyyk",
+      rewardDelay: 500,
+      caption: "The forest floor, a long way under the Wookiee villages. Hardly any daylight gets down here, but the old machine in the clearing is still running.",
       hotspots: [
-        { x: 68, y: 48, w: 26, h: 26, label: "The reading desk", action: "puzzle" },
+        { x: 18, y: 34, w: 47, h: 43, label: "The hologram", action: "puzzle" },
         {
-          x: 8,
-          y: 11,
-          w: 52,
-          h: 60,
-          label: "The shelves",
+          x: 61,
+          y: 79,
+          w: 29,
+          h: 12,
+          label: "A dead Czerka surveyor",
           action: "flavour",
-          text: "The bindings are colour-sorted by somebody with a system and no intention of explaining it."
+          text: "Czerka grey, a long time dead, half sunk in the grass. One hand still grips a datapad. The last entry reads: \u201CThe machine wants a mind it already knows. Not a good one. A winning one. I told it I\u2019d save the city. The droids came.\u201D"
         }
       ],
       reward: {
-        title: "Hollowed out, quite recently",
-        text: "The cover lifts on a hinge of dried glue. A single black leaf lies inside, pressed flat, still faintly damp.",
-        clue: "The solitary leaf has been plucked. Now join the family for a feast \u2014 find the widows who wait for dinner."
+        title: "The Machine Opens",
+        text: "The hologram flickers out. Panels along the dome slide back one after another, and inside, the third Star Map turns slowly in the dark. For a moment, the whole clearing feels familiar.",
+        clue: "The next route on the map leads to a world with no land at all, only ocean, where the Selkath keep the peace and something huge moves in the deep water."
       }
     },
     {
