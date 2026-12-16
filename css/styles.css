@@ -421,6 +421,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes ruin-bloom { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ruin-channel, .ruin-bloom { animation: none; stroke-dashoffset: 0; opacity: 1; } }
 
+/* the Czerka mines in the room scene blink */
+.mine-blink { animation: mine-blink 1s steps(1) infinite; }
+@keyframes mine-blink { 50% { opacity: .15; } }
+@media (prefers-reduced-motion: reduce) { .mine-blink { animation: none; } }
+
 /* --- puzzle: Tatooine ------------------------------------------------------ */
 
 .dune-rules {
