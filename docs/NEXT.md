@@ -50,7 +50,7 @@ puzzle changes.
   start, so the first move Right bumps into it. They blink because they are
   Selkath survey beacons pinging the rift to map the currents; the brief and
   a bump message say so. Routes unchanged (URU with pulse, RURDRDLU without).
-- Malak (the Jedi on Korriban, `jediFigure` in `js/art/korriban.js`): head
+- Malak (the Jedi student on Korriban, `jediFigure` in `js/art/korriban.js`): head
   mark redrawn after the user's own mock-up (not the ref photo), lilac-grey,
   clipped to the head, nothing in the middle: each side a block with two
   triangles flaring at its foot, plus a slanted bar at the temple; mirrored.
@@ -62,15 +62,15 @@ puzzle changes.
   `minesBlast()` in `js/art/tatooine.js`, `.boom-*` CSS): the bookend to
   the cave-in. Reward waits 2.4 s for it.
 
-## New feedback (user, 2026-12-16, not started)
+## Intro and Korriban naming (done)
 
-- **Intro text / title crawl.** The user likes it, but it retraces two people
-  collecting the map pieces, which hasn't happened yet at the start. The
-  user's ideas: frame it as a vision of the future (a vision of a woman Jedi
-  and "a familiar face", i.e. the player's own past), or make it about the
-  ancient builders' empire instead. Find the intro text first (title screen /
-  first room), then offer a couple of rewrites before changing it. Keep it
-  original: no names or wording lifted from the original game.
+- **Intro story** (`STORY` in `js/rooms.js`): the second and third lines are
+  now a vision of what hasn't happened yet: a Jedi woman fighting at your
+  side on a world of sand, and a face you know and cannot place, walking
+  ahead (user's pick of two drafts, 2026-12-16). The title-screen blurb is
+  unchanged.
+- **Korriban:** the companion's hotspot is "Jedi Student" (was "The Jedi"),
+  and the room text calls him "the Jedi student".
 
 ## Hint icon and labels (done)
 

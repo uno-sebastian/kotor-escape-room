@@ -71,7 +71,7 @@ export default {
   hotspotLabel: 'Read the seal',
   brief: 'Six plinths stacked like a pyramid in front of the tomb, and five stone lords lying in the sand beside them, a name cut into each base.',
   hints: [
-    'Ask the Jedi about every statue: his datapad reads their legends. They tell you who ruled longest, who wore the mask, who came first, and who fought over the crown.',
+    'Ask the Jedi student about every statue: his datapad reads their legends. They tell you who ruled longest, who wore the mask, who came first, and who fought over the crown.',
     'The top is named outright: the one who ruled a hundred years. Then the masked one goes below him on the right. The two who fought over the crown take the two ends of the base.',
     'Top: Marka Ragnos (sceptre). Middle: Ajunta Pall (sword) on the left, Tulak Hord (mask) on the right. Base: Naga Sadow (hull plate) on the left, the middle left empty, Ludo Kressh (half a crown) on the right.',
   ],
@@ -262,7 +262,7 @@ export default {
       check.disabled = true;
       root.classList.add('is-open');
       api.sfx.open();
-      msg.textContent = 'The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty. Behind you, the Jedi says it quietly: “There’s room for one more.”';
+      msg.textContent = 'The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty. Behind you, the Jedi student says it quietly: “There’s room for one more.”';
       setTimeout(() => api.solve(), 2800);
     });
 
@@ -283,7 +283,7 @@ export default {
       el('div', { class: 'tomb-side' },
         el('p', { class: 'tomb-label' }, 'In the sand'),
         pool,
-        el('p', { class: 'muted-note tomb-note' }, 'Drag a statue onto a plinth, or click it and then click a plinth. The Jedi outside can read their legends.'))));
+        el('p', { class: 'muted-note tomb-note' }, 'Drag a statue onto a plinth, or click it and then click a plinth. The Jedi student outside can read their legends.'))));
     return root;
   },
 };

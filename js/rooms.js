@@ -10,8 +10,8 @@ import ritual from './puzzles/ritual.js';
 
 export const STORY = [
   'Dantooine. The Jedi Council has sent you down into a ruin under the hills, one they have kept sealed for longer than anyone can remember.',
-  'Since the night you woke on their enclave floor, the same dream keeps coming back: a chamber like this one, two figures in robes, and a voice you almost know.',
-  'Whatever the builders left down here points somewhere else. Follow it, world by world, and find out why every step of the way feels familiar.',
+  'At the sealed door the Force shows you something that has not happened yet: a Jedi woman fighting at your side on a world of sand, and walking ahead of you, a face you know and cannot place.',
+  'Whatever the builders left down here points somewhere else. Follow it, world by world, and find out where that face is leading you.',
 ];
 
 export const ROOMS = [
@@ -108,16 +108,16 @@ export const ROOMS = [
     puzzle: korriban,
     item: 'map_korriban',
     rewardDelay: 500,
-    caption: 'A dead valley of tombs at dusk. The Sith buried their lords here, and nobody has ever been sure they stayed buried. The Jedi with you hasn’t stopped smiling since you landed.',
+    caption: 'A dead valley of tombs at dusk. The Sith buried their lords here, and nobody has ever been sure they stayed buried. The Jedi student with you hasn’t stopped smiling since you landed.',
     hotspots: [
       { x: 39, y: 30, w: 22, h: 25, label: 'The tomb seal', action: 'puzzle' },
-      { x: 38, y: 66, w: 10, h: 30, label: 'The Jedi', action: 'panel', panel: jediDatapad },
+      { x: 38, y: 66, w: 10, h: 30, label: 'Jedi Student', action: 'panel', panel: jediDatapad },
       { x: 2, y: 34, w: 30, h: 50, label: 'The giant statues', action: 'flavour',
         text: 'Lords nobody remembers, worn down by the wind until they are barely people any more. They still line both sides of the road to the tomb, facing each other across it.' },
     ],
     reward: {
       title: 'The Tomb Opens',
-      text: 'The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth pillar of light is turning in the dark. The Jedi goes in first.',
+      text: 'The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth pillar of light is turning in the dark. The Jedi student goes in first.',
       clue: 'Five pillars, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star.',
     },
   },

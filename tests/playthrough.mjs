@@ -161,7 +161,7 @@ await dismissReward();
 console.log('\n— korriban —');
 check('moved to Korriban', txt($('#hud-room')) === 'Korriban — The Valley of the Dark Lords');
 check('the jedi is in the scene', $$('#scene .tomb-pad-glow').length === 1);
-click($$('.hotspot').find((h) => txt(h) === 'The Jedi')); await sleep(20);
+click($$('.hotspot').find((h) => txt(h) === 'Jedi Student')); await sleep(20);
 check('the jedi opens his datapad', $$('#overlay-body .tomb-pad-pick').length === 5);
 click($$('#overlay-body .tomb-pad-pick')[2]); await sleep(5);
 check('the datapad reads a legend', txt($('#overlay-body .tomb-pad')).includes('first to call himself') && txt($('#overlay-body .tomb-line')).includes('He was a Jedi. Like us.'));
