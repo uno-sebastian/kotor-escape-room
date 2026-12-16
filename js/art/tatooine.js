@@ -193,3 +193,42 @@ export function caveCrumble() {
   return `<g aria-hidden="true">${fall}${dust}
     <rect class="cave-haze" width="1000" height="620" fill="#a8875e"/></g>`;
 }
+
+/**
+ * The mines going off in the tunnel, played once in the room scene after the
+ * puzzle closes (rooms.js blastOnSolve): the bookend to the cave-in. A white flash, a
+ * jagged orange-and-yellow burst, rocks thrown outward and smoke that rolls up
+ * and thins. 200 x 200, centred on (100, 100). Timing lives in styles.css
+ * (.boom-*).
+ */
+export function minesBlast() {
+  const star = (r1, r2, n, rot = 0) => Array.from({ length: n * 2 }, (_, i) => {
+    const a = (Math.PI * i) / n + rot;
+    const r = i % 2 ? r2 : r1;
+    return `${(100 + r * Math.sin(a)).toFixed(1)},${(100 - r * Math.cos(a)).toFixed(1)}`;
+  }).join(' ');
+  // [dx, dy, spin, shape]
+  const rocks = [
+    [-70, -46, -200, '-7,5 -5,-5 4,-7 8,2 2,7'],
+    [66, -54, 160, '-6,4 -6,-5 5,-6 7,4'],
+    [-58, 40, 120, '-5,4 -4,-4 5,-5 6,3'],
+    [74, 30, -140, '-8,3 -4,-6 6,-5 7,4 0,6'],
+    [6, -78, 220, '-5,4 -5,-4 4,-5 5,4'],
+  ];
+  return `<g>
+    <g class="boom-smoke">
+      <circle cx="74" cy="92" r="30" fill="#6e5a48"/>
+      <circle cx="126" cy="88" r="28" fill="#7d6855"/>
+      <circle cx="100" cy="70" r="32" fill="#8a7460"/>
+      <circle cx="100" cy="112" r="26" fill="#5e4c3c"/>
+    </g>
+    ${rocks.map(([dx, dy, spin, pts]) => `<g transform="translate(100 100)"><g class="boom-rock" style="--dx:${dx}px;--dy:${dy}px;--spin:${spin}deg">
+      <polygon points="${pts}" fill="#5e4330" ${edge}/></g></g>`).join('')}
+    <g class="boom-burst">
+      <polygon points="${star(78, 40, 9)}" fill="#e8542a" ${edge}/>
+      <polygon points="${star(54, 28, 9, 0.17)}" fill="#ffb23c"/>
+      <polygon points="${star(30, 18, 7)}" fill="#fff1b0"/>
+    </g>
+    <circle class="boom-flash" cx="100" cy="100" r="60" fill="#fff8e0"/>
+  </g>`;
+}

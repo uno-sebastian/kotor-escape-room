@@ -125,6 +125,7 @@ export default {
         solving = true;
         say(true, 'The last of you scrambles out onto the sand, and the chamber roars shut behind you.');
         draw();
+        // the mines then go off in the scene's tunnel (rooms.js blastOnSolve)
         setTimeout(() => api.solve(), 1100);
         return;
       }

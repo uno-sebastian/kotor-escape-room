@@ -93,7 +93,8 @@ check('everyone is out on the sand', $$('#overlay-body .dune-side[data-side="out
 await sleep(1200);
 check('tatooine solved', $$('.inv-slot.is-held').length === 2);
 check('the cave mouth is sealed in the scene', $$('#scene .cave-rubble').length === 1);
-await sleep(1300);
+check('the mines go off in the tunnel', $$('#scene .dune-boom').length === 1);
+await sleep(2500);   // the reward waits for the blast
 check('the chamber seals as the reward', (await rewardText()).includes('The Chamber Seals') && $$('.inv-slot.is-held').length === 2);
 await dismissReward();
 

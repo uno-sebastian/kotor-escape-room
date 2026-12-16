@@ -40,7 +40,8 @@ export const ROOMS = [
     scene: SCENES.tatooine,
     puzzle: tatooine,
     item: 'map_tatooine',
-    rewardDelay: 1200,
+    blastOnSolve: true,   // the mines go off in the tunnel: the bookend to the cave-in
+    rewardDelay: 2400,
     intro: 'The pillar has given you its coordinates, but Czerka’s mines just brought the ruin down around you. There are more of them in the tunnel out.',
     caption: 'The pillar chamber under the Dune Sea. The pillar has given up its route. Now the ceiling is giving up too.',
     hotspots: [

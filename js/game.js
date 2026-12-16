@@ -97,11 +97,11 @@ export function paint() {
   paintScene(room);
 }
 
-function paintScene(room) {
+function paintScene(room, extra = {}) {
   const st = S.get();
   // a room's intro (animation plus one line) plays on the first visit only
   const intro = !!room.intro && !(st.seen || []).includes(room.id);
-  $('#scene').innerHTML = room.scene(st, { intro });
+  $('#scene').innerHTML = room.scene(st, { intro, ...extra });
   $('#scene-caption').textContent = room.caption;
 
   const layer = $('#hotspots');
@@ -190,6 +190,8 @@ function solveRoom(room) {
     }];
   }
   S.update(patch);
+  // a room can play a one-off animation in its scene once the puzzle closes
+  if (room.blastOnSolve) { paintScene(room, { blast: true }); A.sfx.thunder(); }
 
   if (room.id === 'ritual') { finish('escaped'); return; }
 

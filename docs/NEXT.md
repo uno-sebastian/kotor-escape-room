@@ -57,3 +57,18 @@ puzzle changes.
 - Tatooine: the Czerka tech wears the Czerka colours (user's reference):
   orange sleeve and sides, black front panel and collar, brown belt, black
   trousers and boots.
+- Tatooine: when the puzzle is solved and its window closes, the mines go off
+  on the tunnel in the room scene (`blastOnSolve` in `rooms.js`,
+  `minesBlast()` in `js/art/tatooine.js`, `.boom-*` CSS): the bookend to
+  the cave-in. Reward waits 2.4 s for it.
+
+## New feedback (user, 2026-12-16, not started)
+
+- **Intro text / title crawl.** The user likes it, but it retraces two people
+  collecting the map pieces, which hasn't happened yet at the start. The
+  user's ideas: frame it as a vision of the future (a vision of a woman Jedi
+  and "a familiar face", i.e. the player's own past), or make it about the
+  ancient builders' empire instead. Find the intro text first (title screen /
+  first room), then offer a couple of rewrites before changing it. Keep it
+  original: no names or wording lifted from the original game.
+

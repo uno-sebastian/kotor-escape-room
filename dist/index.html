@@ -507,6 +507,17 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .dune-empty { font-style: italic; font-size: var(--step--1); opacity: .7; }
 .dune-tunnel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; max-width: 11rem; text-align: center; }
 .dune-bore { width: 100%; height: 1.4rem; background: #120d09; border: 2px solid #1d1611; border-radius: .7rem; box-shadow: inset 0 3px 0 #4a3626; }
+/* the mines go off in the scene's tunnel once the tunnel puzzle closes */
+.boom-flash, .boom-burst, .boom-smoke { transform-box: fill-box; transform-origin: center; }
+.boom-flash { animation: boom-flash .35s ease-out both; }
+@keyframes boom-flash { 0% { opacity: .95; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.6); } }
+.boom-burst { animation: boom-burst .8s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes boom-burst { 0% { opacity: 1; transform: scale(.15) rotate(0); } 45% { opacity: 1; transform: scale(1) rotate(8deg); } 100% { opacity: 0; transform: scale(1.15) rotate(14deg); } }
+.boom-rock { animation: boom-rock .9s ease-out both; }
+@keyframes boom-rock { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(var(--spin)); opacity: 0; } }
+.boom-smoke { animation: boom-smoke 2s ease-out .15s both; }
+@keyframes boom-smoke { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: .85; } 100% { opacity: 0; transform: translateY(-24px) scale(1.5); } }
+@media (prefers-reduced-motion: reduce) { .dune-boom { display: none; } }
 .dune-plan { margin: 0; font-size: var(--step--1); color: var(--bone); }
 .dune-trips { margin: 0; font-size: .72rem; color: #8a8478; }
 
@@ -1503,6 +1514,36 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     return `<g aria-hidden="true">${fall}${dust}
     <rect class="cave-haze" width="1000" height="620" fill="#a8875e"/></g>`;
   }
+  function minesBlast() {
+    const star = (r1, r2, n, rot = 0) => Array.from({ length: n * 2 }, (_, i) => {
+      const a = Math.PI * i / n + rot;
+      const r = i % 2 ? r2 : r1;
+      return `${(100 + r * Math.sin(a)).toFixed(1)},${(100 - r * Math.cos(a)).toFixed(1)}`;
+    }).join(" ");
+    const rocks = [
+      [-70, -46, -200, "-7,5 -5,-5 4,-7 8,2 2,7"],
+      [66, -54, 160, "-6,4 -6,-5 5,-6 7,4"],
+      [-58, 40, 120, "-5,4 -4,-4 5,-5 6,3"],
+      [74, 30, -140, "-8,3 -4,-6 6,-5 7,4 0,6"],
+      [6, -78, 220, "-5,4 -5,-4 4,-5 5,4"]
+    ];
+    return `<g>
+    <g class="boom-smoke">
+      <circle cx="74" cy="92" r="30" fill="#6e5a48"/>
+      <circle cx="126" cy="88" r="28" fill="#7d6855"/>
+      <circle cx="100" cy="70" r="32" fill="#8a7460"/>
+      <circle cx="100" cy="112" r="26" fill="#5e4c3c"/>
+    </g>
+    ${rocks.map(([dx, dy, spin, pts]) => `<g transform="translate(100 100)"><g class="boom-rock" style="--dx:${dx}px;--dy:${dy}px;--spin:${spin}deg">
+      <polygon points="${pts}" fill="#5e4330" ${edge}/></g></g>`).join("")}
+    <g class="boom-burst">
+      <polygon points="${star(78, 40, 9)}" fill="#e8542a" ${edge}/>
+      <polygon points="${star(54, 28, 9, 0.17)}" fill="#ffb23c"/>
+      <polygon points="${star(30, 18, 7)}" fill="#fff1b0"/>
+    </g>
+    <circle class="boom-flash" cx="100" cy="100" r="60" fill="#fff8e0"/>
+  </g>`;
+  }
 
   // js/art/kashyyyk.js
   var LINE3 = "#0b100f";
@@ -2027,15 +2068,16 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     <text x="500" y="117" text-anchor="middle" fill="#5d5b76" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">DANTOOINE \xB7 THE RUINS</text>
   </svg>`;
     },
-    tatooine: (st, { intro = false } = {}) => {
+    tatooine: (st, { intro = false, blast = false } = {}) => {
       const sealed = !!st?.solved?.includes("tatooine");
-      return `<svg ${VB}${intro ? ' class="cave-shake"' : ""}>
+      return `<svg ${VB}${intro || blast ? ' class="cave-shake"' : ""}>
     ${caveChamber({ sealed })}
     <!-- whoever is still in the chamber; the tunnel puzzle moves them out -->
     ${stillInside(st, "tech") ? `<g transform="translate(554 482) scale(1.3)">${figureTech()}</g>` : ""}
     ${stillInside(st, "krayt") ? `<g transform="translate(680 482) scale(1.3)">${figureKrayt()}</g>` : ""}
     ${stillInside(st, "cub") ? `<g transform="translate(838 482) scale(1.3)">${figureCub()}</g>` : ""}
     ${intro ? caveCrumble() : ""}
+    ${blast ? `<g class="dune-boom" aria-hidden="true" transform="translate(225 280) scale(1.3)">${minesBlast()}</g>` : ""}
   </svg>`;
     },
     kashyyyk: (st) => `<svg ${VB}>${shadowlands({ solved: !!st?.solved?.includes("kashyyyk") })}</svg>`,
@@ -3528,7 +3570,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       scene: SCENES.tatooine,
       puzzle: tatooine_default,
       item: "map_tatooine",
-      rewardDelay: 1200,
+      blastOnSolve: true,
+      // the mines go off in the tunnel: the bookend to the cave-in
+      rewardDelay: 2400,
       intro: "The pillar has given you its coordinates, but Czerka\u2019s mines just brought the ruin down around you. There are more of them in the tunnel out.",
       caption: "The pillar chamber under the Dune Sea. The pillar has given up its route. Now the ceiling is giving up too.",
       hotspots: [
@@ -3765,10 +3809,10 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     $("#journal-count").textContent = String(st.journal.length);
     paintScene(room);
   }
-  function paintScene(room) {
+  function paintScene(room, extra = {}) {
     const st = get();
     const intro = !!room.intro && !(st.seen || []).includes(room.id);
-    $("#scene").innerHTML = room.scene(st, { intro });
+    $("#scene").innerHTML = room.scene(st, { intro, ...extra });
     $("#scene-caption").textContent = room.caption;
     const layer = $("#hotspots");
     const shown = room.hotspots.filter((h) => !h.who || stillInside(st, h.who));
@@ -3859,6 +3903,10 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       }];
     }
     update(patch);
+    if (room.blastOnSolve) {
+      paintScene(room, { blast: true });
+      sfx.thunder();
+    }
     if (room.id === "ritual") {
       finish("escaped");
       return;

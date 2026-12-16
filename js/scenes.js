@@ -5,7 +5,7 @@
  */
 
 import { ruinConsole, ruinDroid, ruinHall } from './art/ruins.js';
-import { caveChamber, caveCrumble, figureTech, figureKrayt, figureCub } from './art/tatooine.js';
+import { caveChamber, caveCrumble, minesBlast, figureTech, figureKrayt, figureCub } from './art/tatooine.js';
 import { shadowlands } from './art/kashyyyk.js';
 import { rift } from './art/manaan.js';
 import { valley } from './art/korriban.js';
@@ -124,13 +124,14 @@ export const SCENES = {
     <text x="500" y="117" text-anchor="middle" fill="#5d5b76" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">DANTOOINE · THE RUINS</text>
   </svg>`; },
 
-  tatooine: (st, { intro = false } = {}) => { const sealed = !!st?.solved?.includes('tatooine'); return `<svg ${VB}${intro ? ' class="cave-shake"' : ''}>
+  tatooine: (st, { intro = false, blast = false } = {}) => { const sealed = !!st?.solved?.includes('tatooine'); return `<svg ${VB}${intro || blast ? ' class="cave-shake"' : ''}>
     ${caveChamber({ sealed })}
     <!-- whoever is still in the chamber; the tunnel puzzle moves them out -->
     ${stillInside(st, 'tech') ? `<g transform="translate(554 482) scale(1.3)">${figureTech()}</g>` : ''}
     ${stillInside(st, 'krayt') ? `<g transform="translate(680 482) scale(1.3)">${figureKrayt()}</g>` : ''}
     ${stillInside(st, 'cub') ? `<g transform="translate(838 482) scale(1.3)">${figureCub()}</g>` : ''}
     ${intro ? caveCrumble() : ''}
+    ${blast ? `<g class="dune-boom" aria-hidden="true" transform="translate(225 280) scale(1.3)">${minesBlast()}</g>` : ''}
   </svg>`; },
 
   kashyyyk: (st) => `<svg ${VB}>${shadowlands({ solved: !!st?.solved?.includes('kashyyyk') })}</svg>`,
