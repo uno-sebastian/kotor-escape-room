@@ -119,6 +119,7 @@ function paintScene(room) {
     spot.addEventListener('click', () => {
       A.sfx.click();
       if (h.action === 'puzzle') openPuzzle(room);
+      else if (h.action === 'panel') openOverlay(h.label, h.panel(S.get()));
       else openOverlay(h.label, el('div', { class: 'vellum' }, el('p', {}, h.text)));
     });
     return spot;

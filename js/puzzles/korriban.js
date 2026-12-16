@@ -2,13 +2,14 @@
  * Room 5 — Korriban, the Valley of the Dark Lords.
  *
  * A tomb seal over a pyramid of six plinths (1 / 2 / 3) and five unnamed
- * statues of Sith lords. Malak scans a statue with his datapad and reads out
- * what it holds and the legend that goes with it. The inscriptions on the
- * seal say who stands where; one base plinth stays empty.
+ * statues of Sith lords. The inscriptions on the seal say who stands where;
+ * one base plinth stays empty. The legends are not in the puzzle: the Jedi
+ * out in the valley reads them off his datapad when you click him
+ * (jediDatapad, opened from the scene).
  *
  * Statues are dragged onto plinths (pointer events: mouse and touch). Click,
- * or Enter on a focused statue, scans it and picks it up; clicking a plinth
- * then puts it there. A full plinth swaps.
+ * or Enter on a focused statue, picks it up; clicking a plinth then puts it
+ * there. A full plinth swaps.
  *
  *   the only answer:  Marka Ragnos
  *                   Ajunta Pall · Tulak Hord
@@ -16,24 +17,24 @@
  */
 
 import { el } from '../ui.js';
-import { statueGlyph, malakFigure } from '../art/korriban.js';
+import { statueGlyph } from '../art/korriban.js';
 
 export const STATUES = [
   { id: 'A', lord: 'Tulak Hord', holds: 'a war mask', short: 'war mask', epitaph: 'the masked conqueror',
     legend: 'He went into every battle behind a mask. World after world fell to him, and he ruled them all as Dark Lord.',
-    malak: 'Nobody knew his face. Everybody knew his name. That’s how you do it.' },
+    says: 'Nobody knew his face. Everybody knew his name. That’s how you do it.' },
   { id: 'B', lord: 'Marka Ragnos', holds: 'a sceptre', short: 'sceptre', epitaph: 'who ruled a hundred years',
     legend: 'He held the Sith throne for more than a hundred years. When he died, two lords fought over his crown at his own funeral.',
-    malak: 'A hundred years and nobody took it from him. He just ran out of time.' },
+    says: 'A hundred years and nobody took it from him. He just ran out of time.' },
   { id: 'C', lord: 'Ajunta Pall', holds: 'an exile’s sword', short: 'exile’s sword', epitaph: 'who sat first',
     legend: 'He was a Jedi once. The Order cast him out. He came to Korriban, the Sith knelt, and he was the first to call himself their Dark Lord.',
-    malak: 'He was a Jedi, Revan. Like us. They threw him out, and he built an empire.' },
+    says: 'He was a Jedi. Like us. They threw him out, and he built an empire.' },
   { id: 'D', lord: 'Naga Sadow', holds: 'a broken hull plate with a fleet crest', short: 'hull plate', epitaph: 'who sailed to war',
     legend: 'When Ragnos died he took the fleet out into the stars and made war on the Republic. The war was lost. The fleet never came home.',
-    malak: 'He went after the Republic with everything he had. He lost, sure. But he went.' },
+    says: 'He went after the Republic with everything he had. He lost, sure. But he went.' },
   { id: 'E', lord: 'Ludo Kressh', holds: 'half of a broken crown', short: 'half a crown', epitaph: 'who kept the old ways',
     legend: 'He fought Sadow for the empty throne. He wanted the empire closed and the old ways kept. He never wore the crown.',
-    malak: 'He wanted to hide. Sadow wanted to fight. I know which one I’d follow.' },
+    says: 'He wanted to hide. Sadow wanted to fight. I know which one I’d follow.' },
 ];
 const TIERS = [['T'], ['ML', 'MR'], ['BL', 'BM', 'BR']];
 const SLOTS = TIERS.flat();
@@ -43,13 +44,34 @@ const byId = (id) => STATUES.find((s) => s.id === id);
 /** Does this placement (slot → statue id) open the seal? Pure, for the tests. */
 export const opens = (placed) => SLOTS.every((k) => (placed[k] || null) === ANSWER[k]);
 
+/** The Jedi's datapad, opened by clicking him in the scene: pick a statue, hear its legend. */
+export function jediDatapad() {
+  const line = el('p', { class: 'tomb-line' }, '“Look at this. They stacked their lords like a pyramid, and left the names off. My datapad can read the old legends. Which one?”');
+  const pad = el('div', { class: 'tomb-pad' },
+    el('div', { class: 'tomb-pad-head' }, 'LORE TRANSLATOR v0.3'),
+    el('p', { class: 'tomb-pad-dim' }, 'Pick a statue.'));
+  const picks = el('div', { class: 'tomb-pad-picks' }, ...STATUES.map((s) => {
+    const b = el('button', { class: 'tomb-pad-pick', type: 'button', 'aria-label': `Statue ${s.id}, holding ${s.holds}`, html: statueGlyph(s.id) },
+      el('span', {}, `Statue ${s.id}`));
+    b.addEventListener('click', () => {
+      picks.querySelectorAll('.is-on').forEach((n) => n.classList.remove('is-on'));
+      b.classList.add('is-on');
+      pad.innerHTML = `<div class="tomb-pad-head">SCAN · STATUE ${s.id}</div>
+        <p>HOLDS: ${s.holds}</p><p>LEGEND MATCH:<br>${s.legend}</p>`;
+      line.textContent = `“${s.says}”`;
+    });
+    return b;
+  }));
+  return el('div', { class: 'tomb-datapad' }, line, picks, pad);
+}
+
 export default {
   id: 'korriban',
   title: 'The Tomb Seal',
   hotspotLabel: 'Read the seal',
-  brief: 'Six plinths stacked like a pyramid in front of the tomb, and five stone lords with no names lying in the sand beside them. Malak already has his datapad out.',
+  brief: 'Six plinths stacked like a pyramid in front of the tomb, and five stone lords with no names lying in the sand beside them.',
   hints: [
-    'Scan every statue. The legends tell you who ruled longest, who wore the mask, who came first, and who fought over the crown.',
+    'Ask the Jedi about every statue: his datapad reads their legends. They tell you who ruled longest, who wore the mask, who came first, and who fought over the crown.',
     'The top is named outright: the one who ruled a hundred years. Then the masked one goes below him on the right. The two who fought over the crown take the two ends of the base.',
     'Top: Marka Ragnos (sceptre). Middle: Ajunta Pall (sword) on the left, Tulak Hord (mask) on the right. Base: Naga Sadow (hull plate) on the left, the middle left empty, Ludo Kressh (half a crown) on the right.',
   ],
@@ -57,27 +79,23 @@ export default {
   render(api) {
     const saved = api.load();
     const placed = { ...(saved.placed || {}) };          // slot -> statue id
-    const scanned = new Set(saved.scanned || []);
-    let picked = null;                                    // statue id picked up by click/keyboard
+        let picked = null;                                    // statue id picked up by click/keyboard
     let done = false;
 
     const root = el('div', { class: 'puzzle-grid tomb-room' });
     const tomb = el('div', { class: 'tomb-seal-wall' });
     const pool = el('div', { class: 'tomb-pool', tabindex: '0', 'aria-label': 'The sand beside the plinths' });
     const msg = el('p', { class: 'tomb-msg', 'aria-live': 'polite' }, ' ');
-    const line = el('p', { class: 'tomb-line', 'aria-live': 'polite' });
-    const pad = el('div', { class: 'tomb-pad' });
     const check = el('button', { class: 'btn btn-primary', type: 'button' }, 'Break the seal');
 
-    const persist = () => api.save({ placed, scanned: [...scanned] });
-    const malakSays = (t) => { line.textContent = `“${t}”`; };
+    const persist = () => api.save({ placed });
     const slotOf = (id) => SLOTS.find((k) => placed[k] === id);
 
     /* --- drawing ---------------------------------------------------------- */
 
     const statueBtn = (s) => {
       const b = el('button', {
-        class: `tomb-statue${scanned.has(s.id) ? ' is-scanned' : ''}${picked === s.id ? ' is-picked' : ''}`,
+        class: `tomb-statue${picked === s.id ? ' is-picked' : ''}`,
         type: 'button', 'data-id': s.id, 'aria-label': `Statue ${s.id}, holding ${s.holds}`,
         html: statueGlyph(s.id),
       });
@@ -124,23 +142,13 @@ export default {
       persist();
     }
 
-    function scan(id) {
-      const s = byId(id);
-      scanned.add(id);
-      persist();
-      pad.innerHTML = `<div class="tomb-pad-head">SCAN · STATUE ${s.id}</div>
-        <p>HOLDS: ${s.holds}</p><p>LEGEND MATCH:<br>${s.legend}</p>`;
-      malakSays(s.malak);
-      api.sfx.click();
-    }
-
-    // click / keyboard: a statue scans and picks up; a plinth or the sand puts down
+    // click / keyboard: a statue picks up; a plinth or the sand puts down
     function onStatue(id) {
       const where = slotOf(id);
       if (picked && picked !== id && where) { put(picked, where); picked = null; draw(); return; }
       if (picked === id) { picked = null; draw(); return; }
       picked = id;
-      scan(id);
+      api.sfx.click();
       draw();
     }
     function onZone(slot) {
@@ -246,7 +254,6 @@ export default {
       if (!opens(placed)) {
         api.wrong();
         msg.textContent = 'The seal grinds, then holds.';
-        malakSays('Not right. Read it again. They cared a lot about who stood over whom.');
         return;
       }
       done = true;
@@ -255,13 +262,10 @@ export default {
       check.disabled = true;
       root.classList.add('is-open');
       api.sfx.open();
-      msg.textContent = 'The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty.';
-      malakSays('There’s room for one more.');
+      msg.textContent = 'The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty. Behind you, the Jedi says it quietly: “There’s room for one more.”';
       setTimeout(() => api.solve(), 2800);
     });
 
-    pad.innerHTML = '<div class="tomb-pad-head">LORE TRANSLATOR v0.3</div><p>Point it at a statue.</p><p class="tomb-pad-dim">Click a statue to scan it. Drag it onto a plinth, or click a plinth to put it there.</p>';
-    malakSays('Revan, look at this. They stacked their lords like a pyramid. My datapad can read the old legends. Point me at one.');
     draw();
 
     root.append(el('div', { class: 'tomb-layout' },
@@ -275,15 +279,11 @@ export default {
             The first lord stands directly above the one who sailed to war.` }),
           tomb,
           el('div', { class: 'tomb-door' }, 'DOOR')),
-        pool,
         el('div', { class: 'stack' }, check, msg)),
       el('div', { class: 'tomb-side' },
-        el('p', { class: 'tomb-label' }, 'Malak'),
-        el('div', { class: 'tomb-who' },
-          el('div', { class: 'tomb-malak', html: `<svg viewBox="-40 -128 80 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${malakFigure()}</svg>` }),
-          line),
-        el('p', { class: 'tomb-label' }, 'His datapad'),
-        pad)));
+        el('p', { class: 'tomb-label' }, 'In the sand'),
+        pool,
+        el('p', { class: 'muted-note tomb-note' }, 'Drag a statue onto a plinth, or click it and then click a plinth. The Jedi outside can read their legends.'))));
     return root;
   },
 };

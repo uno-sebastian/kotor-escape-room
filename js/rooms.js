@@ -5,7 +5,7 @@ import dantooine from './puzzles/dantooine.js';
 import tatooine from './puzzles/tatooine.js';
 import kashyyyk from './puzzles/kashyyyk.js';
 import manaan from './puzzles/manaan.js';
-import korriban from './puzzles/korriban.js';
+import korriban, { jediDatapad } from './puzzles/korriban.js';
 import ritual from './puzzles/ritual.js';
 
 export const STORY = [
@@ -107,17 +107,16 @@ export const ROOMS = [
     puzzle: korriban,
     item: 'map_korriban',
     rewardDelay: 500,
-    caption: 'A dead red valley of tombs. The Sith buried their lords here, and nobody has ever been sure they stayed buried. Malak hasn’t stopped smiling since you landed.',
+    caption: 'A dead valley of tombs at dusk. The Sith buried their lords here, and nobody has ever been sure they stayed buried. The Jedi with you hasn’t stopped smiling since you landed.',
     hotspots: [
-      { x: 33, y: 20, w: 34, h: 66, label: 'The tomb seal', action: 'puzzle' },
-      { x: 18, y: 61, w: 14, h: 30, label: 'Malak', action: 'flavour',
-        text: 'Your oldest friend, datapad out, reading the walls faster than you can. “The Council never let us study this place, Revan. I can’t think why.”' },
-      { x: 3, y: 42, w: 18, h: 22, label: 'The old tombs', action: 'flavour',
-        text: 'Doors cut into the cliffs, most of them caved in. The ones still standing are scratched with names nobody says out loud any more.' },
+      { x: 62, y: 38, w: 30, h: 46, label: 'The tomb seal', action: 'puzzle' },
+      { x: 38, y: 66, w: 10, h: 30, label: 'The Jedi', action: 'panel', panel: jediDatapad },
+      { x: 24, y: 20, w: 36, h: 40, label: 'The giant statues', action: 'flavour',
+        text: 'Lords nobody remembers, worn down by the wind until they are barely people any more. They still line the road to the tombs, every one of them looking the same way.' },
     ],
     reward: {
       title: 'The Tomb Opens',
-      text: 'The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth Star Map is turning in the dark. Malak goes in first.',
+      text: 'The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth Star Map is turning in the dark. The Jedi goes in first.',
       clue: 'Five maps, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star.',
     },
   },

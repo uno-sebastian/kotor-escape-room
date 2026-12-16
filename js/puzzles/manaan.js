@@ -7,9 +7,10 @@
  * have to arrive from a side where something stops you on it.
  *
  * A firaxan sharks' nest sits across the short line. Drifting into it sends
- * you back to where that move began. A stun pulse scatters the sharks, and
- * also knocks out a Selkath survey beacon. Both routes solve the room; which
- * one you took changes the last line. Nothing here is a failure.
+ * you back to where that move began. The sub's stun pulse stays hidden until
+ * the first hint names it: it scatters the sharks, and also knocks out a
+ * Selkath survey beacon. Both routes solve the room; which one you took
+ * changes the last line. Nothing here is a failure.
  *
  *   short line, with the pulse:  U R U          (3 moves)
  *   long way round, no pulse:    R U R D R D L U (8 moves)
@@ -60,7 +61,7 @@ export default {
   hotspotLabel: 'Take the submersible down',
   brief: 'The rift drops away under the sub. Somewhere below is a Rakatan ruin with an old dock. The currents down here grab hold and don’t let go.',
   hints: [
-    'The dock can’t stop you on its own. Something right behind it has to. Which side of the dock has rock directly past it?',
+    'Your sub carries a stun pulse, and it is armed now. It will scatter the sharks, but it is loud. Or leave them alone and find the long way round. Either way: the dock can’t stop you on its own. Something right behind it has to.',
     'Work backwards from the dock: you can only arrive moving up, with the rock above it to stop you. The firaxan nest blocks the short way to that column. Clear it with the pulse, or go around.',
     'Short line: fire the pulse, then up, right, up. Or leave the sharks alone and go the long way: right, up, right, down, right, down, left, up.',
   ],
@@ -70,6 +71,7 @@ export default {
     let pos = Array.isArray(saved.pos) ? saved.pos : [...START];
     let moves = saved.moves || 0;
     let pulsed = !!saved.pulsed;
+    const armed = pulsed || (api.hintsTaken?.() || 0) >= 1;   // the first hint names the pulse
     let facing = saved.facing || 'U';
     let busy = false;
     let done = false;
@@ -193,7 +195,7 @@ export default {
         el('p', { class: 'sea-label' }, 'Moves'), count,
         arrows,
         el('p', { class: 'muted-note' }, 'Arrow keys or WASD work too.'),
-        el('div', { class: 'stack' }, pulseBtn, resetBtn),
+        el('div', { class: 'stack' }, armed ? pulseBtn : null, resetBtn),
         log)));
     return root;
   },

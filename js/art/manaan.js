@@ -34,11 +34,12 @@ export function subGlyph() {
   </svg>`;
 }
 
-/** A shark fin cutting through a red-dark nest cell, for the puzzle grid. */
+/** A firaxan's dorsal sail cutting through a red-dark nest cell, for the puzzle grid. */
 export function sharkFin() {
   return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path class="sea-fin" d="M8 28 Q20 8 26 6 Q24 18 30 28 Z" fill="#5d6a72" stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M4 30 Q12 26 20 30 T36 30" fill="none" stroke="#e88" stroke-width="1.4" opacity=".55"/>
+    <path class="sea-fin" d="M30 30 Q26 14 6 5 Q20 8 34 18 Q36 24 34 30 Z" fill="#c9773a" stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M27 24 L18 14 M31 22 L24 13" stroke="#6a3a1e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M4 32 Q12 28 20 32 T36 32" fill="none" stroke="#e88" stroke-width="1.4" opacity=".55"/>
   </svg>`;
 }
 
@@ -50,14 +51,25 @@ export function beaconGlyph({ on = true } = {}) {
   </svg>`;
 }
 
-/** A firaxan shark side-on, nose to the right, centred on (0, 0), about 110 long. */
+/**
+ * A firaxan shark side-on, nose to the right, centred on (0, 0), about 150 long.
+ * A long body that thins to a whip of a tail with a low lobed fin, a tall
+ * dorsal sail that sweeps far back over the body, long pectorals swept down
+ * and back, a flat toothy snout, tiger stripes on orange, a pale belly.
+ */
 export function firaxan() {
+  const STRIPE = '#6a3a1e';
   return `<g>
-    <path d="M-54 0 L-72 -18 L-66 0 L-72 16 Z" fill="#4e5a62" ${edge}/>
-    <path d="M-58 0 Q-30 -20 20 -16 Q48 -12 58 2 Q40 12 10 12 Q-30 12 -58 0 Z" fill="#6b7880" ${edge}/>
-    <path d="M-10 -16 L2 -36 L12 -16 Z" fill="#4e5a62" ${edge}/>
-    <path d="M-50 2 Q-20 12 30 10 Q46 8 56 4 Q40 12 10 12 Q-30 12 -50 2 Z" fill="#a9b4b0"/>
-    <circle cx="38" cy="-4" r="2.4" fill="#e04a3a"/>
+    <path d="M-70 2 L-98 -18 L-88 2 L-100 22 Z" fill="#c9773a" ${edge}/>
+    <path d="M-18 10 Q-34 24 -44 32 Q-26 26 -10 13 Z" fill="#c9773a" ${edge}/>
+    <path d="M-76 0 Q-40 -6 0 -16 Q40 -22 62 -6 Q67 4 56 12 Q30 18 0 14 Q-40 8 -76 4 Z" fill="#dd8c46" ${edge}/>
+    <path d="M-60 5 Q-20 12 10 14 Q40 15 58 9 Q50 14 30 17 Q0 16 -40 9 Z" fill="#f2d6ac"/>
+    <path d="M48 -14 Q24 -62 -50 -66 Q-6 -46 6 -16 Z" fill="#c9773a" ${edge}/>
+    <path d="M36 -20 L26 -34 M20 -22 L8 -40 M-6 -38 L-18 -50" stroke="${STRIPE}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-44 -2 L-41 -6 M-30 -4 L-26 -10 M-14 -8 L-10 -14 M28 -12 L32 -18" stroke="${STRIPE}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 8 Q16 34 -6 48 Q24 34 40 10 Z" fill="#c9773a" ${edge}/>
+    <path d="M44 9 L48 13 L52 9 L56 12 L60 8" fill="none" stroke="#fff1d8" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="52" cy="-6" r="2.4" fill="#2a1408"/>
   </g>`;
 }
 

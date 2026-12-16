@@ -621,62 +621,72 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-pad-glow { animation: tomb-glow 2.6s ease-in-out infinite alternate; }
 @keyframes tomb-glow { to { opacity: .55; } }
 
-.tomb-room { background: linear-gradient(180deg, #2a1412, #150a0a); border: 1px solid #5a2a22; padding: 1rem; }
-.tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem); gap: 1.2rem; align-items: start; }
+.tomb-room { background: linear-gradient(180deg, #2a1a10, #150d08); border: 1px solid #5a3a22; padding: 1rem; }
+.tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem; gap: 1rem; align-items: start; }
 @media (max-width: 44rem) { .tomb-layout { grid-template-columns: 1fr; } }
 .tomb-main { display: grid; gap: .6rem; }
 .tomb-face {
   display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .6rem .6rem;
-  border: 1px solid #4a2420; background: linear-gradient(#2e1614, #1a0c0b);
+  border: 1px solid #4a3020; background: linear-gradient(#2e1e14, #1a100a);
 }
 .tomb-seal, .tomb-door { font: 600 .68rem/1 'Cinzel', serif; letter-spacing: .25em; padding: .3rem 1.2rem; }
 .tomb-seal { border: 2px solid #b0302a; color: #e87a62; }
 .tomb-room.is-open .tomb-seal { border-color: #ffb08a; color: #ffd8c0; box-shadow: 0 0 14px rgba(255,90,58,.6); }
-.tomb-door { border: 2px solid #6a4a44; color: #9a7a70; }
-.tomb-inscr { margin: 0 0 .2rem; font-size: var(--step--1); line-height: 1.45; color: #d8a890; text-align: center; font-style: italic; }
+.tomb-door { border: 2px solid #6a5040; color: #9a8070; }
+.tomb-inscr { margin: 0 0 .2rem; font-size: var(--step--1); line-height: 1.45; color: #e0b890; text-align: center; font-style: italic; }
 .tomb-seal-wall { display: grid; gap: .2rem; }
 .tomb-tier { display: flex; gap: .5rem; justify-content: center; }
 .tomb-plinth { width: 7.6rem; display: flex; flex-direction: column; align-items: center; }
 .tomb-zone {
-  width: 100%; min-height: 5.3rem; display: flex; align-items: center; justify-content: center;
-  border: 1px dashed #6a4a44; background: rgba(0,0,0,.18); transition: background .12s, border-color .12s; cursor: pointer;
+  width: 100%; min-height: 5.8rem; display: flex; align-items: center; justify-content: center;
+  border: 1px dashed #6a5040; background: rgba(0,0,0,.18); transition: background .12s, border-color .12s; cursor: pointer;
 }
-.tomb-zone:focus-visible, .tomb-pool:focus-visible { outline: 2px solid #e87a62; outline-offset: 2px; }
-.tomb-zone.is-target, .tomb-pool.is-target { border-color: #b0706a; }
-.tomb-zone.is-over, .tomb-pool.is-over { background: rgba(232,122,98,.16); border-color: #ffb08a; }
-.tomb-base { width: 100%; height: .6rem; background: #3a2522; border: 1px solid #1a0c0a; }
-.tomb-epitaph { min-height: 2.9em; font-size: .66rem; line-height: 1.25; color: #e8a08a; text-align: center; padding-top: .2rem; }
-.tomb-epitaph b { font-family: 'Cinzel', serif; letter-spacing: .06em; color: #ffd0b8; }
-.tomb-empty { color: #6a4a44; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
-
-.tomb-pool {
-  display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-start; min-height: 5.9rem; padding: .4rem;
-  border: 1px dashed #5a3a34; background: rgba(106,52,36,.18); align-items: center;
-}
-.tomb-statue {
-  width: 5rem; display: flex; flex-direction: column; align-items: center; gap: 0; padding: .2rem;
-  background: #2a1c1a; border: 1px solid #6a5a54; color: #ddd0c8; font: inherit; font-size: .66rem; cursor: grab;
-  user-select: none; touch-action: none;
-}
-.tomb-statue:hover, .tomb-statue:focus-visible { border-color: #e8b08a; outline: none; }
-.tomb-statue.is-scanned { border-color: #4cc8c0; }
-.tomb-statue.is-picked { border-color: #ffd27a; box-shadow: 0 0 0 2px rgba(255,210,122,.5); }
-.tomb-statue.is-dragging { position: fixed; z-index: 100; margin: 0; cursor: grabbing; opacity: .92; pointer-events: none; box-shadow: 0 8px 24px #000; }
-.tomb-statue-svg { width: 2.1rem; height: 2.9rem; }
-.tomb-statue-label { font-family: 'Cinzel', serif; letter-spacing: .05em; }
-.tomb-statue i { color: #b8a8a0; }
-.tomb-msg { margin: 0; color: #e8a08a; font-style: italic; }
-.tomb-room.is-open .tomb-msg { color: #ffd0b8; }
+.tomb-zone:focus-visible, .tomb-pool:focus-visible { outline: 2px solid #f0b060; outline-offset: 2px; }
+.tomb-zone.is-target, .tomb-pool.is-target { border-color: #c09060; }
+.tomb-zone.is-over, .tomb-pool.is-over { background: rgba(240,176,96,.16); border-color: #ffd08a; }
+.tomb-base { width: 100%; height: .6rem; background: #5a3e26; border: 1px solid #1f1208; }
+.tomb-epitaph { min-height: 2.9em; font-size: .66rem; line-height: 1.25; color: #e8b88a; text-align: center; padding-top: .2rem; }
+.tomb-epitaph b { font-family: 'Cinzel', serif; letter-spacing: .06em; color: #ffe0b8; }
+.tomb-empty { color: #6a5040; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
 
 .tomb-side { display: grid; gap: .5rem; align-content: start; }
-.tomb-label { margin: 0; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #a8705e; }
-.tomb-who { display: flex; gap: .6rem; align-items: flex-end; }
-.tomb-malak { flex: 0 0 auto; }
-.tomb-malak svg { width: 3.8rem; height: 6.4rem; display: block; }
-.tomb-line { margin: 0; color: #e8d0b8; font-style: italic; font-size: var(--step--1); min-height: 5em; }
+.tomb-label { margin: 0; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #b08060; }
+.tomb-pool {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; justify-items: center; align-content: start;
+  min-height: 18rem; padding: .5rem .3rem; border: 1px dashed #5a4030; background: rgba(154,116,72,.14);
+}
+.tomb-pool .tomb-empty { grid-column: 1 / -1; align-self: center; padding-top: 7rem; }
+.tomb-note { margin: 0; font-size: .72rem; }
+
+/* a statue: no box, just its silhouette, with its letter under it */
+.tomb-statue {
+  display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; background: none; border: 0;
+  color: #e8d0b0; font: inherit; font-size: .66rem; cursor: grab; user-select: none; touch-action: none;
+}
+.tomb-statue-svg { width: 2.8rem; height: 4.2rem; display: block; transition: filter .12s; }
+.tomb-zone .tomb-statue-svg { width: 2.4rem; height: 3.5rem; }
+.tomb-statue:hover .tomb-statue-svg, .tomb-statue:focus-visible .tomb-statue-svg { filter: drop-shadow(0 0 4px rgba(255,220,150,.7)); }
+.tomb-statue:focus-visible { outline: none; }
+.tomb-statue.is-picked .tomb-statue-svg { filter: drop-shadow(0 0 3px #ffd27a) drop-shadow(0 0 6px #ffd27a); }
+.tomb-statue.is-dragging { position: fixed; z-index: 100; margin: 0; cursor: grabbing; opacity: .92; pointer-events: none; }
+.tomb-statue-label { font-family: 'Cinzel', serif; letter-spacing: .05em; }
+.tomb-statue i { color: #b8a080; }
+.tomb-msg { margin: 0; color: #e8b08a; font-style: italic; }
+.tomb-room.is-open .tomb-msg { color: #ffe0b8; }
+
+/* the Jedi's datapad, opened from the scene */
+.tomb-datapad { display: grid; gap: .8rem; }
+.tomb-line { margin: 0; color: var(--bone); font-style: italic; }
+.tomb-pad-picks { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+.tomb-pad-pick {
+  display: flex; flex-direction: column; align-items: center; background: none; border: 1px solid transparent;
+  color: #e8d0b0; font: inherit; font-size: .7rem; padding: .2rem .4rem; cursor: pointer;
+}
+.tomb-pad-pick:hover, .tomb-pad-pick:focus-visible { border-color: #3cb8b0; outline: none; }
+.tomb-pad-pick.is-on { border-color: #6ee6e0; background: rgba(110,230,224,.08); }
 .tomb-pad {
-  border: 2px solid #3cb8b0; background: #071a1c; color: #9ee8e2; font: .74rem/1.5 Consolas, 'Lucida Console', monospace;
-  padding: .55rem .65rem; min-height: 12rem;
+  border: 2px solid #3cb8b0; background: #071a1c; color: #9ee8e2; font: .8rem/1.5 Consolas, 'Lucida Console', monospace;
+  padding: .6rem .75rem; min-height: 9rem;
 }
 .tomb-pad p { margin: 0 0 .5rem; }
 .tomb-pad-head { color: #4cc8c0; border-bottom: 1px solid #1f5a56; margin-bottom: .4rem; padding-bottom: .2rem; }
@@ -1612,8 +1622,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   }
   function sharkFin() {
     return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path class="sea-fin" d="M8 28 Q20 8 26 6 Q24 18 30 28 Z" fill="#5d6a72" stroke="${LINE4}" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M4 30 Q12 26 20 30 T36 30" fill="none" stroke="#e88" stroke-width="1.4" opacity=".55"/>
+    <path class="sea-fin" d="M30 30 Q26 14 6 5 Q20 8 34 18 Q36 24 34 30 Z" fill="#c9773a" stroke="${LINE4}" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M27 24 L18 14 M31 22 L24 13" stroke="#6a3a1e" stroke-width="2" stroke-linecap="round"/>
+    <path d="M4 32 Q12 28 20 32 T36 32" fill="none" stroke="#e88" stroke-width="1.4" opacity=".55"/>
   </svg>`;
   }
   function beaconGlyph({ on = true } = {}) {
@@ -1623,12 +1634,18 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   </svg>`;
   }
   function firaxan() {
+    const STRIPE = "#6a3a1e";
     return `<g>
-    <path d="M-54 0 L-72 -18 L-66 0 L-72 16 Z" fill="#4e5a62" ${edge3}/>
-    <path d="M-58 0 Q-30 -20 20 -16 Q48 -12 58 2 Q40 12 10 12 Q-30 12 -58 0 Z" fill="#6b7880" ${edge3}/>
-    <path d="M-10 -16 L2 -36 L12 -16 Z" fill="#4e5a62" ${edge3}/>
-    <path d="M-50 2 Q-20 12 30 10 Q46 8 56 4 Q40 12 10 12 Q-30 12 -50 2 Z" fill="#a9b4b0"/>
-    <circle cx="38" cy="-4" r="2.4" fill="#e04a3a"/>
+    <path d="M-70 2 L-98 -18 L-88 2 L-100 22 Z" fill="#c9773a" ${edge3}/>
+    <path d="M-18 10 Q-34 24 -44 32 Q-26 26 -10 13 Z" fill="#c9773a" ${edge3}/>
+    <path d="M-76 0 Q-40 -6 0 -16 Q40 -22 62 -6 Q67 4 56 12 Q30 18 0 14 Q-40 8 -76 4 Z" fill="#dd8c46" ${edge3}/>
+    <path d="M-60 5 Q-20 12 10 14 Q40 15 58 9 Q50 14 30 17 Q0 16 -40 9 Z" fill="#f2d6ac"/>
+    <path d="M48 -14 Q24 -62 -50 -66 Q-6 -46 6 -16 Z" fill="#c9773a" ${edge3}/>
+    <path d="M36 -20 L26 -34 M20 -22 L8 -40 M-6 -38 L-18 -50" stroke="${STRIPE}" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-44 -2 L-41 -6 M-30 -4 L-26 -10 M-14 -8 L-10 -14 M28 -12 L32 -18" stroke="${STRIPE}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 8 Q16 34 -6 48 Q24 34 40 10 Z" fill="#c9773a" ${edge3}/>
+    <path d="M44 9 L48 13 L52 9 L56 12 L60 8" fill="none" stroke="#fff1d8" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="52" cy="-6" r="2.4" fill="#2a1408"/>
   </g>`;
   }
   function surveyBeacon({ on = true } = {}) {
@@ -1695,127 +1712,178 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   }
 
   // js/art/korriban.js
-  var LINE5 = "#1a0c0a";
+  var LINE5 = "#1f1208";
   var edge4 = `stroke="${LINE5}" stroke-width="1.5" stroke-linejoin="round"`;
-  var STONE = "#8a817a";
-  var STONE_DK = "#615953";
-  var STONE_LT = "#a49b92";
-  var HELD = {
-    // a war mask, held up in front of the face
-    A: `<path d="M-9 -78 Q-9 -90 0 -90 Q9 -90 9 -78 Q9 -66 0 -63 Q-9 -66 -9 -78 Z" fill="${STONE_DK}" ${edge4}/>
-      <path d="M-6 -80 L-2 -78 M6 -80 L2 -78" stroke="${LINE5}" stroke-width="2" stroke-linecap="round"/>
-      <path d="M0 -76 V-67" stroke="${LINE5}" stroke-width="1.3"/>`,
-    // a sceptre, upright in the right hand
-    B: `<rect x="11" y="-82" width="4" height="62" fill="${STONE_DK}" ${edge4}/>
-      <circle cx="13" cy="-86" r="6" fill="${STONE_LT}" ${edge4}/>
-      <circle cx="13" cy="-46" r="4" fill="${STONE_LT}" ${edge4}/>`,
-    // a sword, point down, both hands on the hilt
-    C: `<polygon points="-2,-50 2,-50 2,-12 0,-6 -2,-12" fill="${STONE_LT}" ${edge4}/>
-      <rect x="-9" y="-54" width="18" height="4" fill="${STONE_DK}" ${edge4}/>
-      <rect x="-2" y="-64" width="4" height="10" fill="${STONE_DK}" ${edge4}/>
-      <circle cx="0" cy="-66" r="3" fill="${STONE_LT}" ${edge4}/>`,
-    // a broken hull plate with a fleet crest, held across the chest
-    D: `<path d="M-15 -62 Q0 -70 15 -62 L13 -40 L6 -44 L1 -38 L-13 -40 Z" fill="${STONE_DK}" ${edge4}/>
-      <polygon points="0,-62 5,-54 0,-46 -5,-54" fill="${STONE_LT}" ${edge4}/>`,
-    // half of a broken crown, held out in both hands
-    E: `<path d="M-14 -50 L-14 -60 L-9 -55 L-5 -63 L-1 -55 L3 -61 L3 -50 Z" fill="${STONE_LT}" ${edge4}/>
-      <path d="M3 -61 L1 -57 L3 -54 L1 -50" fill="none" stroke="${LINE5}" stroke-width="1.3"/>`
+  var INK = "#3a2412";
+  var LORDS = {
+    A: {
+      fill: "#c8843a",
+      // a war mask
+      icon: `<path d="M-11 -72 Q-11 -84 0 -84 Q11 -84 11 -72 Q11 -56 0 -50 Q-11 -56 -11 -72 Z" fill="${INK}"/>
+           <path d="M-7 -72 L-2 -70 M7 -72 L2 -70" stroke="#f0c878" stroke-width="2.6" stroke-linecap="round"/>`
+    },
+    B: {
+      fill: "#d9a441",
+      // a sceptre
+      icon: `<rect x="-2.5" y="-74" width="5" height="54" rx="1" fill="${INK}"/>
+           <circle cx="0" cy="-78" r="7" fill="${INK}"/>
+           <rect x="-8" y="-62" width="16" height="4" fill="${INK}"/>`
+    },
+    C: {
+      fill: "#b5652e",
+      // a sword, point down
+      icon: `<polygon points="-3,-58 3,-58 3,-24 0,-16 -3,-24" fill="${INK}"/>
+           <rect x="-11" y="-62" width="22" height="5" fill="${INK}"/>
+           <rect x="-2.5" y="-76" width="5" height="14" fill="${INK}"/>
+           <circle cx="0" cy="-78" r="3.5" fill="${INK}"/>`
+    },
+    D: {
+      fill: "#9a6a3c",
+      // a broken hull plate with a fleet crest
+      icon: `<path d="M-14 -66 Q0 -74 14 -66 L12 -38 L5 -43 L0 -35 L-12 -38 Z" fill="${INK}"/>
+           <polygon points="0,-64 6,-54 0,-44 -6,-54" fill="#f0c878"/>`
+    },
+    E: {
+      fill: "#e0b45a",
+      // half of a broken crown
+      icon: `<path d="M-14 -46 L-14 -66 L-8 -56 L-3 -70 L2 -56 L6 -64 L4 -58 L7 -54 L4 -50 L6 -46 Z" fill="${INK}"/>`
+    }
   };
-  function statueBody(id) {
+  function statueSilhouette(id) {
+    const { fill, icon } = LORDS[id];
     return `<g>
-    <rect x="-18" y="-6" width="36" height="6" fill="${STONE_DK}" ${edge4}/>
-    <polygon points="-14,-74 14,-74 18,-6 -18,-6" fill="${STONE}" ${edge4}/>
-    <path d="M0 -70 V-6" stroke="${STONE_DK}" stroke-width="2"/>
-    <polygon points="-14,-72 -20,-40 -12,-40 -8,-62" fill="${STONE_LT}" ${edge4}/>
-    <polygon points="14,-72 20,-40 12,-40 8,-62" fill="${STONE_LT}" ${edge4}/>
-    <path d="M-11 -74 Q-12 -96 0 -97 Q12 -96 11 -74 Z" fill="${STONE}" ${edge4}/>
-    <path d="M-6 -76 Q-6 -89 0 -89 Q6 -89 6 -76 Z" fill="${STONE_DK}"/>
-    ${HELD[id] || ""}
+    <path d="M-7 -88 Q-17 -86 -18 -74 L-22 -10 L-26 -10 L-26 0 L26 0 L26 -10 L22 -10 L18 -74 Q17 -86 7 -88 Z" fill="${fill}" ${edge4}/>
+    <circle cx="0" cy="-95" r="10" fill="${fill}" ${edge4}/>
+    <path d="M7 -88 Q17 -86 18 -74 L22 -10 L26 -10 L26 0 L4 0 L4 -86 Z" fill="${INK}" opacity=".18"/>
+    ${icon}
   </g>`;
   }
   function statueGlyph(id) {
-    return `<svg class="tomb-statue-svg" viewBox="-24 -102 48 106" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${statueBody(id)}</svg>`;
+    return `<svg class="tomb-statue-svg" viewBox="-30 -108 60 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${statueSilhouette(id)}</svg>`;
   }
-  function malakFigure() {
+  function jediFigure() {
+    const GOLD = "#c89a3a";
+    const GOLD_DK = "#8a6422";
+    const SUIT = "#3a3e46";
+    const SKIN = "#d8cfc6";
     return `<g>
-    <rect x="-12" y="-8" width="10" height="8" rx="2" fill="#2e2018" ${edge4}/>
-    <rect x="2" y="-8" width="10" height="8" rx="2" fill="#2e2018" ${edge4}/>
-    <polygon points="-22,-96 22,-96 28,-6 -28,-6" fill="#6b4a30" ${edge4}/>
-    <polygon points="-13,-96 13,-96 14,-6 -14,-6" fill="#cdb894" ${edge4}/>
-    <path d="M-13 -96 L5 -72 M13 -96 L-3 -77" fill="none" stroke="${LINE5}" stroke-width="1.4"/>
-    <rect x="-14" y="-66" width="28" height="7" fill="#4a3220" ${edge4}/>
-    <polygon points="-22,-95 -33,-56 -20,-56 -14,-82" fill="#7a5638" ${edge4}/>
-    <polygon points="22,-95 30,-66 22,-62 14,-82" fill="#7a5638" ${edge4}/>
-    <circle cx="-27" cy="-53" r="4" fill="#7a4e34" ${edge4}/>
-    <circle cx="27" cy="-62" r="4" fill="#7a4e34" ${edge4}/>
-    <rect x="22" y="-80" width="14" height="18" rx="2" fill="#2a3436" ${edge4} transform="rotate(14 29 -71)"/>
-    <rect class="tomb-pad-glow" x="25" y="-77" width="8" height="11" fill="#6ee6e0" transform="rotate(14 29 -71)"/>
-    <path d="M-15 -97 Q-13 -104 0 -103 Q13 -104 15 -97 Q0 -91 -15 -97 Z" fill="#5e4129" ${edge4}/>
-    <circle cx="0" cy="-111" r="11" fill="#7a4e34" ${edge4}/>
-    <path d="M-11 -112 Q-11 -124 0 -124 Q11 -124 11 -112 Q6 -118 0 -118 Q-6 -118 -11 -112 Z" fill="#1c1410" ${edge4}/>
+    <rect x="-13" y="-10" width="11" height="10" rx="2" fill="${GOLD_DK}" ${edge4}/>
+    <rect x="2" y="-10" width="11" height="10" rx="2" fill="${GOLD_DK}" ${edge4}/>
+    <polygon points="-18,-96 18,-96 20,-8 -20,-8" fill="${SUIT}" ${edge4}/>
+    <polygon points="-6,-90 6,-90 7,-10 -7,-10" fill="${GOLD}" ${edge4}/>
+    <rect x="-18" y="-62" width="36" height="6" fill="${GOLD_DK}" ${edge4}/>
+    <rect x="-5" y="-63" width="10" height="8" fill="${GOLD}" ${edge4}/>
+    <polygon points="-18,-94 -28,-90 -30,-52 -21,-52 -18,-78" fill="${SUIT}" ${edge4}/>
+    <polygon points="18,-94 28,-90 30,-60 22,-60 18,-78" fill="${SUIT}" ${edge4}/>
+    <rect x="-31" y="-62" width="10" height="10" fill="${GOLD}" ${edge4}/>
+    <rect x="21" y="-70" width="10" height="10" fill="${GOLD}" ${edge4}/>
+    <circle cx="-26" cy="-48" r="4" fill="${SKIN}" ${edge4}/>
+    <circle cx="26" cy="-56" r="4" fill="${SKIN}" ${edge4}/>
+    <rect x="22" y="-72" width="14" height="18" rx="2" fill="#2a3436" ${edge4} transform="rotate(14 29 -63)"/>
+    <rect class="tomb-pad-glow" x="25" y="-69" width="8" height="11" fill="#6ee6e0" transform="rotate(14 29 -63)"/>
+    <path d="M-22 -92 L-14 -100 L14 -100 L22 -92 L14 -88 L-14 -88 Z" fill="${GOLD}" ${edge4}/>
+    <rect x="-8" y="-106" width="16" height="10" fill="${GOLD}" ${edge4}/>
+    <circle cx="0" cy="-114" r="11" fill="${SKIN}" ${edge4}/>
+  </g>`;
+  }
+  function giant() {
+    return `<g>
+    <path d="M-28 -66 Q-42 -54 -38 -30 L-29 -32 Z" fill="#a07a50" ${edge4}/>
+    <path d="M-24 0 L-27 -62 Q-26 -76 -12 -80 L10 -80 Q24 -76 24 -62 L27 0 Z" fill="#a07a50" ${edge4}/>
+    <path d="M-16 -77 Q-26 -92 -12 -101 Q4 -106 10 -94 Q13 -84 4 -78 Z" fill="#a07a50" ${edge4}/>
+    <path d="M6 -80 L10 -80 Q24 -76 24 -62 L27 0 L6 0 Z" fill="#6e5236"/>
+    <path d="M-14 -44 L-4 -40 M4 -26 L14 -22" stroke="#5a4028" stroke-width="2"/>
   </g>`;
   }
   function plinths(solved) {
-    const order = [[["B", 0]], [["C", -60], ["A", 60]], [["D", -120], [null, 0], ["E", 120]]];
-    return order.map((tier, row) => tier.map(([id, x]) => {
-      const y = 360 + row * 70;
-      return `<g transform="translate(${500 + x} ${y})">
-      <rect x="-34" y="0" width="68" height="16" fill="#3a2522" ${edge4}/>
-      ${solved && id ? `<g transform="scale(.72)">${statueBody(id)}</g>` : ""}
-    </g>`;
-    }).join("")).join("");
+    const order = [[["B", 0]], [["C", -34], ["A", 34]], [["D", -68], [null, 0], ["E", 68]]];
+    return order.map((tier, row) => tier.map(([id, x]) => `<g transform="translate(${690 + x} ${420 + row * 46})">
+      <rect x="-22" y="0" width="44" height="10" fill="#5a3e26" ${edge4}/>
+      ${solved && id ? `<g transform="scale(.46)">${statueSilhouette(id)}</g>` : ""}
+    </g>`).join("")).join("");
   }
   function valley({ solved = false } = {}) {
-    const dust = Array.from({ length: 12 }, (_, i) => {
+    const dust = Array.from({ length: 10 }, (_, i) => {
       const x = (i * 191 + 40) % 1e3;
-      const y = 440 + i * 61 % 150;
-      return `<ellipse class="kor-dust" style="animation-delay:${i % 6 * 1.1}s" cx="${x}" cy="${y}" rx="${30 + i % 4 * 12}" ry="3" fill="#d9a27a" opacity=".12"/>`;
+      const y = 450 + i * 61 % 140;
+      return `<ellipse class="kor-dust" style="animation-delay:${i % 5 * 1.3}s" cx="${x}" cy="${y}" rx="${30 + i % 4 * 12}" ry="3" fill="#f0c878" opacity=".14"/>`;
     }).join("");
-    const sideTomb = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
-    <polygon points="-30,0 -24,-60 24,-60 30,0" fill="#3d2420" ${edge4}/>
-    <polygon points="-12,0 -10,-36 10,-36 12,0" fill="#160a09" ${edge4}/>
+    const cracks = [
+      "M80 560 L140 548 L170 566 L230 556",
+      "M300 600 L350 586 L372 598",
+      "M520 520 L560 512 L590 526",
+      "M120 470 L170 462 L196 474",
+      "M600 600 L660 588 L700 604 L760 596",
+      "M380 470 L420 462"
+    ].map((d) => `<path d="${d}" fill="none" stroke="#4a3220" stroke-width="1.5" opacity=".7"/>`).join("");
+    const rock = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-16 0 L-12 -10 L2 -14 L14 -6 L16 0 Z" fill="#5a4028" ${edge4}/>`;
+    const pillar = (x, top, w) => `<g>
+    <rect x="${x}" y="${top}" width="${w}" height="${380 - top}" fill="#2e2620" ${edge4}/>
+    ${[0.2, 0.4, 0.6, 0.8].map((k) => `<path d="M${x + 6} ${top + (380 - top) * k} h${w - 12}" stroke="#4a3e30" stroke-width="2" stroke-dasharray="5 3"/>`).join("")}
   </g>`;
     return `
   <defs>
     <linearGradient id="kor-sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a1414"/><stop offset=".6" stop-color="#8a3a22"/><stop offset="1" stop-color="#c0703a"/>
+      <stop offset="0" stop-color="#4a2c18"/><stop offset=".55" stop-color="#c07a30"/><stop offset="1" stop-color="#f4cc70"/>
     </linearGradient>
+    <linearGradient id="kor-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a7448"/><stop offset="1" stop-color="#5e4228"/>
+    </linearGradient>
+    <radialGradient id="kor-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff0b8" stop-opacity=".8"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="kor-door" cx="50%" cy="80%" r="70%">
-      <stop offset="0" stop-color="#ff5a3a" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a3a" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ff5a3a" stop-opacity=".6"/><stop offset="1" stop-color="#ff5a3a" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1000" height="620" fill="url(#kor-sky)"/>
-  <circle cx="760" cy="120" r="46" fill="#f2c08a" opacity=".55"/>
+  <rect width="1000" height="340" fill="url(#kor-sky)"/>
+  <ellipse cx="520" cy="300" rx="220" ry="90" fill="url(#kor-sun)"/>
 
-  <!-- far ridge -->
-  <path d="M0 300 L120 250 L240 280 L380 230 L520 262 L660 226 L800 270 L1000 240 V470 H0 Z" fill="#5a2a20"/>
+  <!-- long clouds, dark above and lit along the bottom -->
+  <path d="M60 90 Q240 60 460 84 Q330 104 120 110 Z" fill="#3a2414" opacity=".55"/>
+  <path d="M420 150 Q620 120 860 146 Q700 166 460 166 Z" fill="#3a2414" opacity=".45"/>
+  <path d="M180 200 Q330 186 480 202 Q360 212 200 212 Z" fill="#ffe0a0" opacity=".35"/>
+  <path d="M560 220 Q700 206 820 222 Q720 230 580 230 Z" fill="#ffe0a0" opacity=".3"/>
 
-  <!-- the cliffs, with old tombs cut into them -->
-  <path d="M0 120 L150 150 L210 300 L250 470 H0 Z" fill="#4a2420" ${edge4}/>
-  <path d="M1000 110 L850 150 L790 300 L750 470 H1000 Z" fill="#4a2420" ${edge4}/>
-  ${sideTomb(110, 330, 1)}${sideTomb(890, 330, 1)}${sideTomb(200, 440, 0.7)}${sideTomb(800, 440, 0.7)}
+  <!-- far hills -->
+  <path d="M0 330 L90 300 L200 318 L320 296 L440 316 L560 300 L700 318 L1000 296 V340 H0 Z" fill="#7a5030"/>
 
   <!-- the ground -->
-  <path d="M0 470 Q260 456 500 466 T1000 462 V620 H0 Z" fill="#6a3424" ${edge4}/>
-  <path d="M0 540 Q300 526 560 544 T1000 536 V620 H0 Z" fill="#5a2c20"/>
+  <rect y="330" width="1000" height="290" fill="url(#kor-ground)"/>
+  ${cracks}
 
-  <!-- the big tomb and its sealed door -->
+  <!-- the giant statues, getting smaller down the valley -->
+  <g transform="translate(560 336) scale(.62)">${giant()}</g>
+  <g transform="translate(470 344) scale(1)">${giant()}</g>
+  <g transform="translate(330 360) scale(1.9)">${giant()}</g>
+  ${rock(420, 370, 1.2)}${rock(250, 380, 1.6)}${rock(600, 352, 0.9)}
+
+  <!-- carved pillars on the left -->
+  ${pillar(40, 150, 64)}${pillar(140, 200, 48)}
+
+  <!-- the great tomb wall on the right: banded courses, a frieze, the door -->
   <g>
-    <polygon points="330,470 360,140 640,140 670,470" fill="#3d2420" ${edge4}/>
-    <rect x="350" y="124" width="300" height="22" fill="#2e1a18" ${edge4}/>
-    <polygon points="430,300 440,190 560,190 570,300" fill="${solved ? "#120606" : "#2a1614"}" ${edge4}/>
-    ${solved ? '<polygon points="430,300 440,190 560,190 570,300" fill="url(#kor-door)"/>' : `<path d="M500 190 V300" stroke="#b0302a" stroke-width="3"/>
-         <circle cx="500" cy="246" r="14" fill="none" stroke="#b0302a" stroke-width="3"/>`}
+    <polygon points="760,100 1000,30 1000,480 760,420" fill="#7a5034" ${edge4}/>
+    <polygon points="760,150 1000,96 1000,124 760,172" fill="#5a3a24"/>
+    <polygon points="760,196 1000,152 1000,196 760,232" fill="#8e6440" ${edge4}/>
+    <path d="${Array.from({ length: 13 }, (_, i) => {
+      const x = 762 + i * 19.6;
+      return `${i ? "L" : "M"}${x.toFixed(1)} ${(214 - (x - 760) * 0.17 + (i % 2 ? -7 : 7)).toFixed(1)}`;
+    }).join(" ")}" fill="none" stroke="#4a2e1a" stroke-width="2.5"/>
+    <polygon points="760,380 1000,420 1000,446 760,400" fill="#5a3a24"/>
+    <polygon points="800,268 872,254 872,430 800,416" fill="${solved ? "#160806" : "#3a2416"}" ${edge4}/>
+    ${solved ? '<polygon points="800,268 872,254 872,430 800,416" fill="url(#kor-door)"/>' : `<path d="M836 262 V422" stroke="#b0302a" stroke-width="3"/>
+         <circle cx="836" cy="340" r="12" fill="none" stroke="#b0302a" stroke-width="3"/>`}
   </g>
 
-  <!-- the pyramid of plinths -->
+  <!-- the plinths in front of the door -->
   ${plinths(solved)}
 
-  <!-- Malak, with his datapad -->
-  <g transform="translate(250 560) scale(1.35)">${malakFigure()}</g>
+  <!-- the Jedi, with his datapad -->
+  <g transform="translate(430 592) scale(1.35)">${jediFigure()}</g>
 
   ${dust}
-  <text x="500" y="56" text-anchor="middle" fill="#e8b08a" font-family="Cinzel, serif" font-size="16" letter-spacing="5" opacity=".8">KORRIBAN \xB7 VALLEY OF THE DARK LORDS</text>`;
+  <text x="500" y="44" text-anchor="middle" fill="#f4d8a0" font-family="Cinzel, serif" font-size="16" letter-spacing="5" opacity=".75">KORRIBAN \xB7 VALLEY OF THE DARK LORDS</text>`;
   }
 
   // js/scenes.js
@@ -2641,7 +2709,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     hotspotLabel: "Take the submersible down",
     brief: "The rift drops away under the sub. Somewhere below is a Rakatan ruin with an old dock. The currents down here grab hold and don\u2019t let go.",
     hints: [
-      "The dock can\u2019t stop you on its own. Something right behind it has to. Which side of the dock has rock directly past it?",
+      "Your sub carries a stun pulse, and it is armed now. It will scatter the sharks, but it is loud. Or leave them alone and find the long way round. Either way: the dock can\u2019t stop you on its own. Something right behind it has to.",
       "Work backwards from the dock: you can only arrive moving up, with the rock above it to stop you. The firaxan nest blocks the short way to that column. Clear it with the pulse, or go around.",
       "Short line: fire the pulse, then up, right, up. Or leave the sharks alone and go the long way: right, up, right, down, right, down, left, up."
     ],
@@ -2650,6 +2718,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       let pos = Array.isArray(saved.pos) ? saved.pos : [...START2];
       let moves = saved.moves || 0;
       let pulsed = !!saved.pulsed;
+      const armed = pulsed || (api.hintsTaken?.() || 0) >= 1;
       let facing = saved.facing || "U";
       let busy = false;
       let done = false;
@@ -2788,7 +2857,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           count,
           arrows,
           el("p", { class: "muted-note" }, "Arrow keys or WASD work too."),
-          el("div", { class: "stack" }, pulseBtn, resetBtn),
+          el("div", { class: "stack" }, armed ? pulseBtn : null, resetBtn),
           log
         )
       ));
@@ -2805,7 +2874,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       short: "war mask",
       epitaph: "the masked conqueror",
       legend: "He went into every battle behind a mask. World after world fell to him, and he ruled them all as Dark Lord.",
-      malak: "Nobody knew his face. Everybody knew his name. That\u2019s how you do it."
+      says: "Nobody knew his face. Everybody knew his name. That\u2019s how you do it."
     },
     {
       id: "B",
@@ -2814,7 +2883,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       short: "sceptre",
       epitaph: "who ruled a hundred years",
       legend: "He held the Sith throne for more than a hundred years. When he died, two lords fought over his crown at his own funeral.",
-      malak: "A hundred years and nobody took it from him. He just ran out of time."
+      says: "A hundred years and nobody took it from him. He just ran out of time."
     },
     {
       id: "C",
@@ -2823,7 +2892,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       short: "exile\u2019s sword",
       epitaph: "who sat first",
       legend: "He was a Jedi once. The Order cast him out. He came to Korriban, the Sith knelt, and he was the first to call himself their Dark Lord.",
-      malak: "He was a Jedi, Revan. Like us. They threw him out, and he built an empire."
+      says: "He was a Jedi. Like us. They threw him out, and he built an empire."
     },
     {
       id: "D",
@@ -2832,7 +2901,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       short: "hull plate",
       epitaph: "who sailed to war",
       legend: "When Ragnos died he took the fleet out into the stars and made war on the Republic. The war was lost. The fleet never came home.",
-      malak: "He went after the Republic with everything he had. He lost, sure. But he went."
+      says: "He went after the Republic with everything he had. He lost, sure. But he went."
     },
     {
       id: "E",
@@ -2841,7 +2910,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       short: "half a crown",
       epitaph: "who kept the old ways",
       legend: "He fought Sadow for the empty throne. He wanted the empire closed and the old ways kept. He never wore the crown.",
-      malak: "He wanted to hide. Sadow wanted to fight. I know which one I\u2019d follow."
+      says: "He wanted to hide. Sadow wanted to fight. I know which one I\u2019d follow."
     }
   ];
   var TIERS = [["T"], ["ML", "MR"], ["BL", "BM", "BR"]];
@@ -2849,37 +2918,56 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   var ANSWER = { T: "B", ML: "C", MR: "A", BL: "D", BM: null, BR: "E" };
   var byId = (id) => STATUES.find((s) => s.id === id);
   var opens = (placed) => SLOTS.every((k) => (placed[k] || null) === ANSWER[k]);
+  function jediDatapad() {
+    const line = el("p", { class: "tomb-line" }, "\u201CLook at this. They stacked their lords like a pyramid, and left the names off. My datapad can read the old legends. Which one?\u201D");
+    const pad = el(
+      "div",
+      { class: "tomb-pad" },
+      el("div", { class: "tomb-pad-head" }, "LORE TRANSLATOR v0.3"),
+      el("p", { class: "tomb-pad-dim" }, "Pick a statue.")
+    );
+    const picks = el("div", { class: "tomb-pad-picks" }, ...STATUES.map((s) => {
+      const b = el(
+        "button",
+        { class: "tomb-pad-pick", type: "button", "aria-label": `Statue ${s.id}, holding ${s.holds}`, html: statueGlyph(s.id) },
+        el("span", {}, `Statue ${s.id}`)
+      );
+      b.addEventListener("click", () => {
+        picks.querySelectorAll(".is-on").forEach((n) => n.classList.remove("is-on"));
+        b.classList.add("is-on");
+        pad.innerHTML = `<div class="tomb-pad-head">SCAN \xB7 STATUE ${s.id}</div>
+        <p>HOLDS: ${s.holds}</p><p>LEGEND MATCH:<br>${s.legend}</p>`;
+        line.textContent = `\u201C${s.says}\u201D`;
+      });
+      return b;
+    }));
+    return el("div", { class: "tomb-datapad" }, line, picks, pad);
+  }
   var korriban_default = {
     id: "korriban",
     title: "The Tomb Seal",
     hotspotLabel: "Read the seal",
-    brief: "Six plinths stacked like a pyramid in front of the tomb, and five stone lords with no names lying in the sand beside them. Malak already has his datapad out.",
+    brief: "Six plinths stacked like a pyramid in front of the tomb, and five stone lords with no names lying in the sand beside them.",
     hints: [
-      "Scan every statue. The legends tell you who ruled longest, who wore the mask, who came first, and who fought over the crown.",
+      "Ask the Jedi about every statue: his datapad reads their legends. They tell you who ruled longest, who wore the mask, who came first, and who fought over the crown.",
       "The top is named outright: the one who ruled a hundred years. Then the masked one goes below him on the right. The two who fought over the crown take the two ends of the base.",
       "Top: Marka Ragnos (sceptre). Middle: Ajunta Pall (sword) on the left, Tulak Hord (mask) on the right. Base: Naga Sadow (hull plate) on the left, the middle left empty, Ludo Kressh (half a crown) on the right."
     ],
     render(api) {
       const saved = api.load();
       const placed = { ...saved.placed || {} };
-      const scanned = new Set(saved.scanned || []);
       let picked = null;
       let done = false;
       const root = el("div", { class: "puzzle-grid tomb-room" });
       const tomb = el("div", { class: "tomb-seal-wall" });
       const pool = el("div", { class: "tomb-pool", tabindex: "0", "aria-label": "The sand beside the plinths" });
       const msg = el("p", { class: "tomb-msg", "aria-live": "polite" }, "\xA0");
-      const line = el("p", { class: "tomb-line", "aria-live": "polite" });
-      const pad = el("div", { class: "tomb-pad" });
       const check = el("button", { class: "btn btn-primary", type: "button" }, "Break the seal");
-      const persist = () => api.save({ placed, scanned: [...scanned] });
-      const malakSays = (t) => {
-        line.textContent = `\u201C${t}\u201D`;
-      };
+      const persist = () => api.save({ placed });
       const slotOf = (id) => SLOTS.find((k) => placed[k] === id);
       const statueBtn = (s) => {
         const b = el("button", {
-          class: `tomb-statue${scanned.has(s.id) ? " is-scanned" : ""}${picked === s.id ? " is-picked" : ""}`,
+          class: `tomb-statue${picked === s.id ? " is-picked" : ""}`,
           type: "button",
           "data-id": s.id,
           "aria-label": `Statue ${s.id}, holding ${s.holds}`,
@@ -2922,15 +3010,6 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         msg.textContent = "\xA0";
         persist();
       }
-      function scan(id) {
-        const s = byId(id);
-        scanned.add(id);
-        persist();
-        pad.innerHTML = `<div class="tomb-pad-head">SCAN \xB7 STATUE ${s.id}</div>
-        <p>HOLDS: ${s.holds}</p><p>LEGEND MATCH:<br>${s.legend}</p>`;
-        malakSays(s.malak);
-        api.sfx.click();
-      }
       function onStatue(id) {
         const where = slotOf(id);
         if (picked && picked !== id && where) {
@@ -2945,7 +3024,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           return;
         }
         picked = id;
-        scan(id);
+        api.sfx.click();
         draw();
       }
       function onZone(slot) {
@@ -3064,7 +3143,6 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         if (!opens(placed)) {
           api.wrong();
           msg.textContent = "The seal grinds, then holds.";
-          malakSays("Not right. Read it again. They cared a lot about who stood over whom.");
           return;
         }
         done = true;
@@ -3073,12 +3151,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         check.disabled = true;
         root.classList.add("is-open");
         api.sfx.open();
-        msg.textContent = "The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty.";
-        malakSays("There\u2019s room for one more.");
+        msg.textContent = "The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty. Behind you, the Jedi says it quietly: \u201CThere\u2019s room for one more.\u201D";
         setTimeout(() => api.solve(), 2800);
       });
-      pad.innerHTML = '<div class="tomb-pad-head">LORE TRANSLATOR v0.3</div><p>Point it at a statue.</p><p class="tomb-pad-dim">Click a statue to scan it. Drag it onto a plinth, or click a plinth to put it there.</p>';
-      malakSays("Revan, look at this. They stacked their lords like a pyramid. My datapad can read the old legends. Point me at one.");
       draw();
       root.append(el(
         "div",
@@ -3098,21 +3173,14 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
             tomb,
             el("div", { class: "tomb-door" }, "DOOR")
           ),
-          pool,
           el("div", { class: "stack" }, check, msg)
         ),
         el(
           "div",
           { class: "tomb-side" },
-          el("p", { class: "tomb-label" }, "Malak"),
-          el(
-            "div",
-            { class: "tomb-who" },
-            el("div", { class: "tomb-malak", html: `<svg viewBox="-40 -128 80 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${malakFigure()}</svg>` }),
-            line
-          ),
-          el("p", { class: "tomb-label" }, "His datapad"),
-          pad
+          el("p", { class: "tomb-label" }, "In the sand"),
+          pool,
+          el("p", { class: "muted-note tomb-note" }, "Drag a statue onto a plinth, or click it and then click a plinth. The Jedi outside can read their legends.")
         )
       ));
       return root;
@@ -3509,31 +3577,23 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       puzzle: korriban_default,
       item: "map_korriban",
       rewardDelay: 500,
-      caption: "A dead red valley of tombs. The Sith buried their lords here, and nobody has ever been sure they stayed buried. Malak hasn\u2019t stopped smiling since you landed.",
+      caption: "A dead valley of tombs at dusk. The Sith buried their lords here, and nobody has ever been sure they stayed buried. The Jedi with you hasn\u2019t stopped smiling since you landed.",
       hotspots: [
-        { x: 33, y: 20, w: 34, h: 66, label: "The tomb seal", action: "puzzle" },
+        { x: 62, y: 38, w: 30, h: 46, label: "The tomb seal", action: "puzzle" },
+        { x: 38, y: 66, w: 10, h: 30, label: "The Jedi", action: "panel", panel: jediDatapad },
         {
-          x: 18,
-          y: 61,
-          w: 14,
-          h: 30,
-          label: "Malak",
+          x: 24,
+          y: 20,
+          w: 36,
+          h: 40,
+          label: "The giant statues",
           action: "flavour",
-          text: "Your oldest friend, datapad out, reading the walls faster than you can. \u201CThe Council never let us study this place, Revan. I can\u2019t think why.\u201D"
-        },
-        {
-          x: 3,
-          y: 42,
-          w: 18,
-          h: 22,
-          label: "The old tombs",
-          action: "flavour",
-          text: "Doors cut into the cliffs, most of them caved in. The ones still standing are scratched with names nobody says out loud any more."
+          text: "Lords nobody remembers, worn down by the wind until they are barely people any more. They still line the road to the tombs, every one of them looking the same way."
         }
       ],
       reward: {
         title: "The Tomb Opens",
-        text: "The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth Star Map is turning in the dark. Malak goes in first.",
+        text: "The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth Star Map is turning in the dark. The Jedi goes in first.",
         clue: "Five maps, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star."
       }
     },
@@ -3653,6 +3713,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       spot.addEventListener("click", () => {
         sfx.click();
         if (h.action === "puzzle") openPuzzle(room);
+        else if (h.action === "panel") openOverlay(h.label, h.panel(get()));
         else openOverlay(h.label, el("div", { class: "vellum" }, el("p", {}, h.text)));
       });
       return spot;

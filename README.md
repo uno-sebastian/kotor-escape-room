@@ -42,7 +42,7 @@ that (see *Building* below), or just push to GitHub Pages.
 | 2 | Tatooine — The Dune Sea | A river crossing under a collapsing roof. Lead a Czerka tech, a baby krayt dragon and a bantha cub out through a tunnel that takes you and one other per trip, without ever leaving the hatchling alone with either of the others. The trick is bringing someone back *in* | Star Map — Tatooine |
 | 3 | Wednesday's Library | A working Caesar cipher wheel. Decoding the note only gets you a second instruction: count the black bindings, then count that far from the left. One title is planted to be miscounted | Deadly nightshade |
 | 4 | The Dining Room | A constraint puzzle. Fourteen spiders, three plates, four rules with exactly one solution. The portions read out as a three-digit combination | The widow |
-| 5 | Korriban — The Valley of the Dark Lords | Drag five unnamed statues of Sith lords onto a pyramid of six plinths. Malak's datapad reads each statue's legend; the seal's inscriptions say who stands where | Star Map — Korriban |
+| 5 | Korriban — The Valley of the Dark Lords | Drag five unnamed statues of Sith lords onto a pyramid of six plinths. the Jedi outside reads each statue's legend off his datapad; the seal's inscriptions say who stands where | Star Map — Korriban |
 | 6 | The Séance Parlour | Place the five offerings in the order the pentagram is *drawn* — one unbroken stroke, not the order you collected them — then reassemble the curse from its rhyme scheme | Escape |
 
 Rooms unlock in sequence. Each one hands you an offering and a line of the
