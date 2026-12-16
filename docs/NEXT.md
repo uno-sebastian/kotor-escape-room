@@ -72,3 +72,10 @@ puzzle changes.
   first room), then offer a couple of rewrites before changing it. Keep it
   original: no names or wording lifted from the original game.
 
+
+- **Hint icon and labels (user, 2026-12-16, not started).** The hint button
+  says "Use the Force" but its counter icon is a medpac. Change the icon to a
+  Force one (suggested: an eye with a few rays, "Force sight"; the user hasn't
+  picked yet). Call them "hints" in the UI and text instead of "medpacs"
+  (`medpacs()` in `ui.js`, HUD "Hints remaining"), and label the button
+  "Use the Force (hint)".
