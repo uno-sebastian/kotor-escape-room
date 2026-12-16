@@ -550,28 +550,57 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   .holo-welcome { transition: none; }
 }
 
-/* --- puzzle: dining ------------------------------------------------------- */
+/* --- puzzle: Manaan ------------------------------------------------------ */
 
-.table-cloth {
-  position: relative; min-height: 13rem; border: 1px solid var(--edge);
-  background: repeating-linear-gradient(45deg, #2a1a30 0 14px, #251629 14px 28px);
-  padding: .8rem; border-radius: 4px;
+/* scene: bubbles, the sub bobbing, sharks circling, the beacon blinking */
+.sea-bubble { animation: sea-rise 6s linear infinite; }
+@keyframes sea-rise { from { transform: translateY(0); opacity: 0; } 20% { opacity: .5; } to { transform: translateY(-140px); opacity: 0; } }
+.sea-bob { animation: sea-bob 5s ease-in-out infinite alternate; }
+@keyframes sea-bob { to { transform: translateY(10px); } }
+.sea-circle { transform-origin: 470px 440px; animation: sea-circle 9s ease-in-out infinite alternate; }
+.sea-circle.is-slow { animation-duration: 13s; animation-direction: alternate-reverse; }
+@keyframes sea-circle { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+.sea-blink { animation: sea-blink 2.2s steps(1) infinite; }
+@keyframes sea-blink { 55% { opacity: .15; } }
+
+.sea-room { background: linear-gradient(180deg, #0c2232, #061520); border: 1px solid #1f4256; padding: 1rem; }
+.sea-layout { display: grid; grid-template-columns: minmax(0, 26rem) minmax(10rem, 1fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 40rem) { .sea-layout { grid-template-columns: 1fr; } }
+.sea-grid {
+  position: relative; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 10 / 8; width: 100%; background: #0b2a3e; border: 1px solid #2c5a72; gap: 0;
+  background-image: linear-gradient(#123a52 1px, transparent 1px), linear-gradient(90deg, #123a52 1px, transparent 1px);
+  background-size: 10% 12.5%;
 }
-.plates { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.plate { text-align: center; cursor: pointer; background: none; border: 0; color: inherit; font: inherit; }
-.plate-dish {
-  width: 7rem; height: 7rem; border-radius: 50%; border: 2px solid #58484f;
-  background: radial-gradient(circle at 38% 32%, #4a3f47, #241b28);
-  display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; padding: .7rem;
+.sea-grid.is-pulse { animation: sea-pulse .7s ease-out; }
+@keyframes sea-pulse { from { box-shadow: inset 0 0 0 40px rgba(127,230,255,.35); } }
+.sea-cell { display: flex; align-items: center; justify-content: center; }
+.sea-cell svg { width: 86%; height: 86%; }
+.sea-cell.is-rock { background: #3a4448; box-shadow: inset 0 0 0 1px #05101a, inset 0 -4px 0 #2a3236; border-radius: 3px; }
+.sea-cell.is-beacon { background: #2a3236; border-radius: 3px; }
+.sea-cell.is-nest { background: #4a1a22; }
+.sea-cell.is-dock { outline: 2px dashed #7fe6ff; outline-offset: -4px; color: #7fe6ff; font: 600 .55rem/1 Consolas, monospace; letter-spacing: .05em; }
+.sea-room.is-docked .sea-cell.is-dock { background: rgba(127,230,255,.25); outline-style: solid; }
+.sea-sub {
+  position: absolute; width: 10%; height: 12.5%; display: flex; align-items: center; justify-content: center;
+  transition: left 75ms linear, top 75ms linear; pointer-events: none;
 }
-.plate:hover .plate-dish { border-color: var(--brass); }
-.plate-name { font-family: 'Cinzel', serif; font-size: .66rem; letter-spacing: .08em; color: var(--bone-dim); margin-top: .35rem; display: block; }
-.plate-count { color: var(--brass); font-size: .8rem; }
-.spider { width: 15px; height: 15px; background: none; border: 0; padding: 0; cursor: pointer; }
-.spider svg { width: 100%; height: 100%; }
-.cloth-pool { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; padding: .5rem 0; min-height: 3rem; }
-.cloth-pool .spider { width: 20px; height: 20px; }
-.spider.picked svg { filter: drop-shadow(0 0 6px var(--brass)); }
+.sea-sub svg { width: 82%; height: 82%; transform: rotate(var(--turn, 0deg)); transition: transform .12s; }
+.sea-sub.is-hit svg { filter: drop-shadow(0 0 6px #ff6a4a) sepia(1) hue-rotate(-40deg) saturate(4); }
+.sea-side { display: grid; gap: .6rem; align-content: start; color: #cfe2ea; }
+.sea-label { margin: 0; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #6f98aa; }
+.sea-moves { font: 700 1.6rem/1 Consolas, 'Lucida Console', monospace; color: #9fd8ff; }
+.sea-arrows { display: grid; grid-template-columns: repeat(3, 2.8rem); grid-template-areas: ". u ." "l d r"; gap: .3rem; }
+.sea-arrow { height: 2.6rem; background: #0b2a3e; border: 1px solid #2c5a72; color: #cfe2ea; font-size: 1.1rem; cursor: pointer; }
+.sea-arrow:hover, .sea-arrow:focus-visible { border-color: #7fe6ff; color: #fff; outline: none; }
+.sea-arrow.is-U { grid-area: u; } .sea-arrow.is-L { grid-area: l; } .sea-arrow.is-D { grid-area: d; } .sea-arrow.is-R { grid-area: r; }
+.sea-side .muted-note { margin: 0; color: #5f8494; }
+.sea-log { margin: 0; min-height: 3em; font-size: var(--step--1); border: 1px solid #1f4256; padding: .5rem .7rem; background: rgba(127,200,255,.04); }
+.sea-after { margin: 0; color: #9eeefc; font-style: italic; }
+@media (prefers-reduced-motion: reduce) {
+  .sea-bubble, .sea-bob, .sea-circle, .sea-blink, .sea-grid.is-pulse { animation: none !important; }
+  .sea-sub, .sea-sub svg { transition: none; }
+}
 
 /* --- puzzle: generator ---------------------------------------------------- */
 

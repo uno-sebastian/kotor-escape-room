@@ -125,23 +125,29 @@ check('the machine opens as the reward', (await rewardText()).includes('The Mach
 check('the hologram is gone from the scene', $$('#scene .holo-fig').length === 0);
 await dismissReward();
 
-/* ---------------- room 4: the table ---------------- */
-console.log('\n— the dining room —');
+/* ---------------- room 4: Manaan ---------------- */
+console.log('\n— manaan —');
+check('moved to Manaan', txt($('#hud-room')) === 'Manaan — The Rift');
 await openPuzzleHere();
-const plate = (name) => $$('#overlay-body .plate').find((p) => txt(p).includes(name));
-async function serve(name, n) {
-  for (let i = 0; i < n; i++) {
-    click($('#overlay-body .cloth-pool .spider')); await sleep(2);
-    click(plate(name)); await sleep(2);
-  }
-}
-await serve('Gomez', 8); await serve('Morticia', 4); await serve('Wednesday', 2);
-check('the cloth is bare', txt($('#overlay-body .cloth-pool')).includes('bare'));
-check('portions read 8 / 4 / 2', $$('#overlay-body .plate-count').map(txt).join(' ') === '(8) (4) (2)');
-click(findByText('#overlay-body button', 'dinner bell'));
-await sleep(30);
-check('widow taken', $$('.inv-slot.is-held').length === 4);
-check('reward reveals the combination', (await rewardText()).includes('8 · 4 · 2'));
+check('the rift is a 10 x 8 grid', $$('#overlay-body .sea-cell').length === 80);
+const steer = async (d) => { click($('#overlay-body .sea-arrow.is-' + d)); await sleep(900); };
+const seaLog = () => txt($('#overlay-body .sea-log'));
+dom.window.document.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }));
+await sleep(300);
+check('the arrow keys steer the sub', txt($('#overlay-body .sea-moves')) === '1');
+await steer('R'); await steer('U');
+check('the nest drives the sub back', seaLog().includes('sharks'));
+click(findByText('#overlay-body button', 'Start again')); await sleep(10);
+check('start again clears the moves', txt($('#overlay-body .sea-moves')) === '0');
+for (const d of 'RURD') await steer(d);
+await steer('R');
+check('the dock alone does not stop the sub', seaLog().includes('straight over the dock'));
+for (const d of 'DLU') await steer(d);
+check('docked the long way round', seaLog().includes('Docked in 8 moves'));
+check('the sharks never knew', txt(body()).includes('never knew'));
+await sleep(2600);
+check('manaan map taken', $$('.inv-slot.is-held').length === 4);
+check('the ruin opens as the reward', (await rewardText()).includes('The Ruin Opens'));
 await dismissReward();
 
 /* ---------------- room 5: the cellar ---------------- */

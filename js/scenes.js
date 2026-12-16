@@ -7,6 +7,7 @@
 import { ruinConsole, ruinDroid, ruinHall } from './art/ruins.js';
 import { caveChamber, caveCrumble, figureTech, figureKrayt, figureCub } from './art/tatooine.js';
 import { shadowlands } from './art/kashyyyk.js';
+import { rift } from './art/manaan.js';
 
 /** Is this Tatooine figure still in the chamber? Nobody is, once the room is solved. */
 export function stillInside(st, id) {
@@ -133,29 +134,7 @@ export const SCENES = {
 
   kashyyyk: (st) => `<svg ${VB}>${shadowlands({ solved: !!st?.solved?.includes('kashyyyk') })}</svg>`,
 
-  dining: () => `<svg ${VB}>${DEFS}${backdrop(400)}
-    <path d="M110 420 L890 420 L960 600 L40 600Z" fill="#c9b88f" opacity=".14"/>
-    <path d="M110 420 L890 420 L960 600 L40 600Z" fill="none" stroke="#6b5a3a" stroke-width="2"/>
-    <rect x="150" y="410" width="700" height="16" fill="url(#wood)"/>
-    ${[200, 400, 600, 790].map((x) => `
-      <g transform="translate(${x} 300)">
-        <rect x="-4" y="0" width="8" height="112" fill="#2a1c12"/>
-        <rect x="-34" y="-72" width="68" height="76" rx="8" fill="#241730" stroke="#3a2618" stroke-width="4"/>
-        <rect x="-26" y="-60" width="52" height="52" fill="#1a1020"/>
-      </g>`).join('')}
-    ${[320, 500, 680].map((x) => `
-      <g transform="translate(${x} 470)">
-        <ellipse cx="0" cy="0" rx="62" ry="20" fill="#3a3038" stroke="#58484f" stroke-width="2"/>
-        <ellipse cx="0" cy="-3" rx="44" ry="13" fill="#241b28"/>
-      </g>`).join('')}
-    <g transform="translate(500 400)">
-      <rect x="-7" y="-4" width="14" height="10" fill="#6b5a3a"/>
-      <path d="M0 -4v-46M0 -30h-34v-14M0 -30h34v-14" stroke="#6b5a3a" stroke-width="4" fill="none"/>
-    </g>
-    ${candle(500, 350, 0.85)} ${candle(466, 364, 0.7)} ${candle(534, 364, 0.7)}
-    ${cobweb(0, 0, 170)} ${cobweb(1000, 20, 150, -1)}
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE DINING ROOM</text>
-  </svg>`,
+  manaan: (st) => `<svg ${VB}>${rift({ solved: !!st?.solved?.includes('manaan'), beaconOn: !st?.puzzles?.manaan?.pulsed })}</svg>`,
 
   generator: () => `<svg ${VB}>${DEFS}
     <rect width="1000" height="620" fill="#100a14"/>

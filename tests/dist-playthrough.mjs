@@ -122,23 +122,18 @@ check('the machine opens as the reward', (await rewardText()).includes('The Mach
 check('the hologram is gone from the scene', $$('#scene .holo-fig').length === 0);
 await dismissReward();
 
-/* ---------------- room 4: the table ---------------- */
-console.log('\n— the dining room —');
+/* ---------------- room 4: Manaan ---------------- */
+console.log('\n— manaan —');
 await openPuzzleHere();
-const plate = (name) => $$('#overlay-body .plate').find((p) => txt(p).includes(name));
-async function serve(name, n) {
-  for (let i = 0; i < n; i++) {
-    click($('#overlay-body .cloth-pool .spider')); await sleep(2);
-    click(plate(name)); await sleep(2);
-  }
-}
-await serve('Gomez', 8); await serve('Morticia', 4); await serve('Wednesday', 2);
-check('the cloth is bare', txt($('#overlay-body .cloth-pool')).includes('bare'));
-check('portions read 8 / 4 / 2', $$('#overlay-body .plate-count').map(txt).join(' ') === '(8) (4) (2)');
-click(findByText('#overlay-body button', 'dinner bell'));
-await sleep(30);
-check('widow taken', $$('.inv-slot.is-held').length === 4);
-check('reward reveals the combination', (await rewardText()).includes('8 · 4 · 2'));
+const steer = async (d) => { click($('#overlay-body .sea-arrow.is-' + d)); await sleep(900); };
+click(findByText('#overlay-body button', 'stun pulse')); await sleep(10);
+check('the pulse clears the nest', $$('#overlay-body .sea-cell.is-nest').length === 0);
+for (const d of 'URU') await steer(d);
+check('docked the short way', txt($('#overlay-body .sea-log')).includes('Docked in 3 moves'));
+check('the beacon went dark', txt(body()).includes('beacon offline'));
+await sleep(2600);
+check('manaan map taken', $$('.inv-slot.is-held').length === 4);
+check('the ruin opens as the reward', (await rewardText()).includes('The Ruin Opens'));
 await dismissReward();
 
 /* ---------------- room 5: the cellar ---------------- */

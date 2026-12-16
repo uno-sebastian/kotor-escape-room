@@ -1,7 +1,7 @@
 /**
  * Room 5 — The Cellar.
  *
- * Two stages. The lockbox takes the combination the dinner table produced.
+ * Two stages. The lockbox takes the combination scratched on the generator.
  * Inside is the generator key, and the generator itself is a rotation puzzle:
  * turn the conduit segments until current runs from the mains to the lamp.
  */
@@ -119,7 +119,7 @@ export default {
   hotspotLabel: 'Open the lockbox',
   brief: 'A lockbox bolted to a crate, and behind it a generator that has not run since the last funeral.',
   hints: [
-    'The dinner table already gave you three digits. Dial them in the order they were served, left to right.',
+    'Look at the generator itself before you touch the lockbox. Someone has scratched three digits into the paint.',
     'In the conduit, click a segment to turn it a quarter turn. Lit segments are carrying current — build outward from the live end rather than guessing at the far side.',
     'The combination is 842. For the conduit, work from the mains on the left and follow the lit wire; every dead end you create is a segment pointing at a wall.',
   ],

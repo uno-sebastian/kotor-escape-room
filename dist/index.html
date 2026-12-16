@@ -561,28 +561,57 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   .holo-welcome { transition: none; }
 }
 
-/* --- puzzle: dining ------------------------------------------------------- */
+/* --- puzzle: Manaan ------------------------------------------------------ */
 
-.table-cloth {
-  position: relative; min-height: 13rem; border: 1px solid var(--edge);
-  background: repeating-linear-gradient(45deg, #2a1a30 0 14px, #251629 14px 28px);
-  padding: .8rem; border-radius: 4px;
+/* scene: bubbles, the sub bobbing, sharks circling, the beacon blinking */
+.sea-bubble { animation: sea-rise 6s linear infinite; }
+@keyframes sea-rise { from { transform: translateY(0); opacity: 0; } 20% { opacity: .5; } to { transform: translateY(-140px); opacity: 0; } }
+.sea-bob { animation: sea-bob 5s ease-in-out infinite alternate; }
+@keyframes sea-bob { to { transform: translateY(10px); } }
+.sea-circle { transform-origin: 470px 440px; animation: sea-circle 9s ease-in-out infinite alternate; }
+.sea-circle.is-slow { animation-duration: 13s; animation-direction: alternate-reverse; }
+@keyframes sea-circle { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+.sea-blink { animation: sea-blink 2.2s steps(1) infinite; }
+@keyframes sea-blink { 55% { opacity: .15; } }
+
+.sea-room { background: linear-gradient(180deg, #0c2232, #061520); border: 1px solid #1f4256; padding: 1rem; }
+.sea-layout { display: grid; grid-template-columns: minmax(0, 26rem) minmax(10rem, 1fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 40rem) { .sea-layout { grid-template-columns: 1fr; } }
+.sea-grid {
+  position: relative; display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 10 / 8; width: 100%; background: #0b2a3e; border: 1px solid #2c5a72; gap: 0;
+  background-image: linear-gradient(#123a52 1px, transparent 1px), linear-gradient(90deg, #123a52 1px, transparent 1px);
+  background-size: 10% 12.5%;
 }
-.plates { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.plate { text-align: center; cursor: pointer; background: none; border: 0; color: inherit; font: inherit; }
-.plate-dish {
-  width: 7rem; height: 7rem; border-radius: 50%; border: 2px solid #58484f;
-  background: radial-gradient(circle at 38% 32%, #4a3f47, #241b28);
-  display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; padding: .7rem;
+.sea-grid.is-pulse { animation: sea-pulse .7s ease-out; }
+@keyframes sea-pulse { from { box-shadow: inset 0 0 0 40px rgba(127,230,255,.35); } }
+.sea-cell { display: flex; align-items: center; justify-content: center; }
+.sea-cell svg { width: 86%; height: 86%; }
+.sea-cell.is-rock { background: #3a4448; box-shadow: inset 0 0 0 1px #05101a, inset 0 -4px 0 #2a3236; border-radius: 3px; }
+.sea-cell.is-beacon { background: #2a3236; border-radius: 3px; }
+.sea-cell.is-nest { background: #4a1a22; }
+.sea-cell.is-dock { outline: 2px dashed #7fe6ff; outline-offset: -4px; color: #7fe6ff; font: 600 .55rem/1 Consolas, monospace; letter-spacing: .05em; }
+.sea-room.is-docked .sea-cell.is-dock { background: rgba(127,230,255,.25); outline-style: solid; }
+.sea-sub {
+  position: absolute; width: 10%; height: 12.5%; display: flex; align-items: center; justify-content: center;
+  transition: left 75ms linear, top 75ms linear; pointer-events: none;
 }
-.plate:hover .plate-dish { border-color: var(--brass); }
-.plate-name { font-family: 'Cinzel', serif; font-size: .66rem; letter-spacing: .08em; color: var(--bone-dim); margin-top: .35rem; display: block; }
-.plate-count { color: var(--brass); font-size: .8rem; }
-.spider { width: 15px; height: 15px; background: none; border: 0; padding: 0; cursor: pointer; }
-.spider svg { width: 100%; height: 100%; }
-.cloth-pool { display: flex; flex-wrap: wrap; gap: .45rem; justify-content: center; padding: .5rem 0; min-height: 3rem; }
-.cloth-pool .spider { width: 20px; height: 20px; }
-.spider.picked svg { filter: drop-shadow(0 0 6px var(--brass)); }
+.sea-sub svg { width: 82%; height: 82%; transform: rotate(var(--turn, 0deg)); transition: transform .12s; }
+.sea-sub.is-hit svg { filter: drop-shadow(0 0 6px #ff6a4a) sepia(1) hue-rotate(-40deg) saturate(4); }
+.sea-side { display: grid; gap: .6rem; align-content: start; color: #cfe2ea; }
+.sea-label { margin: 0; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #6f98aa; }
+.sea-moves { font: 700 1.6rem/1 Consolas, 'Lucida Console', monospace; color: #9fd8ff; }
+.sea-arrows { display: grid; grid-template-columns: repeat(3, 2.8rem); grid-template-areas: ". u ." "l d r"; gap: .3rem; }
+.sea-arrow { height: 2.6rem; background: #0b2a3e; border: 1px solid #2c5a72; color: #cfe2ea; font-size: 1.1rem; cursor: pointer; }
+.sea-arrow:hover, .sea-arrow:focus-visible { border-color: #7fe6ff; color: #fff; outline: none; }
+.sea-arrow.is-U { grid-area: u; } .sea-arrow.is-L { grid-area: l; } .sea-arrow.is-D { grid-area: d; } .sea-arrow.is-R { grid-area: r; }
+.sea-side .muted-note { margin: 0; color: #5f8494; }
+.sea-log { margin: 0; min-height: 3em; font-size: var(--step--1); border: 1px solid #1f4256; padding: .5rem .7rem; background: rgba(127,200,255,.04); }
+.sea-after { margin: 0; color: #9eeefc; font-style: italic; }
+@media (prefers-reduced-motion: reduce) {
+  .sea-bubble, .sea-bob, .sea-circle, .sea-blink, .sea-grid.is-pulse { animation: none !important; }
+  .sea-sub, .sea-sub svg { transition: none; }
+}
 
 /* --- puzzle: generator ---------------------------------------------------- */
 
@@ -1173,13 +1202,13 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const on = screen === "on";
     const stone = { top: "#8d856f", face: "#766f5b", dark: "#4a4535" };
     const glass = on ? "#5fd6c4" : "#1a1c1b";
-    const edge3 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
+    const edge4 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
     return `<g${mirror ? ' transform="scale(-1 1)"' : ""}>
-    <polygon points="-28,-66 -18,-66 -6,0 -16,0" fill="${stone.dark}" ${edge3}/>
-    <polygon points="28,-66 18,-66 6,0 16,0" fill="${stone.dark}" ${edge3}/>
-    <polygon points="-60,-136 -24,-122 24,-122 60,-136 46,-78 22,-64 -22,-64 -46,-78" fill="${stone.face}" ${edge3}/>
-    <polygon points="-60,-136 -24,-122 24,-122 60,-136 24,-128 -24,-128" fill="${stone.top}" ${edge3}/>
-    <g fill="${glass}" ${edge3}>
+    <polygon points="-28,-66 -18,-66 -6,0 -16,0" fill="${stone.dark}" ${edge4}/>
+    <polygon points="28,-66 18,-66 6,0 16,0" fill="${stone.dark}" ${edge4}/>
+    <polygon points="-60,-136 -24,-122 24,-122 60,-136 46,-78 22,-64 -22,-64 -46,-78" fill="${stone.face}" ${edge4}/>
+    <polygon points="-60,-136 -24,-122 24,-122 60,-136 24,-128 -24,-128" fill="${stone.top}" ${edge4}/>
+    <g fill="${glass}" ${edge4}>
       <rect x="-31" y="-114" width="14" height="11"/><rect x="-7" y="-114" width="14" height="11"/><rect x="17" y="-114" width="14" height="11"/>
       <rect x="-16" y="-94" width="13" height="9"/><rect x="3" y="-94" width="13" height="9"/>
     </g>
@@ -1188,17 +1217,17 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   function ruinDroid() {
     const metal = { lit: "#6e6f74", dark: "#3e3f43" };
     const rust = "#6a3a26";
-    const edge3 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
+    const edge4 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
     const leg = (pts, tone2) => `<polyline points="${pts}" fill="none" stroke="${LINE}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
     <polyline points="${pts}" fill="none" stroke="${tone2}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
     return `<g>
     ${leg("-8,-104 -38,-130 -50,-10", metal.dark)}
     ${leg("8,-104 38,-130 50,-10", metal.dark)}
-    <polygon points="-18,-112 18,-112 9,-74 -9,-74" fill="${metal.dark}" ${edge3}/>
-    <polygon points="-25,-152 25,-152 31,-112 -31,-112" fill="${metal.lit}" ${edge3}/>
-    <polygon points="-25,-152 25,-152 27,-140 -27,-140" fill="${rust}" ${edge3}/>
-    <polygon points="-15,-152 15,-152 9,-184 -9,-184" fill="${metal.lit}" ${edge3}/>
-    <circle cx="13" cy="-160" r="4" fill="#ffd23a" ${edge3}/>
+    <polygon points="-18,-112 18,-112 9,-74 -9,-74" fill="${metal.dark}" ${edge4}/>
+    <polygon points="-25,-152 25,-152 31,-112 -31,-112" fill="${metal.lit}" ${edge4}/>
+    <polygon points="-25,-152 25,-152 27,-140 -27,-140" fill="${rust}" ${edge4}/>
+    <polygon points="-15,-152 15,-152 9,-184 -9,-184" fill="${metal.lit}" ${edge4}/>
+    <circle cx="13" cy="-160" r="4" fill="#ffd23a" ${edge4}/>
     ${leg("-14,-106 -60,-136 -80,0", metal.lit)}
     ${leg("14,-106 60,-136 80,0", metal.lit)}
   </g>`;
@@ -1508,6 +1537,113 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   <text x="500" y="56" text-anchor="middle" fill="#6f8a84" font-family="Cinzel, serif" font-size="16" letter-spacing="5">KASHYYYK \xB7 THE SHADOWLANDS</text>`;
   }
 
+  // js/art/manaan.js
+  var LINE4 = "#05101a";
+  var edge3 = `stroke="${LINE4}" stroke-width="1.5" stroke-linejoin="round"`;
+  function submersible({ light = true } = {}) {
+    return `<g>
+    ${light ? '<polygon points="58,-4 260,-46 260,46 58,6" fill="#cfefff" opacity=".08"/>' : ""}
+    <path d="M-64 -6 L-84 -26 L-80 2 L-84 24 L-62 8 Z" fill="#6a7c86" ${edge3}/>
+    <path d="M-62 0 Q-62 -28 -14 -30 L30 -30 Q62 -28 62 0 Q62 26 30 28 L-14 28 Q-62 26 -62 0 Z" fill="#c9cfc8" ${edge3}/>
+    <path d="M-58 10 Q-30 24 30 22 Q58 18 60 6 Q60 26 30 28 L-14 28 Q-58 26 -58 10 Z" fill="#8e9790"/>
+    <path d="M-20 -30 L-12 -42 L18 -42 L24 -30 Z" fill="#8e9790" ${edge3}/>
+    <rect x="-46" y="-4" width="40" height="6" rx="2" fill="#7a2a22" ${edge3}/>
+    <circle cx="28" cy="-2" r="16" fill="#123548" ${edge3}/>
+    <path d="M18 -10 Q26 -16 34 -12" fill="none" stroke="#7fd8ff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+    <circle cx="60" cy="2" r="4" fill="#fff4c8" ${edge3}/>
+  </g>`;
+  }
+  function subGlyph() {
+    return `<svg viewBox="-20 -20 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0 -15 Q8 -12 8 0 Q8 12 0 15 Q-8 12 -8 0 Q-8 -12 0 -15 Z" fill="#c9cfc8" stroke="${LINE4}" stroke-width="1.6"/>
+    <path d="M-7 11 L-11 17 L0 14 L11 17 L7 11" fill="#6a7c86" stroke="${LINE4}" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="0" cy="-6" r="4" fill="#123548" stroke="${LINE4}" stroke-width="1.2"/>
+  </svg>`;
+  }
+  function sharkFin() {
+    return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path class="sea-fin" d="M8 28 Q20 8 26 6 Q24 18 30 28 Z" fill="#5d6a72" stroke="${LINE4}" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M4 30 Q12 26 20 30 T36 30" fill="none" stroke="#e88" stroke-width="1.4" opacity=".55"/>
+  </svg>`;
+  }
+  function beaconGlyph({ on = true } = {}) {
+    return `<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="20" cy="20" r="12" fill="#3a4448" stroke="${LINE4}" stroke-width="1.5"/>
+    <circle cx="20" cy="20" r="5" fill="${on ? "#ffd24a" : "#1b2224"}" ${on ? 'class="sea-blink"' : ""}/>
+  </svg>`;
+  }
+  function firaxan() {
+    return `<g>
+    <path d="M-54 0 L-72 -18 L-66 0 L-72 16 Z" fill="#4e5a62" ${edge3}/>
+    <path d="M-58 0 Q-30 -20 20 -16 Q48 -12 58 2 Q40 12 10 12 Q-30 12 -58 0 Z" fill="#6b7880" ${edge3}/>
+    <path d="M-10 -16 L2 -36 L12 -16 Z" fill="#4e5a62" ${edge3}/>
+    <path d="M-50 2 Q-20 12 30 10 Q46 8 56 4 Q40 12 10 12 Q-30 12 -50 2 Z" fill="#a9b4b0"/>
+    <circle cx="38" cy="-4" r="2.4" fill="#e04a3a"/>
+  </g>`;
+  }
+  function surveyBeacon({ on = true } = {}) {
+    return `<g>
+    <polygon points="-22,0 22,0 14,-10 -14,-10" fill="#3a4448" ${edge3}/>
+    <rect x="-4" y="-78" width="8" height="70" fill="#56646a" ${edge3}/>
+    <rect x="-12" y="-92" width="24" height="16" rx="3" fill="#3a4448" ${edge3}/>
+    <circle ${on ? 'class="sea-blink" ' : ""}cx="0" cy="-84" r="5" fill="${on ? "#ffd24a" : "#1b2224"}"/>
+  </g>`;
+  }
+  function rift({ solved = false, beaconOn = true } = {}) {
+    const bubbles = Array.from({ length: 14 }, (_, i) => {
+      const x = (i * 173 + 61) % 1e3;
+      const y = 160 + i * 97 % 360;
+      return `<circle class="sea-bubble" style="animation-delay:${i % 7 * 0.9}s" cx="${x}" cy="${y}" r="${2 + i % 3}" fill="none" stroke="#9fd8ff" stroke-width="1.2" opacity=".5"/>`;
+    }).join("");
+    const kelp = (x, h) => `<path d="M${x} 500 Q${x - 10} ${500 - h / 2} ${x + 4} ${500 - h}" fill="none" stroke="#1f4a3a" stroke-width="5" stroke-linecap="round"/>`;
+    return `
+  <defs>
+    <linearGradient id="sea-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14486a"/><stop offset=".55" stop-color="#0a2a42"/><stop offset="1" stop-color="#04121e"/>
+    </linearGradient>
+    <linearGradient id="sea-ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfe8ff" stop-opacity=".16"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="620" fill="url(#sea-water)"/>
+  <polygon points="300,0 380,0 520,420 340,420" fill="url(#sea-ray)"/>
+  <polygon points="560,0 610,0 700,380 590,380" fill="url(#sea-ray)" opacity=".7"/>
+
+  <!-- the rift walls -->
+  <path d="M0 0 H130 L160 120 L120 230 L170 360 L140 500 H0 Z" fill="#0d2230" ${edge3}/>
+  <path d="M1000 0 H880 L850 140 L900 260 L860 400 L890 500 H1000 Z" fill="#0d2230" ${edge3}/>
+
+  <!-- the seabed -->
+  <path d="M0 500 Q240 482 500 498 T1000 492 V620 H0 Z" fill="#132a2e" ${edge3}/>
+  <path d="M0 540 Q300 526 560 544 T1000 536 V620 H0 Z" fill="#0e2024"/>
+  ${kelp(200, 70)}${kelp(216, 50)}${kelp(470, 60)}${kelp(840, 64)}${kelp(856, 44)}
+
+  <!-- the sharks' nest: a rock arch with sharks circling it -->
+  <path d="M400 500 Q410 440 470 436 Q530 440 540 500 Z" fill="#2a2228" ${edge3}/>
+  <path d="M440 500 Q450 470 470 468 Q490 470 500 500 Z" fill="#120c10"/>
+  <g class="sea-circle"><g transform="translate(470 400) scale(.6)">${firaxan()}</g></g>
+  <g class="sea-circle is-slow"><g transform="translate(470 360) scale(-.5 .5)">${firaxan()}</g></g>
+
+  <!-- the Selkath survey beacon -->
+  <g transform="translate(600 506)">${surveyBeacon({ on: beaconOn })}</g>
+
+  <!-- the Rakatan ruin and its dock -->
+  <g>
+    <polygon points="700,500 720,300 790,270 860,300 880,500" fill="#2c3234" ${edge3}/>
+    <polygon points="742,500 750,380 790,362 830,380 838,500" fill="#1d2224" ${edge3}/>
+    <path d="M720 340 L860 340 M714 420 L866 420" stroke="${LINE4}" stroke-width="2"/>
+    <rect x="660" y="300" width="70" height="20" fill="#3a4246" ${edge3}/>
+    <circle cx="660" cy="310" r="22" fill="none" stroke="${solved ? "#7fe6ff" : "#3c6a74"}" stroke-width="6"/>
+    <circle cx="660" cy="310" r="22" fill="none" stroke="${LINE4}" stroke-width="1.5"/>
+  </g>
+
+  <!-- Revan's sub: coming down into the rift, or clamped to the dock -->
+  ${solved ? `<g transform="translate(592 310) scale(.8)">${submersible({ light: false })}</g>` : `<g class="sea-bob"><g transform="translate(260 230) scale(1.1)">${submersible()}</g></g>`}
+
+  ${bubbles}
+  <text x="500" y="56" text-anchor="middle" fill="#6f98aa" font-family="Cinzel, serif" font-size="16" letter-spacing="5">MANAAN \xB7 THE RIFT</text>`;
+  }
+
   // js/scenes.js
   function stillInside(st, id) {
     if (st?.solved?.includes("tatooine")) return false;
@@ -1612,29 +1748,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   </svg>`;
     },
     kashyyyk: (st) => `<svg ${VB}>${shadowlands({ solved: !!st?.solved?.includes("kashyyyk") })}</svg>`,
-    dining: () => `<svg ${VB}>${DEFS}${backdrop(400)}
-    <path d="M110 420 L890 420 L960 600 L40 600Z" fill="#c9b88f" opacity=".14"/>
-    <path d="M110 420 L890 420 L960 600 L40 600Z" fill="none" stroke="#6b5a3a" stroke-width="2"/>
-    <rect x="150" y="410" width="700" height="16" fill="url(#wood)"/>
-    ${[200, 400, 600, 790].map((x) => `
-      <g transform="translate(${x} 300)">
-        <rect x="-4" y="0" width="8" height="112" fill="#2a1c12"/>
-        <rect x="-34" y="-72" width="68" height="76" rx="8" fill="#241730" stroke="#3a2618" stroke-width="4"/>
-        <rect x="-26" y="-60" width="52" height="52" fill="#1a1020"/>
-      </g>`).join("")}
-    ${[320, 500, 680].map((x) => `
-      <g transform="translate(${x} 470)">
-        <ellipse cx="0" cy="0" rx="62" ry="20" fill="#3a3038" stroke="#58484f" stroke-width="2"/>
-        <ellipse cx="0" cy="-3" rx="44" ry="13" fill="#241b28"/>
-      </g>`).join("")}
-    <g transform="translate(500 400)">
-      <rect x="-7" y="-4" width="14" height="10" fill="#6b5a3a"/>
-      <path d="M0 -4v-46M0 -30h-34v-14M0 -30h34v-14" stroke="#6b5a3a" stroke-width="4" fill="none"/>
-    </g>
-    ${candle(500, 350, 0.85)} ${candle(466, 364, 0.7)} ${candle(534, 364, 0.7)}
-    ${cobweb(0, 0, 170)} ${cobweb(1e3, 20, 150, -1)}
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Cinzel, serif" font-size="17" letter-spacing="7">THE DINING ROOM</text>
-  </svg>`,
+    manaan: (st) => `<svg ${VB}>${rift({ solved: !!st?.solved?.includes("manaan"), beaconOn: !st?.puzzles?.manaan?.pulsed })}</svg>`,
     generator: () => `<svg ${VB}>${DEFS}
     <rect width="1000" height="620" fill="#100a14"/>
     <rect y="450" width="1000" height="170" fill="#1a1016"/>
@@ -1712,16 +1826,14 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       <circle cx="26" cy="28" r="1.6" fill="#d8fbff"/><circle cx="32" cy="21" r="1.6" fill="#ffd27a"/>
     `)
     },
-    spider: {
-      name: "The Widow's Pet",
+    map_manaan: {
+      name: "Star Map \u2014 Manaan",
       icon: wrap(`
-      <g stroke="#8d7a52" stroke-width="1.7" fill="none" stroke-linecap="round">
-        <path d="M18 22 7 14M18 26 6 25M19 30 8 36M21 33l-6 8M30 22l11-8M30 26l12-1M29 30l11 6M27 33l6 8"/>
-      </g>
-      <ellipse cx="24" cy="28" rx="7" ry="9" fill="#1a0f1e" stroke="#8d7a52" stroke-width="1.6"/>
-      <circle cx="24" cy="19" r="4.6" fill="#241a1f" stroke="#8d7a52" stroke-width="1.4"/>
-      <path d="M24 24v8M21 28h6" stroke="#8d2230" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="22.2" cy="18" r="1" fill="#c8a24a"/><circle cx="25.8" cy="18" r="1" fill="#c8a24a"/>
+      <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#12202a" stroke="#3f6a80" stroke-width="1.6"/>
+      <circle cx="24" cy="24" r="11" fill="#0c2030" stroke="#6ec3ff" stroke-width="1.2"/>
+      <path d="M16 22 21 29 27 19 32 26" fill="none" stroke="#6ec3ff" stroke-width="1.3"/>
+      <circle cx="16" cy="22" r="1.3" fill="#d6efff"/><circle cx="21" cy="29" r="1.3" fill="#d6efff"/>
+      <circle cx="27" cy="19" r="1.6" fill="#d6efff"/><circle cx="32" cy="26" r="1.6" fill="#ffd27a"/>
     `)
     },
     rose: {
@@ -1736,7 +1848,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     `)
     }
   };
-  var ITEM_ORDER = ["map_dantooine", "map_tatooine", "map_kashyyyk", "spider", "rose"];
+  var ITEM_ORDER = ["map_dantooine", "map_tatooine", "map_kashyyyk", "map_manaan", "rose"];
 
   // js/puzzles/ritual.js
   var POINTS = [
@@ -1766,7 +1878,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     hints: [
       "The star is drawn in one stroke without lifting the hand. Lay the first offering where the stroke begins, the second where it goes next, and so on.",
       "From the crown, a single stroke travels to the lower right, then across to the upper left, then to the upper right, then to the lower left.",
-      "Crown: grave dust. Lower right: elixir. Upper left: nightshade. Upper right: spider. Lower left: rose. Then read the curse so the lines rhyme in pairs \u2014 thrive/alive, old/hold \u2014 and end on the seal."
+      "Crown: the Dantooine map. Lower right: Tatooine. Upper left: Kashyyyk. Upper right: Manaan. Lower left: the rose. Then read the curse so the lines rhyme in pairs \u2014 thrive/alive, old/hold \u2014 and end on the seal."
     ],
     render(api) {
       const saved = api.load();
@@ -2567,149 +2679,209 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     }
   };
 
-  // js/puzzles/dining.js
-  var TOTAL = 14;
-  var PLATES = [
-    { key: "gomez", name: "Gomez", want: 8 },
-    { key: "morticia", name: "Morticia", want: 4 },
-    { key: "wednesday", name: "Wednesday", want: 2 }
+  // js/puzzles/manaan.js
+  var MAP = [
+    "...##.#...",
+    ".......#.#",
+    "..##...D..",
+    "......B...",
+    "#.....NN.#",
+    "#.........",
+    "........#.",
+    "S....#...."
   ];
-  var SPIDER = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <g stroke="#b5a893" stroke-width="1.4" fill="none" stroke-linecap="round">
-    <path d="M9 10 3 6M9 12H2M9 15l-6 4M18 10l3-4M18 12h4M18 15l3 4"/>
-  </g>
-  <ellipse cx="13.5" cy="13" rx="4.2" ry="5.2" fill="#15101a" stroke="#b5a893" stroke-width="1.2"/>
-  <circle cx="13.5" cy="8" r="2.6" fill="#241a1f" stroke="#b5a893" stroke-width="1"/>
-</svg>`;
-  var WIDOW = `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <g stroke="#c8a24a" stroke-width="1.8" fill="none" stroke-linecap="round">
-    <path d="M18 22 7 14M18 26 6 25M19 30 8 36M21 33l-6 8M30 22l11-8M30 26l12-1M29 30l11 6M27 33l6 8"/>
-  </g>
-  <ellipse cx="24" cy="28" rx="7.5" ry="9.5" fill="#15101a" stroke="#c8a24a" stroke-width="1.6"/>
-  <circle cx="24" cy="19" r="4.6" fill="#241a1f" stroke="#c8a24a" stroke-width="1.4"/>
-  <path d="M24 24v8M21 28h6" stroke="#8d2230" stroke-width="2.2" stroke-linecap="round"/>
-</svg>`;
-  var dining_default = {
-    id: "dining",
-    title: "The Deadly Dining Table",
-    hotspotLabel: "Set the table",
-    brief: "Dinner is served, and the guests have opinions about portion sizes. Serve every spider on the cloth without breaking a single rule.",
+  var W = 10;
+  var H = 8;
+  var DIRS = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] };
+  var ANGLE = { U: 0, R: 90, D: 180, L: 270 };
+  var find = (ch) => {
+    const y = MAP.findIndex((r) => r.includes(ch));
+    return [MAP[y].indexOf(ch), y];
+  };
+  var START2 = find("S");
+  var DOCK = find("D");
+  var STEP_MS = 75;
+  function drift(from, d, pulsed) {
+    const [dx, dy] = DIRS[d];
+    const solid = (x2, y2) => x2 < 0 || y2 < 0 || x2 >= W || y2 >= H || "#B".includes(MAP[y2][x2]);
+    const path = [];
+    let [x, y] = from;
+    let overDock = false;
+    while (!solid(x + dx, y + dy)) {
+      x += dx;
+      y += dy;
+      path.push([x, y]);
+      if (!pulsed && MAP[y][x] === "N") return { path, end: from, nest: true, overDock };
+      if (x === DOCK[0] && y === DOCK[1]) overDock = true;
+    }
+    return { path, end: [x, y], nest: false, overDock };
+  }
+  var manaan_default = {
+    id: "manaan",
+    title: "The Rift",
+    hotspotLabel: "Take the submersible down",
+    brief: "The rift drops away under the sub. Somewhere below is a Rakatan ruin with an old dock. The currents down here grab hold and don\u2019t let go.",
     hints: [
-      "Work backwards from Wednesday. Her portion is the only number the menu states outright.",
-      "Doubling from Wednesday gives you Morticia, and doubling again gives you Gomez. Check the three portions add up to everything on the cloth.",
-      "Gomez 8, Morticia 4, Wednesday 2 \u2014 fourteen spiders, no leftovers."
+      "The dock can\u2019t stop you on its own. Something right behind it has to. Which side of the dock has rock directly past it?",
+      "Work backwards from the dock: you can only arrive moving up, with the rock above it to stop you. The firaxan nest blocks the short way to that column. Clear it with the pulse, or go around.",
+      "Short line: fire the pulse, then up, right, up. Or leave the sharks alone and go the long way: right, up, right, down, right, down, left, up."
     ],
     render(api) {
       const saved = api.load();
-      let placed = saved.placed || { gomez: 0, morticia: 0, wednesday: 0 };
-      let picked = false;
-      const root = el("div", { class: "puzzle-grid" });
-      const verdict = el("p", { class: "verdict" }, "\xA0");
-      const menu = el("div", { class: "vellum", html: `
-      <h4>Tonight \u2014 Arachnid Stew</h4>
-      <p>The Master takes twice what the Mistress takes.<br>
-      The Mistress takes twice what the Daughter takes.<br>
-      The Daughter takes two; she is watching her figure.<br>
-      Nothing is left on the cloth \u2014 the house does not tolerate leftovers.</p>
-      <p class="muted-note" style="color:#5c3b1f">Beneath, in pencil: \u201CServe left to right and the
-      numbers will open something in the cellar.\u201D</p>` });
-      const cloth = el("div", { class: "table-cloth" });
-      const platesRow = el("div", { class: "plates" });
-      const pool = el("div", { class: "cloth-pool" });
-      cloth.append(platesRow, pool);
-      function remaining() {
-        return TOTAL - PLATES.reduce((n, p) => n + placed[p.key], 0);
+      let pos = Array.isArray(saved.pos) ? saved.pos : [...START2];
+      let moves = saved.moves || 0;
+      let pulsed = !!saved.pulsed;
+      let facing = saved.facing || "U";
+      let busy = false;
+      let done = false;
+      const root = el("div", { class: "puzzle-grid sea-room" });
+      const sea = el("div", { class: "sea-grid", role: "img", "aria-label": "Map of the rift floor" });
+      const sub = el("div", { class: "sea-sub", html: subGlyph() });
+      const count = el("output", { class: "sea-moves" }, String(moves));
+      const log = el("p", { class: "sea-log", "aria-live": "polite" }, "Reach the dock. You have to stop on it.");
+      const pulseBtn = el("button", { class: "btn", type: "button" }, "Fire stun pulse");
+      const resetBtn = el("button", { class: "btn", type: "button" }, "Start again");
+      const persist = () => api.save({ pos, moves, pulsed, facing });
+      const say = (t) => {
+        log.textContent = t;
+      };
+      function drawCells() {
+        sea.replaceChildren(...MAP.flatMap((row, y) => [...row].map((ch, x) => {
+          const kind = { "#": "rock", B: "beacon", N: pulsed ? "" : "nest", D: "dock" }[ch] || "";
+          const html = kind === "beacon" ? beaconGlyph({ on: !pulsed }) : kind === "nest" ? sharkFin() : kind === "dock" ? "<span>DOCK</span>" : "";
+          return el("div", { class: `sea-cell ${kind ? "is-" + kind : ""}`, "data-x": x, "data-y": y, html });
+        })), sub);
       }
-      function draw() {
-        platesRow.replaceChildren();
-        for (const p of PLATES) {
-          const dish = el("div", { class: "plate-dish" });
-          for (let i = 0; i < placed[p.key]; i++) {
-            dish.append(el("span", { class: "spider", html: SPIDER, style: `transform:rotate(${i * 47 % 360}deg)` }));
-          }
-          const plate = el("div", {
-            class: "plate",
-            role: "button",
-            tabindex: "0",
-            "aria-label": `${p.name}'s plate, ${placed[p.key]} spiders. Click to serve or take one back.`
-          }, dish, el("span", { class: "plate-name" }, p.name, " ", el("span", { class: "plate-count" }, `(${placed[p.key]})`)));
-          const act = () => {
-            if (picked) {
-              if (remaining() <= 0) return;
-              placed = { ...placed, [p.key]: placed[p.key] + 1 };
-              picked = false;
-              api.sfx.place();
-            } else if (placed[p.key] > 0) {
-              placed = { ...placed, [p.key]: placed[p.key] - 1 };
-              api.sfx.click();
-            } else {
-              return;
-            }
-            api.save({ placed });
-            draw();
-          };
-          plate.addEventListener("click", act);
-          plate.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              act();
-            }
-          });
-          platesRow.append(plate);
-        }
-        pool.replaceChildren();
-        const left = remaining();
-        for (let i = 0; i < left; i++) {
-          const s = el("button", {
-            class: `spider${picked && i === 0 ? " picked" : ""}`,
-            type: "button",
-            html: SPIDER,
-            "aria-label": "A spider on the cloth",
-            style: `transform:rotate(${i * 61 % 360}deg)`
-          });
-          s.addEventListener("click", () => {
-            picked = !picked;
-            api.sfx.pick();
-            draw();
-          });
-          pool.append(s);
-        }
-        if (!left) pool.append(el("p", { class: "muted-note" }, "The cloth is bare."));
-        hint.textContent = picked ? "A spider is in your hand. Click a plate to serve it." : `${left} still on the cloth. Click one to pick it up, or click a plate to take one back.`;
+      function placeSub(x, y) {
+        sub.style.left = `${x / W * 100}%`;
+        sub.style.top = `${y / H * 100}%`;
+        sub.style.setProperty("--turn", `${ANGLE[facing]}deg`);
       }
-      const hint = el("p", { class: "muted-note" });
-      const ring = el("button", { class: "btn btn-primary", type: "button" }, "Ring the dinner bell");
-      ring.addEventListener("click", () => {
-        if (remaining() > 0) {
-          verdict.className = "verdict is-no";
-          verdict.textContent = "Leftovers. The chandelier makes a noise you do not like.";
-          api.wrong();
+      function move(d) {
+        if (busy || done) return;
+        const result = drift(pos, d, pulsed);
+        facing = d;
+        if (!result.path.length) {
+          placeSub(...pos);
+          say("Rock. The sub won\u2019t go that way.");
           return;
         }
-        if (PLATES.every((p) => placed[p.key] === p.want)) {
-          api.solve();
-        } else {
-          verdict.className = "verdict is-no";
-          verdict.textContent = "Somebody is insulted. The portions are wrong and everything scuttles back onto the cloth.";
-          placed = { gomez: 0, morticia: 0, wednesday: 0 };
-          api.save({ placed });
-          draw();
-          api.wrong();
-        }
+        busy = true;
+        moves += 1;
+        count.textContent = String(moves);
+        api.sfx.click();
+        const from = pos;
+        let i = 0;
+        const tick = setInterval(() => {
+          if (!sub.isConnected) {
+            clearInterval(tick);
+            return;
+          }
+          placeSub(...result.path[i]);
+          i += 1;
+          if (i < result.path.length) return;
+          clearInterval(tick);
+          if (result.nest) {
+            api.wrong();
+            sub.classList.add("is-hit");
+            say("Firaxan sharks boil out of the nest and drive you back.");
+            setTimeout(() => {
+              sub.classList.remove("is-hit");
+              placeSub(...from);
+              busy = false;
+              persist();
+            }, 450);
+            return;
+          }
+          pos = result.end;
+          busy = false;
+          persist();
+          if (pos[0] === DOCK[0] && pos[1] === DOCK[1]) dock();
+          else say(result.overDock ? "You drift straight over the dock. Nothing there to stop you." : "The current lets go.");
+        }, STEP_MS);
+      }
+      function dock() {
+        done = true;
+        api.sfx.place();
+        root.classList.add("is-docked");
+        pulseBtn.disabled = true;
+        resetBtn.disabled = true;
+        say(`Docked in ${moves} moves. The clamps take hold.`);
+        log.after(el("p", { class: "sea-after" }, pulsed ? "Survey beacon offline. The Selkath will want to know why." : "The sharks never knew you were there."));
+        setTimeout(() => api.solve(), 2400);
+      }
+      pulseBtn.addEventListener("click", () => {
+        if (pulsed || busy || done) return;
+        pulsed = true;
+        pulseBtn.disabled = true;
+        api.sfx.pick();
+        sea.classList.remove("is-pulse");
+        void sea.offsetWidth;
+        sea.classList.add("is-pulse");
+        drawCells();
+        placeSub(...pos);
+        persist();
+        say("The pulse rolls out. The sharks scatter. A Selkath survey beacon flickers and goes dark.");
       });
-      draw();
-      root.append(menu, hint, cloth, el("div", { class: "stack" }, ring), verdict);
+      resetBtn.addEventListener("click", () => {
+        if (busy || done) return;
+        api.sfx.click();
+        pos = [...START2];
+        moves = 0;
+        facing = "U";
+        count.textContent = "0";
+        placeSub(...pos);
+        persist();
+        say(pulsed ? "Back to the top of the rift. The beacon is still dark." : "Back to the top of the rift.");
+      });
+      const arrows = el(
+        "div",
+        { class: "sea-arrows" },
+        ...[["U", "\u2191", "Up"], ["L", "\u2190", "Left"], ["D", "\u2193", "Down"], ["R", "\u2192", "Right"]].map(([d, k, label]) => {
+          const b = el("button", { class: `sea-arrow is-${d}`, type: "button", "aria-label": label, "data-d": d }, k);
+          b.addEventListener("click", () => move(d));
+          return b;
+        })
+      );
+      const onKey = (e) => {
+        if (!sea.isConnected) {
+          document.removeEventListener("keydown", onKey);
+          return;
+        }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const d = { ArrowUp: "U", ArrowDown: "D", ArrowLeft: "L", ArrowRight: "R", w: "U", s: "D", a: "L", d: "R" }[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+        if (!d) return;
+        e.preventDefault();
+        move(d);
+      };
+      document.addEventListener("keydown", onKey);
+      drawCells();
+      placeSub(...pos);
+      if (pulsed) pulseBtn.disabled = true;
+      root.append(el(
+        "div",
+        { class: "sea-layout" },
+        sea,
+        el(
+          "div",
+          { class: "sea-side" },
+          el("p", { class: "sea-label" }, "Moves"),
+          count,
+          arrows,
+          el("p", { class: "muted-note" }, "Arrow keys or WASD work too."),
+          el("div", { class: "stack" }, pulseBtn, resetBtn),
+          log
+        )
+      ));
       return root;
-    },
-    /** Shown once the table is correct — the reward screen reveals the combination. */
-    reward: { widow: WIDOW, code: "842" }
+    }
   };
 
   // js/puzzles/generator.js
   var N = 1;
   var E = 2;
   var S = 4;
-  var W = 8;
+  var W2 = 8;
   var SIZE = 5;
   var SRC = { r: 2, c: 0 };
   var DST = { r: 2, c: 4 };
@@ -2736,9 +2908,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const stack = [{ ...SRC }];
     const dirs = [
       { bit: N, opp: S, dr: -1, dc: 0 },
-      { bit: E, opp: W, dr: 0, dc: 1 },
+      { bit: E, opp: W2, dr: 0, dc: 1 },
       { bit: S, opp: N, dr: 1, dc: 0 },
-      { bit: W, opp: E, dr: 0, dc: -1 }
+      { bit: W2, opp: E, dr: 0, dc: -1 }
     ];
     while (stack.length) {
       const cur = stack[stack.length - 1];
@@ -2753,7 +2925,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       seen.add(idx(pick.r, pick.c));
       stack.push({ r: pick.r, c: pick.c });
     }
-    masks[idx(SRC.r, SRC.c)] |= W;
+    masks[idx(SRC.r, SRC.c)] |= W2;
     masks[idx(DST.r, DST.c)] |= E;
     const turns = masks.map((m, i) => {
       if (!m) return 0;
@@ -2766,14 +2938,14 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   function energised(masks, turns) {
     const live = /* @__PURE__ */ new Set();
     const at = (r, c) => rotate(masks[idx(r, c)], turns[idx(r, c)]);
-    if (!(at(SRC.r, SRC.c) & W)) return live;
+    if (!(at(SRC.r, SRC.c) & W2)) return live;
     const queue = [SRC];
     live.add(idx(SRC.r, SRC.c));
     const steps = [
       { bit: N, opp: S, dr: -1, dc: 0 },
-      { bit: E, opp: W, dr: 0, dc: 1 },
+      { bit: E, opp: W2, dr: 0, dc: 1 },
       { bit: S, opp: N, dr: 1, dc: 0 },
-      { bit: W, opp: E, dr: 0, dc: -1 }
+      { bit: W2, opp: E, dr: 0, dc: -1 }
     ];
     while (queue.length) {
       const { r, c } = queue.shift();
@@ -2795,9 +2967,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       mask & N ? "M24 24V0" : "",
       mask & E ? "M24 24H48" : "",
       mask & S ? "M24 24V48" : "",
-      mask & W ? "M24 24H0" : ""
+      mask & W2 ? "M24 24H0" : ""
     ].filter(Boolean).map((d) => `<path class="wire" d="${d}"/>`).join("");
-    const cap = [N, E, S, W].filter((b) => mask & b).length === 1 ? '<circle class="node" cx="24" cy="24" r="7"/>' : '<circle class="node" cx="24" cy="24" r="4"/>';
+    const cap = [N, E, S, W2].filter((b) => mask & b).length === 1 ? '<circle class="node" cx="24" cy="24" r="7"/>' : '<circle class="node" cx="24" cy="24" r="4"/>';
     return `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${arms}${cap}</svg>`;
   }
   var generator_default = {
@@ -2806,7 +2978,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     hotspotLabel: "Open the lockbox",
     brief: "A lockbox bolted to a crate, and behind it a generator that has not run since the last funeral.",
     hints: [
-      "The dinner table already gave you three digits. Dial them in the order they were served, left to right.",
+      "Look at the generator itself before you touch the lockbox. Someone has scratched three digits into the paint.",
       "In the conduit, click a segment to turn it a quarter turn. Lit segments are carrying current \u2014 build outward from the live end rather than guessing at the far side.",
       "The combination is 842. For the conduit, work from the mains on the left and follow the lit wire; every dead end you create is a segment pointing at a wall."
     ],
@@ -3021,29 +3193,47 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       }
     },
     {
-      id: "dining",
-      name: "The Dining Room",
-      scene: SCENES.dining,
-      puzzle: dining_default,
-      item: "spider",
-      line: CURSE[3],
-      caption: "Three places set. Fourteen guests already seated, and none of them at the table.",
+      id: "manaan",
+      name: "Manaan \u2014 The Rift",
+      scene: SCENES.manaan,
+      puzzle: manaan_default,
+      item: "map_manaan",
+      rewardDelay: 500,
+      caption: "Hundreds of metres under Manaan\u2019s endless ocean, the rift drops away into the dark. At the bottom, a Rakatan ruin with an old dock.",
       hotspots: [
-        { x: 12, y: 62, w: 76, h: 34, label: "Set the table", action: "puzzle" },
+        { x: 14, y: 28, w: 26, h: 20, label: "Your submersible", action: "puzzle" },
         {
-          x: 42,
-          y: 42,
-          w: 16,
-          h: 20,
-          label: "The candelabra",
+          x: 38,
+          y: 55,
+          w: 18,
+          h: 27,
+          label: "The sharks\u2019 nest",
           action: "flavour",
-          text: "Lit. Dripping. Nobody in this house will admit to owning matches."
+          text: "A hollow rock arch, and firaxan sharks circling it, slow and patient. Every so often one turns and looks at the sub as if measuring it."
+        },
+        {
+          x: 57,
+          y: 64,
+          w: 7,
+          h: 18,
+          label: "A Selkath survey beacon",
+          action: "flavour",
+          text: "Selkath markings, a slow yellow blink. It is counting the sharks and watching the ruin, and it would notice anything loud happening down here."
+        },
+        {
+          x: 64,
+          y: 42,
+          w: 26,
+          h: 40,
+          label: "The Rakatan ruin",
+          action: "flavour",
+          text: "Older than the Selkath cities overhead. The dock ring on its side is still the right size for your sub, which is not a comforting thought."
         }
       ],
       reward: {
-        title: "She was under the tureen the whole time",
-        text: "The portions balance. A fat black widow walks out from under the lid, drops a tag at your feet, and waits to be carried.",
-        clue: "Take the largest widow and bring the numbers to the place where power hums: 8 \xB7 4 \xB7 2."
+        title: "The Ruin Opens",
+        text: "The dock clamps on with a long groan. Behind the hatch the air is dry and cold, and the fourth Star Map is turning slowly in the dark, as if it had been waiting for you.",
+        clue: "The last route on the map leads to a dead red world of tombs, where the Sith buried their lords and their academy still trains new ones."
       }
     },
     {
@@ -3063,7 +3253,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           h: 41,
           label: "The generator",
           action: "flavour",
-          text: "Cold, keyed, and humming anyway. Whatever is powering the lamps upstairs, it is not this."
+          text: "Cold, keyed, and humming anyway. Someone has scratched three numbers into the paint by the key slot: 8 \xB7 4 \xB7 2."
         }
       ],
       reward: {

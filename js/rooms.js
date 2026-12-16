@@ -5,7 +5,7 @@ import { CURSE } from './puzzles/ritual.js';
 import dantooine from './puzzles/dantooine.js';
 import tatooine from './puzzles/tatooine.js';
 import kashyyyk from './puzzles/kashyyyk.js';
-import dining from './puzzles/dining.js';
+import manaan from './puzzles/manaan.js';
 import generator from './puzzles/generator.js';
 import ritual from './puzzles/ritual.js';
 
@@ -79,22 +79,26 @@ export const ROOMS = [
     },
   },
   {
-    id: 'dining',
-    name: 'The Dining Room',
-    scene: SCENES.dining,
-    puzzle: dining,
-    item: 'spider',
-    line: CURSE[3],
-    caption: 'Three places set. Fourteen guests already seated, and none of them at the table.',
+    id: 'manaan',
+    name: 'Manaan — The Rift',
+    scene: SCENES.manaan,
+    puzzle: manaan,
+    item: 'map_manaan',
+    rewardDelay: 500,
+    caption: 'Hundreds of metres under Manaan’s endless ocean, the rift drops away into the dark. At the bottom, a Rakatan ruin with an old dock.',
     hotspots: [
-      { x: 12, y: 62, w: 76, h: 34, label: 'Set the table', action: 'puzzle' },
-      { x: 42, y: 42, w: 16, h: 20, label: 'The candelabra', action: 'flavour',
-        text: 'Lit. Dripping. Nobody in this house will admit to owning matches.' },
+      { x: 14, y: 28, w: 26, h: 20, label: 'Your submersible', action: 'puzzle' },
+      { x: 38, y: 55, w: 18, h: 27, label: 'The sharks’ nest', action: 'flavour',
+        text: 'A hollow rock arch, and firaxan sharks circling it, slow and patient. Every so often one turns and looks at the sub as if measuring it.' },
+      { x: 57, y: 64, w: 7, h: 18, label: 'A Selkath survey beacon', action: 'flavour',
+        text: 'Selkath markings, a slow yellow blink. It is counting the sharks and watching the ruin, and it would notice anything loud happening down here.' },
+      { x: 64, y: 42, w: 26, h: 40, label: 'The Rakatan ruin', action: 'flavour',
+        text: 'Older than the Selkath cities overhead. The dock ring on its side is still the right size for your sub, which is not a comforting thought.' },
     ],
     reward: {
-      title: 'She was under the tureen the whole time',
-      text: 'The portions balance. A fat black widow walks out from under the lid, drops a tag at your feet, and waits to be carried.',
-      clue: 'Take the largest widow and bring the numbers to the place where power hums: 8 · 4 · 2.',
+      title: 'The Ruin Opens',
+      text: 'The dock clamps on with a long groan. Behind the hatch the air is dry and cold, and the fourth Star Map is turning slowly in the dark, as if it had been waiting for you.',
+      clue: 'The last route on the map leads to a dead red world of tombs, where the Sith buried their lords and their academy still trains new ones.',
     },
   },
   {
@@ -108,7 +112,7 @@ export const ROOMS = [
     hotspots: [
       { x: 15, y: 47, w: 18, h: 26, label: 'The lockbox', action: 'puzzle' },
       { x: 43, y: 30, w: 23, h: 41, label: 'The generator', action: 'flavour',
-        text: 'Cold, keyed, and humming anyway. Whatever is powering the lamps upstairs, it is not this.' },
+        text: 'Cold, keyed, and humming anyway. Someone has scratched three numbers into the paint by the key slot: 8 · 4 · 2.' },
     ],
     reward: {
       title: 'Every lamp in the house comes on at once',
