@@ -2,7 +2,7 @@
 
 import * as S from './state.js';
 import * as A from './audio.js';
-import { $, el, showScreen, openOverlay, closeOverlay, toast, mmss } from './ui.js';
+import { $, el, showScreen, openOverlay, closeOverlay, overlayIsOpen, toast, mmss } from './ui.js';
 import { ROOMS, roomById, roomIndex } from './rooms.js';
 import { ITEMS, ITEM_ORDER } from './items.js';
 
@@ -104,11 +104,6 @@ function paintScene(room) {
   const intro = !!room.intro && !(st.seen || []).includes(room.id);
   $('#scene').innerHTML = room.scene(st, { intro });
   $('#scene-caption').textContent = room.caption;
-  if (intro) {
-    S.update({ seen: [...(st.seen || []), room.id] }, { silent: true });
-    A.sfx.thunder();
-    toast(room.intro, 5600);
-  }
 
   const layer = $('#hotspots');
   layer.replaceChildren(...room.hotspots.map((h) => {
@@ -125,6 +120,23 @@ function paintScene(room) {
     });
     return spot;
   }));
+
+  if (intro) {
+    S.update({ seen: [...(st.seen || []), room.id] }, { silent: true });
+    A.sfx.thunder();
+    // the line waits until the dust has settled, then stays up until dismissed
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => showIntro(room), still ? 0 : 2100);
+  }
+}
+
+function showIntro(room) {
+  if (S.get().currentRoom !== room.id) return;
+  if (overlayIsOpen()) { setTimeout(() => showIntro(room), 500); return; }
+  const go = el('button', { class: 'btn btn-primary', type: 'button', onClick: () => closeOverlay() }, 'Find a way out');
+  openOverlay(room.name, el('div', {},
+    el('div', { class: 'vellum' }, el('p', {}, room.intro)),
+    el('div', { class: 'stack', style: 'justify-content:center; margin-top:1.2rem' }, go)));
 }
 
 /* --- navigation ----------------------------------------------------------- */

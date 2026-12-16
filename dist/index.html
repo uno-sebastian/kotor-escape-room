@@ -2902,11 +2902,6 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const intro = !!room.intro && !(st.seen || []).includes(room.id);
     $("#scene").innerHTML = room.scene(st, { intro });
     $("#scene-caption").textContent = room.caption;
-    if (intro) {
-      update({ seen: [...st.seen || [], room.id] }, { silent: true });
-      sfx.thunder();
-      toast(room.intro, 5600);
-    }
     const layer = $("#hotspots");
     layer.replaceChildren(...room.hotspots.map((h) => {
       const done = h.action === "puzzle" && st.solved.includes(room.id);
@@ -2922,6 +2917,26 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       });
       return spot;
     }));
+    if (intro) {
+      update({ seen: [...st.seen || [], room.id] }, { silent: true });
+      sfx.thunder();
+      const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => showIntro(room), still ? 0 : 2100);
+    }
+  }
+  function showIntro(room) {
+    if (get().currentRoom !== room.id) return;
+    if (overlayIsOpen()) {
+      setTimeout(() => showIntro(room), 500);
+      return;
+    }
+    const go = el("button", { class: "btn btn-primary", type: "button", onClick: () => closeOverlay() }, "Find a way out");
+    openOverlay(room.name, el(
+      "div",
+      {},
+      el("div", { class: "vellum" }, el("p", {}, room.intro)),
+      el("div", { class: "stack", style: "justify-content:center; margin-top:1.2rem" }, go)
+    ));
   }
   function goTo(roomId) {
     const room = roomById(roomId);
