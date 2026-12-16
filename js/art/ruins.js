@@ -26,51 +26,53 @@ function screenPanel(x, y, w, h, glyph, on) {
 }
 
 /**
- * An ancient console: a fan-shaped stone shell, open toward the viewer and
- * raised into a horn at each end, with a row of glyph screens set into its
- * inner wall, on an open, inverted-trapezoid frame stand. It is turned a
- * little toward the middle of the room; `mirror` flips it for the right side.
+ * An ancient console, built like an old low-poly model: a fan-shaped stone
+ * shell made of a few flat facets, open toward the viewer and raised into a
+ * horn at each end, with a row of glyph screens set into its inner wall, on
+ * an open, inverted-trapezoid frame stand. It faces straight ahead;
+ * `mirror` only flips it, for the right side of the room.
  *   screen: 'on'  — the screens glow, the console is waiting
  *           'off' — dark, the console is done
  * Base at (0, 0), about 140 units tall and 120 wide.
  */
 export function ruinConsole({ screen = 'on', mirror = false } = {}) {
   const on = screen === 'on';
-  const stone = { lit: '#8d856f', mid: '#6c6553', dark: '#45402f', deep: '#2a2720' };
-  const vents = (x, dir) => [0, 6, 12].map((dy) =>
-    `<path d="M${x} ${-110 + dy} l${dir * 7} ${-2}" />`).join('');
-  return `<g transform="${mirror ? 'scale(-1 1) ' : ''}skewY(-6)">
+  // flat shading, lit from the upper left: each facet is one tone
+  const stone = { lit: '#8d856f', left: '#7f7862', right: '#6c6553', mid: '#6c6553', dark: '#45402f', deep: '#2a2720' };
+  const face = (pts, fill) => `<polygon points="${pts}" fill="${fill}" stroke="${LINE}" stroke-width="1.2" stroke-linejoin="round"/>`;
+  const vents = (x, dir) => [0, 7].map((dy) =>
+    `<path d="M${x} ${-111 + dy} h${dir * 7}"/>`).join('');
+  return `<g${mirror ? ' transform="scale(-1 1)"' : ''}>
     <!-- stand: an open frame, wide under the shell and narrow at the foot -->
-    <path d="M-30 -62 L-22 -62 L-6 -9 L-12 -9 Z" fill="${stone.dark}" stroke="${LINE}" stroke-width="1.3"/>
-    <path d="M30 -62 L22 -62 L6 -9 L12 -9 Z" fill="${stone.mid}" stroke="${LINE}" stroke-width="1.3"/>
-    <path d="M-15 -10 H15 L13 0 H-13 Z" fill="${stone.mid}" stroke="${LINE}" stroke-width="1.3"/>
-    <path d="M-13 -7 H13" stroke="${stone.lit}" stroke-width="1" opacity=".6"/>
+    ${face('-30,-62 -22,-62 -6,-9 -12,-9', stone.dark)}
+    ${face('30,-62 22,-62 6,-9 12,-9', stone.mid)}
+    ${face('-15,-10 15,-10 13,0 -13,0', stone.mid)}
     <!-- underside of the shell -->
-    <path d="M-42 -84 Q0 -60 42 -84 L30 -62 Q0 -48 -30 -62 Z" fill="${stone.deep}" stroke="${LINE}" stroke-width="1.3"/>
+    ${face('-46,-79 -22,-68 22,-68 46,-79 30,-62 14,-56 -14,-56 -30,-62', stone.deep)}
     <!-- outer flanks of the horns -->
-    <path d="M-60 -137 L-53 -135 L-43 -86 L-49 -80 Z" fill="${stone.dark}" stroke="${LINE}" stroke-width="1.3"/>
-    <path d="M60 -137 L53 -135 L43 -86 L49 -80 Z" fill="${stone.dark}" stroke="${LINE}" stroke-width="1.3"/>
-    <!-- inner wall of the bowl, where the screens sit -->
-    <path d="M-53 -135 Q0 -99 53 -135 L43 -86 Q0 -66 -43 -86 Z" fill="${stone.lit}" stroke="${LINE}" stroke-width="1.3"/>
-    <path d="M-53 -135 Q0 -99 53 -135" fill="none" stroke="#a69d85" stroke-width="1.6"/>
+    ${face('-60,-137 -53,-135 -43,-86 -49,-80', stone.dark)}
+    ${face('60,-137 53,-135 43,-86 49,-80', stone.dark)}
+    <!-- inner wall: three flat facets -->
+    ${face('-53,-135 -24,-122 -20,-76 -43,-86', stone.left)}
+    ${face('-24,-122 24,-122 20,-76 -20,-76', stone.lit)}
+    ${face('24,-122 53,-135 43,-86 20,-76', stone.right)}
     <!-- top edge of the shell, horn to horn -->
-    <path d="M-60 -137 L-53 -135 Q0 -99 53 -135 L60 -137 Q0 -103 -60 -137 Z" fill="${stone.mid}" stroke="${LINE}" stroke-width="1.1"/>
-    <!-- vent slits on the inner flanks -->
-    <g stroke="${stone.deep}" stroke-width="1.6" stroke-linecap="round">${vents(-43, 1)}${vents(43, -1)}</g>
+    ${face('-60,-137 -26,-126 26,-126 60,-137 53,-135 24,-122 -24,-122 -53,-135', stone.mid)}
+    <!-- vent slits on the side facets -->
+    <g stroke="${stone.deep}" stroke-width="1.8">${vents(-44, 1)}${vents(44, -1)}</g>
     <!-- glyph screens: three along the top, a ledge, two below -->
-    ${on ? '<ellipse cx="0" cy="-100" rx="34" ry="16" fill="#5fd6c4" opacity=".14"/>' : ''}
-    ${screenPanel(-31, -118, 14, 12, 0, on)}
-    ${screenPanel(-7, -114, 14, 12, 1, on)}
-    ${screenPanel(17, -118, 14, 12, 0, on)}
-    <path d="M-30 -97 Q0 -93 30 -97 L30 -93.5 Q0 -89.5 -30 -93.5 Z" fill="${stone.dark}" stroke="${LINE}" stroke-width="1"/>
-    <path d="M-30 -93.5 Q0 -89.5 30 -93.5" fill="none" stroke="${stone.deep}" stroke-width="2.4" opacity=".6"/>
-    ${screenPanel(-15, -88, 13, 9, 2, on)}
-    ${screenPanel(2, -88, 13, 9, 3, on)}
+    ${screenPanel(-31, -117, 14, 12, 0, on)}
+    ${screenPanel(-7, -117, 14, 12, 1, on)}
+    ${screenPanel(17, -117, 14, 12, 0, on)}
+    ${face('-30,-98 30,-98 30,-95 -30,-95', stone.dark)}
+    ${screenPanel(-15, -91, 13, 9, 2, on)}
+    ${screenPanel(2, -91, 13, 9, 3, on)}
     <!-- the bowl's floor, in the shadow of the front rim -->
-    <path d="M-44 -84 Q0 -64 44 -84 L43 -86 Q0 -70 -43 -86 Z" fill="${stone.deep}" opacity=".7"/>
-    <!-- front rim, the near edge of the bowl -->
-    <path d="M-49 -80 L-43 -86 Q0 -66 43 -86 L49 -80 Q0 -56 -49 -80 Z" fill="${stone.mid}" stroke="${LINE}" stroke-width="1.3"/>
-    <path d="M-43 -86 Q0 -66 43 -86" fill="none" stroke="#a69d85" stroke-width="1.2" opacity=".8"/>
+    <polygon points="-43,-86 -20,-76 20,-76 43,-86 43,-89 20,-79 -20,-79 -43,-89" fill="${stone.deep}" opacity=".55"/>
+    <!-- front rim, the near edge of the bowl: three facets again -->
+    ${face('-49,-80 -43,-86 -20,-76 -22,-68', stone.left)}
+    ${face('-20,-76 20,-76 22,-68 -22,-68', stone.mid)}
+    ${face('20,-76 43,-86 49,-80 22,-68', stone.dark)}
   </g>`;
 }
 
