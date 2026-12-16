@@ -2,7 +2,7 @@
 
 import * as S from './state.js';
 import * as A from './audio.js';
-import { $, el, showScreen, openOverlay, closeOverlay, overlayIsOpen, toast, mmss, medpacs } from './ui.js';
+import { $, el, showScreen, openOverlay, closeOverlay, overlayIsOpen, toast, mmss, hintIcons } from './ui.js';
 import { ROOMS, roomById, roomIndex } from './rooms.js';
 import { ITEMS, ITEM_ORDER } from './items.js';
 import { stillInside } from './scenes.js';
@@ -63,7 +63,7 @@ export function paint() {
   $('#hud-room').textContent = room.name;
 
   // hints
-  $('#medpacks').replaceChildren(...medpacs(S.MAX_HINTS, st.hintsUsed));
+  $('#hints').replaceChildren(...hintIcons(S.MAX_HINTS, st.hintsUsed));
   $('#btn-hint').disabled = S.hintsLeft() <= 0 || !!st.finished;
 
   // room seals
@@ -310,7 +310,7 @@ export function openMenu(onQuit) {
     el('div', { class: 'vellum' },
       el('h4', {}, 'How this works'),
       el('p', {}, 'Click anything that glows. Worlds open one at a time, and each one teaches you a set of coordinates. Your progress is saved as you go.'),
-      el('p', {}, 'Using the Force costs a medpac and three minutes, and gives you a nudge for the world you are standing on: up to three per world, each one plainer than the last.')),
+      el('p', {}, 'Using the Force costs a hint and three minutes, and gives you a nudge for the world you are standing on: up to three per world, each one plainer than the last.')),
     el('div', { class: 'stack', style: 'justify-content:center; margin-top:1.2rem' },
       el('button', { class: 'btn', type: 'button', onClick: () => { closeOverlay(); S.update({ running: !S.get().running }); paintClock(); toast(S.get().running ? 'The clock resumes.' : 'The clock is held.'); } },
         S.get().running ? 'Hold the clock' : 'Resume the clock'),

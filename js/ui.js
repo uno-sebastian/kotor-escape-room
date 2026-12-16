@@ -124,18 +124,21 @@ export function makeSelector() {
   };
 }
 
-/* --- medpacs (the hint counters) ------------------------------------------ */
+/* --- hint counters --------------------------------------------------------- */
 
-// Two white hexagonal halves with red panels and a dark slot between them.
-const MEDPAC = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <path d="M11 2.5H6.6L3 6.8v10.4l3.6 4.3H11Z" fill="#f2f0ea" stroke="#8c8a86" stroke-width=".8" stroke-linejoin="round"/>
-  <path d="M13 2.5h4.4L21 6.8v10.4l-3.6 4.3H13Z" fill="#f2f0ea" stroke="#8c8a86" stroke-width=".8" stroke-linejoin="round"/>
-  <path d="M9.8 5.6H7.5L5.4 8.1v7.8l2.1 2.5h2.3Z" fill="#d8322a"/>
-  <path d="M14.2 5.6h2.3l2.1 2.5v7.8l-2.1 2.5h-2.3Z" fill="#d8322a"/>
-  <rect x="11" y="8" width="2" height="8" fill="#2a1210"/>
-  <rect x="11.5" y="10" width="1" height="4" fill="#ff5a3c"/>
+// A figure sitting cross-legged in meditation, wrapped in a soft blue glow.
+const HINT_ICON = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="12" cy="12.5" r="11.5" fill="#6fb6ff" opacity=".14"/>
+  <circle cx="12" cy="12.5" r="8.6" fill="#8cc8ff" opacity=".22"/>
+  <circle cx="12" cy="12.5" r="5.6" fill="#b8dcff" opacity=".28"/>
+  <g fill="#eef6ff" stroke="#eef6ff" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="12" cy="5.9" r="2.2" stroke="none"/>
+    <path d="M9.1 9.4Q12 8.3 14.9 9.4L14.5 15.4H9.5Z" stroke-width=".6"/>
+    <path d="M9.3 10 6.6 16.4M14.7 10 17.4 16.4" fill="none" stroke-width="1.5"/>
+    <path d="M4.3 18.6Q12 13.9 19.7 18.6Q12 20.9 4.3 18.6Z" stroke-width=".6"/>
+  </g>
 </svg>`;
 
-/** One medpac per hint; spent ones go grey. */
-export const medpacs = (max, used) => Array.from({ length: max }, (_, i) =>
-  el('span', { class: `medpack${i < used ? ' is-spent' : ''}`, html: MEDPAC }));
+/** One meditating figure per hint; spent ones go grey. */
+export const hintIcons = (max, used) => Array.from({ length: max }, (_, i) =>
+  el('span', { class: `hint-icon${i < used ? ' is-spent' : ''}`, html: HINT_ICON }));

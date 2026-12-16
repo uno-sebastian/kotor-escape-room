@@ -28,7 +28,7 @@ puzzle changes.
   title screen over a starfield; HUD and tray with a red-orange-yellow edge.
 - Fonts: Oxanium (headings, buttons, SVG room labels) and News Cycle (body,
   a free News Gothic revival, like the crawl). Both OFL, Google Fonts.
-- "Use the Force" hint button; medpac hint counters (`medpacs()` in `ui.js`).
+- "Use the Force (hint)" button; meditating-figure hint counters (`hintIcons()` in `ui.js`).
 - Items are "Coordinates — X" (user's pick); tray label "Coordinates"; the
   reward text says "pillar" / "sphere of light" instead of Star Map.
 - Old saves get their journal titles renamed on load (`retitle` in `state.js`).
@@ -72,10 +72,9 @@ puzzle changes.
   first room), then offer a couple of rewrites before changing it. Keep it
   original: no names or wording lifted from the original game.
 
+## Hint icon and labels (done)
 
-- **Hint icon and labels (user, 2026-12-16, not started).** The hint button
-  says "Use the Force" but its counter icon is a medpac. Change the icon to a
-  Force one: a seated figure meditating with a glow around it, like battle
-  meditation (user's pick, 2026-12-16). Call them "hints" in the UI and text instead of "medpacs"
-  (`medpacs()` in `ui.js`, HUD "Hints remaining"), and label the button
+- The hint counters are a seated, meditating figure in a blue glow
+  (`hintIcons()` / `HINT_ICON` in `ui.js`, `.hint-icon` CSS, `#hints` and
+  `#gm-hints`). They're "hints" everywhere now, not medpacs; the button reads
   "Use the Force (hint)".

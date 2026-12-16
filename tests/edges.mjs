@@ -27,7 +27,7 @@ const before = S.get().secondsLeft;
 $('#btn-hint').click(); await sleep(20);
 check('hint charges three minutes', before - S.get().secondsLeft === 180, `${before} → ${S.get().secondsLeft}`);
 check('first hint is the gentlest tier', txt($('#overlay-body')).includes('names are hard enough'));
-check('one medpac spent', $$('.medpack.is-spent').length === 1);
+check('one hint spent', $$('.hint-icon.is-spent').length === 1);
 $('.overlay-close').click(); await sleep(10);
 $('#btn-hint').click(); await sleep(20);
 check('second hint escalates', txt($('#overlay-body')).includes('only its half'));

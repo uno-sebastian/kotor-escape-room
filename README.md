@@ -2,7 +2,7 @@
 
 A point-and-click escape room in the browser, set across five worlds of the Old
 Republic. Five ancient locks, five sets of coordinates, a forty-five minute clock,
-and three medpacs: using the Force for a hint costs one, and three minutes.
+and three hints: using the Force costs one, and three minutes.
 
 This started life as a countdown timer I built to run a real escape room event
 (originally an Addams Family one). The rooms have since been rebuilt around the
