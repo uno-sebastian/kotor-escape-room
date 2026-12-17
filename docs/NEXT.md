@@ -1,8 +1,7 @@
 # Next steps
 
-Updated 2026-12-17. Next: feedback round 5 below. **Room 6, the forge, is built** (the reskin is now
-complete: no Addams left in the game). Everything up to `91d44c0` is pushed;
-the forge design commits and the build after it are not. After each step:
+Updated 2026-12-17. **Feedback round 5 is done** (below); nothing new queued.
+Everything up to `91d44c0` is pushed; the forge build and round 5 are not. After each step:
 `npm run build`, `npm test`, check it in the browser, and commit. Don't push
 without asking.
 
@@ -15,54 +14,38 @@ The local server caches hard: after editing, fetch changed files with
 Answers for every room: `docs/SOLUTIONS.md`. Keep it up to date when a
 puzzle changes.
 
-## NEXT: feedback round 5 (user, 2026-12-17), not started
+## Feedback round 5 (done 2026-12-17, not pushed)
 
-Do these in order; build, test, browser-check (save backup!) and commit after
-each. Ask the user where marked.
+Commits 93906ad, eda8af4, 35014e3, 79be569, 21ffb4a.
+1. The "You" token on the seat is gone with the seat stage (item 6).
+2./3. Intro line 1 no longer has the Council sending you ("Somehow, you have
+   found your way down into it"); line 3 says nobody knows who made the
+   place, only that it is very old. Also reworded: title blurb ("learn what
+   it remembers"), the Kashyyyk hologram ("What this place knows is sealed
+   inside it"), forge battery hint 1 ("The Dantooine consoles told you…").
+   The Dantooine consoles still speak as "we" (it's their own voice).
+4. Tatooine reward text is the user's, word for word.
+5. Forge star: a burning sun whose five long rays are the one-stroke line,
+   with collector nodes at the tips (`sunSvg()` in `js/puzzles/forge.js`).
+   Tokens and filled nodes show the planet name.
+6. Forge is three stages. The foundries waking closes the puzzle; the room
+   scene powers up (conduits run in turn, screens flicker on), then a
+   KOTOR-style dialogue plays over it (`js/finale.js`): teal line on top,
+   framed speaker in the middle, numbered teal replies at the bottom (click
+   or 1–3; click/Enter/Space skips a wait). Beats: he hangs back → reply
+   "[Take the empty seat.]" → "You sit…" → "barely stirring" → thoughts.
+   The frame shows him when he speaks and you when you choose: `figureMasked()`
+   in `js/art/forge.js` (white hood and robes, brown mask, leather chest
+   armour and belt). Saves keep `sat` and `gone`; old saves at done 3 go
+   straight to it (`seated` ones skip the sit beat). The user's current save
+   is one of those.
+7. Test mode (`js/testmode.js`): typing "kotor is the best" opens every seal,
+   grants the coordinates when you enter the forge, makes hints free and
+   unlimited, shows a "Test mode" badge; the run is flagged (`test` in the
+   save, rank "Test run"); new runs are normal. Typed on the title screen it
+   applies to the next run. Edge tests cover it.
 
-1. **Last scene: remove the player's icon.** User confirmed (2026-12-17) it means the "You" token on the seat (`.forge-you`); item 6 removes that step, so nothing extra to do.
-2. **Intro line 1 is too sure** (`STORY` in `js/rooms.js`). "The Jedi Council
-   has sent you down into a ruin…" contradicts the Jedi Student later expecting
-   the Council to expel you both. Make it vaguer: no Council sending you.
-3. **Intro line 3 is too sure.** "Whatever the builders left down here…": we
-   don't know builders made it, only that it is very old. Remove the certainty.
-   Also check other text for "the builders" said as fact (Kashyyyk intro,
-   title blurb "what its builders knew", Dantooine terminal).
-4. **Tatooine reward text** (`ROOMS[1].reward.text`): replace with the user's
-   words exactly: "Out on the sand, the Czerka tech springs an electric trap.
-   Sparks arc everywhere, detonating the mines behind you in a deafening chain
-   of explosions. In the confusion, you lose track of the tech. Through the
-   dust, the krayt dragon waddles away, looking considerably fuller than
-   before." (The old text started "The roof comes down behind you…"; the user
-   gave the new one as the whole replacement.)
-5. **Forge stage 1, the star: no pentagram/witch look.** Keep the star
-   pattern (it's a star forge), but draw it as a sun with small anchor points
-   (collector nodes) instead of a circle-and-pentagram. **Show the planet names**
-   on the coordinate tokens (and on placed points) so "Solar draw" is
-   understandable; keep them recognisable.
-6. **Forge: the seat becomes a cutscene dialogue.** When the first three
-   stages are done, the puzzle is done: close it. Then the room scene shows the
-   station powering up (animation in the background), a pause, and then a
-   KOTOR-style dialogue with the Jedi Student (Malak) over the scene:
-   - Layout like the user's KOTOR screenshot: the speaker's line in teal at
-     the top, the speaker framed in the middle, numbered replies in teal at the
-     bottom (click or press 1–3). Keep the existing lines from stage 4 (hang
-     back, "barely stirring", light/neutral replies, dark wakes it, he smiles)
-     unless the user says otherwise.
-   - Show the Jedi Student (`jediFigure` from `js/art/korriban.js`) when he
-     speaks, and **you** when you choose: a hooded figure in a mask so gender
-     and race are hidden, a light-side look: white hood and robes, a plain
-     brown face mask, brown leather chest armour and belt (the user's reference
-     is Revan's robe; draw our own simple SVG in the game's style, not a copy).
-   - Dark choice → ending as now. Light/neutral: no penalty, line disappears.
-   - Probably drop the seat-ring stage (STAGES becomes 3) and its hints; update
-     tests, SOLUTIONS.md, README row. Old saves with `done: 3` should go
-     straight to the dialogue.
-7. **Testing cheat:** typing "kotor is the best" (anywhere in the game, no
-   input field needed) turns on a test mode: every room seal can be clicked
-   (pick any level; grant the coordinates needed so the forge opens), hints
-   cost no time and no hint count, unlimited. Show a small "test mode" badge.
-   Not saved into normal runs, or at least clearly flagged; add an edge test.
+Open: show the user the cutscene and the masked figure; push when they say.
 
 ## Room 6 build (done 2026-12-16)
 

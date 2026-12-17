@@ -48,6 +48,11 @@ that (see *Building* below), or just push to GitHub Pages.
 Rooms unlock in sequence. Each one teaches you a set of coordinates, and the
 finale needs all five.
 
+**Test mode.** Type `kotor is the best` anywhere (no text field needed): every
+room seal opens, the forge gets its coordinates, and hints are free and
+unlimited. The run shows a "Test mode" badge and ends ranked "Test run"; the
+next new run is a normal one.
+
 ---
 
 ## How it's put together
@@ -64,6 +69,8 @@ js/
   items.js            the five sets of coordinates and their icons
   audio.js            Web Audio synthesis — drone, motif, effects
   ui.js               DOM helpers, focus-trapped overlay, toasts
+  finale.js           the forge's last scene: the seat dialogue over the room
+  testmode.js         watches for the typed test-mode phrase
   puzzles/*.js        one module per puzzle, uniform interface
 tests/                headless playthroughs driven through jsdom
 build.js              bundles everything into dist/index.html
