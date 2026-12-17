@@ -185,6 +185,34 @@ export default {
     };
     const clearOver = () => root.querySelectorAll('.is-over').forEach((z) => z.classList.remove('is-over'));
 
+    // on a phone the plinths and the sand don't fit on one screen, so holding a
+    // statue near the top or bottom edge of the panel scrolls it
+    const EDGE = 56;
+    const scroller = () => {
+      for (let n = root.parentElement; n; n = n.parentElement) {
+        const oy = getComputedStyle(n).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight) return n;
+      }
+      return null;
+    };
+    let last = null;
+    let autoTimer = 0;
+    const autoScroll = () => {
+      autoTimer = 0;
+      if (!drag || !last || !drag.box) return;
+      const r = drag.box.getBoundingClientRect();
+      const top = Math.max(r.top, 0);
+      const bottom = Math.min(r.bottom, window.innerHeight);
+      const step = last.y < top + EDGE ? -(top + EDGE - last.y) / 4
+        : last.y > bottom - EDGE ? (last.y - (bottom - EDGE)) / 4 : 0;
+      if (!step) return;
+      drag.box.scrollTop += Math.max(-18, Math.min(18, step));
+      clearOver();
+      const t = dropTarget(last);
+      if (t) t.classList.add('is-over');
+      autoTimer = requestAnimationFrame(autoScroll);
+    };
+
     root.addEventListener('pointerdown', (e) => {
       const st = e.target.closest('.tomb-statue');
       if (!st || done || e.button > 0) return;
@@ -194,7 +222,7 @@ export default {
       if (!press || e.pointerId !== press.id) return;
       if (!drag && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) {
         const r = press.el.getBoundingClientRect();
-        drag = { el: press.el, dx: press.x - r.left, dy: press.y - r.top };
+        drag = { el: press.el, dx: press.x - r.left, dy: press.y - r.top, box: scroller() };
         // a placeholder keeps the gap, so nothing jumps while the statue is in the air
         drag.ph = el('div', { class: 'tomb-ph', style: `width:${r.width}px;height:${r.height}px` });
         press.el.after(drag.ph);
@@ -210,9 +238,12 @@ export default {
       const t = dropTarget(e);
       clearOver();
       if (t) t.classList.add('is-over');
+      last = { clientX: e.clientX, clientY: e.clientY, y: e.clientY };
+      if (!autoTimer) autoTimer = requestAnimationFrame(autoScroll);
     };
     const onUp = (e) => {
       if (!press || e.pointerId !== press.id) return;
+      cancelAnimationFrame(autoTimer); autoTimer = 0; last = null;
       if (drag) {
         const t = dropTarget(e);
         const id = drag.el.dataset.id;
@@ -229,6 +260,7 @@ export default {
       press = null;
     };
     const onCancel = () => {
+      cancelAnimationFrame(autoTimer); autoTimer = 0; last = null;
       if (drag) { drag.el.classList.remove('is-dragging'); drag.el.style.cssText = ''; drag.ph.remove(); drag = null; draw(); }
       clearOver();
       press = null;

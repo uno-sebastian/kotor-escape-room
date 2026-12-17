@@ -249,6 +249,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stage { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; display: grid; place-items: center; overflow: hidden; }
 .stage-inner { position: relative; height: 100%; width: auto; max-width: 100%; max-height: 100%; aspect-ratio: 1000 / 620; }
 @supports not (aspect-ratio: 1 / 1) { .stage-inner { width: 100%; height: 100%; } }
+/* fit the whole frame in the stage whichever side is short: on a portrait phone
+   height:100% alone makes it wider than the screen and cuts off the right half */
+@supports (width: 1cqw) {
+  .stage { container-type: size; }
+  .stage-inner { height: auto; width: min(100cqw, 100cqh * 1000 / 620); }
+}
 .scene { position: absolute; inset: 0; }
 .scene svg { width: 100%; height: 100%; display: block; overflow: visible; }   /* the art runs on past the frame, to fill wide windows */
 
@@ -271,6 +277,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .hotspot:hover .hotspot-label, .hotspot:focus-visible .hotspot-label { opacity: 1; transform: translateY(0); }
 .hotspot.is-done .hotspot-label { color: var(--absinthe); }
+/* touch screens never hover, so show what can be tapped up front */
+@media (hover: none) {
+  .hotspot::before { box-shadow: inset 0 0 18px rgba(255,200,58,.16), inset 0 0 0 1px rgba(255,200,58,.32); }
+  .hotspot:active::before { box-shadow: inset 0 0 26px rgba(255,200,58,.32), inset 0 0 0 1px rgba(255,200,58,.6); }
+}
+/* a little slack round each hotspot for fingertips; it stays invisible */
+@media (pointer: coarse) {
+  .hotspot::after { content: ''; position: absolute; inset: -6px; }
+}
 
 .scene-caption {
   position: absolute; left: 0; right: 0; bottom: 0; margin: 0;
@@ -311,7 +326,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --- overlay ------------------------------------------------------------- */
 
-.overlay { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: .6rem; }
+.overlay { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: .6rem; }
 .overlay[hidden] { display: none; }
 .overlay-scrim { position: absolute; inset: 0; background: rgba(4,3,3,.82); backdrop-filter: blur(3px); }
 .overlay-panel {
@@ -677,7 +692,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 
 .tomb-room { background: linear-gradient(180deg, #2a1a10, #150d08); border: 1px solid #5a3a22; padding: .7rem; }
 .tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1rem; align-items: start; }
-@media (max-width: 44rem) { .tomb-layout { grid-template-columns: 1fr; } }
+@media (max-width: 44rem) { .tomb-layout { grid-template-columns: minmax(0, 1fr); } }
+
 .tomb-main { display: grid; gap: .6rem; }
 .tomb-face {
   display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .6rem .6rem;
@@ -734,6 +750,18 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-statue.is-dragging { position: fixed; z-index: 100; margin: 0; cursor: grabbing; opacity: .92; pointer-events: none; }
 .tomb-statue-label { font: 600 .9rem/1.15 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .03em; color: #ffe0b8; }
 .tomb-statue i { color: #b8a080; }
+/* a phone has no room for three fixed plinths in a row: let them share the width,
+   and stack a placed statue's name under it instead of beside it */
+@media (max-width: 36rem) {
+  .tomb-seal-wall { align-self: stretch; }
+  .tomb-tier { gap: .3rem; }
+  .tomb-empty { font-size: .62rem; letter-spacing: .06em; }
+  .tomb-plinth { width: auto; flex: 0 1 8.4rem; min-width: 0; }
+  .tomb-zone .tomb-statue { display: flex; flex-direction: column; text-align: center; padding: .2rem 0; }
+  .tomb-zone .tomb-statue-svg { width: 2rem; height: 2.9rem; }
+  .tomb-zone .tomb-statue-label { font-size: .72rem; }
+  .tomb-zone .tomb-statue i { font-size: .66rem; }
+}
 .tomb-msg { margin: 0; color: #e8b08a; font-style: italic; }
 .tomb-room.is-open .tomb-msg { color: #ffe0b8; }
 
@@ -951,6 +979,12 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .cs-bust.is-in { transform: scale(.82); }
 .cs-bust.is-in.is-speaking { transform: none; filter: drop-shadow(0 0 22px rgba(0,0,0,.8)); }
 .cs-bust svg { width: 100%; height: 100%; display: block; }
+/* on a tall, narrow screen 92% of the height makes each bust wider than half
+   the screen and the two run into each other: cap the width as well */
+@supports (width: 1cqw) {
+  .cs-middle { container-type: size; }
+  .cs-bust { height: auto; width: min(44cqw, 92cqh * 90 / 84); }
+}
 .cs-line {
   margin: 0 auto; width: min(52rem, 100%); padding: 0 1.5rem; text-align: center;
   color: var(--cs-blue); font-family: 'News Cycle', 'Arial', sans-serif; font-size: var(--cs-size); line-height: 1.4;
@@ -968,7 +1002,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .cs-num { margin-right: .2rem; }
 .cutscene.is-waking .cs-middle { background: radial-gradient(ellipse at 50% 60%, rgba(255,122,42,.14), transparent 70%); }
 body.is-cutscene .hud, body.is-cutscene .roomnav, body.is-cutscene .tray, body.is-cutscene .scene-caption,
-body.is-cutscene #scene .forge-jedi { visibility: hidden; }
+body.is-cutscene #scene .forge-jedi, body.is-cutscene .hotspots { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .cs-bar, .cs-bust { transition: none; }
 }
@@ -1006,6 +1040,9 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   transition: opacity .3s var(--ease), transform .3s var(--ease); max-width: min(30rem, 90vw); text-align: center;
 }
 .toast.is-up { opacity: 1; transform: translate(-50%, 0); }
+/* on a phone the room buttons and the tray fill the bottom: show it over the
+   empty band above the room picture instead */
+@media (max-width: 44rem) { .toast { bottom: auto; top: 12rem; } }
 
 /* --- endings & GM --------------------------------------------------------- */
 
@@ -1082,6 +1119,20 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   .stage { min-height: 42vh; }
   .scene-caption { font-size: .74rem; padding: .6rem 1rem; }
   .tray { justify-content: center; }
+}
+
+/* a phone on its side: the HUD and the tray squeeze up so the room gets the height */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .hud { padding-top: .3rem; padding-bottom: .3rem; row-gap: 0; }
+  .hud-house { font-size: .62rem; }
+  .clock { font-size: var(--step-1); }
+  .clock-state { display: none; }
+  .roomnav { gap: .25rem; padding: .4rem; }
+  .room-seal { width: 2.1rem; height: 2.1rem; font-size: .8rem; }
+  .tray { padding-top: .3rem; padding-bottom: .3rem; }
+  .inv-slot { width: 2rem; height: 2rem; }
+  .tray .btn { padding: .4rem .9rem; }
+  .scene-caption { font-size: .72rem; padding: .35rem 1rem; }
 }
 
 /* a solved puzzle's way on, shown the moment it is solved */
@@ -3817,6 +3868,30 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         return hit && hit.closest(".tomb-zone, .tomb-pool");
       };
       const clearOver = () => root.querySelectorAll(".is-over").forEach((z) => z.classList.remove("is-over"));
+      const EDGE = 56;
+      const scroller = () => {
+        for (let n = root.parentElement; n; n = n.parentElement) {
+          const oy = getComputedStyle(n).overflowY;
+          if ((oy === "auto" || oy === "scroll") && n.scrollHeight > n.clientHeight) return n;
+        }
+        return null;
+      };
+      let last = null;
+      let autoTimer = 0;
+      const autoScroll = () => {
+        autoTimer = 0;
+        if (!drag || !last || !drag.box) return;
+        const r = drag.box.getBoundingClientRect();
+        const top = Math.max(r.top, 0);
+        const bottom = Math.min(r.bottom, window.innerHeight);
+        const step = last.y < top + EDGE ? -(top + EDGE - last.y) / 4 : last.y > bottom - EDGE ? (last.y - (bottom - EDGE)) / 4 : 0;
+        if (!step) return;
+        drag.box.scrollTop += Math.max(-18, Math.min(18, step));
+        clearOver();
+        const t = dropTarget(last);
+        if (t) t.classList.add("is-over");
+        autoTimer = requestAnimationFrame(autoScroll);
+      };
       root.addEventListener("pointerdown", (e) => {
         const st = e.target.closest(".tomb-statue");
         if (!st || done || e.button > 0) return;
@@ -3826,7 +3901,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         if (!press || e.pointerId !== press.id) return;
         if (!drag && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6) {
           const r = press.el.getBoundingClientRect();
-          drag = { el: press.el, dx: press.x - r.left, dy: press.y - r.top };
+          drag = { el: press.el, dx: press.x - r.left, dy: press.y - r.top, box: scroller() };
           drag.ph = el("div", { class: "tomb-ph", style: `width:${r.width}px;height:${r.height}px` });
           press.el.after(drag.ph);
           press.el.style.width = `${r.width}px`;
@@ -3841,9 +3916,14 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         const t = dropTarget(e);
         clearOver();
         if (t) t.classList.add("is-over");
+        last = { clientX: e.clientX, clientY: e.clientY, y: e.clientY };
+        if (!autoTimer) autoTimer = requestAnimationFrame(autoScroll);
       };
       const onUp = (e) => {
         if (!press || e.pointerId !== press.id) return;
+        cancelAnimationFrame(autoTimer);
+        autoTimer = 0;
+        last = null;
         if (drag) {
           const t = dropTarget(e);
           const id = drag.el.dataset.id;
@@ -3862,6 +3942,9 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         press = null;
       };
       const onCancel = () => {
+        cancelAnimationFrame(autoTimer);
+        autoTimer = 0;
+        last = null;
         if (drag) {
           drag.el.classList.remove("is-dragging");
           drag.el.style.cssText = "";
