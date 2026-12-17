@@ -1569,8 +1569,14 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       first.focus();
     }
   }
+  function readMs(text, min = 2400) {
+    const chars = String(text).replace(/\s+/g, " ").trim().length;
+    const scale = globalThis.__echoesReadScale ?? 1;
+    const full = Math.min(12e3, Math.max(min, 1400 + chars * 60));
+    return Math.round(min + (full - min) * scale);
+  }
   var toastTimer = null;
-  function toast(message, ms = 3200) {
+  function toast(message, ms = readMs(message, 3200)) {
     const node = $("#toast");
     node.textContent = message;
     node.classList.add("is-up");
@@ -2588,8 +2594,9 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       const finishIfDone = () => {
         if (!done.life || !done.death || solving) return;
         solving = true;
-        say(true, "Both channels blaze. Light runs out across the floor and meets in the middle, and the whole chamber hums.");
-        setTimeout(() => api.solve(), 1100);
+        const blaze = "Both channels blaze. Light runs out across the floor and meets in the middle, and the whole chamber hums.";
+        say(true, blaze);
+        setTimeout(() => api.solve(), readMs(blaze, 1100));
       };
       function drawChamber() {
         const row = el("div", { class: "console-pair" });
@@ -2835,9 +2842,10 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         persist();
         if (CREW.every((c) => where[c.id] === "out")) {
           solving = true;
-          say(true, "The last of you scrambles out onto the sand, and the chamber roars shut behind you.");
+          const out = "The last of you scrambles out onto the sand, and the chamber roars shut behind you.";
+          say(true, out);
           draw();
-          setTimeout(() => api.solve(), 1100);
+          setTimeout(() => api.solve(), readMs(out, 1100));
           return;
         }
         say(true, notes.join(" ") || " ");
@@ -3115,7 +3123,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
           speak();
           back.classList.add("is-shown");
         }, 1400);
-        setTimeout(() => api.solve(), 3600);
+        setTimeout(() => api.solve(), 1400 + readMs("Pattern match. \u2026Proceed, conqueror.", 2200));
         return el("div", {}, line("Pattern match."), back);
       }
       if (step === 0) greet();
@@ -3260,7 +3268,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         resetBtn.disabled = true;
         say(`Docked in ${moves} moves. The clamps take hold.`);
         log.after(el("p", { class: "sea-after" }, pulsed ? "Survey beacons offline. The Selkath will want to know why." : "The sharks never knew you were there."));
-        setTimeout(() => api.solve(), 2400);
+        setTimeout(() => api.solve(), readMs(`${log.textContent} ${root.querySelector(".sea-after")?.textContent || ""}`, 2400));
       }
       pulseBtn.addEventListener("click", () => {
         if (pulsed || busy || done) return;
@@ -3616,7 +3624,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         root.classList.add("is-open");
         api.sfx.open();
         msg.textContent = "The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty. Behind you, the Jedi student says it quietly: \u201CThere\u2019s room for one more.\u201D";
-        setTimeout(() => api.solve(), 2800);
+        setTimeout(() => api.solve(), readMs(msg.textContent, 2800));
       });
       draw();
       root.append(el(
@@ -3854,10 +3862,11 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         persist({});
         api.sfx.open();
         paintStrip();
+        const said = root.querySelector(".verdict")?.textContent || "";
         if (done >= STAGES.length) {
           setTimeout(() => {
             if (root.isConnected) api.finale();
-          }, 1800);
+          }, readMs(said, 1800));
           return;
         }
         setTimeout(() => {
@@ -3865,7 +3874,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
             at = done;
             draw();
           }
-        }, 1400);
+        }, readMs(said, 1400));
       }
       function paintStrip() {
         strip.replaceChildren(...STAGES.map((s, i) => {
@@ -4035,7 +4044,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
             speechTimer = setTimeout(() => {
               speech.classList.add("is-gone");
               quiet();
-            }, 3e3 + e.says.length * 45);
+            }, readMs(e.says, 3e3));
           });
           floor.append(g);
         }
@@ -4056,7 +4065,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
           api.sfx.tick();
           log.textContent = LOG.join("\n");
           log.classList.remove("is-gone");
-          logTimer = setTimeout(() => log.classList.add("is-gone"), 9e3);
+          logTimer = setTimeout(() => log.classList.add("is-gone"), readMs(LOG.join(" "), 9e3));
         });
         const type = (k) => {
           if (done > 2) return;
@@ -4502,7 +4511,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       if (!alive()) return;
       if (!sat) {
         speak(HANG_BACK);
-        await wait(1800);
+        await wait(readMs(HANG_BACK));
         if (!alive()) return;
         await ask([`[${SIT}]`]);
         if (!alive()) return;
@@ -4510,13 +4519,14 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         save2({ sat });
         sfx2.thud();
         narrate(SAT, "you");
-        await wait(3600);
+        await wait(readMs(SAT));
         if (!alive()) return;
       }
       let last = THOUGHTS.find((t) => t.side === gone[gone.length - 1]);
       for (; ; ) {
-        speak(last ? last.reply : STIRRING);
-        await wait(1800);
+        const said = last ? last.reply : STIRRING;
+        speak(said);
+        await wait(readMs(said));
         if (!alive()) return;
         const t = THOUGHTS[await ask(THOUGHTS.map((x) => x.text), THOUGHTS.map((x) => gone.includes(x.side)))];
         if (!alive()) return;
@@ -4530,7 +4540,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       sfx2.doom();
       root.classList.add("is-waking");
       narrate(WAKES, "jedi");
-      await wait(2600);
+      await wait(readMs(WAKES));
       if (!alive()) return;
       endFinale();
       done();
@@ -4974,7 +4984,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   function startTest() {
     sfx.hint();
     update({ test: true });
-    toast("Test mode: every seal opens, and hints are free. This run is flagged as a test.", 4200);
+    toast("Test mode: every seal opens, and hints are free. This run is flagged as a test.");
   }
   $("#btn-gm").addEventListener("click", () => {
     unlock();

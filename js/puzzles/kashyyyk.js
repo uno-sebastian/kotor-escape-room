@@ -15,7 +15,7 @@
  * question again. No time is lost. Progress is saved per question.
  */
 
-import { el } from '../ui.js';
+import { el, readMs } from '../ui.js';
 import { hologram, holoPad } from '../art/kashyyyk.js';
 
 export const INTRO = 'What this place knows is sealed inside it. Only one mind may open it. Answer as it would. Stray from the pattern, and my defenses wake.';
@@ -204,7 +204,7 @@ export default {
       solving = true;
       const back = line('…Proceed, conqueror.', 'holo-welcome');
       setTimeout(() => { speak(); back.classList.add('is-shown'); }, 1400);
-      setTimeout(() => api.solve(), 3600);
+      setTimeout(() => api.solve(), 1400 + readMs('Pattern match. …Proceed, conqueror.', 2200));
       return el('div', {}, line('Pattern match.'), back);
     }
 

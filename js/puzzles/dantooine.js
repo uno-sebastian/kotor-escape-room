@@ -11,7 +11,7 @@
  * which is to kick it. Kicking does nothing but hurt.
  */
 
-import { el } from '../ui.js';
+import { el, readMs } from '../ui.js';
 import { ruinConsole } from '../art/ruins.js';
 
 export const CONSOLES = [
@@ -129,8 +129,9 @@ export default {
     const finishIfDone = () => {
       if (!done.life || !done.death || solving) return;
       solving = true;
-      say(true, 'Both channels blaze. Light runs out across the floor and meets in the middle, and the whole chamber hums.');
-      setTimeout(() => api.solve(), 1100);
+      const blaze = 'Both channels blaze. Light runs out across the floor and meets in the middle, and the whole chamber hums.';
+      say(true, blaze);
+      setTimeout(() => api.solve(), readMs(blaze, 1100));
     };
 
     function drawChamber() {

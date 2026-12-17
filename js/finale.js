@@ -13,7 +13,7 @@
  * Waits can be skipped with a click, Enter or Space.
  */
 
-import { el } from './ui.js';
+import { el, readMs } from './ui.js';
 import { jediFigure } from './art/korriban.js';
 import { figureMasked } from './art/forge.js';
 import { HANG_BACK, SIT, SAT, STIRRING, WAKES, THOUGHTS } from './puzzles/forge.js';
@@ -115,21 +115,22 @@ export function playFinale({ saved, save, sfx, done, still = false }) {
 
     if (!sat) {
       speak(HANG_BACK);
-      await wait(1800);
+      await wait(readMs(HANG_BACK));
       if (!alive()) return;
       await ask([`[${SIT}]`]);
       if (!alive()) return;
       sat = true; save({ sat });
       sfx.thud();
       narrate(SAT, 'you');
-      await wait(3600);
+      await wait(readMs(SAT));
       if (!alive()) return;
     }
 
     let last = THOUGHTS.find((t) => t.side === gone[gone.length - 1]);
     for (;;) {
-      speak(last ? last.reply : STIRRING);
-      await wait(1800);
+      const said = last ? last.reply : STIRRING;
+      speak(said);
+      await wait(readMs(said));
       if (!alive()) return;
       const t = THOUGHTS[await ask(THOUGHTS.map((x) => x.text), THOUGHTS.map((x) => gone.includes(x.side)))];
       if (!alive()) return;
@@ -142,7 +143,7 @@ export function playFinale({ saved, save, sfx, done, still = false }) {
     sfx.doom();
     root.classList.add('is-waking');
     narrate(WAKES, 'jedi');
-    await wait(2600);
+    await wait(readMs(WAKES));
     if (!alive()) return;
     endFinale();
     done();

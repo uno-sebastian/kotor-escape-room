@@ -3,6 +3,7 @@ import fs from 'node:fs';
 
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const dom = new JSDOM(html, { url: 'https://example.org/', pretendToBeVisual: true });
+globalThis.__echoesReadScale = 0;   // reading pauses at their old minimums, for the tests
 
 for (const k of ['window', 'document', 'localStorage', 'HTMLElement', 'Node',
   'requestAnimationFrame', 'cancelAnimationFrame', 'getComputedStyle', 'Event', 'KeyboardEvent']) {

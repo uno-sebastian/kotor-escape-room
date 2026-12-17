@@ -11,7 +11,7 @@
  * failing group resets everyone inside. All three outside solves the room.
  */
 
-import { el } from '../ui.js';
+import { el, readMs } from '../ui.js';
 import { FIGURES } from '../art/tatooine.js';
 
 export const CREW = [
@@ -123,10 +123,11 @@ export default {
 
       if (CREW.every((c) => where[c.id] === 'out')) {
         solving = true;
-        say(true, 'The last of you scrambles out onto the sand, and the chamber roars shut behind you.');
+        const out = 'The last of you scrambles out onto the sand, and the chamber roars shut behind you.';
+        say(true, out);
         draw();
         // the mines then go off in the scene's tunnel (rooms.js blastOnSolve)
-        setTimeout(() => api.solve(), 1100);
+        setTimeout(() => api.solve(), readMs(out, 1100));
         return;
       }
       say(true, notes.join(' ') || ' ');

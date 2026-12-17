@@ -37,7 +37,7 @@ watchForPhrase(() => {
 function startTest() {
   A.sfx.hint();
   S.update({ test: true });
-  toast('Test mode: every seal opens, and hints are free. This run is flagged as a test.', 4200);
+  toast('Test mode: every seal opens, and hints are free. This run is flagged as a test.');
 }
 
 $('#btn-gm').addEventListener('click', () => { A.unlock(); showScreen('screen-gm'); });

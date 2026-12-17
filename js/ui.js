@@ -88,8 +88,20 @@ function trapFocus(e) {
 
 /* --- toast ---------------------------------------------------------------- */
 
+/**
+ * How long to leave a line of text up so it can be read in full: a moment to
+ * notice it, then about 60 ms a character (a relaxed ~200 words a minute).
+ * `min` is the floor; nothing waits longer than 12 seconds.
+ */
+export function readMs(text, min = 2400) {
+  const chars = String(text).replace(/\s+/g, ' ').trim().length;
+  const scale = globalThis.__echoesReadScale ?? 1;   // the tests shrink the extra time, never below min
+  const full = Math.min(12000, Math.max(min, 1400 + chars * 60));
+  return Math.round(min + (full - min) * scale);
+}
+
 let toastTimer = null;
-export function toast(message, ms = 3200) {
+export function toast(message, ms = readMs(message, 3200)) {
   const node = $('#toast');
   node.textContent = message;
   node.classList.add('is-up');

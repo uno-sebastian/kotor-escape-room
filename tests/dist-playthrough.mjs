@@ -2,7 +2,8 @@ import { JSDOM } from 'jsdom';
 import fs from 'node:fs';
 
 const html = fs.readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
-const dom = new JSDOM(html, { url: 'https://example.org/', runScripts: 'dangerously', pretendToBeVisual: true });
+const dom = new JSDOM(html, { url: 'https://example.org/', runScripts: 'dangerously', pretendToBeVisual: true,
+  beforeParse(w) { w.__echoesReadScale = 0; } });   // reading pauses at their old minimums, for the tests
 
 
 

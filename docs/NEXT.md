@@ -1,31 +1,23 @@
 # Next steps
 
-Updated 2026-12-17. Pushed through a84e3a2. The commit after it (text pass
-+ T-visor mask, below) is **committed, not pushed**: ask before pushing.
+Updated 2026-12-17. Pushed through a84e3a2. The two commits after it (text pass +
+T-visor mask; reading-time pacing) are **committed, not pushed**: ask first.
 
-## NEXT UP: reading time for the ending dialogue and timed text
+## Reading time (done 2026-12-17, committed, not pushed)
 
-User: "when malak talks at the end, i think the timer for reading his text
-is too short. re-calculate the time to read for all the conversation and
-text prompts". Not started.
-
-- The ending dialogue is `js/finale.js` (around lines 104–146). The pauses are
-  fixed numbers in `wait(ms)`: 1800 after each Jedi Student line, before the
-  replies show (`HANG_BACK`, `STIRRING`, each thought's `reply`), 3600 after
-  `SAT`, 2600 after `WAKES`. The lines themselves are in `js/puzzles/forge.js`
-  (`HANG_BACK`, `SIT`, `SAT`, `STIRRING`, `WAKES`, `THOUGHTS`).
-- Idea: one helper, e.g. `readMs(text)` = a base of about 1.2 s plus about
-  60 ms per character (~200 wpm, with a floor and a cap), so long lines get
-  more time. Use it everywhere in place of fixed numbers. `pace()` already
-  cuts pauses short for `still` (reduced motion/tests); keep that.
-- Other timed text: `toast(msg, ms = 3200)` in `js/ui.js` (callers in
-  `js/main.js` and `js/game.js` pass their own durations: 4200 etc.), the
-  intro delay in `js/game.js` (~line 135, 2100), and `rewardDelay` per room
-  in `js/rooms.js` (only the delay before the reward panel opens).
-- Edge tests drive the cutscene with Enter/sleeps; check that they still pass.
-- Edge tests are timing-flaky right now (the "reload restores the clock" and
-  test-mode checks fail now and then and pass on rerun). This was true
-  before the text pass. Worth making them less sleep-dependent at some point.
+User: the ending dialogue went by too fast; re-time all conversation and timed text.
+`readMs(text, min)` in `js/ui.js`: 1.4 s + 60 ms a character (~200 wpm), never
+below `min`, capped at 12 s. Used by: every pause in `js/finale.js` (lines
+still skip on click/Enter/Space), `toast()` by default (min 3.2 s), the
+success message before each puzzle closes (Dantooine, Tatooine, Kashyyyk,
+Manaan, Korriban; the old fixed delays are the minimums), the Station
+verdicts between stages, the echo speech bubbles and the droid log.
+Examples: Jedi "hang back" 1.8 s -> 8.4 s, Korriban seal 2.8 s -> 11.4 s.
+The puzzle-closing waits cannot be skipped; if they feel slow, a click-to-skip
+or a Continue button is the next idea.
+Tests set `__echoesReadScale = 0` so every pause sits at its old minimum (the
+tests sleep for those). Edge tests stay a bit timing-flaky (reload clock /
+test-mode checks fail now and then, pass on rerun).
 
 ## Spoiler text pass + T-visor mask (done 2026-12-17, committed, not pushed)
 

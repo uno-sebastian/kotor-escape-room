@@ -20,7 +20,7 @@
  * Progress is saved per stage. Hints follow the stage you are on.
  */
 
-import { el } from '../ui.js';
+import { el, readMs } from '../ui.js';
 import { ITEMS, ITEM_ORDER } from '../items.js';
 
 export const STAGES = [
@@ -208,8 +208,9 @@ export default {
       api.sfx.open();
       paintStrip();
       // the last stage closes the puzzle; the room scene takes it from there
-      if (done >= STAGES.length) { setTimeout(() => { if (root.isConnected) api.finale(); }, 1800); return; }
-      setTimeout(() => { if (root.isConnected) { at = done; draw(); } }, 1400);
+      const said = root.querySelector('.verdict')?.textContent || '';   // let the verdict be read first
+      if (done >= STAGES.length) { setTimeout(() => { if (root.isConnected) api.finale(); }, readMs(said, 1800)); return; }
+      setTimeout(() => { if (root.isConnected) { at = done; draw(); } }, readMs(said, 1400));
     }
 
     function paintStrip() {
@@ -332,7 +333,7 @@ export default {
           g.classList.add('is-front'); floor.classList.add('is-focus');
           speech.className = 'forge-speech';
           speech.innerHTML = `${sigil(e.tag)} “${e.name}. ${e.says}”`;
-          speechTimer = setTimeout(() => { speech.classList.add('is-gone'); quiet(); }, 3000 + e.says.length * 45);
+          speechTimer = setTimeout(() => { speech.classList.add('is-gone'); quiet(); }, readMs(e.says, 3000));
         });
         floor.append(g);
       }
@@ -347,7 +348,7 @@ export default {
       droid.addEventListener('click', () => {
         clearTimeout(logTimer); api.sfx.tick();
         log.textContent = LOG.join('\n'); log.classList.remove('is-gone');
-        logTimer = setTimeout(() => log.classList.add('is-gone'), 9000);
+        logTimer = setTimeout(() => log.classList.add('is-gone'), readMs(LOG.join(' '), 9000));
       });
 
       const type = (k) => {

@@ -16,7 +16,7 @@
  *            Naga Sadow · (empty) · Ludo Kressh
  */
 
-import { el } from '../ui.js';
+import { el, readMs } from '../ui.js';
 import { statueGlyph } from '../art/korriban.js';
 
 export const STATUES = [
@@ -263,7 +263,7 @@ export default {
       root.classList.add('is-open');
       api.sfx.open();
       msg.textContent = 'The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty. Behind you, the Jedi student says it quietly: “There’s room for one more.”';
-      setTimeout(() => api.solve(), 2800);
+      setTimeout(() => api.solve(), readMs(msg.textContent, 2800));
     });
 
     draw();
