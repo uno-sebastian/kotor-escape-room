@@ -4622,6 +4622,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     return !!room.puzzle.finaleDue?.(puzzleState(room.id)) && !st.solved.includes(room.id) && !st.finished;
   }
   function startFinale(room) {
+    stopClock();
     sfx.thunder();
     playFinale({
       saved: puzzleState(room.id),
@@ -4674,7 +4675,10 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       say: (m) => toast(m),
       load: () => puzzleState(room.id),
       hintsTaken: () => get().hintTier[room.id] || 0,
-      save: (patch) => puzzleState(room.id, patch),
+      save: (patch) => {
+        puzzleState(room.id, patch);
+        if (finaleDue(room)) stopClock();
+      },
       wrong: () => sfx.wrong(),
       solve: () => {
         closeOverlay();

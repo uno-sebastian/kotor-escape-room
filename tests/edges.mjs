@@ -216,11 +216,15 @@ check('Brask’s lie about Kel (1055) is wrong', floorSays().includes('DO NOT MA
 await sleep(700);
 await typeCode('1052');
 check('1052 wakes the foundries', S.puzzleState('forge').done === 3);
+check('the clock stops the moment the code is right', !S.get().running);
 await sleep(1900);
 const Finale = await import('../js/finale.js');
 const csLine = () => txt($('#cutscene .cs-line'));
 const jediSpeaks = () => !!$('#cutscene .cs-jedi.is-speaking');
 check('the last stage closes the puzzle', $('#overlay').hidden && !!$('#cutscene'));
+const heldAt = S.get().secondsLeft;
+await sleep(1100);
+check('the clock stops with the last puzzle', !S.get().running && S.get().secondsLeft === heldAt);
 check('the station powers up in the scene', $$('#scene .forge-conduit.is-waking').length === 4);
 key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5);
 check('he hangs back first', csLine().includes('meant it to stay shut') && jediSpeaks());

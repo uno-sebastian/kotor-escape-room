@@ -147,6 +147,7 @@ function finaleDue(room) {
 }
 
 function startFinale(room) {
+  stopClock();   // the last puzzle is done: the dialogue doesn't count against you
   A.sfx.thunder();
   playFinale({
     saved: S.puzzleState(room.id),
@@ -196,7 +197,11 @@ function openPuzzle(room) {
     say: (m) => toast(m),
     load: () => S.puzzleState(room.id),
     hintsTaken: () => S.get().hintTier[room.id] || 0,
-    save: (patch) => S.puzzleState(room.id, patch),
+    save: (patch) => {
+      S.puzzleState(room.id, patch);
+      // the final puzzle is solved: stop the clock now, before any animation
+      if (finaleDue(room)) stopClock();
+    },
     wrong: () => A.sfx.wrong(),
     solve: () => { closeOverlay(); solveRoom(room); },
     finale: () => closeOverlay(),   // the scene repaints, sees the forge is ready and plays the last scene

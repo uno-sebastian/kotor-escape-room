@@ -1,8 +1,18 @@
 # Next steps
 
-Updated 2026-12-17. **The letterbox cutscene is done** (user: "that looks
-great") **and so is the results screen** (below). Neither is pushed.
-Everything up to `91d44c0` is pushed; the forge build and round 5 are not. After each step:
+Updated 2026-12-17. **Everything is pushed** (letterbox cutscene, results
+screen, clock stop). Nothing is queued; the open questions under "Waiting on
+the user" still stand.
+
+## Clock stops at the last puzzle (done 2026-12-17)
+
+User: "stop the timer the moment the final puzzle is solved, no animation or
+anything can get in the way". The puzzle api's `save()` in `openPuzzle`
+(`js/game.js`) calls `stopClock()` as soon as the save makes `finaleDue`
+true (forge `done` 3), before the verdict, the overlay closing or the
+power-up. `startFinale` stops it too, for resumed saves. The dialogue and
+the ending don't count. Edge tests check both.
+Everything up to the clock-stop commit is pushed (2026-12-17). After each step:
 `npm run build`, `npm test`, check it in the browser, and commit. Don't push
 without asking.
 
