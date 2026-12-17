@@ -182,7 +182,14 @@ held on a Kashyyyk-style keypad (keyboard works too). **Code 1052.** This
 dropped the "first berth = questioned first" leap and Mira's spatial clue.
 The murder now matters more: Brask lies about Sefa *and* about Kel, so
 believing him gives 1552 or 1055. Juna's "two years" anchors the numbers as
-years. Waiting on feedback.
+years.
+
+**Joined to the forge wireframe (user approved the prototype, 2026-12-16).**
+`docs/forge-wireframe.html` now runs star → battery → **foundry floor (the
+Settler stage)** → command seat; Foundry I and II are gone. The standalone
+`docs/settler-prototype.html` stays as the stage's full notes. The command
+seat in the wireframe still has the old three buttons, not the decided
+Jedi Student dialogue (round 3).
 
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:

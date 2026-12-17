@@ -7,7 +7,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: #111; color: #ddd;
          display: flex; justify-content: center; padding: 24px; }
-  .frame { width: 900px; border: 2px dashed #555; padding: 16px; position: relative; overflow: hidden; }
+  .frame { width: 1140px; border: 2px dashed #555; padding: 16px; position: relative; overflow: hidden; }
   header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444;
            padding-bottom: 8px; margin-bottom: 14px; }
   .clock { font: 700 26px monospace; }
@@ -56,18 +56,54 @@
   .pod .shape { width: 22px; height: 60px; border: 1px dashed #555; border-radius: 11px 11px 4px 4px; margin-bottom: auto; margin-top: 10px; }
   .pod.on { border-color: #e83; background: #2a1408; color: #fc8; }
 
-  /* stage 3: two lines */
-  .lines { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  .bin { border: 1px dashed #666; min-height: 170px; padding: 6px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
-  .bin .label { margin-bottom: 4px; }
-  .bin.boom { animation: boom .5s; border-color: #f44; }
-  @keyframes boom { 30% { background: #511; transform: translateX(4px); } }
-  .hazard li { font-size: 13px; }
-
-  /* stage 4 */
-  .voice { color: #7ee; font-style: italic; }
-  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .choices button { text-align: left; padding: 10px; }
+  /* stage 3: the foundry floor (the murdered settler) */
+  .settler { display: grid; grid-template-columns: 1fr 290px; gap: 14px; }
+  .floor { position: relative; height: 330px; border: 1px solid #2a3036;
+           background: radial-gradient(ellipse at 50% 120%, #10222a, #0b0d10 70%); overflow: hidden; }
+  .ghost { position: absolute; width: 54px; height: 74px; transform: translate(-50%, -50%); cursor: pointer;
+           transition: left 5s ease-in-out, top 5s ease-in-out, transform 1.2s, opacity .6s; }
+  .ghost .body { position: absolute; inset: 0; border-radius: 27px 27px 10px 10px;
+                 background: linear-gradient(#9ee9ff55, #4cd4ff11); box-shadow: 0 0 16px #4cd4ff55;
+                 animation: bob 3s ease-in-out infinite; }
+  .ghost .tag { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); width: 22px; height: 22px;
+                opacity: .9; filter: drop-shadow(0 0 4px currentColor); }
+  .ghost:nth-child(3n) .body { animation-delay: -1s; }
+  .ghost:nth-child(3n+1) .body { animation-delay: -2s; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .ghost.front { left: 50% !important; top: 74% !important; transform: translate(-50%, -50%) scale(1.7); z-index: 5;
+                 transition: left 1.2s ease-out, top 1.2s ease-out, transform 1.2s ease-out; }
+  .ghost.front .body { box-shadow: 0 0 30px #9ee9ffcc; background: linear-gradient(#cff4ff88, #4cd4ff22); }
+  .floor.focus .ghost:not(.front) { opacity: .3; }
+  .floor.still .ghost { opacity: .12; pointer-events: none; }
+  .sigil { width: 1em; height: 1em; vertical-align: -.15em; }
+  .sigil * { fill: currentColor; }
+  .speech { min-height: 70px; border: 1px solid #2c5a66; background: #0f1d22; padding: 8px 10px; margin-top: 8px;
+            color: #b9d7de; font-style: italic; font-size: 14px; transition: opacity 1.2s; }
+  .speech.gone { opacity: 0; }
+  .speech.idle { color: #567; }
+  .droid { border: 1px dashed #666; padding: 6px 10px; cursor: pointer; font-size: 13px; margin-top: 8px; }
+  .droid:hover { border-color: #999; }
+  .log { font: 12px/1.5 monospace; color: #9f9; background: #0a120a; border: 1px solid #264; padding: 6px 10px;
+         white-space: pre-wrap; transition: opacity 1.2s; margin-top: 6px; }
+  .log.gone { opacity: 0; }
+  .spods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; border: 1px solid #3a3f46; background: #121417; }
+  .spod { border: 1px solid #555; border-radius: 26px 26px 8px 8px; padding: 7px 5px 5px; display: grid;
+          grid-template-columns: 1fr 1fr; gap: 4px; background: #181b1f; }
+  .berth { height: 46px; border: 1px dashed #555; border-radius: 12px 12px 4px 4px; display: grid; place-items: end center;
+           padding-bottom: 3px; font: 700 16px monospace; color: #777; }
+  .berth.lit { border: 1px solid #e83; background: #2a1408; color: #fc8; box-shadow: 0 0 12px #e8330066; }
+  .pad { border: 1px solid #555; background: #15181c; padding: 8px; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0; }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .slot .sigil { width: 20px; height: 20px; filter: drop-shadow(0 0 4px currentColor); }
+  .slot .digit { width: 100%; text-align: center; font: 700 22px monospace; color: #fc8; background: #0a0c0a;
+                 border: 1px solid #333; height: 36px; line-height: 34px; }
+  .slot .digit.next { border-color: #fc8; }
+  .slots.bad .digit { border-color: #f66; color: #f66; animation: shake .4s; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .keys button { font: 700 16px monospace; padding: 5px 0; }
+  .hints { margin: 0; padding-left: 18px; font-size: 13px; color: #9cf; }
 
   /* stage 5: seats */
   .ring { position: relative; width: 300px; height: 300px; margin: 0 auto; }
@@ -115,14 +151,14 @@
   <div class="notes">
     <b>Notes</b>
     <ul>
-      <li>Waking the forge runs the shutdown in reverse: <b>star → battery → foundries → command</b>. Each finished stage lights its section on the left.</li>
+      <li>Waking the forge runs the shutdown in reverse: <b>star → battery → foundry floor → command</b>. Each finished stage lights its section on the left.</li>
       <li>Stage 1 reuses the old star puzzle (coordinates in the order the star is <i>drawn</i>, not collected). Manaan has no lesson of its own and only counts here.</li>
-      <li>Lessons: Dantooine life/death worlds → battery. Tatooine "some things destroy each other" → foundry I. Kashyyyk "answer as the pattern would" → foundry II. Korriban "room for one more" → command seat.</li>
+      <li>Lessons: Dantooine life/death worlds → battery. Kashyyyk's table of years → foundry floor. Korriban "room for one more" → command seat. Tatooine and Manaan only count in stage 1.</li>
       <li>Each stage should be one short screen: the room is the last 5–10 minutes of a 45-minute run.</li>
-      <li>Undertones, never stated: the battery pods are person-sized; foundry II's right answer is the cruel one; the forge accepts you without asking.</li>
+      <li>Undertones, never stated: the battery pods are person-sized; the foundries ran on prisoners, and the ones who kept quiet served longest; the forge accepts you without asking.</li>
       <li>Stage 1: any starting point and either direction count, as long as the coordinates follow the star's line in the order collected.</li>
-      <li>Stage 5: after sitting, three controls (light / neutral / dark). Light and neutral do nothing and cost nothing; only the dark choice wakes the forge.</li>
-      <li><b>Open: Foundry I (stage 3) needs a new design.</b> The user doesn't like the parts-sorting version. Keep the Tatooine lesson (some things destroy each other) and maybe the light/neutral/dark idea.</li>
+      <li>Stage 4: after sitting, three controls (light / neutral / dark). Light and neutral do nothing and cost nothing; only the dark choice wakes the forge.</li>
+      <li>Stage 3, "The Murdered Settler" (replaces Foundry I and II; standalone prototype with full notes: <code>docs/settler-prototype.html</code>). Eight echoes, known only by their patch, speak only while you listen: players need pen and paper. The pods are the Kashyyyk table without headings. The console wants the years four of them were held. <b>Code 1052</b> (green square 1, red triangle 0, white crescent 5, teal cross 2). Brask (red triangle) killed the foreman and lies about Sefa and Kel; the droid's log gives him away.</li>
     </ul>
   </div>
 </div>
@@ -132,8 +168,7 @@ const $ = (s) => document.querySelector(s);
 const STAGES = [
   { id: 'sun',  name: 'Solar draw',  lesson: 'All five coordinates' },
   { id: 'batt', name: 'Battery',     lesson: 'Dantooine · life and death' },
-  { id: 'f1',   name: 'Foundry I',   lesson: 'Tatooine · what destroys what' },
-  { id: 'f2',   name: 'Foundry II',  lesson: 'Kashyyyk · the pattern' },
+  { id: 'fl',   name: 'Foundry floor', lesson: 'Kashyyyk · the table of years' },
   { id: 'cmd',  name: 'Command',     lesson: 'Korriban · room for one more' },
 ];
 let done = 0, at = 0;
@@ -148,8 +183,8 @@ function paintForge() {
     $('#forge').appendChild(d);
   });
 }
-function finishStage(i) { if (done === i) done++; at = Math.min(done, 4); setTimeout(render, 700); if (i === 4) setTimeout(() => $('#end').classList.add('on'), 900); }
-function render() { paintForge(); const p = $('#panel'); p.innerHTML = ''; [stage1, stage2, stage3, stage4, stage5][at](p); }
+function finishStage(i) { if (done === i) done++; at = Math.min(done, 3); setTimeout(render, 700); if (i === 3) setTimeout(() => $('#end').classList.add('on'), 900); }
+function render() { paintForge(); const p = $('#panel'); p.innerHTML = ''; [stage1, stage2, stage3, stage4][at](p); }
 const h = (html) => { const t = document.createElement('div'); t.innerHTML = html.trim(); return t.firstChild; };
 const msg = (p, text, bad) => { const m = p.querySelector('.msg'); m.textContent = text; m.className = 'msg' + (bad ? ' bad' : ''); };
 
@@ -213,60 +248,167 @@ function stage2(p) {
   if (done > 1) msg(p, 'Online. The pods are still empty.');
 }
 
-/* 3 — foundry I: two lines, some parts destroy each other */
-const PARTS = ['Plasma feed', 'Coolant', 'Ion coil', 'Power core', 'Shield emitter', 'Targeting unit'];
-const CLASH = [['Plasma feed', 'Coolant'], ['Coolant', 'Ion coil'], ['Ion coil', 'Power core'], ['Power core', 'Shield emitter'], ['Shield emitter', 'Targeting unit']];
-let where = {}, pickedPart = null;
-function stage3(p) {
-  p.append(h(`<h3>3 · Load the first foundry</h3>`),
-    h(`<div class="lesson">Lesson from Tatooine: some things can't be left together. Put each part on a line so nothing on the same line destroys its neighbour.</div>`));
-  const card = h(`<div class="card"><div class="label">Hazard plate</div><ul class="hazard">${CLASH.map(([a, b]) => `<li>${a} ✕ ${b}</li>`).join('')}</ul></div>`);
-  const lines = h(`<div class="lines"></div>`);
-  [['bay', 'Parts bay'], ['A', 'Line A'], ['B', 'Line B']].forEach(([key, name]) => {
-    const bin = h(`<div class="bin" data-k="${key}"><div class="label">${name}</div></div>`);
-    PARTS.filter((x) => (where[x] || 'bay') === key).forEach((x) => {
-      const t = h(`<span class="tok${pickedPart === x ? ' picked' : ''}">${x}</span>`);
-      t.onclick = (e) => { e.stopPropagation(); pickedPart = pickedPart === x ? null : x; render(); };
-      bin.appendChild(t);
-    });
-    bin.onclick = () => { if (pickedPart && done <= 2) { where[pickedPart] = key; pickedPart = null; render(); } };
-    lines.appendChild(bin);
+/* 3 — the foundry floor: the murdered settler (Kashyyyk's table of years).
+   Full notes and solution: docs/settler-prototype.html. Code 1052. */
+const SIGILS = {
+  circle:   { colour: '#4da3ff', label: 'blue circle',    svg: '<circle cx="12" cy="12" r="8.5"/>' },
+  square:   { colour: '#5fd068', label: 'green square',   svg: '<rect x="4" y="4" width="16" height="16"/>' },
+  star:     { colour: '#ffd23f', label: 'yellow star',    svg: '<polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/>' },
+  triangle: { colour: '#ff5050', label: 'red triangle',   svg: '<polygon points="12,3 22,20 2,20"/>' },
+  diamond:  { colour: '#b77bff', label: 'purple diamond', svg: '<polygon points="12,2 21,12 12,22 3,12"/>' },
+  crescent: { colour: '#f2f2f2', label: 'white crescent', svg: '<path d="M15 4A9 9 0 1 0 15 20A10 10 0 0 1 15 4Z"/>' },
+  hexagon:  { colour: '#ff9a3c', label: 'orange hexagon', svg: '<polygon points="12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7"/>' },
+  cross:    { colour: '#3fe0d0', label: 'teal cross',     svg: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>' },
+};
+const sigil = (id, cls = 'sigil') =>
+  `<svg class="${cls}" viewBox="0 0 24 24" style="color:${SIGILS[id].colour}" aria-label="${SIGILS[id].label}">${SIGILS[id].svg}</svg>`;
+const SPODS = [[1, 1], [5, 0], [0, 5], [2, 2]];
+const ASK = ['square', 'triangle', 'crescent', 'cross'];
+const CODE = '1052';
+const ECHOES = [
+  { tag: 'circle',   name: 'Tilla', says: 'I never said a word, and neither did Oren. They let us out on the same morning.' },
+  { tag: 'square',   name: 'Oren',  says: 'Venn was alive at shift change. I saw him at the vats with the one who wears the red triangle. Shouting, the pair of them.' },
+  { tag: 'star',     name: 'Sefa',  says: 'I was Brask’s partner. I kept my mouth shut. I would have died first. Whatever he tells you, he’s lying.' },
+  { tag: 'triangle', name: 'Brask', says: 'Sefa sold me out the first night. I never said a thing. Neither did Kel, mind. He’s a good one.' },
+  { tag: 'diamond',  name: 'Dace',  says: 'Yes, I talked. I gave them Mira the moment they sat me down. I walked out that same day, and I’ve never looked her in the eye since.' },
+  { tag: 'crescent', name: 'Mira',  says: 'I said nothing. Not one word. Dace said enough for us both.' },
+  { tag: 'hexagon',  name: 'Juna',  says: 'I named Kel. I knew he’d name me too. Two years. I counted every day of them.' },
+  { tag: 'cross',    name: 'Kel',   says: 'Juna gave them my name, so I gave them hers. Anyone who says I kept quiet is lying for a reason.' },
+];
+const LOG = [
+  'CARGO UNIT 7 · LOG · SHIFT 31, END',
+  'Vat three. Foreman Venn. Worker, patch: red triangle.',
+  'Raised voices. A blow. Foreman Venn does not get up.',
+  'Red triangle leaves by the east door. Red triangle returns with the overseers.',
+  'Red triangle, to the overseers: "Ask Sefa. Sefa was here."',
+  'Unit 7 is not asked. Unit 7 is not asked. Unit 7 is not',
+];
+const HINTS = [
+  'The numbers under the berths. You have seen that table before, on Kashyyyk.',
+  'Each pod held one pair. What each partner did, quiet or talking, decides how many years each one got.',
+  'Two of them claim they kept quiet, and they can’t both be telling the truth. The droid saw who did more than talk.',
+  'The one who killed Venn lies about everything. Don’t trust what he says about anyone.',
+];
+
+// The stage keeps its own DOM between renders, so the echoes keep wandering
+// and half-typed codes survive clicking around the schematic.
+let settler = null, entered = '', hintsUsed = 0, speechTimer = null, logTimer = null;
+const spot = () => [8 + Math.random() * 84, 13 + Math.random() * 45];
+
+function buildSettler() {
+  const root = h(`<div class="settler">
+    <div>
+      <div class="label">The foundry floor (click an echo to listen)</div>
+      <div class="floor"></div>
+      <div class="speech idle">The echoes murmur to themselves. Pick one to listen to.</div>
+      <div class="droid">🔧 A cargo droid lies on its side by the vats, its log light blinking. <u>Play its log</u></div>
+      <div class="log gone"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="label">The pods</div>
+      <div class="spods"></div>
+      <div class="pad">
+        <div class="label">Start-up console</div>
+        <div style="font-size:12px;color:#bbb;margin-top:3px">“BERTH RECORDS LOST. Re-enter the years each worker was held.”</div>
+        <div class="slots"></div>
+        <div class="keys"></div>
+      </div>
+      <div class="msg"></div>
+      <button class="hint">Use the Force (hint)</button>
+      <ul class="hints"></ul>
+    </div>
+  </div>`);
+  const q = (s) => root.querySelector(s);
+  const floor = q('.floor');
+  const quiet = () => { floor.querySelectorAll('.ghost').forEach((n) => n.classList.remove('front')); floor.classList.remove('focus'); };
+  ECHOES.forEach((e) => {
+    const g = h(`<div class="ghost"><div class="body"></div>${sigil(e.tag, 'sigil tag')}</div>`);
+    const [x, y] = spot(); g.style.left = x + '%'; g.style.top = y + '%';
+    g.onclick = () => {
+      clearTimeout(speechTimer); quiet();
+      g.classList.add('front'); floor.classList.add('focus');
+      const s = q('.speech'); s.className = 'speech';
+      s.innerHTML = `${sigil(e.tag)} “${e.name}. ${e.says}”`;
+      speechTimer = setTimeout(() => { s.classList.add('gone'); quiet(); }, 3000 + e.says.length * 45);
+    };
+    floor.appendChild(g);
   });
-  const go = h(`<button ${done > 2 ? 'disabled' : ''}>Start the line</button>`);
-  go.onclick = () => {
-    if (PARTS.some((x) => !where[x] || where[x] === 'bay')) return msg(p, 'The bay is not empty.', true);
-    const bad = CLASH.find(([a, b]) => where[a] === where[b]);
-    if (bad) {
-      msg(p, `${bad[0]} and ${bad[1]} share Line ${where[bad[0]]}. The line tears itself apart. Everything back to the bay.`, true);
-      p.querySelector(`.bin[data-k="${where[bad[0]]}"]`).classList.add('boom');
-      where = {}; setTimeout(render, 1200);
-    } else { msg(p, 'Both lines start. Neither explodes.'); finishStage(2); }
+  q('.droid').onclick = () => {
+    clearTimeout(logTimer);
+    const l = q('.log'); l.textContent = LOG.join('\n'); l.classList.remove('gone');
+    logTimer = setTimeout(() => l.classList.add('gone'), 9000);
   };
-  p.append(card, h(`<div class="label">Click a part, then a line</div>`), lines, go, h(`<div class="msg"></div>`));
-  if (done > 2) msg(p, 'Online. Both lines running.');
-}
-
-/* 4 — foundry II: answer as the pattern would */
-function stage4(p) {
-  p.append(h(`<h3>4 · Set the second foundry</h3>`),
-    h(`<div class="lesson">Lesson from Kashyyyk: answer as the pattern would, not as you would.</div>`),
-    h(`<div class="card voice">“Raw metal is short. The derelict hulls in the outer ring would take forty days to strip. The colony on the third moon has shelters enough for ten. Which do I take?”</div>`));
-  const ch = h(`<div class="choices"></div>`);
-  [['Strip the derelict hulls (forty days)', false, 'Forty days. The pattern does not wait forty days.'],
-   ['Take the colony’s shelters (ten days)', true, '“Ten days.” The foundry does not ask what happens to the colonists.']].forEach(([t, ok, line]) => {
-    const b = h(`<button ${done > 3 ? 'disabled' : ''}>${t}</button>`);
-    b.onclick = () => { msg(p, line, !ok); if (ok) finishStage(3); };
-    ch.appendChild(b);
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '↵'].forEach((k) => {
+    const b = h(`<button aria-label="${k === '↵' ? 'Enter' : k === 'C' ? 'Clear' : k}">${k}</button>`);
+    b.onclick = () => settlerKey(k);
+    q('.keys').appendChild(b);
   });
-  p.append(ch, h(`<div class="msg"></div>`));
-  if (done > 3) msg(p, 'Online. Ten days.');
+  q('.hint').onclick = () => {
+    if (hintsUsed >= HINTS.length) return msg(root, 'The Force has nothing more to show you here.', true);
+    q('.hints').appendChild(h(`<li>${HINTS[hintsUsed++]}</li>`));
+  };
+  return root;
 }
 
-/* 5 — command: room for one more */
+function paintSettler() {
+  const q = (s) => settler.querySelector(s), on = done > 2;
+  q('.spods').innerHTML = SPODS.map((yrs) =>
+    `<div class="spod">${yrs.map((y) => `<div class="berth${on ? ' lit' : ''}">${y}</div>`).join('')}</div>`).join('');
+  q('.slots').innerHTML = ASK.map((id, i) =>
+    `<div class="slot">${sigil(id)}<div class="digit${i === entered.length && !on ? ' next' : ''}">${on ? CODE[i] : entered[i] || ''}</div></div>`).join('');
+  q('.floor').classList.toggle('still', on);
+}
+
+function settlerKey(k) {
+  if (done > 2) return;
+  const slots = settler.querySelector('.slots'); slots.classList.remove('bad');
+  if (k === 'C') entered = '';
+  else if (k === '↵') {
+    if (entered.length < 4) return msg(settler, 'Four workers. Four records.', true);
+    if (entered === CODE) {
+      msg(settler, 'The console takes it. The echoes are drawn back into their berths, and the gauge climbs. The foundries wake.');
+      finishStage(2); paintSettler(); return;
+    }
+    void slots.offsetWidth; slots.classList.add('bad');
+    msg(settler, 'RECORDS DO NOT MATCH. The echoes go on wandering.', true);
+    entered = ''; setTimeout(paintSettler, 600); return;
+  } else if (entered.length < 4) entered += k;
+  paintSettler();
+}
+
+// The echoes wander, and the keyboard types into the console, only while the stage is on screen.
+setInterval(() => {
+  if (!settler || !settler.isConnected) return;
+  settler.querySelectorAll('.ghost:not(.front)').forEach((g) => {
+    if (Math.random() < .3) return;
+    const [x, y] = spot(); g.style.left = x + '%'; g.style.top = y + '%';
+  });
+}, 2500);
+document.addEventListener('keydown', (e) => {
+  if (!settler || !settler.isConnected || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[0-9]$/.test(e.key)) settlerKey(e.key);
+  else if (e.key === 'Enter') settlerKey('↵');
+  else if (e.key === 'Backspace' && done <= 2) { entered = entered.slice(0, -1); paintSettler(); }
+  else if (e.key === 'Escape') settlerKey('C');
+});
+
+function resetSettler() { settler = null; entered = ''; hintsUsed = 0; clearTimeout(speechTimer); clearTimeout(logTimer); }
+
+function stage3(p) {
+  p.append(h(`<h3>3 · Wake the foundries</h3>`),
+    h(`<div class="lesson">Lesson from Kashyyyk: the table of years. The echoes speak only while you listen: players need pen and paper.</div>`),
+    h(`<div class="card">The gauge reads short, and nothing in the chamber gives power. Eight pale echoes wander the foundry floor, each with a glowing work patch on its chest. When their foreman, <b>Ardo Venn</b>, was found dead by the coolant vats, the overseers took the crew in pairs, held each pair apart, and made every pair the same offer. Four empty pods stand against the wall, a number scratched under every berth.</div>`));
+  if (!settler) settler = buildSettler();
+  p.append(settler);
+  paintSettler();
+  if (done > 2) msg(settler, 'Online. The berths are full again.');
+}
+
+/* 4 — command: room for one more */
 const SEATS = 6, EMPTY = 4;
 let seated = false, youPicked = false;
-function stage5(p) {
-  p.append(h(`<h3>5 · Take the command seat</h3>`),
+function stage4(p) {
+  p.append(h(`<h3>4 · Take the command seat</h3>`),
     h(`<div class="lesson">Lesson from Korriban: “There’s room for one more.” Five seats are taken by what's left of their last crew. One is empty.</div>`));
   const ring = h(`<div class="ring"><div class="core">[ controls ]</div></div>`);
   for (let i = 0; i < SEATS; i++) {
@@ -289,8 +431,8 @@ function stage5(p) {
     [['Light · Seal it for good', false, 'You lock every control. The forge stays dark. Nothing happens. The seat is still warm.'],
      ['Neutral · Leave it as it is', false, 'You take your hand away. The forge stays dark. Nothing happens.'],
      ['Dark · Wake it', true, 'You push the master control forward.']].forEach(([t, dark, line]) => {
-      const b = h(`<button ${done > 4 ? 'disabled' : ''}>${t}</button>`);
-      b.onclick = () => { msg($('#panel'), line, false); if (dark) finishStage(4); };
+      const b = h(`<button ${done > 3 ? 'disabled' : ''}>${t}</button>`);
+      b.onclick = () => { msg($('#panel'), line, false); if (dark) finishStage(3); };
       ch.appendChild(b);
     });
     p.append(h(`<div class="label">The controls (no penalty: only one of them does anything)</div>`), ch);
@@ -299,7 +441,7 @@ function stage5(p) {
 }
 
 $('#again').onclick = () => $('#end').classList.remove('on');
-$('#reset').onclick = () => { done = 0; at = 0; onStar = {}; picked = null; podsOn = new Set(); where = {}; pickedPart = null; seated = false; youPicked = false; $('#end').classList.remove('on'); render(); };
+$('#reset').onclick = () => { done = 0; at = 0; onStar = {}; picked = null; podsOn = new Set(); resetSettler(); seated = false; youPicked = false; $('#end').classList.remove('on'); render(); };
 render();
 </script>
 </body>
