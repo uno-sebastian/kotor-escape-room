@@ -15,9 +15,9 @@ and sound is generated at runtime.
 
 <p align="center">
   <img src="docs/screenshots/title.jpg" alt="Title screen of Echoes of the Old Republic" width="49%" />
-  <img src="docs/screenshots/forge.jpg" alt="The last room, the station's control chamber, with its stage conduits lit" width="49%" />
+  <img src="docs/screenshots/dantooine.jpg" alt="The first room, the ancient ruins on Dantooine, with two consoles and a droid" width="49%" />
 </p>
-<p align="center"><em>Title screen · The Station, three stages awake</em></p>
+<p align="center"><em>Title screen · Dantooine, the first room</em></p>
 
 ---
 
@@ -38,15 +38,19 @@ that (see *Building* below), or just push to GitHub Pages.
 
 | # | Room | Mechanic | Reward |
 |---|------|----------|--------|
-| 1 | Dantooine — The Ancient Ruins | Two consoles, either order: one wants the worlds the ruin says it gave life, the other the worlds it ended. Pictures only appear after the first hint, and one wrong answer resets both | Echo — Dantooine |
-| 2 | Tatooine — The Dune Sea | A river crossing under a collapsing roof. Lead a Czerka tech, a baby krayt dragon and a bantha cub out through a tunnel that takes you and one other per trip, without ever leaving the hatchling alone with either of the others. The trick is bringing someone back *in* | Echo — Tatooine |
-| 3 | Kashyyyk — The Shadowlands | An old machine asks three questions on a keypad and wants each answered the way one cold, self-serving mind would: a prisoner's dilemma, a broken enemy code, a famine. A wrong answer wakes its droids for a short fight, then the same question again | Echo — Kashyyyk |
-| 4 | Manaan — The Rift | Steer a submersible across a grid of currents that only stop at rock, to land exactly on a sunken dock. A sharks' nest blocks the short line: fire the hidden stun pulse (it also knocks out two Selkath beacons), or take the long way round | Echo — Manaan |
-| 5 | Korriban — The Valley of the Dark Lords | Drag five named statues of Sith lords onto a pyramid of six plinths. The Jedi student outside reads each lord's legend off his datapad; the seal's inscriptions say by deed who stands where | Echo — Korriban |
-| 6 | The Station — Control Chamber | All five echoes lead to a dormant station; waking it runs its shutdown backwards, in three short stages. Lay the echoes on a sun's five rays along its one-stroke line; charge a battery of person-sized pods with the life worlds; on the foundry floor, listen to seven wandering echoes (and one dead droid) to solve a murder and work out the years four workers were held; then the station powers up and a dialogue with the Jedi Student plays over the room: take the empty seat and choose your thoughts. Only one wakes it | The ending |
+| 1 | Dantooine — The Ancient Ruins | Two consoles, either order, each asking for three worlds. One wrong answer resets both | Echo — Dantooine |
+| 2 | Tatooine — The Dune Sea | Get three companions out of a collapsing cave through a tunnel that fits you and one other per trip, without anyone coming to harm | Echo — Tatooine |
+| 3 | Kashyyyk — The Shadowlands | An old machine asks three questions on a keypad and wants each answered the way one particular mind would. A wrong answer wakes its droids | Echo — Kashyyyk |
+| 4 | Manaan — The Rift | Steer a submersible across a grid of currents that only stop at rock, to land exactly on a sunken dock | Echo — Manaan |
+| 5 | Korriban — The Valley of the Dark Lords | Place five statues of Sith lords on a pyramid of plinths, going by their legends and the seal's inscriptions | Echo — Korriban |
+| 6 | The Station — Control Chamber | All five echoes lead to a dormant station. Wake it in three short stages, then decide what it is for | The ending |
 
 Rooms unlock in sequence. Each one leaves you with an echo, and the
 finale needs all five.
+
+**Stuck?** Try the in-game hints first. If you still need the answer, every
+room's solution is in [docs/SOLUTIONS.md](docs/SOLUTIONS.md), each one hidden
+until you click to open it, so you only see the room you ask for.
 
 **Test mode.** Type `kotor is the best` anywhere (no text field needed): every
 room seal opens, the station gets its echoes, and hints are free and
