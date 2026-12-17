@@ -578,6 +578,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .holo-card b { font-family: Consolas, 'Lucida Console', monospace; color: #9eeefc; }
 .holo-table th { font-weight: 600; color: #9eeefc; }
 .holo-entry { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.holo-readout { display: grid; gap: .5rem; align-content: start; justify-items: start; }
 .holo-display {
   display: block; min-width: 6.5rem; min-height: 2.6rem; padding: .3rem .7rem;
   font: 700 1.6rem/1.3 Consolas, 'Lucida Console', monospace; color: #9eeefc;
@@ -590,6 +591,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 }
 .holo-key:hover, .holo-key:focus-visible { border-color: #7fe6ff; color: #fff; outline: none; }
 .holo-key.is-enter { color: #7fe6ff; border-color: #2f5a5e; }
+.holo-key:disabled { opacity: .5; cursor: default; }
+.holo-display.is-bad { border-color: var(--oxblood); color: var(--oxblood); }
 .holo-fight { display: grid; gap: .5rem; padding: .8rem; border: 1px solid #8d2230; background: rgba(141,34,48,.18); animation: holo-alarm .5s ease-out; }
 .holo-fight p { margin: 0; }
 @keyframes holo-alarm { from { background: rgba(255,60,50,.55); } }
@@ -887,19 +890,12 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-bones svg { width: 1rem; height: 1rem; }
 .forge-berth.is-lit { border: 1px solid #e8731e; background: #2a1408; color: #ffc88a; box-shadow: 0 0 12px rgba(232,51,0,.4); }
 .forge-console { display: grid; gap: .45rem; padding: .6rem; border: 1px solid #3a3f46; background: #0e1114; }
+.forge-console .holo-entry { flex-wrap: nowrap; gap: .75rem; }
+.forge-console .holo-readout { flex: 1 1 0; }
 .forge-console-say { margin: 0; font-size: var(--step--1); color: var(--bone-dim); }
-.forge-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
-.forge-slot { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
-.forge-slot .forge-sigil { width: 1.25rem; height: 1.25rem; filter: drop-shadow(0 0 4px currentColor); }
-.forge-digit {
-  width: 100%; height: 2.3rem; text-align: center; line-height: 2.2rem;
-  font: 700 1.4rem/2.2rem Consolas, 'Lucida Console', monospace; color: #ffc88a; background: #080a08; border: 1px solid #333;
-}
-.forge-digit.is-next { border-color: var(--brass); }
-.forge-slots.is-bad .forge-digit { border-color: var(--oxblood); color: var(--oxblood); }
-.forge-keys { justify-content: center; grid-template-columns: repeat(6, 1fr); }   /* two rows, not four */
-.forge-keys .holo-key { height: 2.3rem; }
-.forge-console.is-done :is(.forge-console-say, .forge-keys) { display: none; }
+.forge-slots { display: flex; gap: .55rem; align-items: center; }   /* the workers' patches, in entry order */
+.forge-slots .forge-sigil { width: 1.25rem; height: 1.25rem; filter: drop-shadow(0 0 4px currentColor); }
+.forge-console.is-done :is(.forge-console-say, .holo-pad) { display: none; }
 
 /* the room scene: a conduit lights for each stage that comes back */
 .forge-conduit { filter: drop-shadow(0 0 6px #ff7a2a); animation: forge-hum 2.6s ease-in-out infinite; }

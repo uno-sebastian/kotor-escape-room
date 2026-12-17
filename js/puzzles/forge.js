@@ -21,6 +21,7 @@
  */
 
 import { el, readMs, continueButton } from '../ui.js';
+import { keypad } from '../keypad.js';
 import { ITEMS, ITEM_ORDER } from '../items.js';
 
 export const STAGES = [
@@ -212,7 +213,6 @@ export default {
     let at = done;                         // stage on screen
     let onStar = saved.onStar || {};       // pointIndex -> itemId
     let pods = new Set(saved.pods || []);
-    let entered = '';
     let picked = null;
 
     const root = el('div', { class: 'forge-room' });
@@ -349,7 +349,8 @@ export default {
       floor.append(log);   // the droid's log plays over the floor, so it takes no room of its own
       const droid = el('button', { class: 'forge-droid', type: 'button' }, 'A cargo droid lies on its side by the vats, its log light blinking. ', el('u', {}, 'Play its log'));
       const spods = el('div', { class: 'forge-spods' });
-      const slots = el('div', { class: 'forge-slots' });
+      // the four workers' patches, in the order the console wants their years
+      const slots = el('div', { class: 'forge-slots', html: ASK.map((id) => sigil(id)).join('') });
       const consoleBox = el('div', { class: 'forge-console' });
       let speechTimer = null; let logTimer = null;
 
@@ -382,53 +383,29 @@ export default {
         logTimer = setTimeout(() => log.classList.add('is-gone'), readMs(LOG.join(' '), 9000));
       });
 
-      const type = (k) => {
+      const kp = keypad({ max: 4, sfx: api.sfx, notes: [slots, el('p', { class: 'forge-console-say' }, '“BERTH RECORDS LOST. Re-enter the years each worker was held.”')], onEnter: (value) => {
         if (done > 2) return;
-        slots.classList.remove('shake');
-        if (k === 'C') entered = '';
-        else if (k === '↵') {
-          if (entered.length < 4) { say(v, 'Four workers. Four records.'); return; }
-          if (entered === CODE) {
-            say(v, 'The console takes it. The echoes are drawn back into their berths, and the gauge climbs. The foundries wake.', true);
-            finishStage(2); paint(); return;
-          }
-          void slots.offsetWidth; slots.classList.add('shake', 'is-bad');
-          say(v, 'RECORDS DO NOT MATCH. The echoes go on wandering.');
-          api.wrong();
-          entered = ''; setTimeout(paint, 600); return;
-        } else if (entered.length < 4) entered += k;
-        paint();
-      };
-      const pad = el('div', { class: 'holo-pad forge-keys' },
-        ...['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '↵'].map((k) => {
-          const b = el('button', { class: `holo-key${k === '↵' ? ' is-enter' : ''}`, type: 'button',
-            'aria-label': k === '↵' ? 'Enter' : k === 'C' ? 'Clear' : k }, k);
-          b.addEventListener('click', () => { api.sfx.pick(); type(k); });
-          return b;
-        }));
-      const onKey = (e) => {
-        if (!root.isConnected) { document.removeEventListener('keydown', onKey); return; }
-        if (!pad.isConnected || done > 2 || e.ctrlKey || e.metaKey || e.altKey) return;
-        if (/^[0-9]$/.test(e.key)) type(e.key);
-        else if (e.key === 'Enter') type('↵');
-        else if (e.key === 'Backspace') { entered = entered.slice(0, -1); paint(); }
-        else return;
-        e.preventDefault();
-      };
-      document.addEventListener('keydown', onKey);
+        if (value.length < 4) { say(v, 'Four workers. Four records.'); return; }
+        if (value === CODE) {
+          say(v, 'The console takes it. The echoes are drawn back into their berths, and the gauge climbs. The foundries wake.', true);
+          finishStage(2); paint(); return;
+        }
+        kp.reject();
+        say(v, 'RECORDS DO NOT MATCH. The echoes go on wandering.');
+        api.wrong();
+        setTimeout(() => kp.set(''), 600);
+      } });
 
       function paint() {
         const on = done > 2;
-        slots.classList.remove('is-bad');
         spods.innerHTML = SPODS.map((yrs, pi) => `<div class="forge-spod">${yrs.map((y, side) => (pi === 1 && side === 0)
           ? `<div class="forge-berth is-body${on ? ' is-lit' : ''}" title="A body, long dead. Its patch is a yellow star."><span class="forge-bones" aria-label="a body with a yellow star patch">${bones()}${sigil('star')}</span><b>${y}</b></div>`
           : `<div class="forge-berth${on ? ' is-lit' : ''}"><b>${y}</b></div>`).join('')}</div>`).join('');
-        slots.innerHTML = ASK.map((id, i) =>
-          `<div class="forge-slot">${sigil(id)}<div class="forge-digit${i === entered.length && !on ? ' is-next' : ''}">${on ? CODE[i] : entered[i] || ''}</div></div>`).join('');
+        if (on) kp.set(CODE);
         floor.classList.toggle('is-still', on);
         // once the code is in, the console shows it lit; the prompt and keypad step aside for the verdict
         consoleBox.classList.toggle('is-done', on);
-        pad.querySelectorAll('button').forEach((b) => { b.disabled = on; });
+        kp.setDisabled(on);
       }
       paint();
 
@@ -441,8 +418,7 @@ export default {
           el('p', { class: 'forge-label' }, 'The pods'), spods,
           (consoleBox.append(
             el('p', { class: 'forge-label' }, 'Start-up console'),
-            el('p', { class: 'forge-console-say' }, '“BERTH RECORDS LOST. Re-enter the years each worker was held.”'),
-            slots, pad), consoleBox),
+            kp.node), consoleBox),
           v));
       if (done > 2) say(v, 'Online. The berths are full again.', true);
       return node;

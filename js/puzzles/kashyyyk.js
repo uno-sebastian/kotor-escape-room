@@ -16,6 +16,7 @@
  */
 
 import { el } from '../ui.js';
+import { keypad } from '../keypad.js';
 import { hologram, holoPad } from '../art/kashyyyk.js';
 
 export const INTRO = 'What this place knows is sealed inside it. Only one mind may open it. Answer as it would. Stray from the pattern, and my defenses wake.';
@@ -129,38 +130,14 @@ export default {
       const q = QUESTIONS[step - 1];
       speak();
       figure.classList.remove('is-hostile');
-      const display = el('output', { class: 'holo-display', 'aria-live': 'polite' }, '');
-      const type = (k) => {
-        if (k === 'C') display.textContent = '';
-        else if (k === '↵') { if (display.textContent) answer(q, display.textContent); }
-        else if (display.textContent.length < 3) display.textContent += k;
-      };
-      const pad = el('div', { class: 'holo-pad' },
-        ...['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '↵'].map((k) => {
-          const b = el('button', { class: `holo-key${k === '↵' ? ' is-enter' : ''}`, type: 'button',
-            'aria-label': k === '↵' ? 'Enter' : k === 'C' ? 'Clear' : k }, k);
-          b.addEventListener('click', () => { api.sfx.pick(); type(k); });
-          return b;
-        }));
+      const kp = keypad({ max: 3, sfx: api.sfx, onEnter: (value) => answer(q, value) });
 
       talk.replaceChildren(
         el('p', { class: 'holo-count' }, `Question ${step} of ${QUESTIONS.length}`),
         line(q.say),
         el('div', { class: 'holo-card', html: q.card }),
         el('p', { class: 'holo-ask' }, q.ask),
-        el('div', { class: 'holo-entry' }, display, pad));
-
-      // the keyboard works too, while this question is on screen
-      const onKey = (e) => {
-        if (!pad.isConnected) { document.removeEventListener('keydown', onKey); return; }
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (/^[0-9]$/.test(e.key)) type(e.key);
-        else if (e.key === 'Enter') type('↵');
-        else if (e.key === 'Backspace') display.textContent = display.textContent.slice(0, -1);
-        else return;
-        e.preventDefault();
-      };
-      document.addEventListener('keydown', onKey);
+        kp.node);
     }
 
     function answer(q, value) {

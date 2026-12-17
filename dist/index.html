@@ -589,6 +589,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .holo-card b { font-family: Consolas, 'Lucida Console', monospace; color: #9eeefc; }
 .holo-table th { font-weight: 600; color: #9eeefc; }
 .holo-entry { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.holo-readout { display: grid; gap: .5rem; align-content: start; justify-items: start; }
 .holo-display {
   display: block; min-width: 6.5rem; min-height: 2.6rem; padding: .3rem .7rem;
   font: 700 1.6rem/1.3 Consolas, 'Lucida Console', monospace; color: #9eeefc;
@@ -601,6 +602,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 }
 .holo-key:hover, .holo-key:focus-visible { border-color: #7fe6ff; color: #fff; outline: none; }
 .holo-key.is-enter { color: #7fe6ff; border-color: #2f5a5e; }
+.holo-key:disabled { opacity: .5; cursor: default; }
+.holo-display.is-bad { border-color: var(--oxblood); color: var(--oxblood); }
 .holo-fight { display: grid; gap: .5rem; padding: .8rem; border: 1px solid #8d2230; background: rgba(141,34,48,.18); animation: holo-alarm .5s ease-out; }
 .holo-fight p { margin: 0; }
 @keyframes holo-alarm { from { background: rgba(255,60,50,.55); } }
@@ -898,19 +901,12 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-bones svg { width: 1rem; height: 1rem; }
 .forge-berth.is-lit { border: 1px solid #e8731e; background: #2a1408; color: #ffc88a; box-shadow: 0 0 12px rgba(232,51,0,.4); }
 .forge-console { display: grid; gap: .45rem; padding: .6rem; border: 1px solid #3a3f46; background: #0e1114; }
+.forge-console .holo-entry { flex-wrap: nowrap; gap: .75rem; }
+.forge-console .holo-readout { flex: 1 1 0; }
 .forge-console-say { margin: 0; font-size: var(--step--1); color: var(--bone-dim); }
-.forge-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
-.forge-slot { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
-.forge-slot .forge-sigil { width: 1.25rem; height: 1.25rem; filter: drop-shadow(0 0 4px currentColor); }
-.forge-digit {
-  width: 100%; height: 2.3rem; text-align: center; line-height: 2.2rem;
-  font: 700 1.4rem/2.2rem Consolas, 'Lucida Console', monospace; color: #ffc88a; background: #080a08; border: 1px solid #333;
-}
-.forge-digit.is-next { border-color: var(--brass); }
-.forge-slots.is-bad .forge-digit { border-color: var(--oxblood); color: var(--oxblood); }
-.forge-keys { justify-content: center; grid-template-columns: repeat(6, 1fr); }   /* two rows, not four */
-.forge-keys .holo-key { height: 2.3rem; }
-.forge-console.is-done :is(.forge-console-say, .forge-keys) { display: none; }
+.forge-slots { display: flex; gap: .55rem; align-items: center; }   /* the workers' patches, in entry order */
+.forge-slots .forge-sigil { width: 1.25rem; height: 1.25rem; filter: drop-shadow(0 0 4px currentColor); }
+.forge-console.is-done :is(.forge-console-say, .holo-pad) { display: none; }
 
 /* the room scene: a conduit lights for each stage that comes back */
 .forge-conduit { filter: drop-shadow(0 0 6px #ff7a2a); animation: forge-hum 2.6s ease-in-out infinite; }
@@ -3135,6 +3131,84 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     }
   };
 
+  // js/keypad.js
+  var KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "\u21B5"];
+  function keypad({ max = 3, sfx: sfx2, onEnter, onChange, notes = [] }) {
+    const display = el("output", { class: "holo-display", "aria-live": "polite" }, "");
+    let disabled = false;
+    const changed = () => {
+      display.classList.remove("is-bad");
+      if (onChange) onChange(display.textContent);
+    };
+    const press = (k) => {
+      if (disabled) return;
+      if (k === "C") {
+        display.textContent = "";
+        changed();
+      } else if (k === "\u21B5") {
+        if (display.textContent && onEnter) onEnter(display.textContent);
+      } else if (display.textContent.length < max) {
+        display.textContent += k;
+        changed();
+      }
+    };
+    const pad = el(
+      "div",
+      { class: "holo-pad" },
+      ...KEYS.map((k) => {
+        const b = el("button", {
+          class: `holo-key${k === "\u21B5" ? " is-enter" : ""}`,
+          type: "button",
+          "aria-label": k === "\u21B5" ? "Enter" : k === "C" ? "Clear" : k
+        }, k);
+        b.addEventListener("click", () => {
+          if (sfx2) sfx2.pick();
+          press(k);
+        });
+        return b;
+      })
+    );
+    const onKey = (e) => {
+      if (!pad.isConnected) {
+        document.removeEventListener("keydown", onKey);
+        return;
+      }
+      if (disabled || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^[0-9]$/.test(e.key)) press(e.key);
+      else if (e.key === "Enter") press("\u21B5");
+      else if (e.key === "Backspace") {
+        display.textContent = display.textContent.slice(0, -1);
+        changed();
+      } else return;
+      e.preventDefault();
+    };
+    document.addEventListener("keydown", onKey);
+    const node = el("div", { class: "holo-entry" }, el("div", { class: "holo-readout" }, display, ...notes), pad);
+    return {
+      node,
+      display,
+      get value() {
+        return display.textContent;
+      },
+      set(v) {
+        display.textContent = v;
+        display.classList.remove("is-bad");
+      },
+      /** Flash the readout red and shake it, as for a wrong code. */
+      reject() {
+        display.classList.remove("shake");
+        void display.offsetWidth;
+        display.classList.add("shake", "is-bad");
+      },
+      setDisabled(on) {
+        disabled = on;
+        pad.querySelectorAll("button").forEach((b) => {
+          b.disabled = on;
+        });
+      }
+    };
+  }
+
   // js/puzzles/kashyyyk.js
   var INTRO = "What this place knows is sealed inside it. Only one mind may open it. Answer as it would. Stray from the pattern, and my defenses wake.";
   var QUESTIONS = [
@@ -3243,49 +3317,14 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         const q = QUESTIONS[step - 1];
         speak();
         figure.classList.remove("is-hostile");
-        const display = el("output", { class: "holo-display", "aria-live": "polite" }, "");
-        const type = (k) => {
-          if (k === "C") display.textContent = "";
-          else if (k === "\u21B5") {
-            if (display.textContent) answer(q, display.textContent);
-          } else if (display.textContent.length < 3) display.textContent += k;
-        };
-        const pad = el(
-          "div",
-          { class: "holo-pad" },
-          ...["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "\u21B5"].map((k) => {
-            const b = el("button", {
-              class: `holo-key${k === "\u21B5" ? " is-enter" : ""}`,
-              type: "button",
-              "aria-label": k === "\u21B5" ? "Enter" : k === "C" ? "Clear" : k
-            }, k);
-            b.addEventListener("click", () => {
-              api.sfx.pick();
-              type(k);
-            });
-            return b;
-          })
-        );
+        const kp = keypad({ max: 3, sfx: api.sfx, onEnter: (value) => answer(q, value) });
         talk.replaceChildren(
           el("p", { class: "holo-count" }, `Question ${step} of ${QUESTIONS.length}`),
           line(q.say),
           el("div", { class: "holo-card", html: q.card }),
           el("p", { class: "holo-ask" }, q.ask),
-          el("div", { class: "holo-entry" }, display, pad)
+          kp.node
         );
-        const onKey = (e) => {
-          if (!pad.isConnected) {
-            document.removeEventListener("keydown", onKey);
-            return;
-          }
-          if (e.ctrlKey || e.metaKey || e.altKey) return;
-          if (/^[0-9]$/.test(e.key)) type(e.key);
-          else if (e.key === "Enter") type("\u21B5");
-          else if (e.key === "Backspace") display.textContent = display.textContent.slice(0, -1);
-          else return;
-          e.preventDefault();
-        };
-        document.addEventListener("keydown", onKey);
       }
       function answer(q, value) {
         if (solving) return;
@@ -4087,7 +4126,6 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       let at = done;
       let onStar = saved.onStar || {};
       let pods = new Set(saved.pods || []);
-      let entered = "";
       let picked = null;
       const root = el("div", { class: "forge-room" });
       const strip = el("div", { class: "forge-strip", role: "list" });
@@ -4264,7 +4302,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         floor.append(log);
         const droid = el("button", { class: "forge-droid", type: "button" }, "A cargo droid lies on its side by the vats, its log light blinking. ", el("u", {}, "Play its log"));
         const spods = el("div", { class: "forge-spods" });
-        const slots = el("div", { class: "forge-slots" });
+        const slots = el("div", { class: "forge-slots", html: ASK.map((id) => sigil(id)).join("") });
         const consoleBox = el("div", { class: "forge-console" });
         let speechTimer = null;
         let logTimer = null;
@@ -4313,72 +4351,30 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
           log.classList.remove("is-gone");
           logTimer = setTimeout(() => log.classList.add("is-gone"), readMs(LOG.join(" "), 9e3));
         });
-        const type = (k) => {
+        const kp = keypad({ max: 4, sfx: api.sfx, notes: [slots, el("p", { class: "forge-console-say" }, "\u201CBERTH RECORDS LOST. Re-enter the years each worker was held.\u201D")], onEnter: (value) => {
           if (done > 2) return;
-          slots.classList.remove("shake");
-          if (k === "C") entered = "";
-          else if (k === "\u21B5") {
-            if (entered.length < 4) {
-              say(v, "Four workers. Four records.");
-              return;
-            }
-            if (entered === CODE) {
-              say(v, "The console takes it. The echoes are drawn back into their berths, and the gauge climbs. The foundries wake.", true);
-              finishStage(2);
-              paint2();
-              return;
-            }
-            void slots.offsetWidth;
-            slots.classList.add("shake", "is-bad");
-            say(v, "RECORDS DO NOT MATCH. The echoes go on wandering.");
-            api.wrong();
-            entered = "";
-            setTimeout(paint2, 600);
-            return;
-          } else if (entered.length < 4) entered += k;
-          paint2();
-        };
-        const pad = el(
-          "div",
-          { class: "holo-pad forge-keys" },
-          ...["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "\u21B5"].map((k) => {
-            const b = el("button", {
-              class: `holo-key${k === "\u21B5" ? " is-enter" : ""}`,
-              type: "button",
-              "aria-label": k === "\u21B5" ? "Enter" : k === "C" ? "Clear" : k
-            }, k);
-            b.addEventListener("click", () => {
-              api.sfx.pick();
-              type(k);
-            });
-            return b;
-          })
-        );
-        const onKey = (e) => {
-          if (!root.isConnected) {
-            document.removeEventListener("keydown", onKey);
+          if (value.length < 4) {
+            say(v, "Four workers. Four records.");
             return;
           }
-          if (!pad.isConnected || done > 2 || e.ctrlKey || e.metaKey || e.altKey) return;
-          if (/^[0-9]$/.test(e.key)) type(e.key);
-          else if (e.key === "Enter") type("\u21B5");
-          else if (e.key === "Backspace") {
-            entered = entered.slice(0, -1);
+          if (value === CODE) {
+            say(v, "The console takes it. The echoes are drawn back into their berths, and the gauge climbs. The foundries wake.", true);
+            finishStage(2);
             paint2();
-          } else return;
-          e.preventDefault();
-        };
-        document.addEventListener("keydown", onKey);
+            return;
+          }
+          kp.reject();
+          say(v, "RECORDS DO NOT MATCH. The echoes go on wandering.");
+          api.wrong();
+          setTimeout(() => kp.set(""), 600);
+        } });
         function paint2() {
           const on = done > 2;
-          slots.classList.remove("is-bad");
           spods.innerHTML = SPODS.map((yrs, pi) => `<div class="forge-spod">${yrs.map((y, side) => pi === 1 && side === 0 ? `<div class="forge-berth is-body${on ? " is-lit" : ""}" title="A body, long dead. Its patch is a yellow star."><span class="forge-bones" aria-label="a body with a yellow star patch">${bones()}${sigil("star")}</span><b>${y}</b></div>` : `<div class="forge-berth${on ? " is-lit" : ""}"><b>${y}</b></div>`).join("")}</div>`).join("");
-          slots.innerHTML = ASK.map((id, i) => `<div class="forge-slot">${sigil(id)}<div class="forge-digit${i === entered.length && !on ? " is-next" : ""}">${on ? CODE[i] : entered[i] || ""}</div></div>`).join("");
+          if (on) kp.set(CODE);
           floor.classList.toggle("is-still", on);
           consoleBox.classList.toggle("is-done", on);
-          pad.querySelectorAll("button").forEach((b) => {
-            b.disabled = on;
-          });
+          kp.setDisabled(on);
         }
         paint2();
         const node = el(
@@ -4400,9 +4396,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
             spods,
             (consoleBox.append(
               el("p", { class: "forge-label" }, "Start-up console"),
-              el("p", { class: "forge-console-say" }, "\u201CBERTH RECORDS LOST. Re-enter the years each worker was held.\u201D"),
-              slots,
-              pad
+              kp.node
             ), consoleBox),
             v
           )
