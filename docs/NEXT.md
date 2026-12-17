@@ -20,11 +20,7 @@ puzzle changes.
 Do these in order; build, test, browser-check (save backup!) and commit after
 each. Ask the user where marked.
 
-1. **Last scene: remove the player's icon.** User: "let's remove the player's
-   icon for the player in the last scene". Most likely the "You" token you click
-   onto the seat in forge stage 4 (`.forge-you` in `js/puzzles/forge.js`); with
-   item 6 below the seat-clicking step probably goes anyway. If unsure what
-   "icon" means, ask.
+1. **Last scene: remove the player's icon.** User confirmed (2026-12-17) it means the "You" token on the seat (`.forge-you`); item 6 removes that step, so nothing extra to do.
 2. **Intro line 1 is too sure** (`STORY` in `js/rooms.js`). "The Jedi Council
    has sent you down into a ruin…" contradicts the Jedi Student later expecting
    the Council to expel you both. Make it vaguer: no Council sending you.
