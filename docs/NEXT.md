@@ -1,6 +1,6 @@
 # Next steps
 
-Updated 2026-12-16. **Room 6, the forge, is built** (the reskin is now
+Updated 2026-12-17. Next: feedback round 5 below. **Room 6, the forge, is built** (the reskin is now
 complete: no Addams left in the game). Everything up to `91d44c0` is pushed;
 the forge design commits and the build after it are not. After each step:
 `npm run build`, `npm test`, check it in the browser, and commit. Don't push
@@ -14,6 +14,59 @@ The local server caches hard: after editing, fetch changed files with
 
 Answers for every room: `docs/SOLUTIONS.md`. Keep it up to date when a
 puzzle changes.
+
+## NEXT: feedback round 5 (user, 2026-12-17), not started
+
+Do these in order; build, test, browser-check (save backup!) and commit after
+each. Ask the user where marked.
+
+1. **Last scene: remove the player's icon.** User: "let's remove the player's
+   icon for the player in the last scene". Most likely the "You" token you click
+   onto the seat in forge stage 4 (`.forge-you` in `js/puzzles/forge.js`); with
+   item 6 below the seat-clicking step probably goes anyway. If unsure what
+   "icon" means, ask.
+2. **Intro line 1 is too sure** (`STORY` in `js/rooms.js`). "The Jedi Council
+   has sent you down into a ruin…" contradicts the Jedi Student later expecting
+   the Council to expel you both. Make it vaguer: no Council sending you.
+3. **Intro line 3 is too sure.** "Whatever the builders left down here…": we
+   don't know builders made it, only that it is very old. Remove the certainty.
+   Also check other text for "the builders" said as fact (Kashyyyk intro,
+   title blurb "what its builders knew", Dantooine terminal).
+4. **Tatooine reward text** (`ROOMS[1].reward.text`): replace with the user's
+   words exactly: "Out on the sand, the Czerka tech springs an electric trap.
+   Sparks arc everywhere, detonating the mines behind you in a deafening chain
+   of explosions. In the confusion, you lose track of the tech. Through the
+   dust, the krayt dragon waddles away, looking considerably fuller than
+   before." (The old text started "The roof comes down behind you…"; the user
+   gave the new one as the whole replacement.)
+5. **Forge stage 1, the star: no pentagram/witch look.** Keep the star
+   pattern (it's a star forge), but draw it as a sun with small anchor points
+   (collector nodes) instead of a circle-and-pentagram. **Show the planet names**
+   on the coordinate tokens (and on placed points) so "Solar draw" is
+   understandable; keep them recognisable.
+6. **Forge: the seat becomes a cutscene dialogue.** When the first three
+   stages are done, the puzzle is done: close it. Then the room scene shows the
+   station powering up (animation in the background), a pause, and then a
+   KOTOR-style dialogue with the Jedi Student (Malak) over the scene:
+   - Layout like the user's KOTOR screenshot: the speaker's line in teal at
+     the top, the speaker framed in the middle, numbered replies in teal at the
+     bottom (click or press 1–3). Keep the existing lines from stage 4 (hang
+     back, "barely stirring", light/neutral replies, dark wakes it, he smiles)
+     unless the user says otherwise.
+   - Show the Jedi Student (`jediFigure` from `js/art/korriban.js`) when he
+     speaks, and **you** when you choose: a hooded figure in a mask so gender
+     and race are hidden, a light-side look: white hood and robes, a plain
+     brown face mask, brown leather chest armour and belt (the user's reference
+     is Revan's robe; draw our own simple SVG in the game's style, not a copy).
+   - Dark choice → ending as now. Light/neutral: no penalty, line disappears.
+   - Probably drop the seat-ring stage (STAGES becomes 3) and its hints; update
+     tests, SOLUTIONS.md, README row. Old saves with `done: 3` should go
+     straight to the dialogue.
+7. **Testing cheat:** typing "kotor is the best" (anywhere in the game, no
+   input field needed) turns on a test mode: every room seal can be clicked
+   (pick any level; grant the coordinates needed so the forge opens), hints
+   cost no time and no hint count, unlimited. Show a small "test mode" badge.
+   Not saved into normal runs, or at least clearly flagged; add an edge test.
 
 ## Room 6 build (done 2026-12-16)
 
