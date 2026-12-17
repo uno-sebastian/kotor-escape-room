@@ -18,7 +18,7 @@ function blank() {
     currentRoom: 'dantooine',
     solved: [],          // roomIds
     items: [],           // itemIds, in the order collected
-    lines: [],           // curse lines earned
+    lines: [],           // lines earned (no room awards any now)
     journal: [],         // { id, title, text }
     puzzles: {},         // roomId -> puzzle-local persisted state
     seen: [],            // roomIds whose first-entry intro has already played
@@ -75,11 +75,26 @@ function retitle(entry) {
   return title === entry.title ? entry : { ...entry, title };
 }
 
+/**
+ * The last room used to be the séance parlour ('ritual'). It is the forge now,
+ * with a different puzzle: move the player across and drop the old progress.
+ */
+function fromRitual(s) {
+  if (!s.puzzles?.ritual && s.currentRoom !== 'ritual' && !s.solved.includes('ritual') && !s.hintTier?.ritual) return s;
+  const { ritual: _p, ...puzzles } = s.puzzles || {};
+  const { ritual: _h, ...hintTier } = s.hintTier || {};
+  return {
+    ...s, puzzles, hintTier,
+    currentRoom: s.currentRoom === 'ritual' ? 'forge' : s.currentRoom,
+    solved: s.solved.filter((id) => id !== 'ritual'),
+  };
+}
+
 export function load() {
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY));
     if (parsed && parsed.v === 1) {
-      state = { ...blank(), ...parsed, running: false };
+      state = fromRitual({ ...blank(), ...parsed, running: false });
       state.journal = state.journal.map(retitle);
       emit();
       return true;

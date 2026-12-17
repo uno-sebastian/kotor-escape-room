@@ -153,6 +153,91 @@ await sleep(1200 + 1300);
 check('solution B solves the room', S.get().solved.includes('tatooine') && S.get().items.includes('map_tatooine'));
 $('.overlay-close').click(); await sleep(20);
 
+console.log('\n— the forge: wrong answers, resume, hints, old saves —');
+const { ITEM_ORDER } = await import('../js/items.js');
+const Forge = await import('../js/puzzles/forge.js');
+const key = (k) => dom.window.document.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: k, bubbles: true }));
+const star = (order) => Object.fromEntries(order.map((p, i) => [p, ITEM_ORDER[i]]));
+check('star: from the crown', Forge.starIsRight(star([0, 2, 4, 1, 3])));
+check('star: any start', Forge.starIsRight(star([4, 1, 3, 0, 2])));
+check('star: either direction', Forge.starIsRight(star([1, 4, 2, 0, 3])));
+check('star: collected order round the rim is wrong', !Forge.starIsRight(star([0, 1, 2, 3, 4])));
+S.update({ items: [...ITEM_ORDER], solved: ['dantooine', 'tatooine', 'kashyyyk', 'manaan', 'korriban'], hintsUsed: 0 });
+await sleep(1500); // let Tatooine's late reward land, then put it away
+if (!$('#overlay').hidden) { $('.overlay-close').click(); await sleep(10); }
+Game.goTo('forge'); await sleep(20);
+check('standing in the forge', txt($('#hud-room')) === 'The Forge — Control Chamber');
+const openForge = async () => { $$('.hotspot').find((h) => txt(h).includes('consoles')).click(); await sleep(20); };
+await openForge();
+const placeStar = async (order) => {
+  for (let i = 0; i < 5; i++) {
+    $$('#overlay-body .offer')[i].click(); await sleep(3);
+    $$('#overlay-body .point')[order[i]].click(); await sleep(3);
+  }
+  findByText('#overlay-body button', 'Align the collectors').click(); await sleep(10);
+};
+findByText('#overlay-body button', 'Align the collectors').click(); await sleep(5);
+check('the star wants all five', txt($('#overlay-body .verdict')).includes('Not fewer'));
+await placeStar([0, 1, 2, 3, 4]);
+check('a wrong star order spills', txt($('#overlay-body .verdict')).includes('spill'));
+await sleep(1000);
+check('…and empties the star', $$('#overlay-body .point.filled').length === 0 && (S.puzzleState('forge').done || 0) === 0);
+await placeStar([3, 0, 2, 4, 1]); // from the lower left, backwards along the stroke
+check('any start, either way, is right', S.puzzleState('forge').done === 1);
+await sleep(1500);
+for (const w of ['Grassland', 'Oceanic', 'Arboreal', 'Desert']) { findByText('#overlay-body .forge-pod', w).click(); await sleep(3); }
+findByText('#overlay-body button', 'Close the circuit').click(); await sleep(10);
+check('an extra pod keeps the battery cold', txt($('#overlay-body .verdict')).includes('stays cold') && S.puzzleState('forge').done === 1);
+await sleep(1000);
+check('…and empties the pods', $$('#overlay-body .forge-pod.is-on').length === 0);
+$('.overlay-close').click(); await sleep(10);
+$('#btn-hint').click(); await sleep(20);
+check('the hint is for the stage you are on', txt($('#overlay-body')).includes('Dantooine taught you'));
+$('.overlay-close').click(); await sleep(10);
+await sleep(320);
+S.load();
+await openForge();
+check('reload resumes at the battery', $$('#overlay-body .forge-pod').length === 6 && $$('#overlay-body .forge-sec.is-lit').length === 1);
+$$('#overlay-body .forge-sec')[0].click(); await sleep(5);
+check('a lit stage can be looked at again', $$('#overlay-body .point.filled').length === 5 && $$('#overlay-body .point:disabled').length === 5);
+$$('#overlay-body .forge-sec')[1].click(); await sleep(5);
+for (const w of Forge.LIFE) { findByText('#overlay-body .forge-pod', w).click(); await sleep(3); }
+findByText('#overlay-body button', 'Close the circuit').click(); await sleep(1500);
+const typeCode = async (code) => { for (const k of code) key(k); key('Enter'); await sleep(10); };
+const floorSays = () => txt($('#overlay-body .forge-settler .verdict'));
+await typeCode('105');
+check('three digits are not enough', floorSays().includes('Four workers'));
+key('Backspace'); key('Backspace'); key('Backspace'); await sleep(5);
+await typeCode('1552');
+check('Brask’s lie about Sefa (1552) is wrong', floorSays().includes('DO NOT MATCH') && S.puzzleState('forge').done === 2);
+await sleep(700);
+await typeCode('1055');
+check('Brask’s lie about Kel (1055) is wrong', floorSays().includes('DO NOT MATCH') && S.puzzleState('forge').done === 2);
+await sleep(700);
+await typeCode('1052');
+check('1052 wakes the foundries', S.puzzleState('forge').done === 3);
+await sleep(1500);
+findByText('#overlay-body .forge-seat', 'dust').click(); await sleep(3);
+check('a taken seat stays taken', S.puzzleState('forge').seated !== true);
+findByText('#overlay-body .forge-you', 'You').click(); await sleep(3);
+findByText('#overlay-body .forge-seat', 'dust').click(); await sleep(3);
+check('…even with you in hand', txt($('#overlay-body .verdict')).includes('very long time'));
+findByText('#overlay-body .forge-seat', 'empty').click(); await sleep(5);
+const timeBefore = S.get().secondsLeft;
+key('1'); await sleep(5); key('1'); await sleep(5);
+check('light and neutral do nothing', !S.get().solved.includes('forge') && S.get().secondsLeft === timeBefore
+  && $$('#overlay-body .forge-thought').length === 1 && txt($('#overlay-body .forge-thought')).includes('build'));
+check('answered thoughts are saved', S.puzzleState('forge').gone.length === 2);
+$('.overlay-close').click(); await sleep(10);
+
+// an old save, still in the séance parlour
+await sleep(320);
+const old = { ...S.get(), currentRoom: 'ritual', puzzles: { ...S.get().puzzles, ritual: { phase: 'recite', order: [0, 1] } }, hintTier: { ...S.get().hintTier, ritual: 2 } };
+localStorage.setItem('kotor-escape-run-v1', JSON.stringify(old));
+S.load();
+check('an old save moves to the forge', S.get().currentRoom === 'forge' && !S.get().puzzles.ritual && !S.get().hintTier.ritual);
+check('…and keeps the rest', S.get().puzzles.forge?.done === 3 && S.get().items.length === 5);
+
 console.log('\n— running out of time —');
 S.update({ secondsLeft: 2 });
 Game.startClock();

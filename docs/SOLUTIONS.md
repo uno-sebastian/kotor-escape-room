@@ -54,7 +54,23 @@ Lord sits below him on the left and the masked conqueror on the right. The two
 who fought over Ragnos's crown take the two ends of the base, Sadow (who
 sailed to war) on the left and Kressh on the right.
 
-## 6. The last room
+## 6. The Forge
 
-Still the old Mansion room (`js/puzzles/ritual.js`). It gets written up here
-once the last room is redone.
+Four stages, each saved as you go. Hints follow the stage you're on.
+
+1. **Solar draw.** Lay the coordinates on the star in the order collected
+   (Dantooine, Tatooine, Kashyyyk, Manaan, Korriban), each one a stroke of the
+   star on from the last. Any starting point, either direction. From the crown:
+   Dantooine crown, Tatooine lower right, Kashyyyk upper left, Manaan upper
+   right, Korriban lower left.
+2. **Battery.** Connect Grassland, Oceanic and Arboreal (the life worlds).
+3. **Foundry floor: code 1052.** The pods are the Kashyyyk table
+   (1|1, 5|0, 0|5, 2|2). Green square (Oren) **1**: he and Tilla both kept
+   quiet. Red triangle (Brask) **0**: he killed Venn. Sefa's body (yellow star)
+   lies in the 5 berth of the 5|0 pod, so she kept quiet and Brask talked; the
+   droid's log has him blaming her. White crescent (Mira) **5**: silent while
+   Dace talked. Teal cross (Kel) **2**: he and Juna named each other.
+   Believing Brask gives 1552 (Sefa talked) or 1055 (Kel kept quiet).
+4. **Command seat.** Click yourself, then the empty front seat. Light and
+   neutral thoughts get an answer and vanish, at no cost. "Imagine what I
+   could build with it." wakes the forge.

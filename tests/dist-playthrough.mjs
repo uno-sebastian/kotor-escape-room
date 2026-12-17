@@ -157,31 +157,60 @@ check('korriban map taken', $$('.inv-slot.is-held').length === 5);
 check('the tomb opens as the reward', (await rewardText()).includes('The Tomb Opens'));
 await dismissReward();
 
-/* ---------------- room 6: the ritual ---------------- */
-console.log('\n— the séance parlour —');
-check('the parlour unlocked', $$('.room-seal:not([disabled])').length === 6);
-check('standing in the parlour', txt($('#hud-room')) === 'The Séance Parlour');
+/* ---------------- room 6: the forge ---------------- */
+console.log('\n— the forge —');
+const press = (k) => dom.window.document.dispatchEvent(new dom.window.KeyboardEvent('keydown', { key: k, bubbles: true }));
+check('the forge unlocked', $$('.room-seal:not([disabled])').length === 6);
+check('standing in the forge', txt($('#hud-room')) === 'The Forge — Control Chamber');
+check('no Addams left in the room', !/Itt|séance/i.test(txt($('#scene-caption'))));
 await openPuzzleHere();
-const offers = $$('#overlay-body .offer');
-const points = $$('#overlay-body .point');
+check('four stages on the schematic', $$('#overlay-body .forge-sec').length === 4);
+// stage 1: collected order along the stroke, from the crown
 const STROKE = [0, 2, 4, 1, 3];
 for (let step = 0; step < 5; step++) {
   click($$('#overlay-body .offer')[step]); await sleep(3);
   click($$('#overlay-body .point')[STROKE[step]]); await sleep(3);
 }
 check('all five points filled', $$('#overlay-body .point.filled').length === 5);
-click(findByText('#overlay-body button', 'Light the circle'));
-await sleep(40);
-check('moved to the recitation', $$('#overlay-body .curse-line').length === 5);
-const lineOrder = ['From dust', 'with chaos', 'poisoned roots', 'weaving webs', 'break the seal'];
-for (const frag of lineOrder) {
-  click($$('#overlay-body .curse-line').find((n) => txt(n).includes(frag)));
-  await sleep(3);
-}
-click(findByText('#overlay-body button', 'Speak the curse'));
-await sleep(60);
+click(findByText('#overlay-body button', 'Align the collectors'));
+await sleep(20);
+check('the star stage lights', $$('#overlay-body .forge-sec.is-lit').length === 1);
+await sleep(1500);
+// stage 2: the life worlds
+check('on to the battery', $$('#overlay-body .forge-pod').length === 6);
+for (const w of ['Grassland', 'Oceanic', 'Arboreal']) { click(findByText('#overlay-body .forge-pod', w)); await sleep(3); }
+click(findByText('#overlay-body button', 'Close the circuit'));
+await sleep(1500);
+// stage 3: the foundry floor
+check('seven echoes on the floor', $$('#overlay-body .forge-ghost').length === 7);
+check('a body in one berth', $$('#overlay-body .forge-berth.is-body').length === 1);
+click($$('#overlay-body .forge-ghost')[2]); await sleep(5);
+check('an echo speaks when clicked', txt($('#overlay-body .forge-speech')).includes('Brask'));
+click($('#overlay-body .forge-droid')); await sleep(5);
+check('the droid plays its log', txt($('#overlay-body .forge-log')).includes('Ask the yellow star'));
+const padKey = (k) => click($$('#overlay-body .holo-key').find((b) => txt(b) === k));
+for (const k of '1552') padKey(k);
+padKey('↵'); await sleep(5);
+check('believing Brask is wrong', txt($('#overlay-body .forge-settler .verdict')).includes('DO NOT MATCH'));
+await sleep(700);
+for (const k of '1052') press(k);
+press('Enter'); await sleep(20);
+check('the keyboard enters the code', txt($('#overlay-body .forge-settler .verdict')).includes('foundries wake'));
+await sleep(1500);
+// stage 4: the command seat
+check('the Jedi Student hangs back', txt(body()).includes('meant it to stay shut'));
+click(findByText('#overlay-body .forge-you', 'You')); await sleep(3);
+click(findByText('#overlay-body .forge-seat', 'empty')); await sleep(5);
+check('you sit at the front console', txt(body()).includes('barely stirring') && $$('#overlay-body .forge-thought').length === 3);
+click(findByText('#overlay-body .forge-thought', 'never wake again')); await sleep(5);
+check('the light thought gets an answer', txt(body()).includes('Better it’s us') && $$('#overlay-body .forge-thought').length === 2);
+press('1'); await sleep(5);
+check('the neutral thought too (by number)', txt(body()).includes('only weight in the room') && $$('#overlay-body .forge-thought').length === 1);
+click(findByText('#overlay-body .forge-thought', 'what I could build')); await sleep(20);
+check('the forge answers the dark thought', txt(body()).includes('forge answers it'));
+await sleep(2800);
 check('ending screen shown', $('#screen-end').classList.contains('is-active'));
-check('escaped ending', txt($('#end-title')).includes('Cousin Itt is back'));
+check('escaped ending', txt($('#end-title')) === 'The forge wakes' && txt($('#end-blurb')).includes('smiles'));
 const stats = $$('#end-stats dd').map(txt);
 check('stats populated', stats.length === 4 && /^\d\d:\d\d$/.test(stats[0]), stats.join(' | '));
 

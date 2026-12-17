@@ -710,7 +710,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   .kor-dust, .tomb-pad-glow { animation: none !important; }
 }
 
-/* --- puzzle: ritual ------------------------------------------------------- */
+/* --- puzzle: the forge ---------------------------------------------------- */
 
 .pentagram { position: relative; width: min(30rem, 84vw); aspect-ratio: 1; margin: 0 auto; }
 .pentagram svg { width: 100%; height: 100%; }
@@ -730,14 +730,156 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .offer svg { width: 100%; height: 100%; }
 .offer.used { opacity: .2; cursor: not-allowed; }
 
-.curse-lines { display: grid; gap: .5rem; max-width: 34rem; margin: 0 auto; }
-.curse-line {
-  display: flex; align-items: center; gap: .7rem; text-align: left; cursor: pointer;
-  border: 1px solid var(--edge); background: rgba(26,14,8,.65); color: var(--bone);
-  padding: .6rem .9rem; font-family: inherit; font-size: var(--step-0); font-style: italic;
+.forge-room { display: grid; gap: 1rem; }
+.forge-panel { display: grid; gap: 1rem; }
+.forge-panel .pentagram { width: min(20rem, 74vw); }
+.forge-panel .offer-row { margin-top: 0; }
+.forge-card { padding: 1rem 1.3rem; }
+.forge-card h4 { font-size: var(--step-0); }
+.forge-card p { margin: 0; }
+.forge-label { margin: 0; font: 600 .68rem/1.3 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+
+/* the forge's schematic: one section per stage, lit as each comes online */
+.forge-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.forge-sec {
+  display: grid; gap: .1rem; text-align: left; padding: .45rem .7rem; cursor: pointer;
+  border: 1px solid #2a2f3a; background: #0b0d12; color: #6a7386;
+  font: 600 .82rem/1.2 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .04em;
+  transition: border-color .6s, background .6s, color .6s, box-shadow .6s;
 }
-.curse-line:hover { border-color: var(--brass-lo); }
-.curse-ord { font-family: 'Oxanium', 'Arial Narrow', sans-serif; color: var(--brass); font-size: .8rem; min-width: 1.2rem; }
+.forge-sec small { font-weight: 400; font-size: .66rem; letter-spacing: .08em; color: #4a5266; }
+.forge-sec:disabled { cursor: not-allowed; opacity: .55; }
+.forge-sec.is-here { outline: 2px solid var(--brass); outline-offset: 1px; color: var(--bone); }
+.forge-sec.is-lit { border-color: #e8731e; background: #2a1408; color: #ffc88a; box-shadow: 0 0 14px rgba(232,115,30,.35); }
+.forge-sec.is-lit small { color: #d0915a; }
+
+/* 2: the battery pods */
+.forge-pods { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
+.forge-pod {
+  display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: .7rem .2rem .5rem; cursor: pointer;
+  height: 8.5rem; border: 1px solid var(--edge); border-radius: 2rem 2rem .4rem .4rem; background: #0e0b09;
+  color: var(--bone-dim); font: 600 .78rem 'Oxanium', 'Arial Narrow', sans-serif;
+}
+.forge-pod:hover:not(:disabled) { border-color: var(--brass-lo); }
+.forge-pod-shape { flex: 1; width: 1.3rem; border: 1px dashed #4a3a2c; border-radius: .7rem .7rem .25rem .25rem; }
+.forge-pod.is-on { border-color: #e8731e; background: #2a1408; color: #ffc88a; box-shadow: inset 0 0 18px rgba(232,115,30,.25); }
+.forge-pod.is-on .forge-pod-shape { border-color: #e8731e; }
+.forge-pod:disabled { cursor: default; }
+
+/* 3: the foundry floor */
+.forge-settler { display: grid; gap: 1rem; }
+@media (min-width: 52rem) { .forge-settler { grid-template-columns: 1fr 17rem; align-items: start; } }
+.forge-settler-main, .forge-settler-side { display: grid; gap: .5rem; }
+.forge-sigil { width: 1em; height: 1em; vertical-align: -.15em; }
+.forge-sigil * { fill: currentColor; }
+.forge-floor {
+  position: relative; height: 19rem; overflow: hidden; border: 1px solid #22303a;
+  background: radial-gradient(ellipse at 50% 120%, #10222a, #07090c 70%);
+}
+.forge-ghost {
+  position: absolute; width: 3.3rem; height: 4.5rem; padding: 0; border: 0; background: none; cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: left 5s ease-in-out, top 5s ease-in-out, transform 1.2s, opacity .6s;
+}
+.forge-ghost-body {
+  position: absolute; inset: 0; border-radius: 1.65rem 1.65rem .6rem .6rem;
+  background: linear-gradient(#9ee9ff55, #4cd4ff11); box-shadow: 0 0 16px #4cd4ff55;
+  animation: forge-bob 3s ease-in-out infinite;
+}
+.forge-ghost:nth-child(3n) .forge-ghost-body { animation-delay: -1s; }
+.forge-ghost:nth-child(3n+1) .forge-ghost-body { animation-delay: -2s; }
+.forge-ghost-tag { position: absolute; left: 50%; top: 1.8rem; width: 1.35rem; height: 1.35rem; transform: translateX(-50%); filter: drop-shadow(0 0 4px currentColor); }
+.forge-ghost:focus-visible { outline: 1px solid #9ee9ff; }
+@keyframes forge-bob { 50% { transform: translateY(-5px); } }
+.forge-ghost.is-front {
+  left: 50% !important; top: 72% !important; transform: translate(-50%, -50%) scale(1.7); z-index: 5;
+  transition: left 1.2s ease-out, top 1.2s ease-out, transform 1.2s ease-out;
+}
+.forge-ghost.is-front .forge-ghost-body { box-shadow: 0 0 30px #9ee9ffcc; background: linear-gradient(#cff4ff88, #4cd4ff22); }
+.forge-floor.is-focus .forge-ghost:not(.is-front) { opacity: .3; }
+.forge-floor.is-still .forge-ghost { opacity: .1; pointer-events: none; }
+.forge-speech {
+  min-height: 4.6rem; padding: .55rem .8rem; border: 1px solid #2c5a66; background: #0b171b;
+  color: #b9d7de; font-style: italic; transition: opacity 1.2s;
+}
+.forge-speech.is-idle { color: #567; }
+.forge-speech.is-gone { opacity: 0; }
+.forge-droid {
+  text-align: left; padding: .45rem .7rem; cursor: pointer; border: 1px dashed #3a3f46; background: none;
+  color: var(--bone-dim); font: inherit; font-size: var(--step--1);
+}
+.forge-droid:hover, .forge-droid:focus-visible { border-color: var(--brass-lo); color: var(--bone); outline: none; }
+.forge-droid u { color: var(--brass); }
+.forge-log {
+  margin: 0; padding: .5rem .8rem; white-space: pre-wrap; border: 1px solid #264426; background: #071007;
+  color: #9f9; font: .78rem/1.5 Consolas, 'Lucida Console', monospace; transition: opacity 1.2s;
+}
+.forge-log.is-gone { opacity: 0; }
+.forge-spods { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; padding: .5rem; border: 1px solid #2a2f3a; background: #0b0d10; }
+.forge-spod { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: .45rem .3rem .3rem; border: 1px solid #3a3f46; border-radius: 1.6rem 1.6rem .5rem .5rem; background: #121418; }
+.forge-berth {
+  height: 3rem; display: grid; place-items: end center; padding-bottom: .15rem;
+  border: 1px dashed #464b55; border-radius: .75rem .75rem .25rem .25rem;
+  font: 700 1rem Consolas, 'Lucida Console', monospace; color: #8a8f99;
+}
+.forge-berth.is-body { border-style: solid; border-color: #6a6658; background: #1a1916; grid-template-rows: 1fr auto; place-items: center; padding-top: .15rem; }
+.forge-bones { display: flex; align-items: center; gap: .1rem; opacity: .8; }
+.forge-bones svg { width: 1rem; height: 1rem; }
+.forge-berth.is-lit { border: 1px solid #e8731e; background: #2a1408; color: #ffc88a; box-shadow: 0 0 12px rgba(232,51,0,.4); }
+.forge-console { display: grid; gap: .45rem; padding: .6rem; border: 1px solid #3a3f46; background: #0e1114; }
+.forge-console-say { margin: 0; font-size: var(--step--1); color: var(--bone-dim); }
+.forge-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
+.forge-slot { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.forge-slot .forge-sigil { width: 1.25rem; height: 1.25rem; filter: drop-shadow(0 0 4px currentColor); }
+.forge-digit {
+  width: 100%; height: 2.3rem; text-align: center; line-height: 2.2rem;
+  font: 700 1.4rem/2.2rem Consolas, 'Lucida Console', monospace; color: #ffc88a; background: #080a08; border: 1px solid #333;
+}
+.forge-digit.is-next { border-color: var(--brass); }
+.forge-slots.is-bad .forge-digit { border-color: var(--oxblood); color: var(--oxblood); }
+.forge-keys { justify-content: center; grid-template-columns: repeat(3, 1fr); }
+
+/* 4: the command seat */
+.forge-ring { position: relative; width: min(19rem, 80vw); aspect-ratio: 1; margin: 0 auto; }
+.forge-core {
+  position: absolute; left: 50%; top: 50%; width: 28%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  display: grid; place-items: center; border: 2px dashed var(--brass-lo); border-radius: 50%;
+  color: var(--brass-lo); font: 600 .7rem 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .12em; text-transform: uppercase;
+}
+.forge-seat {
+  position: absolute; width: 4.6rem; height: 3.2rem; transform: translate(-50%, -50%); cursor: pointer;
+  border: 1px solid #3a3f46; background: #111318; color: #6a7386; font: .72rem 'Oxanium', 'Arial Narrow', sans-serif;
+}
+.forge-seat.is-empty { border-style: dashed; border-color: var(--brass-lo); color: var(--bone-dim); }
+.forge-seat.is-you { border-color: var(--brass); color: var(--brass); background: #2a1408; }
+.forge-you {
+  padding: .35rem .9rem; cursor: pointer; border: 1px solid var(--brass-lo); background: #1a100a;
+  color: var(--bone); font: 600 .85rem 'Oxanium', 'Arial Narrow', sans-serif;
+}
+.forge-talk { display: grid; gap: .5rem; padding: .8rem 1rem; border: 1px solid var(--edge); background: #120c08; }
+.forge-talk p { margin: 0; }
+.forge-talk-scene { color: var(--bone-dim); font-style: italic; font-size: var(--step--1); }
+.forge-talk-line { color: var(--bone); }
+.forge-who { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-weight: 600; color: #b9bce0; margin-right: .3rem; }
+.forge-thoughts { margin: 0; padding-left: 1.6rem; list-style: decimal; color: var(--faint); }
+.forge-thought {
+  display: block; width: 100%; text-align: left; padding: .3rem .45rem; cursor: pointer;
+  border: 1px solid transparent; background: none; color: #ffe08a; font: inherit;
+}
+.forge-thought:hover:not(:disabled), .forge-thought:focus-visible { border-color: var(--brass-lo); background: rgba(255,200,58,.06); outline: none; }
+.forge-thought:disabled { opacity: .4; cursor: default; }
+
+/* the room scene: a conduit lights for each stage that comes back */
+.forge-conduit { filter: drop-shadow(0 0 6px #ff7a2a); animation: forge-hum 2.6s ease-in-out infinite; }
+@keyframes forge-hum { 50% { opacity: .7; } }
+
+@media (max-width: 44rem) {
+  .forge-strip { grid-template-columns: 1fr 1fr; }
+  .forge-pods { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-ghost-body, .forge-conduit { animation: none !important; }
+}
 
 /* --- journal -------------------------------------------------------------- */
 

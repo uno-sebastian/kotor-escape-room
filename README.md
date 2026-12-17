@@ -8,17 +8,16 @@ This started life as a countdown timer I built to run a real escape room event
 (originally an Addams Family one). The rooms have since been rebuilt around the
 Old Republic, each as something you actually play rather than something a game
 master narrates. The original timer is still in here, under **Open game-master
-timer** on the title screen. The final room is still the old séance parlour and
-is next to be redone.
+timer** on the title screen.
 
 **No frameworks. No build step required. No asset files at all** — every room, icon,
 and sound is generated at runtime.
 
 <p align="center">
-  <img src="docs/screenshots/title.jpg" alt="Title screen of The Addams Mansion" width="49%" />
-  <img src="docs/screenshots/room1.jpg" alt="Room 1, The Portrait Gallery, with the 45-minute clock running" width="49%" />
+  <img src="docs/screenshots/title.jpg" alt="Title screen of Echoes of the Old Republic" width="49%" />
+  <img src="docs/screenshots/forge.jpg" alt="The last room, the forge's control chamber, with three of its four conduits lit" width="49%" />
 </p>
-<p align="center"><em>Title screen · Room 1, The Portrait Gallery</em></p>
+<p align="center"><em>Title screen · The Forge, three stages awake</em></p>
 
 ---
 
@@ -44,7 +43,7 @@ that (see *Building* below), or just push to GitHub Pages.
 | 3 | Kashyyyk — The Shadowlands | A Rakatan machine asks three questions on a keypad and wants each answered the way one cold, self-serving mind would: a prisoner's dilemma, a broken enemy code, a famine. A wrong answer wakes its droids for a short fight, then the same question again | Coordinates — Kashyyyk |
 | 4 | Manaan — The Rift | Steer a submersible across a grid of currents that only stop at rock, to land exactly on a Rakatan dock. A sharks' nest blocks the short line: fire the hidden stun pulse (it also knocks out two Selkath beacons), or take the long way round | Coordinates — Manaan |
 | 5 | Korriban — The Valley of the Dark Lords | Drag five named statues of Sith lords onto a pyramid of six plinths. The Jedi student outside reads each lord's legend off his datapad; the seal's inscriptions say by deed who stands where | Coordinates — Korriban |
-| 6 | The Séance Parlour | Place the five offerings in the order the pentagram is *drawn* — one unbroken stroke, not the order you collected them — then reassemble the curse from its rhyme scheme | Escape |
+| 6 | The Forge — Control Chamber | All five routes end at a dormant forge; waking it runs its shutdown backwards, in four short stages. Lay the coordinates on a star along its one-stroke line; charge a battery of person-sized pods with the life worlds; on the foundry floor, listen to seven wandering echoes (and one dead droid) to solve a murder and work out the years four workers were held; then take the empty command seat and talk it over with the Jedi Student. Only one thought wakes it | The ending |
 
 Rooms unlock in sequence. Each one teaches you a set of coordinates, and the
 finale needs all five.
@@ -61,7 +60,7 @@ js/
   game.js             clock, room navigation, hints, rewards, endings
   state.js            single state object, pub/sub, localStorage persistence
   rooms.js            room definitions: scene, hotspots, rewards, story beats
-  scenes.js           inline SVG art for all six rooms
+  scenes.js           the six room scenes (their drawings live in js/art/)
   items.js            the five sets of coordinates and their icons
   audio.js            Web Audio synthesis — drone, motif, effects
   ui.js               DOM helpers, focus-trapped overlay, toasts
@@ -81,7 +80,7 @@ pour, and portrait back where you left it.
 ```js
 export default {
   id, title, brief,
-  hints: [gentle, firmer, the answer],
+  hints: [gentle, firmer, the answer],   // or hintsFor(saved), per stage
   render(api) { /* returns a DOM node */ },
 }
 ```

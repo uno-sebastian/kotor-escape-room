@@ -193,7 +193,7 @@ function solveRoom(room) {
   // a room can play a one-off animation in its scene once the puzzle closes
   if (room.blastOnSolve) { paintScene(room, { blast: true }); A.sfx.thunder(); }
 
-  if (room.id === 'ritual') { finish('escaped'); return; }
+  if (room.id === 'forge') { finish('escaped'); return; }
 
   setTimeout(() => showReward(room), room.rewardDelay ?? 420);
 }
@@ -232,14 +232,18 @@ export function takeHint() {
     return;
   }
 
-  const tier = Math.min(2, st.hintTier[room.id] || 0);
-  const text = room.puzzle.hints[tier];
+  // a room in stages (the forge) gives hints for the stage you are on
+  const saved = S.puzzleState(room.id);
+  const scope = room.puzzle.hintScope?.(saved) || room.id;
+  const hints = room.puzzle.hintsFor?.(saved) || room.puzzle.hints;
+  const tier = Math.min(hints.length - 1, st.hintTier[scope] || 0);
+  const text = hints[tier];
 
   S.update({
     hintsUsed: st.hintsUsed + 1,
     secondsLeft: Math.max(0, st.secondsLeft - S.HINT_PENALTY),
-    hintTier: { ...st.hintTier, [room.id]: tier + 1 },
-    journal: [...st.journal, { id: `${room.id}-hint-${tier}`, title: `${room.name} — through the Force`, text }],
+    hintTier: { ...st.hintTier, [scope]: tier + 1 },
+    journal: [...st.journal, { id: `${scope}-hint-${tier}`, title: `${room.name} — through the Force`, text }],
   });
   A.sfx.hint();
   openOverlay('Through the Force', el('div', { class: 'vellum' },
@@ -281,10 +285,10 @@ export function finish(how) {
   const escaped = how === 'escaped';
   escaped ? A.sfx.victory() : A.sfx.thunder();
 
-  $('#end-title').textContent = escaped ? 'Cousin Itt is back, and so is the door' : 'The trail goes cold';
+  $('#end-title').textContent = escaped ? 'The forge wakes' : 'The trail goes cold';
   $('#end-blurb').textContent = escaped
-    ? 'He steps through the circle, shakes himself like a wet dog, and says something nobody catches. The front door reappears in the hall, slightly offended. Morticia offers you tea. It would be rude to refuse, but you have a train.'
-    : 'The clock runs out. Somewhere out there the routes still glow in the dark, but whoever comes looking next will have to start again from Dantooine. You are welcome to be the one who does.';
+    ? 'Light runs along the hull, section by section, all the way down to the foundries. The floor starts to hum. Somewhere below you, something heavy rolls out of the dark. Then another. It does not stop. Behind you, the Jedi Student watches the lights come on, and smiles.'
+    : 'The clock runs out. The routes still glow somewhere in the dark, and whatever waits at the end of them goes on sleeping. Whoever comes looking next will have to start again from Dantooine.';
 
   $('#end-stats').replaceChildren(
     el('div', {}, el('dt', {}, 'Time taken'), el('dd', {}, mmss(spent))),

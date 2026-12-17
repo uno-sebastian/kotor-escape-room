@@ -6,7 +6,7 @@ import tatooine from './puzzles/tatooine.js';
 import kashyyyk from './puzzles/kashyyyk.js';
 import manaan from './puzzles/manaan.js';
 import korriban, { jediDatapad } from './puzzles/korriban.js';
-import ritual from './puzzles/ritual.js';
+import forge from './puzzles/forge.js';
 
 export const STORY = [
   'Dantooine. The Jedi Council has sent you down into a ruin under the hills, one they have kept sealed for longer than anyone can remember.',
@@ -122,16 +122,16 @@ export const ROOMS = [
     },
   },
   {
-    id: 'ritual',
-    name: 'The Séance Parlour',
-    scene: SCENES.ritual,
-    puzzle: ritual,
-    caption: 'A star in black tape, five candles, and a shape at the far end of the room that is politely waiting.',
+    id: 'forge',
+    name: 'The Forge — Control Chamber',
+    scene: SCENES.forge,
+    puzzle: forge,
+    caption: 'All five routes meet here, at a forge that has not made anything in ages. The hull is dark, the consoles are dead, and someone left a ring of seats around them.',
     needsAll: true,
     hotspots: [
-      { x: 30, y: 38, w: 40, h: 56, label: 'Begin the ritual', action: 'puzzle' },
-      { x: 44, y: 10, w: 12, h: 26, label: 'Something in the corner', action: 'flavour',
-        text: 'Hair, roughly your height, thin as a rumour. It raises what might be a hand.' },
+      { x: 34, y: 44, w: 32, h: 36, label: 'The dead consoles', action: 'puzzle' },
+      { x: 79, y: 57, w: 10, h: 31, label: 'Jedi Student', action: 'flavour',
+        text: 'He walks the edge of the chamber and touches nothing. “Five routes, and every one ends here. Somebody wanted it found, and somebody else wanted it lost.” He looks at the seats for a long time.' },
     ],
   },
 ];

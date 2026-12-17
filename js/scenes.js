@@ -1,7 +1,6 @@
 /**
- * Every room is drawn as inline SVG — no bitmaps, no external art.
- * Each scene shares a backdrop (wall, wainscot, floorboards, candle glow) so
- * the worlds hang together rather than reading as six unrelated images.
+ * Every room is drawn as inline SVG — no bitmaps, no external art. Each
+ * world's drawing lives in js/art/.
  */
 
 import { ruinConsole, ruinDroid, ruinHall } from './art/ruins.js';
@@ -9,6 +8,7 @@ import { caveChamber, caveCrumble, minesBlast, figureTech, figureKrayt, figureCu
 import { shadowlands } from './art/kashyyyk.js';
 import { rift } from './art/manaan.js';
 import { valley } from './art/korriban.js';
+import { forgeChamber } from './art/forge.js';
 
 /** Is this Tatooine figure still in the chamber? Nobody is, once the room is solved. */
 export function stillInside(st, id) {
@@ -17,70 +17,6 @@ export function stillInside(st, id) {
 }
 
 const VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
-
-const DEFS = `
-<defs>
-  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#241430"/><stop offset="1" stop-color="#140c1b"/>
-  </linearGradient>
-  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#3a2618"/><stop offset="1" stop-color="#1e1410"/>
-  </linearGradient>
-  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#2b1c22"/><stop offset="1" stop-color="#0e080f"/>
-  </linearGradient>
-  <radialGradient id="glow" cx="50%" cy="40%" r="60%">
-    <stop offset="0" stop-color="#c8a24a" stop-opacity=".22"/>
-    <stop offset="1" stop-color="#c8a24a" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="flame" cx="50%" cy="60%" r="50%">
-    <stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#c8721a" stop-opacity="0"/>
-  </radialGradient>
-  <pattern id="damask" width="60" height="80" patternUnits="userSpaceOnUse">
-    <path d="M30 6c12 10 12 26 0 34-12-8-12-24 0-34Zm0 40c12 10 12 26 0 34-12-8-12-24 0-34Z"
-          fill="none" stroke="#3a2445" stroke-width="1.1"/>
-  </pattern>
-</defs>`;
-
-const backdrop = (wainscotY = 430) => `
-  <rect width="1000" height="620" fill="url(#wall)"/>
-  <rect width="1000" height="620" fill="url(#damask)" opacity=".55"/>
-  <rect y="${wainscotY}" width="1000" height="${620 - wainscotY}" fill="url(#floor)"/>
-  <rect y="${wainscotY - 14}" width="1000" height="16" fill="url(#wood)"/>
-  ${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 125} 620 L${380 + i * 33} ${wainscotY}" stroke="#0b060c" stroke-width="1.4" opacity=".7"/>`).join('')}
-  <ellipse cx="500" cy="300" rx="560" ry="360" fill="url(#glow)"/>`;
-
-const candle = (x, y, s = 1) => `
-  <g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-5" y="-34" width="10" height="34" fill="#e9e0cd" opacity=".85"/>
-    <rect x="-11" y="0" width="22" height="7" rx="2" fill="#6b5a3a"/>
-    <path d="M0 -36v-6" stroke="#4a3a20" stroke-width="1.5"/>
-    <ellipse cx="0" cy="-48" rx="11" ry="18" fill="url(#flame)">
-      <animate attributeName="ry" values="18;22;17;20;18" dur="3.1s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="0" cy="-45" rx="3.4" ry="7" fill="#fff4cf" opacity=".95"/>
-  </g>`;
-
-const cobweb = (x, y, r, flip = 1) => `
-  <g transform="translate(${x} ${y}) scale(${flip} 1)" stroke="#6a6270" stroke-width="1" fill="none" opacity=".45">
-    <path d="M0 0 L${r} 0 M0 0 L${r * 0.93} ${r * 0.38} M0 0 L${r * 0.7} ${r * 0.7} M0 0 L${r * 0.38} ${r * 0.93} M0 0 L0 ${r}"/>
-    ${[0.35, 0.6, 0.85].map((k) => `<path d="M${r * k} 0 Q${r * k * 0.8} ${r * k * 0.8} 0 ${r * k}"/>`).join('')}
-  </g>`;
-
-const frame = (x, y, w, h, inner) => `
-  <g transform="translate(${x} ${y})">
-    <rect x="-9" y="-9" width="${w + 18}" height="${h + 18}" fill="#3b2c12" stroke="#5e4a1e" stroke-width="2"/>
-    <rect width="${w}" height="${h}" fill="#150d1a"/>
-    ${inner}
-    <rect width="${w}" height="${h}" fill="none" stroke="#0a060c" stroke-width="2"/>
-  </g>`;
-
-const bust = (w, h, hair) => `
-  <ellipse cx="${w / 2}" cy="${h * 0.72}" rx="${w * 0.36}" ry="${h * 0.3}" fill="#2a1f31"/>
-  <ellipse cx="${w / 2}" cy="${h * 0.42}" rx="${w * 0.2}" ry="${h * 0.24}" fill="#463a4a"/>
-  ${hair}
-  <circle cx="${w / 2 - w * 0.08}" cy="${h * 0.4}" r="2.4" fill="#0d0710"/>
-  <circle cx="${w / 2 + w * 0.08}" cy="${h * 0.4}" r="2.4" fill="#0d0710"/>`;
 
 /* --- the six rooms -------------------------------------------------------- */
 
@@ -140,22 +76,5 @@ export const SCENES = {
 
   korriban: (st) => `<svg ${VB}>${valley({ solved: !!st?.solved?.includes('korriban') })}</svg>`,
 
-  ritual: () => `<svg ${VB}>${DEFS}${backdrop(210)}
-    <g transform="translate(500 400)">
-      <circle r="185" fill="none" stroke="#4a3a20" stroke-width="3" opacity=".8"/>
-      <path d="M0 -175 L166 56 L-103 -142 L103 -142 L-166 56Z" fill="none" stroke="#c8a24a" stroke-width="3" opacity=".65"
-            transform="scale(1 .62)"/>
-      <circle r="185" fill="none" stroke="#c8a24a" stroke-width="1" opacity=".3" transform="scale(1 .62)"/>
-    </g>
-    ${candle(230, 330, 1.1)} ${candle(770, 330, 1.1)} ${candle(500, 250, 1.1)}
-    ${candle(310, 520, 0.95)} ${candle(690, 520, 0.95)}
-    <g transform="translate(500 150)" opacity=".5">
-      <ellipse cx="0" cy="0" rx="60" ry="86" fill="#2a2030"/>
-      <path d="M-58 -10q58-70 116 0-10 90-58 96-48-6-58-96Z" fill="#1a1420"/>
-      <circle cx="-12" cy="10" r="3" fill="#c8a24a" opacity=".7"><animate attributeName="opacity" values=".7;.15;.7" dur="4s" repeatCount="indefinite"/></circle>
-      <circle cx="12" cy="10" r="3" fill="#c8a24a" opacity=".7"><animate attributeName="opacity" values=".7;.15;.7" dur="4s" repeatCount="indefinite"/></circle>
-    </g>
-    ${cobweb(0, 0, 190)} ${cobweb(1000, 0, 190, -1)}
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">THE SÉANCE PARLOUR</text>
-  </svg>`,
+  forge: (st) => `<svg ${VB}>${forgeChamber({ lit: Number(st?.puzzles?.forge?.done) || 0 })}</svg>`,
 };

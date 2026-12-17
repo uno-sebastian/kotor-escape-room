@@ -721,7 +721,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   .kor-dust, .tomb-pad-glow { animation: none !important; }
 }
 
-/* --- puzzle: ritual ------------------------------------------------------- */
+/* --- puzzle: the forge ---------------------------------------------------- */
 
 .pentagram { position: relative; width: min(30rem, 84vw); aspect-ratio: 1; margin: 0 auto; }
 .pentagram svg { width: 100%; height: 100%; }
@@ -741,14 +741,156 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .offer svg { width: 100%; height: 100%; }
 .offer.used { opacity: .2; cursor: not-allowed; }
 
-.curse-lines { display: grid; gap: .5rem; max-width: 34rem; margin: 0 auto; }
-.curse-line {
-  display: flex; align-items: center; gap: .7rem; text-align: left; cursor: pointer;
-  border: 1px solid var(--edge); background: rgba(26,14,8,.65); color: var(--bone);
-  padding: .6rem .9rem; font-family: inherit; font-size: var(--step-0); font-style: italic;
+.forge-room { display: grid; gap: 1rem; }
+.forge-panel { display: grid; gap: 1rem; }
+.forge-panel .pentagram { width: min(20rem, 74vw); }
+.forge-panel .offer-row { margin-top: 0; }
+.forge-card { padding: 1rem 1.3rem; }
+.forge-card h4 { font-size: var(--step-0); }
+.forge-card p { margin: 0; }
+.forge-label { margin: 0; font: 600 .68rem/1.3 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+
+/* the forge's schematic: one section per stage, lit as each comes online */
+.forge-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.forge-sec {
+  display: grid; gap: .1rem; text-align: left; padding: .45rem .7rem; cursor: pointer;
+  border: 1px solid #2a2f3a; background: #0b0d12; color: #6a7386;
+  font: 600 .82rem/1.2 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .04em;
+  transition: border-color .6s, background .6s, color .6s, box-shadow .6s;
 }
-.curse-line:hover { border-color: var(--brass-lo); }
-.curse-ord { font-family: 'Oxanium', 'Arial Narrow', sans-serif; color: var(--brass); font-size: .8rem; min-width: 1.2rem; }
+.forge-sec small { font-weight: 400; font-size: .66rem; letter-spacing: .08em; color: #4a5266; }
+.forge-sec:disabled { cursor: not-allowed; opacity: .55; }
+.forge-sec.is-here { outline: 2px solid var(--brass); outline-offset: 1px; color: var(--bone); }
+.forge-sec.is-lit { border-color: #e8731e; background: #2a1408; color: #ffc88a; box-shadow: 0 0 14px rgba(232,115,30,.35); }
+.forge-sec.is-lit small { color: #d0915a; }
+
+/* 2: the battery pods */
+.forge-pods { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
+.forge-pod {
+  display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: .7rem .2rem .5rem; cursor: pointer;
+  height: 8.5rem; border: 1px solid var(--edge); border-radius: 2rem 2rem .4rem .4rem; background: #0e0b09;
+  color: var(--bone-dim); font: 600 .78rem 'Oxanium', 'Arial Narrow', sans-serif;
+}
+.forge-pod:hover:not(:disabled) { border-color: var(--brass-lo); }
+.forge-pod-shape { flex: 1; width: 1.3rem; border: 1px dashed #4a3a2c; border-radius: .7rem .7rem .25rem .25rem; }
+.forge-pod.is-on { border-color: #e8731e; background: #2a1408; color: #ffc88a; box-shadow: inset 0 0 18px rgba(232,115,30,.25); }
+.forge-pod.is-on .forge-pod-shape { border-color: #e8731e; }
+.forge-pod:disabled { cursor: default; }
+
+/* 3: the foundry floor */
+.forge-settler { display: grid; gap: 1rem; }
+@media (min-width: 52rem) { .forge-settler { grid-template-columns: 1fr 17rem; align-items: start; } }
+.forge-settler-main, .forge-settler-side { display: grid; gap: .5rem; }
+.forge-sigil { width: 1em; height: 1em; vertical-align: -.15em; }
+.forge-sigil * { fill: currentColor; }
+.forge-floor {
+  position: relative; height: 19rem; overflow: hidden; border: 1px solid #22303a;
+  background: radial-gradient(ellipse at 50% 120%, #10222a, #07090c 70%);
+}
+.forge-ghost {
+  position: absolute; width: 3.3rem; height: 4.5rem; padding: 0; border: 0; background: none; cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: left 5s ease-in-out, top 5s ease-in-out, transform 1.2s, opacity .6s;
+}
+.forge-ghost-body {
+  position: absolute; inset: 0; border-radius: 1.65rem 1.65rem .6rem .6rem;
+  background: linear-gradient(#9ee9ff55, #4cd4ff11); box-shadow: 0 0 16px #4cd4ff55;
+  animation: forge-bob 3s ease-in-out infinite;
+}
+.forge-ghost:nth-child(3n) .forge-ghost-body { animation-delay: -1s; }
+.forge-ghost:nth-child(3n+1) .forge-ghost-body { animation-delay: -2s; }
+.forge-ghost-tag { position: absolute; left: 50%; top: 1.8rem; width: 1.35rem; height: 1.35rem; transform: translateX(-50%); filter: drop-shadow(0 0 4px currentColor); }
+.forge-ghost:focus-visible { outline: 1px solid #9ee9ff; }
+@keyframes forge-bob { 50% { transform: translateY(-5px); } }
+.forge-ghost.is-front {
+  left: 50% !important; top: 72% !important; transform: translate(-50%, -50%) scale(1.7); z-index: 5;
+  transition: left 1.2s ease-out, top 1.2s ease-out, transform 1.2s ease-out;
+}
+.forge-ghost.is-front .forge-ghost-body { box-shadow: 0 0 30px #9ee9ffcc; background: linear-gradient(#cff4ff88, #4cd4ff22); }
+.forge-floor.is-focus .forge-ghost:not(.is-front) { opacity: .3; }
+.forge-floor.is-still .forge-ghost { opacity: .1; pointer-events: none; }
+.forge-speech {
+  min-height: 4.6rem; padding: .55rem .8rem; border: 1px solid #2c5a66; background: #0b171b;
+  color: #b9d7de; font-style: italic; transition: opacity 1.2s;
+}
+.forge-speech.is-idle { color: #567; }
+.forge-speech.is-gone { opacity: 0; }
+.forge-droid {
+  text-align: left; padding: .45rem .7rem; cursor: pointer; border: 1px dashed #3a3f46; background: none;
+  color: var(--bone-dim); font: inherit; font-size: var(--step--1);
+}
+.forge-droid:hover, .forge-droid:focus-visible { border-color: var(--brass-lo); color: var(--bone); outline: none; }
+.forge-droid u { color: var(--brass); }
+.forge-log {
+  margin: 0; padding: .5rem .8rem; white-space: pre-wrap; border: 1px solid #264426; background: #071007;
+  color: #9f9; font: .78rem/1.5 Consolas, 'Lucida Console', monospace; transition: opacity 1.2s;
+}
+.forge-log.is-gone { opacity: 0; }
+.forge-spods { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; padding: .5rem; border: 1px solid #2a2f3a; background: #0b0d10; }
+.forge-spod { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: .45rem .3rem .3rem; border: 1px solid #3a3f46; border-radius: 1.6rem 1.6rem .5rem .5rem; background: #121418; }
+.forge-berth {
+  height: 3rem; display: grid; place-items: end center; padding-bottom: .15rem;
+  border: 1px dashed #464b55; border-radius: .75rem .75rem .25rem .25rem;
+  font: 700 1rem Consolas, 'Lucida Console', monospace; color: #8a8f99;
+}
+.forge-berth.is-body { border-style: solid; border-color: #6a6658; background: #1a1916; grid-template-rows: 1fr auto; place-items: center; padding-top: .15rem; }
+.forge-bones { display: flex; align-items: center; gap: .1rem; opacity: .8; }
+.forge-bones svg { width: 1rem; height: 1rem; }
+.forge-berth.is-lit { border: 1px solid #e8731e; background: #2a1408; color: #ffc88a; box-shadow: 0 0 12px rgba(232,51,0,.4); }
+.forge-console { display: grid; gap: .45rem; padding: .6rem; border: 1px solid #3a3f46; background: #0e1114; }
+.forge-console-say { margin: 0; font-size: var(--step--1); color: var(--bone-dim); }
+.forge-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; }
+.forge-slot { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
+.forge-slot .forge-sigil { width: 1.25rem; height: 1.25rem; filter: drop-shadow(0 0 4px currentColor); }
+.forge-digit {
+  width: 100%; height: 2.3rem; text-align: center; line-height: 2.2rem;
+  font: 700 1.4rem/2.2rem Consolas, 'Lucida Console', monospace; color: #ffc88a; background: #080a08; border: 1px solid #333;
+}
+.forge-digit.is-next { border-color: var(--brass); }
+.forge-slots.is-bad .forge-digit { border-color: var(--oxblood); color: var(--oxblood); }
+.forge-keys { justify-content: center; grid-template-columns: repeat(3, 1fr); }
+
+/* 4: the command seat */
+.forge-ring { position: relative; width: min(19rem, 80vw); aspect-ratio: 1; margin: 0 auto; }
+.forge-core {
+  position: absolute; left: 50%; top: 50%; width: 28%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  display: grid; place-items: center; border: 2px dashed var(--brass-lo); border-radius: 50%;
+  color: var(--brass-lo); font: 600 .7rem 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .12em; text-transform: uppercase;
+}
+.forge-seat {
+  position: absolute; width: 4.6rem; height: 3.2rem; transform: translate(-50%, -50%); cursor: pointer;
+  border: 1px solid #3a3f46; background: #111318; color: #6a7386; font: .72rem 'Oxanium', 'Arial Narrow', sans-serif;
+}
+.forge-seat.is-empty { border-style: dashed; border-color: var(--brass-lo); color: var(--bone-dim); }
+.forge-seat.is-you { border-color: var(--brass); color: var(--brass); background: #2a1408; }
+.forge-you {
+  padding: .35rem .9rem; cursor: pointer; border: 1px solid var(--brass-lo); background: #1a100a;
+  color: var(--bone); font: 600 .85rem 'Oxanium', 'Arial Narrow', sans-serif;
+}
+.forge-talk { display: grid; gap: .5rem; padding: .8rem 1rem; border: 1px solid var(--edge); background: #120c08; }
+.forge-talk p { margin: 0; }
+.forge-talk-scene { color: var(--bone-dim); font-style: italic; font-size: var(--step--1); }
+.forge-talk-line { color: var(--bone); }
+.forge-who { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-weight: 600; color: #b9bce0; margin-right: .3rem; }
+.forge-thoughts { margin: 0; padding-left: 1.6rem; list-style: decimal; color: var(--faint); }
+.forge-thought {
+  display: block; width: 100%; text-align: left; padding: .3rem .45rem; cursor: pointer;
+  border: 1px solid transparent; background: none; color: #ffe08a; font: inherit;
+}
+.forge-thought:hover:not(:disabled), .forge-thought:focus-visible { border-color: var(--brass-lo); background: rgba(255,200,58,.06); outline: none; }
+.forge-thought:disabled { opacity: .4; cursor: default; }
+
+/* the room scene: a conduit lights for each stage that comes back */
+.forge-conduit { filter: drop-shadow(0 0 6px #ff7a2a); animation: forge-hum 2.6s ease-in-out infinite; }
+@keyframes forge-hum { 50% { opacity: .7; } }
+
+@media (max-width: 44rem) {
+  .forge-strip { grid-template-columns: 1fr 1fr; }
+  .forge-pods { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-ghost-body, .forge-conduit { animation: none !important; }
+}
 
 /* --- journal -------------------------------------------------------------- */
 
@@ -951,7 +1093,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       items: [],
       // itemIds, in the order collected
       lines: [],
-      // curse lines earned
+      // lines earned (no room awards any now)
       journal: [],
       // { id, title, text }
       puzzles: {},
@@ -1005,11 +1147,23 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const title = entry.title.replace(/ — the house whispers$/, " \u2014 through the Force").replace(/^The Star Map opens$/, "The Pillar Opens");
     return title === entry.title ? entry : { ...entry, title };
   }
+  function fromRitual(s) {
+    if (!s.puzzles?.ritual && s.currentRoom !== "ritual" && !s.solved.includes("ritual") && !s.hintTier?.ritual) return s;
+    const { ritual: _p, ...puzzles } = s.puzzles || {};
+    const { ritual: _h, ...hintTier } = s.hintTier || {};
+    return {
+      ...s,
+      puzzles,
+      hintTier,
+      currentRoom: s.currentRoom === "ritual" ? "forge" : s.currentRoom,
+      solved: s.solved.filter((id) => id !== "ritual")
+    };
+  }
   function load() {
     try {
       const parsed = JSON.parse(localStorage.getItem(KEY));
       if (parsed && parsed.v === 1) {
-        state = { ...blank(), ...parsed, running: false };
+        state = fromRitual({ ...blank(), ...parsed, running: false });
         state.journal = state.journal.map(retitle);
         emit();
         return true;
@@ -1305,13 +1459,13 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const on = screen === "on";
     const stone = { top: "#8d856f", face: "#766f5b", dark: "#4a4535" };
     const glass = on ? "#5fd6c4" : "#1a1c1b";
-    const edge5 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
+    const edge6 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
     return `<g${mirror ? ' transform="scale(-1 1)"' : ""}>
-    <polygon points="-28,-66 -18,-66 -6,0 -16,0" fill="${stone.dark}" ${edge5}/>
-    <polygon points="28,-66 18,-66 6,0 16,0" fill="${stone.dark}" ${edge5}/>
-    <polygon points="-60,-136 -24,-122 24,-122 60,-136 46,-78 22,-64 -22,-64 -46,-78" fill="${stone.face}" ${edge5}/>
-    <polygon points="-60,-136 -24,-122 24,-122 60,-136 24,-128 -24,-128" fill="${stone.top}" ${edge5}/>
-    <g fill="${glass}" ${edge5}>
+    <polygon points="-28,-66 -18,-66 -6,0 -16,0" fill="${stone.dark}" ${edge6}/>
+    <polygon points="28,-66 18,-66 6,0 16,0" fill="${stone.dark}" ${edge6}/>
+    <polygon points="-60,-136 -24,-122 24,-122 60,-136 46,-78 22,-64 -22,-64 -46,-78" fill="${stone.face}" ${edge6}/>
+    <polygon points="-60,-136 -24,-122 24,-122 60,-136 24,-128 -24,-128" fill="${stone.top}" ${edge6}/>
+    <g fill="${glass}" ${edge6}>
       <rect x="-31" y="-114" width="14" height="11"/><rect x="-7" y="-114" width="14" height="11"/><rect x="17" y="-114" width="14" height="11"/>
       <rect x="-16" y="-94" width="13" height="9"/><rect x="3" y="-94" width="13" height="9"/>
     </g>
@@ -1320,17 +1474,17 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   function ruinDroid() {
     const metal = { lit: "#6e6f74", dark: "#3e3f43" };
     const rust = "#6a3a26";
-    const edge5 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
+    const edge6 = `stroke="${LINE}" stroke-width="1.5" stroke-linejoin="round"`;
     const leg = (pts, tone2) => `<polyline points="${pts}" fill="none" stroke="${LINE}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
     <polyline points="${pts}" fill="none" stroke="${tone2}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
     return `<g>
     ${leg("-8,-104 -38,-130 -50,-10", metal.dark)}
     ${leg("8,-104 38,-130 50,-10", metal.dark)}
-    <polygon points="-18,-112 18,-112 9,-74 -9,-74" fill="${metal.dark}" ${edge5}/>
-    <polygon points="-25,-152 25,-152 31,-112 -31,-112" fill="${metal.lit}" ${edge5}/>
-    <polygon points="-25,-152 25,-152 27,-140 -27,-140" fill="${rust}" ${edge5}/>
-    <polygon points="-15,-152 15,-152 9,-184 -9,-184" fill="${metal.lit}" ${edge5}/>
-    <circle cx="13" cy="-160" r="4" fill="#ffd23a" ${edge5}/>
+    <polygon points="-18,-112 18,-112 9,-74 -9,-74" fill="${metal.dark}" ${edge6}/>
+    <polygon points="-25,-152 25,-152 31,-112 -31,-112" fill="${metal.lit}" ${edge6}/>
+    <polygon points="-25,-152 25,-152 27,-140 -27,-140" fill="${rust}" ${edge6}/>
+    <polygon points="-15,-152 15,-152 9,-184 -9,-184" fill="${metal.lit}" ${edge6}/>
+    <circle cx="13" cy="-160" r="4" fill="#ffd23a" ${edge6}/>
     ${leg("-14,-106 -60,-136 -80,0", metal.lit)}
     ${leg("14,-106 60,-136 80,0", metal.lit)}
   </g>`;
@@ -1979,57 +2133,94 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   <text x="500" y="44" text-anchor="middle" fill="#f4d8a0" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5" opacity=".75">KORRIBAN \xB7 VALLEY OF THE DARK LORDS</text>`;
   }
 
+  // js/art/forge.js
+  var edge5 = 'stroke="#05060a" stroke-width="1.6" stroke-linejoin="round"';
+  function seat({ taken, back }) {
+    const chair = back ? `<rect x="-20" y="-50" width="40" height="40" rx="5" fill="#1d2129" ${edge5}/>
+       <rect x="-22" y="-14" width="44" height="10" rx="3" fill="#252a33" ${edge5}/>` : `<rect x="-22" y="-14" width="44" height="10" rx="3" fill="#252a33" ${edge5}/>
+       <rect x="-20" y="-54" width="40" height="42" rx="5" fill="#1d2129" ${edge5}/>`;
+    const legs = '<path d="M-14 -4 V0 M14 -4 V0" stroke="#11141a" stroke-width="4"/>';
+    const crew = taken ? `
+    <path d="M-17 -12 Q-19 -34 -8 -40 L8 -40 Q19 -34 17 -12 Z" fill="#4a4640" opacity=".85" ${edge5}/>
+    <circle cx="${back ? 0 : 3}" cy="-46" r="8" fill="#b9b19c" ${edge5}/>
+    ${back ? "" : '<circle cx="0" cy="-47" r="1.8" fill="#151310"/><circle cx="6" cy="-47" r="1.8" fill="#151310"/>'}
+    <path d="M-17 -12 Q-4 -8 17 -12" stroke="#6b665c" stroke-width="1" fill="none" opacity=".6"/>` : "";
+    return back ? `<g>${legs}${crew}${chair}</g>` : `<g>${legs}${chair}${crew}</g>`;
+  }
+  function seats(front) {
+    const out = [];
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * Math.PI * 2 - Math.PI / 2;
+      const x = 500 + 250 * Math.cos(a);
+      const y = 440 + 62 * Math.sin(a);
+      const isFront = Math.sin(a) > 0.2;
+      if (isFront !== front) continue;
+      const s = 0.8 + 0.3 * ((Math.sin(a) + 1) / 2);
+      out.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})">${seat({ taken: i !== 3, back: !isFront })}</g>`);
+    }
+    return out.join("");
+  }
+  function forgeChamber({ lit = 0 } = {}) {
+    const ON = "#ff9a3c";
+    const conduit = (i, d) => `<path d="${d}" fill="none" stroke="${i < lit ? ON : "#1a1d24"}" stroke-width="${i < lit ? 5 : 4}"${i < lit ? ' class="forge-conduit"' : ""}/>`;
+    return `
+    <defs>
+      <linearGradient id="forge-hull" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d1016"/><stop offset=".6" stop-color="#090b10"/><stop offset="1" stop-color="#040508"/>
+      </linearGradient>
+      <radialGradient id="forge-pool" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="${lit ? "#ff7a2a" : "#7a8aa8"}" stop-opacity="${lit ? 0.12 + lit * 0.04 : 0.08}"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1000" height="620" fill="url(#forge-hull)"/>
+
+    <!-- hull ribs, curving in overhead -->
+    ${[0, 1, 2, 3].map((k) => {
+      const inset = 40 + k * 70;
+      const top = 30 + k * 34;
+      return `<path d="M${inset} 620 L${inset + 30} 300 Q${inset + 70} ${top} 500 ${top} Q${1e3 - inset - 70} ${top} ${1e3 - inset - 30} 300 L${1e3 - inset} 620"
+        fill="none" stroke="#151922" stroke-width="${16 - k * 3}"/>`;
+    }).join("")}
+
+    <!-- four conduits along the hull, one per stage -->
+    ${conduit(0, "M250 150 Q500 70 750 150")}
+    ${conduit(1, "M120 330 L235 300 M880 330 L765 300")}
+    ${conduit(2, "M90 470 L215 420 M910 470 L785 420")}
+    ${conduit(3, "M330 545 Q500 585 670 545")}
+
+    <!-- the floor and the dais -->
+    <rect y="470" width="1000" height="150" fill="#06070a" opacity=".6"/>
+    <ellipse cx="500" cy="450" rx="330" ry="96" fill="#0c0e13" stroke="#1c2029" stroke-width="3"/>
+    <ellipse cx="500" cy="450" rx="330" ry="96" fill="url(#forge-pool)"/>
+
+    ${seats(false)}
+
+    <!-- the console: dead screens round a squat core -->
+    <g transform="translate(500 452)">
+      <path d="M-70 0 L-58 -64 L58 -64 L70 0 Z" fill="#171a21" ${edge5}/>
+      <path d="M-58 -64 L-40 -84 L40 -84 L58 -64 Z" fill="#20242d" ${edge5}/>
+      ${[-38, 0, 38].map((x) => `<rect x="${x - 14}" y="-56" width="28" height="18" rx="2" fill="${lit ? "#3a1c0c" : "#0a0c10"}" stroke="#2a2f3a" stroke-width="1.4"/>`).join("")}
+      <circle cx="0" cy="-20" r="9" fill="${lit ? "#ff9a3c" : "#14171d"}" opacity="${lit ? 0.4 + lit * 0.12 : 1}" stroke="#2a2f3a" stroke-width="1.4"/>
+    </g>
+
+    ${seats(true)}
+
+    <!-- the Jedi Student, hanging back at the edge of the light -->
+    <g transform="translate(840 540) scale(1.35)">
+      <ellipse cx="0" cy="0" rx="24" ry="4" fill="#000" opacity=".5"/>
+      ${jediFigure()}
+    </g>
+
+    <text x="500" y="62" text-anchor="middle" fill="#4a5266" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">THE FORGE \xB7 CONTROL CHAMBER</text>`;
+  }
+
   // js/scenes.js
   function stillInside(st, id) {
     if (st?.solved?.includes("tatooine")) return false;
     return (st?.puzzles?.tatooine?.where?.[id] ?? "in") === "in";
   }
   var VB = 'viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"';
-  var DEFS = `
-<defs>
-  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#241430"/><stop offset="1" stop-color="#140c1b"/>
-  </linearGradient>
-  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#3a2618"/><stop offset="1" stop-color="#1e1410"/>
-  </linearGradient>
-  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#2b1c22"/><stop offset="1" stop-color="#0e080f"/>
-  </linearGradient>
-  <radialGradient id="glow" cx="50%" cy="40%" r="60%">
-    <stop offset="0" stop-color="#c8a24a" stop-opacity=".22"/>
-    <stop offset="1" stop-color="#c8a24a" stop-opacity="0"/>
-  </radialGradient>
-  <radialGradient id="flame" cx="50%" cy="60%" r="50%">
-    <stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#c8721a" stop-opacity="0"/>
-  </radialGradient>
-  <pattern id="damask" width="60" height="80" patternUnits="userSpaceOnUse">
-    <path d="M30 6c12 10 12 26 0 34-12-8-12-24 0-34Zm0 40c12 10 12 26 0 34-12-8-12-24 0-34Z"
-          fill="none" stroke="#3a2445" stroke-width="1.1"/>
-  </pattern>
-</defs>`;
-  var backdrop = (wainscotY = 430) => `
-  <rect width="1000" height="620" fill="url(#wall)"/>
-  <rect width="1000" height="620" fill="url(#damask)" opacity=".55"/>
-  <rect y="${wainscotY}" width="1000" height="${620 - wainscotY}" fill="url(#floor)"/>
-  <rect y="${wainscotY - 14}" width="1000" height="16" fill="url(#wood)"/>
-  ${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 125} 620 L${380 + i * 33} ${wainscotY}" stroke="#0b060c" stroke-width="1.4" opacity=".7"/>`).join("")}
-  <ellipse cx="500" cy="300" rx="560" ry="360" fill="url(#glow)"/>`;
-  var candle = (x, y, s = 1) => `
-  <g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-5" y="-34" width="10" height="34" fill="#e9e0cd" opacity=".85"/>
-    <rect x="-11" y="0" width="22" height="7" rx="2" fill="#6b5a3a"/>
-    <path d="M0 -36v-6" stroke="#4a3a20" stroke-width="1.5"/>
-    <ellipse cx="0" cy="-48" rx="11" ry="18" fill="url(#flame)">
-      <animate attributeName="ry" values="18;22;17;20;18" dur="3.1s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse cx="0" cy="-45" rx="3.4" ry="7" fill="#fff4cf" opacity=".95"/>
-  </g>`;
-  var cobweb = (x, y, r, flip = 1) => `
-  <g transform="translate(${x} ${y}) scale(${flip} 1)" stroke="#6a6270" stroke-width="1" fill="none" opacity=".45">
-    <path d="M0 0 L${r} 0 M0 0 L${r * 0.93} ${r * 0.38} M0 0 L${r * 0.7} ${r * 0.7} M0 0 L${r * 0.38} ${r * 0.93} M0 0 L0 ${r}"/>
-    ${[0.35, 0.6, 0.85].map((k) => `<path d="M${r * k} 0 Q${r * k * 0.8} ${r * k * 0.8} 0 ${r * k}"/>`).join("")}
-  </g>`;
   var SCENES = {
     dantooine: (st) => {
       const lit = !!st?.solved?.includes("dantooine");
@@ -2086,24 +2277,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     kashyyyk: (st) => `<svg ${VB}>${shadowlands({ solved: !!st?.solved?.includes("kashyyyk") })}</svg>`,
     manaan: (st) => `<svg ${VB}>${rift({ solved: !!st?.solved?.includes("manaan"), beaconOn: !st?.puzzles?.manaan?.pulsed })}</svg>`,
     korriban: (st) => `<svg ${VB}>${valley({ solved: !!st?.solved?.includes("korriban") })}</svg>`,
-    ritual: () => `<svg ${VB}>${DEFS}${backdrop(210)}
-    <g transform="translate(500 400)">
-      <circle r="185" fill="none" stroke="#4a3a20" stroke-width="3" opacity=".8"/>
-      <path d="M0 -175 L166 56 L-103 -142 L103 -142 L-166 56Z" fill="none" stroke="#c8a24a" stroke-width="3" opacity=".65"
-            transform="scale(1 .62)"/>
-      <circle r="185" fill="none" stroke="#c8a24a" stroke-width="1" opacity=".3" transform="scale(1 .62)"/>
-    </g>
-    ${candle(230, 330, 1.1)} ${candle(770, 330, 1.1)} ${candle(500, 250, 1.1)}
-    ${candle(310, 520, 0.95)} ${candle(690, 520, 0.95)}
-    <g transform="translate(500 150)" opacity=".5">
-      <ellipse cx="0" cy="0" rx="60" ry="86" fill="#2a2030"/>
-      <path d="M-58 -10q58-70 116 0-10 90-58 96-48-6-58-96Z" fill="#1a1420"/>
-      <circle cx="-12" cy="10" r="3" fill="#c8a24a" opacity=".7"><animate attributeName="opacity" values=".7;.15;.7" dur="4s" repeatCount="indefinite"/></circle>
-      <circle cx="12" cy="10" r="3" fill="#c8a24a" opacity=".7"><animate attributeName="opacity" values=".7;.15;.7" dur="4s" repeatCount="indefinite"/></circle>
-    </g>
-    ${cobweb(0, 0, 190)} ${cobweb(1e3, 0, 190, -1)}
-    <text x="500" y="70" text-anchor="middle" fill="#5a4a63" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">THE S\xC9ANCE PARLOUR</text>
-  </svg>`
+    forge: (st) => `<svg ${VB}>${forgeChamber({ lit: Number(st?.puzzles?.forge?.done) || 0 })}</svg>`
   };
 
   // js/puzzles/dantooine.js
@@ -3358,61 +3532,172 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   };
   var ITEM_ORDER = ["map_dantooine", "map_tatooine", "map_kashyyyk", "map_manaan", "map_korriban"];
 
-  // js/puzzles/ritual.js
+  // js/puzzles/forge.js
+  var STAGES = [
+    { id: "sun", name: "Solar draw" },
+    { id: "battery", name: "Battery" },
+    { id: "floor", name: "Foundry floor" },
+    { id: "command", name: "Command" }
+  ];
   var POINTS = [
-    { id: 0, x: 50, y: 8, label: "crown" },
-    { id: 1, x: 89.9, y: 37, label: "upper right" },
-    { id: 2, x: 74.7, y: 84, label: "lower right" },
-    { id: 3, x: 25.3, y: 84, label: "lower left" },
-    { id: 4, x: 10.1, y: 37, label: "upper left" }
+    { x: 50, y: 8, label: "crown" },
+    { x: 89.9, y: 37, label: "upper right" },
+    { x: 74.7, y: 84, label: "lower right" },
+    { x: 25.3, y: 84, label: "lower left" },
+    { x: 10.1, y: 37, label: "upper left" }
   ];
   var STROKE = [0, 2, 4, 1, 3];
-  var CURSE = [
-    "From dust we came, in shadows we thrive\u2026",
-    "\u2026with chaos brewed to keep us alive.",
-    "\u2026the poisoned roots run deep and old,",
-    "\u2026weaving webs that strictly hold.",
-    "\u2026unlock the dark and break the seal!"
-  ];
-  var starPath = () => {
-    const seq = [...STROKE, STROKE[0]];
-    return seq.map((p, i) => `${i ? "L" : "M"}${POINTS[p].x} ${POINTS[p].y}`).join(" ");
+  function starIsRight(onStar) {
+    return [1, -1].some((dir) => [0, 1, 2, 3, 4].some((k) => ITEM_ORDER.every((id, step) => onStar[STROKE[((k + dir * step) % 5 + 5) % 5]] === id)));
+  }
+  var starPath = () => [...STROKE, STROKE[0]].map((p, i) => `${i ? "L" : "M"}${POINTS[p].x} ${POINTS[p].y}`).join(" ");
+  var WORLDS2 = ["Grassland", "Barren", "Oceanic", "Desert", "Arboreal", "Volcanic"];
+  var LIFE = ["Grassland", "Oceanic", "Arboreal"];
+  var SIGILS = {
+    circle: { colour: "#4da3ff", label: "blue circle", svg: '<circle cx="12" cy="12" r="8.5"/>' },
+    square: { colour: "#5fd068", label: "green square", svg: '<rect x="4" y="4" width="16" height="16"/>' },
+    star: { colour: "#ffd23f", label: "yellow star", svg: '<polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/>' },
+    triangle: { colour: "#ff5050", label: "red triangle", svg: '<polygon points="12,3 22,20 2,20"/>' },
+    diamond: { colour: "#b77bff", label: "purple diamond", svg: '<polygon points="12,2 21,12 12,22 3,12"/>' },
+    crescent: { colour: "#f2f2f2", label: "white crescent", svg: '<path d="M15 4A9 9 0 1 0 15 20A10 10 0 0 1 15 4Z"/>' },
+    hexagon: { colour: "#ff9a3c", label: "orange hexagon", svg: '<polygon points="12,2 20.7,7 20.7,17 12,22 3.3,17 3.3,7"/>' },
+    cross: { colour: "#3fe0d0", label: "teal cross", svg: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>' }
   };
-  var ritual_default = {
-    id: "ritual",
-    title: "The Grand Ritual",
-    hotspotLabel: "Begin the ritual",
-    brief: "Five offerings, five points, and a curse that has come apart in your pocket. Cousin Itt is listening.",
-    hints: [
-      "The star is drawn in one stroke without lifting the hand. Lay the first offering where the stroke begins, the second where it goes next, and so on.",
-      "From the crown, a single stroke travels to the lower right, then across to the upper left, then to the upper right, then to the lower left.",
-      "Crown: the Dantooine map. Lower right: Tatooine. Upper left: Kashyyyk. Upper right: Manaan. Lower left: Korriban. Then read the curse so the lines rhyme in pairs \u2014 thrive/alive, old/hold \u2014 and end on the seal."
+  var sigil = (id, cls = "forge-sigil") => `<svg class="${cls}" viewBox="0 0 24 24" style="color:${SIGILS[id].colour}" role="img" aria-label="${SIGILS[id].label}">${SIGILS[id].svg}</svg>`;
+  var SPODS = [[1, 1], [5, 0], [0, 5], [2, 2]];
+  var ASK = ["square", "triangle", "crescent", "cross"];
+  var CODE = "1052";
+  var ECHOES = [
+    { tag: "circle", name: "Tilla", says: "I never said a word, and neither did Oren. They let us out on the same morning." },
+    { tag: "square", name: "Oren", says: "Venn was alive at shift change. I saw him at the vats with the one who wears the red triangle. Shouting, the pair of them." },
+    { tag: "triangle", name: "Brask", says: "My partner sold me out the first night. The one with the yellow star. I never said a thing. Neither did Kel, mind. He\u2019s a good one." },
+    { tag: "diamond", name: "Dace", says: "Yes, I talked. I gave them Mira the moment they sat me down. I walked out that same day, and I\u2019ve never looked her in the eye since." },
+    { tag: "crescent", name: "Mira", says: "I said nothing. Not one word. Dace said enough for us both." },
+    { tag: "hexagon", name: "Juna", says: "I named Kel. I knew he\u2019d name me too. Two years. I counted every day of them." },
+    { tag: "cross", name: "Kel", says: "Juna gave them my name, so I gave them hers. Anyone who says I kept quiet is lying for a reason." }
+  ];
+  var LOG = [
+    "CARGO UNIT 7 \xB7 LOG \xB7 SHIFT 31, END",
+    "Vat three. Foreman Venn. Worker, patch: red triangle.",
+    "Raised voices. A blow. Foreman Venn does not get up.",
+    "Red triangle leaves by the east door. Red triangle returns with the overseers.",
+    'Red triangle, to the overseers: "Ask the yellow star. She was here."',
+    "Unit 7 is not asked. Unit 7 is not asked. Unit 7 is not"
+  ];
+  var SEATS = 6;
+  var EMPTY = 3;
+  var STIRRING = "Did you feel that? That was it barely stirring.";
+  var THOUGHTS = [
+    { side: "light", text: "This should never wake again.", reply: "Sleep doesn\u2019t keep it safe. Someone will find it. Better it\u2019s us." },
+    { side: "neutral", text: "It isn\u2019t mine to decide.", reply: "Nothing\u2019s decided. It\u2019s balanced on a point, and you\u2019re the only weight in the room." },
+    { side: "dark", text: "Imagine what I could build with it.", reply: null }
+  ];
+  var HINTS = [
+    [
+      "The star is drawn in one stroke, without lifting the hand. The coordinates go along that line in the order you found them.",
+      "Start at any point and go either way, but never skip one: each set of coordinates sits one stroke on from the last.",
+      "One way that works: Dantooine at the crown, Tatooine lower right, Kashyyyk upper left, Manaan upper right, Korriban lower left."
     ],
+    [
+      "Dantooine taught you which worlds the builders gave life and which they ended.",
+      "The forge feeds on life. Three pods, not six.",
+      "Grassland, Oceanic and Arboreal. Nothing else."
+    ],
+    [
+      "The numbers under the berths: you have seen that table before, on Kashyyyk. Each pod held one pair, and what each partner did, quiet or talking, decides how many years each one got.",
+      "One of them never left her pod: look at which berth she is lying in, and ask who says otherwise. The one who killed Venn lies about everyone.",
+      "Green square 1, red triangle 0, white crescent 5, teal cross 2. The code is 1052."
+    ],
+    [
+      "Nothing here is a test you can fail. Take the empty seat at the front first.",
+      "He answers your doubts one at a time. Keep thinking until there is only one thought left.",
+      "\u201CImagine what I could build with it.\u201D"
+    ]
+  ];
+  var stageOf = (saved) => Math.min(Math.max(Number(saved.done) || 0, 0), STAGES.length - 1);
+  var forge_default = {
+    id: "forge",
+    title: "The Forge",
+    hotspotLabel: "The dead consoles",
+    brief: "Every route ends here, at a forge that has not made anything in ages. The consoles are dead. Waking it means running its shutdown backwards.",
+    hints: HINTS[0],
+    hintScope: (saved) => `forge-${STAGES[stageOf(saved)].id}`,
+    hintsFor: (saved) => HINTS[stageOf(saved)],
     render(api) {
       const saved = api.load();
+      let done = stageOf(saved);
+      let at = done;
       let onStar = saved.onStar || {};
-      let order = saved.order || [];
-      let phase = saved.phase || "place";
+      let pods = new Set(saved.pods || []);
+      let gone = saved.gone || [];
+      let seated = !!saved.seated;
+      let entered = "";
       let picked = null;
-      const root = el("div", { class: "puzzle-grid" });
-      const verdict = el("p", { class: "verdict" }, "\xA0");
-      function drawPlacing() {
-        const wrap2 = el("div", { class: "puzzle-grid" });
-        wrap2.append(el("div", { class: "vellum", html: `
-        <h4>The rite, as Grandmama left it</h4>
-        <p>Lay the offerings <em>as the star is drawn</em> \u2014 one stroke, never lifting
-        the hand, beginning at the crown. Lay them in the order the house gave them
-        to you.</p>` }));
+      let youPicked = false;
+      let solving = false;
+      const root = el("div", { class: "forge-room" });
+      const strip = el("div", { class: "forge-strip", role: "list" });
+      const panel = el("div", { class: "forge-panel" });
+      root.append(strip, panel);
+      const persist = (patch) => api.save({ done, ...patch });
+      const verdict = () => el("p", { class: "verdict", "aria-live": "polite" }, "\xA0");
+      const say = (v, text, ok) => {
+        v.className = `verdict ${ok ? "is-ok" : "is-no"}`;
+        v.textContent = text;
+      };
+      const card = (html) => el("div", { class: "vellum forge-card", html });
+      const button = (label, act, disabled) => {
+        const b = el("button", { class: "btn btn-primary", type: "button", disabled: !!disabled }, label);
+        b.addEventListener("click", act);
+        return b;
+      };
+      function finishStage(i) {
+        if (done !== i) return;
+        done = i + 1;
+        persist({});
+        api.sfx.open();
+        paintStrip();
+        if (done >= STAGES.length) return;
+        setTimeout(() => {
+          if (root.isConnected) {
+            at = done;
+            draw();
+          }
+        }, 1400);
+      }
+      function paintStrip() {
+        strip.replaceChildren(...STAGES.map((s, i) => {
+          const lit = i < done;
+          const node = el("button", {
+            class: `forge-sec${lit ? " is-lit" : ""}${i === at ? " is-here" : ""}`,
+            type: "button",
+            role: "listitem",
+            disabled: i > done
+          }, el("span", {}, s.name), el("small", {}, lit ? "online" : i === done ? "dead \xB7 reachable" : "dead \xB7 no power"));
+          node.addEventListener("click", () => {
+            if (i <= done && i !== at) {
+              api.sfx.click();
+              at = i;
+              draw();
+            }
+          });
+          return node;
+        }));
+      }
+      function drawStar() {
+        const online = done > 0;
+        const v = verdict();
         const board = el("div", { class: "pentagram" });
         board.innerHTML = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="50" cy="50" r="46" fill="rgba(12,7,16,.6)" stroke="#4a3a20" stroke-width=".6"/>
-        <path d="${starPath()}" fill="none" stroke="#c8a24a" stroke-width=".8" opacity=".75"/>
+        <circle cx="50" cy="50" r="46" fill="rgba(12,7,6,.6)" stroke="#4a2a14" stroke-width=".6"/>
+        <path d="${starPath()}" fill="none" stroke="${online ? "#ffb347" : "#c8741c"}" stroke-width=".8" opacity="${online ? 0.95 : 0.6}"/>
       </svg>`;
-        for (const p of POINTS) {
-          const held = onStar[p.id];
+        POINTS.forEach((p, i) => {
+          const held = onStar[i];
           const node = el("button", {
             class: `point${held ? " filled" : ""}`,
             type: "button",
+            disabled: online,
             style: `left:${p.x}%; top:${p.y}%`,
             "aria-label": held ? `${p.label}: ${ITEMS[held].name}` : `${p.label}, empty`
           });
@@ -3420,118 +3705,383 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           node.addEventListener("click", () => {
             if (held) {
               const next = { ...onStar };
-              delete next[p.id];
+              delete next[i];
               onStar = next;
               api.sfx.click();
             } else if (picked) {
-              onStar = { ...onStar, [p.id]: picked };
+              onStar = { ...onStar, [i]: picked };
               picked = null;
               api.sfx.place();
-            } else {
-              return;
-            }
-            api.save({ onStar });
+            } else return;
+            persist({ onStar });
             draw();
           });
           board.append(node);
-        }
-        const offers = el("div", { class: "offer-row" });
-        for (const id of ITEM_ORDER) {
+        });
+        const offers = el("div", { class: "offer-row" }, ...ITEM_ORDER.map((id) => {
           const used = Object.values(onStar).includes(id);
-          const node = el("button", {
+          const b = el("button", {
             class: `offer${used ? " used" : ""}${picked === id ? " picked" : ""}`,
             type: "button",
-            disabled: used,
+            disabled: used || online,
             "aria-label": ITEMS[id].name,
             title: ITEMS[id].name,
             html: ITEMS[id].icon
           });
-          node.addEventListener("click", () => {
+          b.addEventListener("click", () => {
             picked = picked === id ? null : id;
             api.sfx.pick();
             draw();
           });
-          offers.append(node);
-        }
-        const speak = el("button", { class: "btn btn-primary", type: "button" }, "Light the circle");
-        speak.addEventListener("click", () => {
+          return b;
+        }));
+        const go = button("Align the collectors", () => {
           if (Object.keys(onStar).length < 5) {
-            verdict.className = "verdict is-no";
-            verdict.textContent = "Five points. Five offerings. The star is not interested in a partial effort.";
+            say(v, "Five routes. Not fewer.");
             return;
           }
-          const ok = STROKE.every((pointId, step) => onStar[pointId] === ITEM_ORDER[step]);
-          if (ok) {
-            api.sfx.open();
-            phase = "recite";
-            api.save({ phase });
-            verdict.className = "verdict is-ok";
-            verdict.textContent = "The candles bend inward. Something on the other side turns to face you.";
-            draw();
+          if (starIsRight(onStar)) {
+            say(v, "The whole structure turns, slowly, until it faces the sun. It starts to drink.", true);
+            finishStage(0);
           } else {
-            verdict.className = "verdict is-no";
-            verdict.textContent = "The circle spits everything back. The stroke was broken somewhere.";
+            say(v, "The collectors grind and fall back. The coordinates spill.");
             onStar = {};
-            api.save({ onStar });
+            persist({ onStar });
             api.wrong();
-            draw();
+            setTimeout(() => {
+              if (v.isConnected) draw(v.textContent);
+            }, 900);
           }
-        });
-        wrap2.append(board, el("p", { class: "muted-note", style: "text-align:center" }, "Click an offering, then a point of the star."), offers, el("div", { class: "stack", style: "justify-content:center" }, speak));
-        return wrap2;
+        }, online);
+        if (online) say(v, "Online. The forge faces its star.", true);
+        return [
+          card("<h4>Turn the forge to its star</h4><p>The collectors on the hull face nothing. The console wakes just long enough to say: \u201CFive routes. One star. Draw it without lifting your hand.\u201D</p>"),
+          board,
+          el("p", { class: "muted-note", style: "text-align:center; margin:0" }, "Click a set of coordinates, then a point of the star."),
+          offers,
+          el("div", { class: "stack", style: "justify-content:center" }, go),
+          v
+        ];
       }
-      function drawReciting() {
-        const wrap2 = el("div", { class: "puzzle-grid" });
-        wrap2.append(el("div", { class: "vellum", html: `
-        <h4>The Ancestral Curse</h4>
-        <p>Five lines, shuffled by five pockets. Click them into the order they were
-        meant to be spoken \u2014 it is verse, and verse gives itself away.</p>` }));
-        const shuffled = [2, 4, 0, 3, 1];
-        const list = el("div", { class: "curse-lines" });
-        for (const i of shuffled) {
-          const pos = order.indexOf(i);
-          const node = el(
+      function drawBattery() {
+        const online = done > 1;
+        const v = verdict();
+        const row = el("div", { class: "forge-pods" }, ...WORLDS2.map((w) => {
+          const b = el(
             "button",
-            { class: "curse-line", type: "button" },
-            el("span", { class: "curse-ord" }, pos >= 0 ? String(pos + 1) : "\xB7"),
-            el("span", {}, CURSE[i])
+            { class: `forge-pod${pods.has(w) || online && LIFE.includes(w) ? " is-on" : ""}`, type: "button", disabled: online, "aria-pressed": pods.has(w) ? "true" : "false" },
+            el("span", { class: "forge-pod-shape", "aria-hidden": "true" }),
+            el("span", {}, w)
           );
-          node.addEventListener("click", () => {
-            order = pos >= 0 ? order.filter((x) => x !== i) : [...order, i];
-            api.save({ order });
+          b.addEventListener("click", () => {
+            pods.has(w) ? pods.delete(w) : pods.add(w);
+            api.sfx.pick();
+            persist({ pods: [...pods] });
+            draw();
+          });
+          return b;
+        }));
+        const go = button("Close the circuit", () => {
+          if (pods.size === 3 && LIFE.every((w) => pods.has(w))) {
+            say(v, "The empty pods glow faintly, as if something were already in them.", true);
+            finishStage(1);
+          } else {
+            say(v, "The battery stays cold. It wants what lives.");
+            pods = /* @__PURE__ */ new Set();
+            persist({ pods: [] });
+            api.wrong();
+            setTimeout(() => {
+              if (v.isConnected) draw(v.textContent);
+            }, 900);
+          }
+        }, online);
+        if (online) say(v, "Online. The pods are still empty.", true);
+        return [
+          card("<h4>Charge the battery</h4><p>Six pods, each tagged with a kind of world. Empty. Each one just tall enough for a person. The console: \u201CConnect what lives.\u201D</p>"),
+          row,
+          el("div", { class: "stack", style: "justify-content:center" }, go),
+          v
+        ];
+      }
+      let floorStage = null;
+      function buildFloor() {
+        const v = verdict();
+        const floor = el("div", { class: "forge-floor" });
+        const speech = el("div", { class: "forge-speech is-idle", "aria-live": "polite" }, "The echoes murmur to themselves. Pick one to listen to.");
+        const log = el("pre", { class: "forge-log is-gone", "aria-live": "polite" });
+        const droid = el("button", { class: "forge-droid", type: "button" }, "A cargo droid lies on its side by the vats, its log light blinking. ", el("u", {}, "Play its log"));
+        const spods = el("div", { class: "forge-spods" });
+        const slots = el("div", { class: "forge-slots" });
+        let speechTimer = null;
+        let logTimer = null;
+        const spot = () => [8 + Math.random() * 84, 14 + Math.random() * 44];
+        const quiet = () => {
+          floor.querySelectorAll(".forge-ghost").forEach((n) => n.classList.remove("is-front"));
+          floor.classList.remove("is-focus");
+        };
+        for (const e of ECHOES) {
+          const g = el("button", { class: "forge-ghost", type: "button", "aria-label": `An echo with a ${SIGILS[e.tag].label} patch`, html: `<span class="forge-ghost-body"></span>${sigil(e.tag, "forge-sigil forge-ghost-tag")}` });
+          const [x, y] = spot();
+          g.style.left = `${x}%`;
+          g.style.top = `${y}%`;
+          g.addEventListener("click", () => {
+            if (done > 2) return;
+            clearTimeout(speechTimer);
+            quiet();
+            api.sfx.pick();
+            g.classList.add("is-front");
+            floor.classList.add("is-focus");
+            speech.className = "forge-speech";
+            speech.innerHTML = `${sigil(e.tag)} \u201C${e.name}. ${e.says}\u201D`;
+            speechTimer = setTimeout(() => {
+              speech.classList.add("is-gone");
+              quiet();
+            }, 3e3 + e.says.length * 45);
+          });
+          floor.append(g);
+        }
+        const wander = setInterval(() => {
+          if (!floor.isConnected) {
+            if (!root.isConnected) clearInterval(wander);
+            return;
+          }
+          floor.querySelectorAll(".forge-ghost:not(.is-front)").forEach((g) => {
+            if (Math.random() < 0.3) return;
+            const [x, y] = spot();
+            g.style.left = `${x}%`;
+            g.style.top = `${y}%`;
+          });
+        }, 2500);
+        droid.addEventListener("click", () => {
+          clearTimeout(logTimer);
+          api.sfx.tick();
+          log.textContent = LOG.join("\n");
+          log.classList.remove("is-gone");
+          logTimer = setTimeout(() => log.classList.add("is-gone"), 9e3);
+        });
+        const type = (k) => {
+          if (done > 2) return;
+          slots.classList.remove("shake");
+          if (k === "C") entered = "";
+          else if (k === "\u21B5") {
+            if (entered.length < 4) {
+              say(v, "Four workers. Four records.");
+              return;
+            }
+            if (entered === CODE) {
+              say(v, "The console takes it. The echoes are drawn back into their berths, and the gauge climbs. The foundries wake.", true);
+              finishStage(2);
+              paint2();
+              return;
+            }
+            void slots.offsetWidth;
+            slots.classList.add("shake", "is-bad");
+            say(v, "RECORDS DO NOT MATCH. The echoes go on wandering.");
+            api.wrong();
+            entered = "";
+            setTimeout(paint2, 600);
+            return;
+          } else if (entered.length < 4) entered += k;
+          paint2();
+        };
+        const pad = el(
+          "div",
+          { class: "holo-pad forge-keys" },
+          ...["1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "\u21B5"].map((k) => {
+            const b = el("button", {
+              class: `holo-key${k === "\u21B5" ? " is-enter" : ""}`,
+              type: "button",
+              "aria-label": k === "\u21B5" ? "Enter" : k === "C" ? "Clear" : k
+            }, k);
+            b.addEventListener("click", () => {
+              api.sfx.pick();
+              type(k);
+            });
+            return b;
+          })
+        );
+        const onKey = (e) => {
+          if (!root.isConnected) {
+            document.removeEventListener("keydown", onKey);
+            return;
+          }
+          if (!pad.isConnected || done > 2 || e.ctrlKey || e.metaKey || e.altKey) return;
+          if (/^[0-9]$/.test(e.key)) type(e.key);
+          else if (e.key === "Enter") type("\u21B5");
+          else if (e.key === "Backspace") {
+            entered = entered.slice(0, -1);
+            paint2();
+          } else return;
+          e.preventDefault();
+        };
+        document.addEventListener("keydown", onKey);
+        function paint2() {
+          const on = done > 2;
+          slots.classList.remove("is-bad");
+          spods.innerHTML = SPODS.map((yrs, pi) => `<div class="forge-spod">${yrs.map((y, side) => pi === 1 && side === 0 ? `<div class="forge-berth is-body${on ? " is-lit" : ""}" title="A body, long dead. Its patch is a yellow star."><span class="forge-bones" aria-label="a body with a yellow star patch">${bones()}${sigil("star")}</span><b>${y}</b></div>` : `<div class="forge-berth${on ? " is-lit" : ""}"><b>${y}</b></div>`).join("")}</div>`).join("");
+          slots.innerHTML = ASK.map((id, i) => `<div class="forge-slot">${sigil(id)}<div class="forge-digit${i === entered.length && !on ? " is-next" : ""}">${on ? CODE[i] : entered[i] || ""}</div></div>`).join("");
+          floor.classList.toggle("is-still", on);
+          pad.querySelectorAll("button").forEach((b) => {
+            b.disabled = on;
+          });
+        }
+        paint2();
+        const node = el(
+          "div",
+          { class: "forge-settler" },
+          el(
+            "div",
+            { class: "forge-settler-main" },
+            el("p", { class: "forge-label" }, "The foundry floor (click an echo to listen)"),
+            floor,
+            speech,
+            droid,
+            log
+          ),
+          el(
+            "div",
+            { class: "forge-settler-side" },
+            el("p", { class: "forge-label" }, "The pods"),
+            spods,
+            el(
+              "div",
+              { class: "forge-console" },
+              el("p", { class: "forge-label" }, "Start-up console"),
+              el("p", { class: "forge-console-say" }, "\u201CBERTH RECORDS LOST. Re-enter the years each worker was held.\u201D"),
+              slots,
+              pad
+            ),
+            v
+          )
+        );
+        if (done > 2) say(v, "Online. The berths are full again.", true);
+        return node;
+      }
+      function drawFloor() {
+        if (!floorStage) floorStage = buildFloor();
+        return [
+          card("<h4>Wake the foundries</h4><p>The gauge reads short, and nothing in the chamber gives power. Seven pale echoes wander the foundry floor, each with a glowing work patch on its chest. When their foreman, <b>Ardo Venn</b>, was found dead by the coolant vats, the overseers took the crew in pairs, held each pair apart, and made every pair the same offer. Four pods stand against the wall, a number scratched under every berth. All empty but one: in one berth lies what is left of a worker, a yellow star still on her chest.</p>"),
+          floorStage
+        ];
+      }
+      function drawSeat() {
+        const v = verdict();
+        const out = [card("<h4>Take the command seat</h4><p>Six seats around the console. Five are taken by what is left of their last crew: dust, and bones, and nothing else. One is empty.</p>")];
+        if (!seated) {
+          out.push(el("div", { class: "forge-talk" }, el(
+            "p",
+            { class: "forge-talk-line" },
+            el("span", { class: "forge-who" }, "Jedi Student"),
+            " (hanging back) \u201CWhoever shut this place down meant it to stay shut. If you sit there, I don\u2019t think either of us walks out the same.\u201D"
+          )));
+        }
+        const ring = el("div", { class: "forge-ring" }, el("div", { class: "forge-core", "aria-hidden": "true" }, "console"));
+        for (let i = 0; i < SEATS; i++) {
+          const a = i / SEATS * Math.PI * 2 - Math.PI / 2;
+          const empty = i === EMPTY;
+          const s = el("button", {
+            class: `forge-seat${empty ? seated ? " is-you" : " is-empty" : ""}`,
+            type: "button",
+            style: `left:${50 + 38 * Math.cos(a)}%; top:${50 + 38 * Math.sin(a)}%`
+          }, empty ? seated ? "You" : "empty" : "dust & bones");
+          s.addEventListener("click", () => {
+            if (seated || solving) return;
+            if (!youPicked) {
+              say(v, empty ? "Click yourself first, then the seat." : "Taken. It has been taken for a very long time.");
+              return;
+            }
+            if (!empty) {
+              say(v, "Taken. It has been taken for a very long time.");
+              return;
+            }
+            seated = true;
+            youPicked = false;
+            api.sfx.thud();
+            persist({ seated });
+            draw();
+          });
+          ring.append(s);
+        }
+        out.push(ring);
+        if (!seated) {
+          const you = el("button", { class: `forge-you${youPicked ? " picked" : ""}`, type: "button" }, "You");
+          you.addEventListener("click", () => {
+            youPicked = !youPicked;
             api.sfx.pick();
             draw();
           });
-          list.append(node);
+          out.push(el("div", { class: "stack", style: "justify-content:center" }, el("span", { class: "muted-note" }, "Click yourself, then a seat."), you));
+        } else {
+          out.push(dialogue(v));
         }
-        const recite = el("button", { class: "btn btn-primary", type: "button" }, "Speak the curse");
-        recite.addEventListener("click", () => {
-          if (order.length < 5) {
-            verdict.className = "verdict is-no";
-            verdict.textContent = "You trail off. All five lines, or none.";
+        out.push(v);
+        return out;
+      }
+      function dialogue(v) {
+        const last = THOUGHTS.find((t) => t.side === gone[gone.length - 1]);
+        const left = THOUGHTS.filter((t) => !gone.includes(t.side));
+        const said = solving ? "\u2026" : last ? last.reply : STIRRING;
+        const list = el("ol", { class: "forge-thoughts" }, ...left.map((t) => {
+          const b = el("button", { class: "forge-thought", type: "button", disabled: solving }, t.text);
+          b.addEventListener("click", () => think(t, v));
+          return el("li", {}, b);
+        }));
+        const onKey = (e) => {
+          if (!list.isConnected) {
+            document.removeEventListener("keydown", onKey);
             return;
           }
-          if (order.join() === "0,1,2,3,4") {
-            api.solve();
-          } else {
-            verdict.className = "verdict is-no";
-            verdict.textContent = "The words come out in the wrong order and the room gets colder in protest.";
-            order = [];
-            api.save({ order });
-            api.wrong();
-            draw();
-          }
-        });
-        wrap2.append(list, el("div", { class: "stack", style: "justify-content:center" }, recite));
-        return wrap2;
+          if (solving || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+          const t = left[Number(e.key) - 1];
+          if (!t) return;
+          e.preventDefault();
+          document.removeEventListener("keydown", onKey);
+          think(t, v);
+        };
+        document.addEventListener("keydown", onKey);
+        return el(
+          "div",
+          { class: "forge-talk" },
+          el("p", { class: "forge-talk-scene" }, "You sit at the front console. Deep below you, something huge hums once, then goes quiet."),
+          el("p", { class: "forge-talk-line" }, el("span", { class: "forge-who" }, "Jedi Student"), ` \u201C${said}\u201D`),
+          el("p", { class: "forge-label" }, solving ? "Your thoughts" : "Your thoughts (click one, or press its number)"),
+          list
+        );
       }
-      function draw() {
-        root.replaceChildren(phase === "place" ? drawPlacing() : drawReciting(), verdict);
+      function think(t, v) {
+        if (solving) return;
+        if (t.side === "dark") {
+          solving = true;
+          api.sfx.doom();
+          draw("The thought is barely finished when the forge answers it.", true);
+          setTimeout(() => api.solve(), 2600);
+          return;
+        }
+        api.sfx.click();
+        gone = [...gone, t.side];
+        persist({ gone });
+        draw();
+      }
+      function draw(note, ok = false) {
+        paintStrip();
+        const parts = [drawStar, drawBattery, drawFloor, drawSeat][at]();
+        panel.replaceChildren(...parts);
+        if (note) {
+          const v = panel.querySelector(":scope > .verdict") || panel.querySelector(".verdict");
+          if (v) say(v, note, ok);
+        }
       }
       draw();
       return root;
     }
   };
+  function bones() {
+    return `<svg class="forge-skull" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 3c-4.6 0-7.5 3-7.5 7 0 2.4 1.1 3.9 2.5 4.8V18h10v-3.2c1.4-.9 2.5-2.4 2.5-4.8 0-4-2.9-7-7.5-7Z" fill="#cfc6b0"/>
+    <circle cx="9" cy="11" r="1.9" fill="#1c1b18"/><circle cx="15" cy="11" r="1.9" fill="#1c1b18"/>
+    <path d="M10 18v2M12 18v2M14 18v2" stroke="#1c1b18" stroke-width="1"/>
+  </svg>`;
+  }
 
   // js/rooms.js
   var STORY = [
@@ -3715,22 +4265,22 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       }
     },
     {
-      id: "ritual",
-      name: "The S\xE9ance Parlour",
-      scene: SCENES.ritual,
-      puzzle: ritual_default,
-      caption: "A star in black tape, five candles, and a shape at the far end of the room that is politely waiting.",
+      id: "forge",
+      name: "The Forge \u2014 Control Chamber",
+      scene: SCENES.forge,
+      puzzle: forge_default,
+      caption: "All five routes meet here, at a forge that has not made anything in ages. The hull is dark, the consoles are dead, and someone left a ring of seats around them.",
       needsAll: true,
       hotspots: [
-        { x: 30, y: 38, w: 40, h: 56, label: "Begin the ritual", action: "puzzle" },
+        { x: 34, y: 44, w: 32, h: 36, label: "The dead consoles", action: "puzzle" },
         {
-          x: 44,
-          y: 10,
-          w: 12,
-          h: 26,
-          label: "Something in the corner",
+          x: 79,
+          y: 57,
+          w: 10,
+          h: 31,
+          label: "Jedi Student",
           action: "flavour",
-          text: "Hair, roughly your height, thin as a rumour. It raises what might be a hand."
+          text: "He walks the edge of the chamber and touches nothing. \u201CFive routes, and every one ends here. Somebody wanted it found, and somebody else wanted it lost.\u201D He looks at the seats for a long time."
         }
       ]
     }
@@ -3910,7 +4460,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       paintScene(room, { blast: true });
       sfx.thunder();
     }
-    if (room.id === "ritual") {
+    if (room.id === "forge") {
       finish("escaped");
       return;
     }
@@ -3954,13 +4504,16 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       toast("This room is finished. Take your hint somewhere it will do some good.");
       return;
     }
-    const tier = Math.min(2, st.hintTier[room.id] || 0);
-    const text = room.puzzle.hints[tier];
+    const saved = puzzleState(room.id);
+    const scope = room.puzzle.hintScope?.(saved) || room.id;
+    const hints = room.puzzle.hintsFor?.(saved) || room.puzzle.hints;
+    const tier = Math.min(hints.length - 1, st.hintTier[scope] || 0);
+    const text = hints[tier];
     update({
       hintsUsed: st.hintsUsed + 1,
       secondsLeft: Math.max(0, st.secondsLeft - HINT_PENALTY),
-      hintTier: { ...st.hintTier, [room.id]: tier + 1 },
-      journal: [...st.journal, { id: `${room.id}-hint-${tier}`, title: `${room.name} \u2014 through the Force`, text }]
+      hintTier: { ...st.hintTier, [scope]: tier + 1 },
+      journal: [...st.journal, { id: `${scope}-hint-${tier}`, title: `${room.name} \u2014 through the Force`, text }]
     });
     sfx.hint();
     openOverlay("Through the Force", el(
@@ -4004,8 +4557,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     const spent = START_SECONDS - st.secondsLeft;
     const escaped = how === "escaped";
     escaped ? sfx.victory() : sfx.thunder();
-    $("#end-title").textContent = escaped ? "Cousin Itt is back, and so is the door" : "The trail goes cold";
-    $("#end-blurb").textContent = escaped ? "He steps through the circle, shakes himself like a wet dog, and says something nobody catches. The front door reappears in the hall, slightly offended. Morticia offers you tea. It would be rude to refuse, but you have a train." : "The clock runs out. Somewhere out there the routes still glow in the dark, but whoever comes looking next will have to start again from Dantooine. You are welcome to be the one who does.";
+    $("#end-title").textContent = escaped ? "The forge wakes" : "The trail goes cold";
+    $("#end-blurb").textContent = escaped ? "Light runs along the hull, section by section, all the way down to the foundries. The floor starts to hum. Somewhere below you, something heavy rolls out of the dark. Then another. It does not stop. Behind you, the Jedi Student watches the lights come on, and smiles." : "The clock runs out. The routes still glow somewhere in the dark, and whatever waits at the end of them goes on sleeping. Whoever comes looking next will have to start again from Dantooine.";
     $("#end-stats").replaceChildren(
       el("div", {}, el("dt", {}, "Time taken"), el("dd", {}, mmss(spent))),
       el("div", {}, el("dt", {}, "Hints used"), el("dd", {}, `${st.hintsUsed} of ${MAX_HINTS}`)),

@@ -1,8 +1,8 @@
 # Next steps
 
-Updated 2026-12-16. The reskin away from the Mansion is done, and the
-wireframes are deleted (`00e813c`). Everything up to `91d44c0` is pushed; the forge design commits after it
-(`0c989a1` … the NEXT.md handover) are not. After each step:
+Updated 2026-12-16. **Room 6, the forge, is built** (the reskin is now
+complete: no Addams left in the game). Everything up to `91d44c0` is pushed;
+the forge design commits and the build after it are not. After each step:
 `npm run build`, `npm test`, check it in the browser, and commit. Don't push
 without asking.
 
@@ -15,66 +15,31 @@ The local server caches hard: after editing, fetch changed files with
 Answers for every room: `docs/SOLUTIONS.md`. Keep it up to date when a
 puzzle changes.
 
-## NEXT: build room 6, the forge (everything is decided; go)
+## Room 6 build (done 2026-12-16)
 
-The user approved the whole forge design on 2026-12-16, including Sefa's
-body in the settler stage ("let's go for it; i dig it"). Build it for real.
-The source of truth is `docs/forge-wireframe.html` (its script holds every
-line, the echo data, the droid log, the hints and the checks); the design
-history further down explains why. Don't redesign; port.
+Ported from `docs/forge-wireframe.html` as decided, star → battery → foundry
+floor → command seat.
+- `js/puzzles/forge.js` (replaces `ritual.js`): all four stages in one
+  overlay, with the schematic strip on top (lit stages can be looked at
+  again). Progress saved per stage (`done`, `onStar`, `pods`, `gone`,
+  `seated`). Stage 3's keypad reuses the Kashyyyk keypad style; the keyboard
+  works for the code and for the numbered thoughts.
+- Hints follow the stage you're on: a puzzle may give `hintScope(saved)` and
+  `hintsFor(saved)` (`takeHint` in `game.js`). Stage 3's four wireframe hints
+  became two tiers plus the answer (1052), like every other room.
+- `js/art/forge.js`: the control chamber (dark hull, dead console, six seats,
+  the front one empty, the Jedi Student at the edge). Four conduits on the
+  hull light up as stages come online.
+- Room id is `forge`; old saves in `ritual` move there with that room's
+  progress dropped (`fromRitual` in `state.js`).
+- Ending: "The forge wakes", the wireframe's text; the time-out text reworded.
+- Tests: both playthroughs and `edges.mjs` cover the room (wrong star, extra
+  pod, 1552 / 1055, light and neutral doing nothing, resume, old saves).
+- README table + screenshots (`title.jpg`, `forge.jpg`; `room1.jpg` was the
+  Addams gallery and is gone), SOLUTIONS.md room 6.
 
-**The room, in order (one short screen per stage):**
-1. **Solar draw.** The five coordinates on the star. Correct = the
-   collected order (Dantooine, Tatooine, Kashyyyk, Manaan, Korriban) follows
-   the one-stroke line `STROKE = [0, 2, 4, 1, 3]` from **any starting point,
-   either direction** (wireframe `stage1`). Note: the old `ritual.js` checks
-   the drawn order from the crown instead; that rule is gone.
-2. **Battery.** Six person-sized pods tagged Grassland, Barren, Oceanic,
-   Desert, Arboreal, Volcanic; connect exactly the three life worlds
-   (Grassland, Oceanic, Arboreal).
-3. **Foundry floor: "The Murdered Settler".** Seven wandering echoes
-   (listen-only, the clicked one comes to the centre front, line fades),
-   the cargo droid's fading log, Sefa's body in the 5 berth of the 5|0 pod,
-   four patches on the console, Kashyyyk-style keypad + keyboard. **Code
-   1052.** Four hints. All data in the wireframe (`ECHOES`, `LOG`, `HINTS`,
-   `SPODS`, `ASK`).
-4. **Command seat.** Five seats of dust and bones, the empty one at the
-   front console; put yourself in it. Then the Jedi Student dialogue (see
-   "Seat dialogue DECIDED" below for every line). Only the dark thought
-   wakes the forge; no time penalty anywhere in this stage.
-
-Ending overlay text is in the wireframe's `#end`; the Jedi Student just
-smiles. Wrong answers in stages 1–3 behave like the other rooms
-(`api.wrong()`), and the stage-3 keypad and stage-4 numbers take the
-keyboard.
-
-**Build steps:**
-1. Replace `js/puzzles/ritual.js` with a forge puzzle module (say
-   `js/puzzles/forge.js`), using the same puzzle API the other rooms use
-   (`api.load/save/solve/wrong/sfx`; see `js/puzzles/kashyyyk.js`). Save
-   progress per stage so a reload resumes at the right stage.
-2. `js/rooms.js`: room 6 entry (id, name e.g. "The Forge", caption,
-   hotspots; keep `needsAll: true`), the Jedi Student as a hotspot.
-3. `js/scenes.js`: replace the séance scene `SCENES.ritual` with the forge
-   control chamber (dark hull, dead consoles, a ring of seats; keep it
-   simple like the other scenes; the Korriban `jediFigure` can be reused).
-4. `css/styles.css`: drop the `curse-*` rules; add what the stages need in
-   the game's own style (Oxanium/News Cycle, red-orange-yellow edges).
-5. `js/game.js` `finish()`: rewrite the escaped ending (no Cousin Itt or
-   Morticia): the forge wakes, "something heavy rolls out of the dark", the
-   Jedi Student smiles. Keep the "trail goes cold" (time out) branch, reworded.
-6. Old saves: if a save has room 6 progress in the old ritual format, reset
-   just that room's puzzle state on load (see `retitle` in `state.js`).
-7. Tests: `tests/playthrough.mjs` and `tests/dist-playthrough.mjs` room 6
-   sections (around lines 204 and 160) and their "Cousin Itt is back" check;
-   add edge cases to `tests/edges.mjs` (wrong star order, the 1552 / 1055
-   lies, light and neutral thoughts doing nothing).
-8. `docs/SOLUTIONS.md` room 6, README room table, then retake the README
-   screenshots in `docs/screenshots/` (still the Addams version).
-9. When it's in: delete `docs/forge-wireframe.html` and
-   `docs/settler-prototype.html` only after asking the user.
-
-The room is the last 5–10 minutes of a 45-minute run: keep every stage tight.
+**Open:** delete `docs/forge-wireframe.html` and `docs/settler-prototype.html`?
+Asked the user; not deleted yet.
 
 ## Waiting on the user
 
@@ -97,7 +62,7 @@ Nothing for the forge. Older questions, still unanswered:
   reward text says "pillar" / "sphere of light" instead of Star Map.
 - Old saves get their journal titles renamed on load (`retitle` in `state.js`).
 
-## Forge design history (how we got here; the build plan is at the top)
+## Forge design history (how we got here; built as above)
 
 Wireframe: `docs/forge-wireframe.html` (open it at
 localhost:8080/docs/forge-wireframe.html; it doesn't touch the save). The
@@ -287,22 +252,12 @@ console.
 (This replaces the round 3 draft replies.)
 
 **Settled (user, 2026-12-16):** the body stays; the seven-echo stage is
-approved as is. Build steps are at the top of this file.
+approved as is.
 
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
 "It knows you" didn't make sense; it's gone.)
 
-(Build steps: top of this file.)
-
-## Still Mansion-flavoured, left for the last room
-
-- The final room (`js/puzzles/ritual.js`, the séance scene in `scenes.js`,
-  `curse-*` CSS, room 6 in `rooms.js` and the README table).
-- The escaped ending in `js/game.js` `finish()` (Cousin Itt, Morticia) and its
-  test check ("Cousin Itt is back"). Rewrite it together with the last room.
-- README screenshots in `docs/screenshots/` still show the Addams version;
-  retake them once the last room is done.
 
 ## Feedback round 4 (done)
 
