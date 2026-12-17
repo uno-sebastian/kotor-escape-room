@@ -158,8 +158,14 @@ Settler", replacing both foundries.** Four two-berth pods laid out as the
 Kashyyyk table with no headings; eight echoes (four pairs); the foreman Ardo
 Venn dead by the vats. Sefa and Brask both claim silence; a cargo droid's log
 shows Brask killed Venn and named Sefa; Mira's "two above us" puts her pair
-under the 1/1 pod. Solution and reasoning are in the page's notes. Waiting on
-the user's feedback.
+under the 1/1 pod. Solution and reasoning are in the page's notes.
+
+**Revised (user, 2026-12-16):** no placing echoes and no testimony left on
+screen. Echoes wander with only a work tag; click one to hear it say its
+name and its line, which fade after a few seconds (the droid's log too).
+Players need pen and paper. The answer is a start-up code on a keypad: the
+tag in each pod's first berth (the one questioned first), top row first:
+**4295** (Tilla #4, Sefa #2, Dace #9, Juna #5). Waiting on feedback.
 
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
