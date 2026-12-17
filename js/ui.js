@@ -22,14 +22,26 @@ export function el(tag, props = {}, ...children) {
 
 /* --- screens -------------------------------------------------------------- */
 
+// Pending fade-in frames and fade-out timers, per screen. Switching screens
+// quickly must cancel them: a hide timer left over from a screen's last exit
+// could otherwise strip `is-active` from it just after it was shown again.
+const pendingShow = new Map();
+const pendingHide = new Map();
+
 export function showScreen(id) {
   $$('.screen').forEach((s) => {
     if (s.id === id) {
+      clearTimeout(pendingHide.get(s));
+      pendingHide.delete(s);
       s.classList.add('is-active');
-      requestAnimationFrame(() => s.classList.add('is-visible'));
+      cancelAnimationFrame(pendingShow.get(s));
+      pendingShow.set(s, requestAnimationFrame(() => { pendingShow.delete(s); s.classList.add('is-visible'); }));
     } else {
+      cancelAnimationFrame(pendingShow.get(s));
+      pendingShow.delete(s);
       s.classList.remove('is-visible');
-      setTimeout(() => { if (!s.classList.contains('is-visible')) s.classList.remove('is-active'); }, 500);
+      if (!s.classList.contains('is-active') || pendingHide.has(s)) return;
+      pendingHide.set(s, setTimeout(() => { pendingHide.delete(s); s.classList.remove('is-active'); }, 500));
     }
   });
 }

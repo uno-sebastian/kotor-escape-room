@@ -1675,16 +1675,28 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     }
     return node;
   }
+  var pendingShow = /* @__PURE__ */ new Map();
+  var pendingHide = /* @__PURE__ */ new Map();
   function showScreen(id) {
     $$(".screen").forEach((s) => {
       if (s.id === id) {
+        clearTimeout(pendingHide.get(s));
+        pendingHide.delete(s);
         s.classList.add("is-active");
-        requestAnimationFrame(() => s.classList.add("is-visible"));
+        cancelAnimationFrame(pendingShow.get(s));
+        pendingShow.set(s, requestAnimationFrame(() => {
+          pendingShow.delete(s);
+          s.classList.add("is-visible");
+        }));
       } else {
+        cancelAnimationFrame(pendingShow.get(s));
+        pendingShow.delete(s);
         s.classList.remove("is-visible");
-        setTimeout(() => {
-          if (!s.classList.contains("is-visible")) s.classList.remove("is-active");
-        }, 500);
+        if (!s.classList.contains("is-active") || pendingHide.has(s)) return;
+        pendingHide.set(s, setTimeout(() => {
+          pendingHide.delete(s);
+          s.classList.remove("is-active");
+        }, 500));
       }
     });
   }

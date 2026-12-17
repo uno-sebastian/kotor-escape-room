@@ -108,7 +108,7 @@ $('.overlay-close').click(); await sleep(20);
 console.log('\n— persistence —');
 check('a run is saved', S.hasSave() === true);
 const snapshot = S.get();
-S.update({ secondsLeft: 1234 });
+S.update({ secondsLeft: 1234, running: false });   // paused, so a clock tick can't overwrite 1234 before the save lands
 await sleep(320); // let the debounced write land
 S.load();
 check('reload restores solved rooms', S.get().solved.includes('dantooine'));
