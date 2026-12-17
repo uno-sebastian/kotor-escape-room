@@ -137,6 +137,22 @@ talks/talks 2/2). Proposal offered, to confirm:
 - The "0" pods are the ones who talked first and walked free: the forge ran
   on the ones who trusted. Kashyyyk's lesson made concrete.
 
+**Round 6: echo puzzle CLARIFIED by the user (2026-12-16). This supersedes
+the round 5 pairing idea.**
+- Prisoner echoes have escaped their pods. The pods are laid out exactly
+  like the Kashyyyk prisoner's-dilemma matrix (2×2: silent/silent 1/1,
+  silent/talks 5/0, talks/silent 0/5, talks/talks 2/2).
+- Each echo gives hints about who they should be next to, and testimony
+  ("Julie said she saw #1…"). The player has to realise the placement
+  follows the matrix layout, then use the stories to put each echo in its
+  pod. A logic/deduction puzzle.
+- Flavour it like an investigation of a murder among settlers, as in the
+  original game's Dantooine side quest: conflicting witnesses, someone lying,
+  a recording that settles it. Echo its memorable *beats* in our own words,
+  with no names or lines lifted from the game.
+- Next: write the echoes (how many? 4 pods, maybe 4 to 8 echoes), their lines
+  and a unique solution; show the user before wireframing.
+
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
 "It knows you" didn't make sense; it's gone.)
