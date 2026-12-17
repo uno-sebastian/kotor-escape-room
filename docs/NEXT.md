@@ -61,6 +61,20 @@ not its name from the original game.
    and cost nothing; only dark starts the forge (user's idea: the game lets
    you pick light, neutral or dark throughout).
 
+**User feedback 2026-12-16 (late), not settled yet:**
+- "Wake it" doesn't sound dark side. Reword the three controls as echoes of
+  the two codes, in our own words, never quoted. Offered: light "Peace. Let
+  it sleep." / neutral "Walk away." / dark "Through passion, strength. Wake
+  it." Or one word each: "Peace" / "Leave" / "Power".
+- Neither foundry tickles the user. Ideas offered, none picked:
+  (a) One foundry, not two: the room gets shorter. Its dormant foreman droid
+  paces in a circle like the Dantooine droid and only takes orders from
+  someone who answers like the pattern.
+  (b) Foundry as a mines callback (Tatooine): arm charges on a furnace grid
+  so the blasts light it without two charges setting each other off.
+  (c) Drop the foundries. The droids roll out on their own in the ending,
+  and the room is star → battery → seat.
+
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
 "It knows you" didn't make sense; it's gone.)
