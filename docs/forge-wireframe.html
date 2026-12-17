@@ -91,6 +91,9 @@
           grid-template-columns: 1fr 1fr; gap: 4px; background: #181b1f; }
   .berth { height: 46px; border: 1px dashed #555; border-radius: 12px 12px 4px 4px; display: grid; place-items: end center;
            padding-bottom: 3px; font: 700 16px monospace; color: #777; }
+  .berth.body { border-style: solid; border-color: #776; background: #1c1b18; color: #555; place-items: stretch; grid-template-rows: 1fr auto; }
+  .berth.body .bones { display: grid; place-items: center; opacity: .55; }
+  .berth.body .bones .sigil { width: 16px; height: 16px; }
   .berth.lit { border: 1px solid #e83; background: #2a1408; color: #fc8; box-shadow: 0 0 12px #e8330066; }
   .pad { border: 1px solid #555; background: #15181c; padding: 8px; }
   .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0; }
@@ -158,7 +161,7 @@
       <li>Undertones, never stated: the battery pods are person-sized; the foundries ran on prisoners, and the ones who kept quiet served longest; the forge accepts you without asking.</li>
       <li>Stage 1: any starting point and either direction count, as long as the coordinates follow the star's line in the order collected.</li>
       <li>Stage 4: after sitting, three controls (light / neutral / dark). Light and neutral do nothing and cost nothing; only the dark choice wakes the forge.</li>
-      <li>Stage 3, "The Murdered Settler" (replaces Foundry I and II; standalone prototype with full notes: <code>docs/settler-prototype.html</code>). Eight echoes, known only by their patch, speak only while you listen: players need pen and paper. The pods are the Kashyyyk table without headings. The console wants the years four of them were held. <b>Code 1052</b> (green square 1, red triangle 0, white crescent 5, teal cross 2). Brask (red triangle) killed the foreman and lies about Sefa and Kel; the droid's log gives him away.</li>
+      <li>Stage 3, "The Murdered Settler" (replaces Foundry I and II; standalone prototype with full notes: <code>docs/settler-prototype.html</code>, eight-echo version). Seven echoes, known only by their patch, speak only while you listen: players need pen and paper. The pods are the Kashyyyk table without headings. The console wants the years four of them were held. <b>Code 1052</b> (green square 1, red triangle 0, white crescent 5, teal cross 2). Brask (red triangle) killed the foreman and lies about his partner and Kel. <b>Seven echoes now:</b> Sefa never escaped; her body lies in the 5 berth of the 5|0 pod, yellow star on her chest. That berth proves the star kept quiet, so Brask (who says the star talked) lies and served 0. The droid's log backs it up. The body also muddies the table a little: one pod looks half-full.</li>
     </ul>
   </div>
 </div>
@@ -268,8 +271,7 @@ const CODE = '1052';
 const ECHOES = [
   { tag: 'circle',   name: 'Tilla', says: 'I never said a word, and neither did Oren. They let us out on the same morning.' },
   { tag: 'square',   name: 'Oren',  says: 'Venn was alive at shift change. I saw him at the vats with the one who wears the red triangle. Shouting, the pair of them.' },
-  { tag: 'star',     name: 'Sefa',  says: 'I was Brask’s partner. I kept my mouth shut. I would have died first. Whatever he tells you, he’s lying.' },
-  { tag: 'triangle', name: 'Brask', says: 'Sefa sold me out the first night. I never said a thing. Neither did Kel, mind. He’s a good one.' },
+  { tag: 'triangle', name: 'Brask', says: 'My partner sold me out the first night. The one with the yellow star. I never said a thing. Neither did Kel, mind. He’s a good one.' },
   { tag: 'diamond',  name: 'Dace',  says: 'Yes, I talked. I gave them Mira the moment they sat me down. I walked out that same day, and I’ve never looked her in the eye since.' },
   { tag: 'crescent', name: 'Mira',  says: 'I said nothing. Not one word. Dace said enough for us both.' },
   { tag: 'hexagon',  name: 'Juna',  says: 'I named Kel. I knew he’d name me too. Two years. I counted every day of them.' },
@@ -280,13 +282,13 @@ const LOG = [
   'Vat three. Foreman Venn. Worker, patch: red triangle.',
   'Raised voices. A blow. Foreman Venn does not get up.',
   'Red triangle leaves by the east door. Red triangle returns with the overseers.',
-  'Red triangle, to the overseers: "Ask Sefa. Sefa was here."',
+  'Red triangle, to the overseers: "Ask the yellow star. She was here."',
   'Unit 7 is not asked. Unit 7 is not asked. Unit 7 is not',
 ];
 const HINTS = [
   'The numbers under the berths. You have seen that table before, on Kashyyyk.',
   'Each pod held one pair. What each partner did, quiet or talking, decides how many years each one got.',
-  'Two of them claim they kept quiet, and they can’t both be telling the truth. The droid saw who did more than talk.',
+  'One of them never left her pod. Look at which berth she is lying in, and ask who says otherwise.',
   'The one who killed Venn lies about everything. Don’t trust what he says about anyone.',
 ];
 
@@ -352,8 +354,10 @@ function buildSettler() {
 
 function paintSettler() {
   const q = (s) => settler.querySelector(s), on = done > 2;
-  q('.spods').innerHTML = SPODS.map((yrs) =>
-    `<div class="spod">${yrs.map((y) => `<div class="berth${on ? ' lit' : ''}">${y}</div>`).join('')}</div>`).join('');
+  q('.spods').innerHTML = SPODS.map((yrs, pi) =>
+    `<div class="spod">${yrs.map((y, side) => (pi === 1 && side === 0)
+      ? `<div class="berth body${on ? ' lit' : ''}" title="A body, long dead. Its patch is a yellow star."><div class="bones">💀 ${sigil('star')}</div>${y}</div>`
+      : `<div class="berth${on ? ' lit' : ''}">${y}</div>`).join('')}</div>`).join('');
   q('.slots').innerHTML = ASK.map((id, i) =>
     `<div class="slot">${sigil(id)}<div class="digit${i === entered.length && !on ? ' next' : ''}">${on ? CODE[i] : entered[i] || ''}</div></div>`).join('');
   q('.floor').classList.toggle('still', on);
@@ -397,7 +401,7 @@ function resetSettler() { settler = null; entered = ''; hintsUsed = 0; clearTime
 function stage3(p) {
   p.append(h(`<h3>3 · Wake the foundries</h3>`),
     h(`<div class="lesson">Lesson from Kashyyyk: the table of years. The echoes speak only while you listen: players need pen and paper.</div>`),
-    h(`<div class="card">The gauge reads short, and nothing in the chamber gives power. Eight pale echoes wander the foundry floor, each with a glowing work patch on its chest. When their foreman, <b>Ardo Venn</b>, was found dead by the coolant vats, the overseers took the crew in pairs, held each pair apart, and made every pair the same offer. Four empty pods stand against the wall, a number scratched under every berth.</div>`));
+    h(`<div class="card">The gauge reads short, and nothing in the chamber gives power. Seven pale echoes wander the foundry floor, each with a glowing work patch on its chest. When their foreman, <b>Ardo Venn</b>, was found dead by the coolant vats, the overseers took the crew in pairs, held each pair apart, and made every pair the same offer. Four pods stand against the wall, a number scratched under every berth. All empty but one: in one berth lies what is left of a worker, a yellow star still on her chest.</div>`));
   if (!settler) settler = buildSettler();
   p.append(settler);
   paintSettler();

@@ -191,6 +191,22 @@ Settler stage)** → command seat; Foundry I and II are gone. The standalone
 seat in the wireframe still has the old three buttons, not the decided
 Jedi Student dialogue (round 3).
 
+**Simplified (user, 2026-12-16): seven echoes.** Sefa's ghost is gone; her
+body (skull, yellow star patch) lies in the 5 berth of the 5|0 pod. That berth
+shows the star kept quiet, so Brask ("my partner sold me out, the one with
+the yellow star") is lying and served 0. The droid's log now says "Ask the
+yellow star". Hint 3 points at the body. Code still **1052**. Only the
+wireframe has this; `settler-prototype.html` is still the eight-echo version
+(update it or mark it superseded).
+
+**Handover / next:**
+- Show the user the seven-echo stage; ask if the body makes the table too
+  easy or too confusing.
+- Update `settler-prototype.html` to match (or delete it once the wireframe
+  holds all its notes).
+- Replace the wireframe's seat buttons with the Jedi Student dialogue.
+- Then build room 6 for real (see "Next steps" above).
+
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
 "It knows you" didn't make sense; it's gone.)
