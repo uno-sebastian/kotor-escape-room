@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Murdered Settler — forge stage prototype</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: #0d0f12; color: #ddd;
+         display: flex; justify-content: center; padding: 24px; }
+  .frame { width: 980px; border: 2px dashed #444; padding: 16px; position: relative; overflow: hidden; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333;
+           padding-bottom: 8px; margin-bottom: 12px; }
+  .label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #888; }
+  button { font: inherit; background: #22262b; color: #ddd; border: 1px solid #555; padding: 7px 12px; cursor: pointer; }
+  button:hover:not(:disabled) { background: #2d3238; }
+  button:disabled { opacity: .35; cursor: default; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .card { border: 1px solid #3a3f46; padding: 10px 12px; background: #15181c; }
+  .lesson { border: 1px solid #4a6; color: #9d9; padding: 6px 10px; font-size: 12px; }
+  .msg { min-height: 1.5em; color: #fc8; font-style: italic; }
+  .msg.bad { color: #f88; }
+
+  .layout { display: grid; grid-template-columns: 1fr 360px; gap: 16px; margin-top: 12px; }
+
+  /* the floor: echoes drifting, each with what it says */
+  .floor { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; }
+  .echo { border: 1px solid #2c5a66; background: #0f1d22; padding: 8px 10px; cursor: pointer;
+          box-shadow: 0 0 10px #4cd4ff22; transition: .25s; animation: drift 6s ease-in-out infinite; }
+  .echo:nth-child(2n) { animation-delay: -3s; }
+  .echo b { color: #9ee9ff; }
+  .echo p { margin: 4px 0 0; font-size: 13px; color: #b9d7de; font-style: italic; }
+  .echo.picked { border-color: #fc8; box-shadow: 0 0 14px #ffcc8855; animation: none; }
+  .echo.placed { opacity: .3; animation: none; box-shadow: none; }
+  @keyframes drift { 50% { transform: translateY(-3px); } }
+
+  /* the pod bank: four pods, two berths each, laid out like the Kashyyyk table (unlabelled) */
+  .bank { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; border: 1px solid #3a3f46;
+          background: #121417; }
+  .pod { border: 1px solid #555; border-radius: 34px 34px 8px 8px; padding: 10px 8px 8px; display: grid;
+         grid-template-columns: 1fr 1fr; gap: 6px; background: #181b1f; }
+  .berth { min-height: 92px; border: 1px dashed #555; border-radius: 18px 18px 4px 4px; display: flex;
+           flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 2px;
+           cursor: pointer; font-size: 12px; text-align: center; }
+  .berth .yrs { font: 700 20px monospace; color: #777; }
+  .berth .who { color: #9ee9ff; min-height: 1.3em; }
+  .berth.full { border-style: solid; border-color: #2c5a66; background: #0f1d22; }
+  .berth.lit { border-color: #e83; background: #2a1408; box-shadow: 0 0 12px #e8330066; }
+  .berth.lit .who, .berth.lit .yrs { color: #fc8; }
+  .berth.out { animation: out .7s; }
+  @keyframes out { 40% { background: #3a1010; transform: translateY(3px); } }
+
+  .gauge { height: 14px; border: 1px solid #555; background: #111; position: relative; }
+  .gauge i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #a40, #fc8); transition: width 1.2s; }
+
+  .droid { border: 1px dashed #666; padding: 8px 10px; cursor: pointer; font-size: 13px; }
+  .droid:hover { border-color: #999; }
+  .log { font: 12.5px/1.5 monospace; color: #9f9; background: #0a120a; border: 1px solid #264; padding: 8px 10px; display: none; }
+  .log.on { display: block; }
+  .hints li { margin-bottom: 4px; }
+
+  .overlay { position: absolute; inset: 0; background: rgba(20,6,0,.96); display: none; flex-direction: column;
+             align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 60px; }
+  .overlay.on { display: flex; animation: wake 2.5s; }
+  @keyframes wake { 0% { background: #000; } 40% { background: #3a1200; } }
+  .overlay p { max-width: 580px; margin: 0; }
+  .overlay .ominous { color: #fc8; font-style: italic; }
+
+  .notes { margin-top: 16px; border-top: 1px solid #333; padding-top: 8px; font-size: 12px; color: #888; }
+  .notes li { margin-bottom: 3px; }
+  .notes table { border-collapse: collapse; margin: 4px 0 8px; }
+  .notes td, .notes th { border: 1px solid #333; padding: 2px 8px; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <div><span class="label">Room 6 · forge · prototype (replaces Foundry I + II)</span><br><b>THE FOUNDRY FLOOR · THE MURDERED SETTLER</b></div>
+    <div class="row"><button id="reset">Reset</button></div>
+  </header>
+
+  <div class="lesson">Lesson from Kashyyyk: the table of years. (This box is for the prototype only. In the game nothing says so.)</div>
+  <div class="card" style="margin-top:8px">
+    The forge's gauge reads short. The star is drawn and the old cells are spent; nothing else in the chamber gives power.
+    Eight pale echoes drift over the foundry floor, out of their pods. They worked here once. When their foreman,
+    <b>Ardo Venn</b>, was found dead by the coolant vats, the overseers took the crew in pairs, held each pair apart,
+    and made every pair the same offer. Four pods stand against the wall, two berths each, a number scratched beside every berth.
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="label" style="margin-bottom:6px">The echoes (click one, then a berth)</div>
+      <div class="floor" id="floor"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="label">The pods</div>
+      <div class="bank" id="bank"></div>
+      <div class="label">Forge gauge</div>
+      <div class="gauge"><i id="gauge"></i></div>
+      <div class="row"><button id="seal">Seal the pods</button><button id="hint">Use the Force (hint)</button></div>
+      <div class="msg" id="msg"></div>
+      <div class="droid" id="droid">🔧 A cargo droid lies on its side by the vats, its log light blinking. <u>Play its log</u></div>
+      <div class="log" id="log"></div>
+      <ul class="hints" id="hints" style="margin:0;padding-left:18px;font-size:13px;color:#9cf"></ul>
+    </div>
+  </div>
+
+  <div class="overlay" id="end">
+    <div class="label">The foundries wake</div>
+    <p>One by one the berths close. The echoes stop drifting. Each sinks back into the place the table gave it.</p>
+    <p>The gauge climbs past the line and stays there. Down the hall the foundry floor shudders, and the first press comes down.</p>
+    <p class="ominous">The deepest pods glow brightest: the two who kept quiet longest.</p>
+    <button id="close">[ → on to the command seat ]</button>
+  </div>
+
+  <div class="notes">
+    <b>Notes for the designer (not shown in the game)</b>
+    <ul>
+      <li>Replaces Foundry I and Foundry II. Room becomes: star → (battery) → <b>this</b> → command seat dialogue.</li>
+      <li>The pods are the Kashyyyk table with the headings scraped off. Left berth = "you", right berth = "him". Row 1: 1/1, 5/0. Row 2: 0/5, 2/2. The player has to recognise it.</li>
+      <li>One pod per pair. Tilla + Oren (both quiet) and Juna + Kel (both talked) are given straight. That leaves Sefa + Brask and Dace + Mira for the two mixed pods.</li>
+      <li>Sefa and Brask both claim they kept quiet; one pod per pair means one of them is lying. The droid's log settles it: Brask killed Venn and named Sefa.</li>
+      <li>Mira hears "the two above us" who never spoke, so her pod is under the 1/1 pod: the 0/5 pod. Dace talked (0, left), Mira kept quiet (5, right). Sefa (5) and Brask (0) take the 5/0 pod.</li>
+      <li>Unique up to swapping the two people inside the 1/1 and 2/2 pods (the check accepts both).</li>
+      <li>Wrong seal: the misplaced echoes slip out again; no time penalty, nothing says how many were right.</li>
+      <li>Beats echoed from the original side quest: a dead settler, witnesses who contradict each other, a recording that settles it. Names and lines are ours.</li>
+    </ul>
+    <b>Solution</b>
+    <table>
+      <tr><th></th><th>left</th><th>right</th></tr>
+      <tr><td>pod 1/1 (top left)</td><td>Tilla or Oren</td><td>the other</td></tr>
+      <tr><td>pod 5/0 (top right)</td><td>Sefa</td><td>Brask</td></tr>
+      <tr><td>pod 0/5 (bottom left)</td><td>Dace</td><td>Mira</td></tr>
+      <tr><td>pod 2/2 (bottom right)</td><td>Juna or Kel</td><td>the other</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+// Pods in Kashyyyk-table order. Each berth: years served.
+const PODS = [[1, 1], [5, 0], [0, 5], [2, 2]];
+
+const ECHOES = [
+  { id: 'tilla', name: 'Tilla', says: [
+    '“I never said a word. Neither did Oren. They kept us both a year, and let us out on the same morning.”'] },
+  { id: 'oren', name: 'Oren', says: [
+    '“Venn was alive at shift change. I saw him at the vats with Brask. Shouting, the pair of them.”'] },
+  { id: 'sefa', name: 'Sefa', says: [
+    '“I was Brask’s partner. I kept my mouth shut. I would have died first.”',
+    '“Whatever he tells you, he’s lying.”'] },
+  { id: 'brask', name: 'Brask', says: [
+    '“Sefa sold me out the first night. I never said a thing. Ask anyone.”'] },
+  { id: 'dace', name: 'Dace', says: [
+    '“Yes, I talked. I gave them Mira before they’d shut the door. I’m not proud of it.”'] },
+  { id: 'mira', name: 'Mira', says: [
+    '“I said nothing. Dace said enough for us both.”',
+    '“Through the roof of our pod I could hear the two above us. In all that time they never spoke, not even to each other.”'] },
+  { id: 'juna', name: 'Juna', says: [
+    '“I named Kel. I knew he’d name me. He did.”'] },
+  { id: 'kel', name: 'Kel', says: [
+    '“Juna and I each sold the other. Two years apiece, and each other for company.”'] },
+];
+
+const LOG = [
+  'CARGO UNIT 7 · LOG · SHIFT 31, END',
+  'Vat three. Foreman Venn. Worker Brask.',
+  'Raised voices. A blow. Foreman Venn does not get up.',
+  'Worker Brask leaves by the east door. Worker Brask returns with the overseers.',
+  'Worker Brask, to the overseers: "Ask Sefa. Sefa was here."',
+  'Unit 7 is not asked. Unit 7 is not asked. Unit 7 is not',
+];
+
+const HINTS = [
+  'The numbers by the berths. You have seen that table before, on Kashyyyk.',
+  'Each pod held one pair. Left berth is “you” in the table, right berth is “him”.',
+  'Sefa and Brask can’t both have kept quiet: the one pod where both did belongs to Tilla and Oren. The droid saw who talked.',
+  'Mira’s pod sits right under the pod where nobody spoke.',
+];
+
+let place = {};    // echo id -> berth key "pod-side"
+let picked = null; // echo id
+let hintsUsed = 0, solved = false;
+
+const occupant = (key) => Object.keys(place).find((e) => place[e] === key);
+const name = (id) => ECHOES.find((e) => e.id === id).name;
+
+function render() {
+  const floor = $('#floor'); floor.innerHTML = '';
+  ECHOES.forEach((e) => {
+    const d = document.createElement('div');
+    d.className = 'echo' + (picked === e.id ? ' picked' : '') + (place[e.id] ? ' placed' : '');
+    d.innerHTML = `<b>${e.name}</b>${e.says.map((s) => `<p>${s}</p>`).join('')}`;
+    d.onclick = () => { if (solved) return; picked = picked === e.id ? null : e.id; render(); };
+    floor.appendChild(d);
+  });
+
+  const bank = $('#bank'); bank.innerHTML = '';
+  PODS.forEach((yrs, p) => {
+    const pod = document.createElement('div'); pod.className = 'pod';
+    yrs.forEach((y, s) => {
+      const key = `${p}-${s}`, who = occupant(key);
+      const b = document.createElement('div');
+      b.className = 'berth' + (who ? ' full' : '') + (solved ? ' lit' : '');
+      b.dataset.k = key;
+      b.innerHTML = `<span class="who">${who ? name(who) : ''}</span><span class="yrs">${y}</span>`;
+      b.onclick = () => {
+        if (solved) return;
+        if (picked) { if (who) delete place[who]; place[picked] = key; picked = null; }
+        else if (who) delete place[who];
+        render();
+      };
+      pod.appendChild(b);
+    });
+    bank.appendChild(pod);
+  });
+  $('#gauge').style.width = solved ? '100%' : `${Object.keys(place).length * 3}%`;
+  $('#seal').disabled = solved;
+}
+
+// Correct = every echo serves the right years and sits in its partner's pod,
+// with the mixed pair Dace/Mira under the 1/1 pod (and so Sefa/Brask in 5/0).
+const ANSWER = { tilla: [0], oren: [0], sefa: [1, 0], brask: [1, 1], dace: [2, 0], mira: [2, 1], juna: [3], kel: [3] };
+function rightPlace(id) {
+  if (!place[id]) return false;
+  const [p, s] = place[id].split('-').map(Number), want = ANSWER[id];
+  return p === want[0] && (want.length === 1 || s === want[1]);
+}
+
+const say = (t, bad) => { const m = $('#msg'); m.textContent = t; m.className = 'msg' + (bad ? ' bad' : ''); };
+
+$('#seal').onclick = () => {
+  if (Object.keys(place).length < 8) return say('The pods won’t seal with berths empty. The gauge needs all of them.', true);
+  const wrong = ECHOES.filter((e) => !rightPlace(e.id)).map((e) => e.id);
+  if (!wrong.length) {
+    solved = true; picked = null; render();
+    say('The berths lock. The gauge climbs.');
+    setTimeout(() => $('#end').classList.add('on'), 1400);
+    return;
+  }
+  // The misplaced echoes slip out; nothing says how many were right.
+  wrong.forEach((id) => document.querySelector(`.berth[data-k="${place[id]}"]`).classList.add('out'));
+  say('The gauge flickers and falls. Some of them don’t belong where you put them, and drift back out.', true);
+  setTimeout(() => { wrong.forEach((id) => delete place[id]); render(); }, 750);
+};
+
+$('#droid').onclick = () => {
+  const l = $('#log');
+  if (!l.classList.contains('on')) l.textContent = LOG.join('\n'), l.style.whiteSpace = 'pre-wrap';
+  l.classList.toggle('on');
+};
+
+$('#hint').onclick = () => {
+  if (hintsUsed >= HINTS.length) return say('The Force has nothing more to show you here.', true);
+  const li = document.createElement('li'); li.textContent = HINTS[hintsUsed++]; $('#hints').appendChild(li);
+};
+
+$('#close').onclick = () => $('#end').classList.remove('on');
+$('#reset').onclick = () => {
+  place = {}; picked = null; hintsUsed = 0; solved = false;
+  $('#hints').innerHTML = ''; $('#log').classList.remove('on'); say(''); $('#end').classList.remove('on'); render();
+};
+render();
+</script>
+</body>
+</html>

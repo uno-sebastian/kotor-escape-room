@@ -153,6 +153,14 @@ the round 5 pairing idea.**
 - Next: write the echoes (how many? 4 pods, maybe 4 to 8 echoes), their lines
   and a unique solution; show the user before wireframing.
 
+**Prototype built (2026-12-16): `docs/settler-prototype.html`, "The Murdered
+Settler", replacing both foundries.** Four two-berth pods laid out as the
+Kashyyyk table with no headings; eight echoes (four pairs); the foreman Ardo
+Venn dead by the vats. Sefa and Brask both claim silence; a cargo droid's log
+shows Brask killed Venn and named Sefa; Mira's "two above us" puts her pair
+under the 1/1 pod. Solution and reasoning are in the page's notes. Waiting on
+the user's feedback.
+
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
 "It knows you" didn't make sense; it's gone.)
