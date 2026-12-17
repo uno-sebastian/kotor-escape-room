@@ -116,6 +116,11 @@
           font-size: 11px; text-align: center; display: grid; place-items: center; cursor: pointer; background: #1a1a1a; }
   .seat.empty { border-style: dashed; color: #888; }
   .seat.you { border-color: #fc8; color: #fc8; border-style: solid; }
+  .talk { border: 1px solid #555; background: #15120f; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .talk-scene { font-size: 13px; color: #999; font-style: italic; }
+  .talk-line { color: #eee; } .talk-line .who { color: #c9b; font-weight: 700; margin-right: 6px; }
+  .talk-choices { margin: 0; padding-left: 22px; } .talk-choices li { padding: 3px 4px; cursor: pointer; color: #cdf; }
+  .talk-choices li:hover { color: #fc8; background: #222; } .talk-choices li.off { opacity: .4; pointer-events: none; }
 
   .overlay { position: absolute; inset: 0; background: rgba(20,6,0,.95); display: none; flex-direction: column;
              align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 50px; }
@@ -160,7 +165,7 @@
       <li>Each stage should be one short screen: the room is the last 5–10 minutes of a 45-minute run.</li>
       <li>Undertones, never stated: the battery pods are person-sized; the foundries ran on prisoners, and the ones who kept quiet served longest; the forge accepts you without asking.</li>
       <li>Stage 1: any starting point and either direction count, as long as the coordinates follow the star's line in the order collected.</li>
-      <li>Stage 4: after sitting, three controls (light / neutral / dark). Light and neutral do nothing and cost nothing; only the dark choice wakes the forge.</li>
+      <li>Stage 4: you sit and nothing happens. A conversation with the Jedi Student, like a dialogue scene; the choices are your thoughts (light / neutral / dark). Light and neutral get a reply and disappear, at no cost; only the dark thought wakes the forge. His opening line (“It’s listening. Not to your hands.”) and the dark beat (“…”) are drafts.</li>
       <li>Stage 3, "The Murdered Settler" (replaces Foundry I and II; standalone prototype with full notes: <code>docs/settler-prototype.html</code>, eight-echo version). Seven echoes, known only by their patch, speak only while you listen: players need pen and paper. The pods are the Kashyyyk table without headings. The console wants the years four of them were held. <b>Code 1052</b> (green square 1, red triangle 0, white crescent 5, teal cross 2). Brask (red triangle) killed the foreman and lies about his partner and Kel. <b>Seven echoes now:</b> Sefa never escaped; her body lies in the 5 berth of the 5|0 pod, yellow star on her chest. That berth proves the star kept quiet, so Brask (who says the star talked) lies and served 0. The droid's log backs it up. The body also muddies the table a little: one pod looks half-full.</li>
     </ul>
   </div>
@@ -422,30 +427,57 @@ function stage4(p) {
       if (!youPicked || seated) return;
       if (i !== EMPTY) { msg(p, 'Taken. It has been taken for a very long time.', true); return; }
       seated = true; youPicked = false; render();
-      msg($('#panel'), 'The seat fits. Three controls wake under your hand.');
     };
     ring.appendChild(s);
   }
   const you = h(`<span class="tok${youPicked ? ' picked' : ''}${seated ? ' used' : ''}">You</span>`);
   you.onclick = () => { youPicked = !youPicked; render(); };
   p.append(ring, h(`<div class="label">Click yourself, then a seat</div>`), you);
-  if (seated) {
-    // Light and neutral: nothing happens, no penalty, choose again. Dark: the forge starts.
-    const ch = h(`<div class="choices" style="grid-template-columns:1fr 1fr 1fr"></div>`);
-    [['Light · Seal it for good', false, 'You lock every control. The forge stays dark. Nothing happens. The seat is still warm.'],
-     ['Neutral · Leave it as it is', false, 'You take your hand away. The forge stays dark. Nothing happens.'],
-     ['Dark · Wake it', true, 'You push the master control forward.']].forEach(([t, dark, line]) => {
-      const b = h(`<button ${done > 3 ? 'disabled' : ''}>${t}</button>`);
-      b.onclick = () => { msg($('#panel'), line, false); if (dark) finishStage(3); };
-      ch.appendChild(b);
-    });
-    p.append(h(`<div class="label">The controls (no penalty: only one of them does anything)</div>`), ch);
-  }
+  if (seated) p.append(dialogue());
   p.append(h(`<div class="msg"></div>`));
 }
 
+/* The seat goes by what you think, not by buttons: a conversation with the
+   Jedi Student. Light and neutral get an answer and disappear; no penalty.
+   Only the dark thought wakes the forge. */
+const THOUGHTS = [
+  { side: 'light',   text: 'This should never wake again.',        reply: 'Then why did you sit down?' },
+  { side: 'neutral', text: 'It isn’t mine to decide.',             reply: 'Whose, then? There’s nobody else here.' },
+  { side: 'dark',    text: 'Imagine what I could build with it.',  reply: null },
+];
+let gone = new Set(), said = 'It’s listening. Not to your hands.', woke = false;
+function dialogue() {
+  const left = THOUGHTS.filter((t) => !gone.has(t.side));
+  const box = h(`<div class="talk">
+    <div class="talk-scene">You sit. The seat takes your weight, and nothing happens. The controls stay dead under your hand.</div>
+    <div class="talk-line"><span class="who">Jedi Student</span> “${said}”</div>
+    <div class="label">Your thoughts${woke ? '' : ' (click one, or press its number)'}</div>
+    <ol class="talk-choices"></ol>
+  </div>`);
+  left.forEach((t, i) => {
+    const li = h(`<li class="${woke ? 'off' : ''}">${t.text}</li>`);
+    li.onclick = () => think(t);
+    box.querySelector('ol').appendChild(li);
+  });
+  return box;
+}
+function think(t) {
+  if (woke || done > 3) return;
+  if (t.side === 'dark') {
+    woke = true; said = '…';
+    render(); msg($('#panel'), 'The thought is barely finished when the forge answers it.');
+    finishStage(3); return;
+  }
+  gone.add(t.side); said = t.reply; render();
+}
+document.addEventListener('keydown', (e) => {
+  if (at !== 3 || !seated || woke || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = THOUGHTS.filter((x) => !gone.has(x.side))[Number(e.key) - 1];
+  if (t) think(t);
+});
+
 $('#again').onclick = () => $('#end').classList.remove('on');
-$('#reset').onclick = () => { done = 0; at = 0; onStar = {}; picked = null; podsOn = new Set(); resetSettler(); seated = false; youPicked = false; $('#end').classList.remove('on'); render(); };
+$('#reset').onclick = () => { done = 0; at = 0; onStar = {}; picked = null; podsOn = new Set(); resetSettler(); seated = false; youPicked = false; gone = new Set(); said = 'It’s listening. Not to your hands.'; woke = false; $('#end').classList.remove('on'); render(); };
 render();
 </script>
 </body>

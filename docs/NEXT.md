@@ -105,8 +105,8 @@ time penalty. Draft replies, to show the user:
 - after light: "Then why did you sit down?"
 - after neutral: "Whose, then? There's nobody else here."
 
-Still open: the foundry stage(s): ideas (a)–(g) above, none picked. Update
-the wireframe's stage 5 to this dialogue before building.
+(The foundry stage was later settled as the Murdered Settler, below. The
+wireframe's stage 4 now has this dialogue.)
 
 **Round 4 (user, 2026-12-16): Force ghosts as life force (direction picked,
 details open).** The user likes Force ghosts / echoes of the builders'
@@ -199,12 +199,18 @@ yellow star". Hint 3 points at the body. Code still **1052**. Only the
 wireframe has this; `settler-prototype.html` is still the eight-echo version
 (update it or mark it superseded).
 
+**Done (2026-12-16):** `settler-prototype.html` now carries a "Superseded"
+banner pointing at the wireframe (kept for its eight-echo notes and
+reasoning). The wireframe's stage 4 is the Jedi Student dialogue: you sit,
+nothing happens; he says "It's listening. Not to your hands." (draft); the
+three thoughts are numbered (click or press 1–3); light and neutral get the
+round 3 replies and disappear; the dark thought → "The thought is barely
+finished when the forge answers it." → ending.
+
 **Handover / next:**
 - Show the user the seven-echo stage; ask if the body makes the table too
   easy or too confusing.
-- Update `settler-prototype.html` to match (or delete it once the wireframe
-  holds all its notes).
-- Replace the wireframe's seat buttons with the Jedi Student dialogue.
+- Show the user the seat dialogue; confirm the Jedi Student's opening line.
 - Then build room 6 for real (see "Next steps" above).
 
 Ending: light runs along the hull, "something heavy rolls out of the dark.
