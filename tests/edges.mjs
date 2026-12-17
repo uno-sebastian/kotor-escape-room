@@ -17,6 +17,16 @@ const findByText = (sel, needle) => $$(sel).find((n) => txt(n).includes(needle))
 let failures = 0;
 const check = (l, ok, extra = '') => { console.log(`${ok ? '  ok  ' : ' FAIL '} ${l}${extra ? ' — ' + extra : ''}`); if (!ok) failures++; };
 
+/** A solved puzzle shows Continue straight away: press it. */
+async function carryOn(label = 'Continue is up the moment it is solved') {
+  await sleep(5);
+  const b = $('#overlay-body .btn-continue');
+  check(label, !!b);
+  if (b) b.click();
+  await sleep(30);
+}
+
+
 await import('../js/main.js');
 const S = await import('../js/state.js');
 
@@ -88,6 +98,8 @@ check('the finished console stays closed', consoleBtn('left').disabled === true)
 // now solve it properly
 consoleBtn('right').click(); await sleep(10);
 await pick(DEATH); await enter();
+check('Continue is up the moment it is solved', !!$('#overlay-body .btn-continue'));
+$('.overlay-close').click();   // closing it any other way still moves on
 await sleep(1200 + 1700);
 check('solved once both are done', S.get().solved.includes('dantooine'));
 check('the scene lights the floor channels', $$('#scene .ruin-channel').length === 2);
@@ -150,6 +162,7 @@ await openTunnel();
 check('reload keeps who is where', sideOf('you') === 'in' && sideOf('tech') === 'in' && sideOf('krayt') === 'in' && sideOf('cub') === 'out');
 check('reload keeps the trip count', txt($('#overlay-body .dune-trips')) === 'Trips: 4');
 await trip('tech'); await trip(null); await trip('krayt');
+await carryOn();
 await sleep(1200 + 1300);
 check('solution B solves the room', S.get().solved.includes('tatooine') && S.get().items.includes('map_tatooine'));
 $('.overlay-close').click(); await sleep(20);
@@ -185,7 +198,7 @@ await sleep(1000);
 check('…and empties the star', $$('#overlay-body .point.filled').length === 0 && (S.puzzleState('forge').done || 0) === 0);
 await placeStar([3, 0, 2, 4, 1]); // from the lower left, backwards along the stroke
 check('any start, either way, is right', S.puzzleState('forge').done === 1);
-await sleep(1500);
+await carryOn('the star stage waits for Continue');
 for (const w of ['Grassland', 'Oceanic', 'Arboreal', 'Desert']) { findByText('#overlay-body .forge-pod', w).click(); await sleep(3); }
 findByText('#overlay-body button', 'Close the circuit').click(); await sleep(10);
 check('an extra pod keeps the battery cold', txt($('#overlay-body .verdict')).includes('stays cold') && S.puzzleState('forge').done === 1);
@@ -203,7 +216,7 @@ $$('#overlay-body .forge-sec')[0].click(); await sleep(5);
 check('a lit stage can be looked at again', $$('#overlay-body .point.filled').length === 5 && $$('#overlay-body .point:disabled').length === 5);
 $$('#overlay-body .forge-sec')[1].click(); await sleep(5);
 for (const w of Forge.LIFE) { findByText('#overlay-body .forge-pod', w).click(); await sleep(3); }
-findByText('#overlay-body button', 'Close the circuit').click(); await sleep(1500);
+findByText('#overlay-body button', 'Close the circuit').click(); await carryOn('the battery waits for Continue');
 const typeCode = async (code) => { for (const k of code) key(k); key('Enter'); await sleep(10); };
 const floorSays = () => txt($('#overlay-body .forge-settler .verdict'));
 await typeCode('105');
@@ -218,7 +231,7 @@ await sleep(700);
 await typeCode('1052');
 check('1052 wakes the foundries', S.puzzleState('forge').done === 3);
 check('the clock stops the moment the code is right', !S.get().running);
-await sleep(1900);
+await carryOn('the last stage waits for Continue');
 const Finale = await import('../js/finale.js');
 const csLine = () => txt($('#cutscene .cs-line'));
 const jediSpeaks = () => !!$('#cutscene .cs-jedi.is-speaking');
@@ -298,6 +311,7 @@ const typePhrase = async (text) => { for (const c of text) key(c); await sleep(5
 $('#btn-again').click(); await sleep(20);
 $('#btn-begin').click(); await sleep(20);
 for (let i = 0; i < 3; i++) { $('#btn-story-next').click(); await sleep(10); }
+for (let i = 0; i < 50 && !$('#screen-game').classList.contains('is-visible'); i++) await sleep(20);   // the phrase only counts once the game screen is up
 check('a normal run starts without it', S.get().test === false && $('#test-badge').hidden);
 await typePhrase('kotor is not the best');
 check('a near miss does nothing', S.get().test === false);

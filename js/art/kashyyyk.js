@@ -98,8 +98,8 @@ export function shadowlands({ solved = false } = {}) {
   </g>`;
   // grass: little fans of blades, placed by a fixed pattern so the scene never changes
   const tuft = (x, y, s = 1) => `<path d="M${x} ${y} l${-5 * s} ${-14 * s} M${x} ${y} l${1 * s} ${-19 * s} M${x} ${y} l${6 * s} ${-13 * s}" stroke="#2c3a2e" stroke-width="2" stroke-linecap="round"/>`;
-  const tufts = Array.from({ length: 46 }, (_, i) => {
-    const x = (i * 211 + 37) % 1000;
+  const tufts = Array.from({ length: 138 }, (_, i) => {
+    const x = ((i * 211 + 37) % 3000) - 1000;   // across the wings too
     const y = 478 + ((i * 53) % 130);
     return tuft(x, y, 0.8 + ((i * 7) % 5) / 10);
   }).join('');
@@ -118,25 +118,26 @@ export function shadowlands({ solved = false } = {}) {
       <stop offset="1" stop-color="#8fa8a2" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="1000" height="620" fill="url(#kas-air)"/>
+  <rect x="-1000" width="3000" height="620" fill="url(#kas-air)"/>
 
   <!-- far trunks, faded by the fog -->
-  ${trunk(150, 70, '#1f2a28')}${trunk(560, 90, '#1f2a28')}${trunk(780, 60, '#1f2a28')}
+  ${trunk(-620, 80, '#1f2a28')}${trunk(-300, 60, '#1f2a28')}${trunk(1230, 70, '#1f2a28')}${trunk(1560, 90, '#1f2a28')}${trunk(150, 70, '#1f2a28')}${trunk(560, 90, '#1f2a28')}${trunk(780, 60, '#1f2a28')}
   <!-- cold light, a long way down from the canopy -->
   <polygon points="440,0 500,0 600,470 360,470" fill="url(#kas-shaft)"/>
   <polygon points="700,0 730,0 790,470 660,470" fill="url(#kas-shaft)" opacity=".7"/>
-  <rect class="kas-fog" x="-60" y="330" width="1120" height="130" fill="url(#kas-mist)"/>
+  <rect class="kas-fog" x="-1060" y="330" width="3120" height="130" fill="url(#kas-mist)"/>
 
   <!-- the ground -->
-  <rect y="466" width="1000" height="154" fill="#151c17"/>
-  <path d="M0 500 Q260 486 520 502 T1000 494 V620 H0 Z" fill="#121813"/>
+  <rect y="466" x="-1000" width="3000" height="154" fill="#151c17"/>
+  <path d="M-1000 496 Q-500 508 0 500 Q260 486 520 502 T1000 494 Q1500 484 2000 500 V620 H-1000 Z" fill="#121813"/>
 
   <!-- the giant redwoods, framing the clearing -->
+  ${trunk(-470, 130, '#3a2620', '#2a1a16')}${trunk(1380, 150, '#3a2620', '#2a1a16')}
   ${trunk(-30, 150, '#3a2620', '#2a1a16')}
   ${trunk(890, 140, '#3a2620', '#2a1a16')}
   ${trunk(660, 54, '#2e211c', '#231814')}
   <!-- vines hanging down from somewhere far above -->
-  <path d="M190 0 Q196 90 186 170 M250 0 Q244 60 252 120 M620 0 Q628 110 616 210 M840 0 Q846 70 838 130" fill="none" stroke="#283626" stroke-width="3"/>
+  <path d="M190 0 Q196 90 186 170 M250 0 Q244 60 252 120 M620 0 Q628 110 616 210 M840 0 Q846 70 838 130 M-180 0 Q-174 100 -184 190 M1180 0 Q1188 80 1176 160" fill="none" stroke="#283626" stroke-width="3"/>
 
   <!-- the machine: a low ribbed dome, a pillar of lights, and the emitter pad -->
   <g>
@@ -155,7 +156,7 @@ export function shadowlands({ solved = false } = {}) {
   <g transform="translate(760 548) scale(1.5)">${deadSurveyor()}</g>
 
   ${tufts}
-  <rect class="kas-fog" x="-60" y="540" width="1120" height="90" fill="url(#kas-mist)" opacity=".7"/>
+  <rect class="kas-fog" x="-1060" y="540" width="3120" height="90" fill="url(#kas-mist)" opacity=".7"/>
 
   <text x="500" y="56" text-anchor="middle" fill="#6f8a84" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5">KASHYYYK · THE SHADOWLANDS</text>`;
 }

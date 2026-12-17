@@ -18,7 +18,7 @@
  *   long way round, no pulse:    R U R D R D L U (8 moves)
  */
 
-import { el, readMs } from '../ui.js';
+import { el } from '../ui.js';
 import { subGlyph, sharkFin, beaconGlyph } from '../art/manaan.js';
 
 // # rock · B beacon (solid) · N nest · D dock · S start
@@ -151,7 +151,7 @@ export default {
       log.after(el('p', { class: 'sea-after' }, pulsed
         ? 'Survey beacons offline. The Selkath will want to know why.'
         : 'The sharks never knew you were there.'));
-      setTimeout(() => api.solve(), readMs(`${log.textContent} ${root.querySelector('.sea-after')?.textContent || ''}`, 2400));
+      root.querySelector('.sea-after').after(api.won());
     }
 
     pulseBtn.addEventListener('click', () => {

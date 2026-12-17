@@ -43,10 +43,11 @@ that (see *Building* below), or just push to GitHub Pages.
 | 3 | Kashyyyk — The Shadowlands | An old machine asks three questions on a keypad and wants each answered the way one particular mind would. A wrong answer wakes its droids | Echo — Kashyyyk |
 | 4 | Manaan — The Rift | Steer a submersible across a grid of currents that only stop at rock, to land exactly on a sunken dock | Echo — Manaan |
 | 5 | Korriban — The Valley of the Dark Lords | Place five statues of Sith lords on a pyramid of plinths, going by their legends and the seal's inscriptions | Echo — Korriban |
-| 6 | The Station — Control Chamber | All five echoes lead to a dormant station. Wake it in three short stages, then decide what it is for | The ending |
+| 6 | The Station — Control Chamber | All five echoes lead to a dormant station. Wake it in three short stages (a dead Selkath's corrupted datapad has a clue for each), then decide what it is for | The ending |
 
 Rooms unlock in sequence. Each one leaves you with an echo, and the
-finale needs all five.
+finale needs all five. When you solve a puzzle its last line stays up with a
+**Continue** button, so you can read it or move straight on.
 
 **Stuck?** Try the in-game hints first. If you still need the answer, every
 room's solution is in [docs/SOLUTIONS.md](docs/SOLUTIONS.md), each one hidden
@@ -71,7 +72,7 @@ js/
   rooms.js            room definitions: scene, hotspots, rewards, story beats
   scenes.js           the six room scenes (their drawings live in js/art/)
   items.js            the five echoes and their icons
-  audio.js            Web Audio synthesis — drone, motif, effects
+  audio.js            Web Audio synthesis — one ambient bed per world, effects
   ui.js               DOM helpers, focus-trapped overlay, toasts
   finale.js           the station's last scene: the seat dialogue over the room
   testmode.js         watches for the typed test-mode phrase
@@ -96,23 +97,19 @@ export default {
 }
 ```
 
-`api` gives a puzzle exactly five things — `solve`, `wrong`, `say`, `sfx`, and a
-`load`/`save` pair. It knows nothing about the clock, the inventory, or what room
+`api` gives a puzzle a handful of things — `won` (returns the Continue button
+once it is solved), `wrong`, `say`, `sfx`, and a `load`/`save` pair. It knows nothing about the clock, the inventory, or what room
 comes next. Adding a seventh room means writing one module and one entry in
 `rooms.js`.
 
-**No assets.** Rooms are inline SVG built from shared primitives (backdrop,
-candle, cobweb, picture frame) so the mansion reads as one continuous house.
-Sound is synthesised with the Web Audio API — a detuned three-oscillator drone
-with a slow LFO breath, a D-minor motif that wanders in at random intervals, and
-short envelope-shaped effects. Nothing is loaded over the network except two
-Google fonts.
-
-**The conduit puzzle** generates a randomised spanning tree from a fixed seed, so
-the board is identical for every player and guaranteed solvable, then scrambles
-the rotations and verifies the scramble isn't accidentally already correct.
-Connectivity is a BFS from the mains on every click, which is also what drives the
-live-wire highlighting.
+**No assets.** Every room is inline SVG on a 1000 × 620 frame, with the
+backgrounds drawn on past both edges so a wide window shows more of the world
+instead of black bars (hotspots stay on the frame). Sound is synthesised with
+the Web Audio API: each world has its own ambient bed (a filtered drone, a slow
+breath, a sparse motif, and wind, birds or bubbles where they fit), crossfading
+as you move between rooms; Dantooine and the Station share one. Effects are
+short envelope-shaped tones and noise. Nothing is loaded over the network
+except two Google fonts.
 
 **Accessibility.** Everything is a real `<button>` — no drag-and-drop anywhere, so
 the whole game is playable by keyboard and works properly on touch. The overlay
@@ -145,7 +142,7 @@ DOM helper.
 
 ```bash
 npm install
-npm run build     # → dist/index.html, ~118 kB, everything inlined
+npm run build     # → dist/index.html, ~250 kB, everything inlined
 ```
 
 One file, openable by double-click, droppable into any host. The multi-file

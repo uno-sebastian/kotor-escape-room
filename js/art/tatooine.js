@@ -126,18 +126,20 @@ export function caveChamber({ sealed = false } = {}) {
     </g>
   </g>`;
   return `
-  <rect width="1000" height="620" fill="#3e2c1f"/>
-  <!-- back wall facets -->
+  <rect x="-1000" width="3000" height="620" fill="#3e2c1f"/>
+  <!-- back wall facets, running on past both edges for wide windows -->
+  ${rock('-1000,150 -620,100 -300,170 0,120 0,470 -1000,470', '#3a2a1d')}
+  ${rock('1000,200 1340,150 1660,220 2000,160 2000,470 1000,470', '#3a2a1d')}
   ${rock('0,120 140,90 230,200 200,470 0,470', '#463222')}
   ${rock('560,150 760,110 820,250 760,470 600,470', '#463222')}
   ${rock('820,250 1000,200 1000,470 760,470', '#36271b')}
   <!-- the ceiling, low and jagged, with cracks -->
-  <polygon points="0,0 1000,0 1000,150 900,190 820,130 700,170 600,120 480,160 380,110 260,150 150,100 60,140 0,110" fill="#2a1e15" ${edge}/>
+  <polygon points="-1000,0 2000,0 2000,130 1720,170 1460,110 1220,160 1000,150 900,190 820,130 700,170 600,120 480,160 380,110 260,150 150,100 60,140 0,110 -240,160 -520,100 -780,150 -1000,120" fill="#2a1e15" ${edge}/>
   <path d="M380 110 L400 150 L392 180 M700 170 L690 205 L708 232 M150 100 L168 140" fill="none" stroke="${LINE}" stroke-width="2"/>
 
   <!-- the floor -->
-  <rect y="470" width="1000" height="150" fill="#5a4029"/>
-  <path d="M0 540 Q300 526 560 542 T1000 534 V620 H0 Z" fill="#4c3523"/>
+  <rect y="470" x="-1000" width="3000" height="150" fill="#5a4029"/>
+  <path d="M-1000 534 Q-500 548 0 540 Q300 526 560 542 T1000 534 Q1500 522 2000 538 V620 H-1000 Z" fill="#4c3523"/>
 
   <!-- the tunnel out: daylight and sand at the far end, mines along the sides -->
   <path d="M290 470 V360 Q355 280 420 360 V470 Z" fill="#241911" ${edge}/>
@@ -157,7 +159,9 @@ export function caveChamber({ sealed = false } = {}) {
   <path d="M112 330 H160 M112 400 H160 M176 410 H214" stroke="${LINE}" stroke-width="1.5"/>
 
   <!-- fallen rock heaped against the walls -->
+  ${rock('-260,470 -220,420 -150,404 -60,430 -20,470', '#4e3826')}
   ${rock('0,470 0,400 40,380 90,410 110,470')}
+  ${rock('1120,470 1150,430 1210,418 1260,440 1280,470')}
   ${rock('200,470 214,440 246,432 262,470', '#4e3826')}
   ${rock('900,470 920,420 970,404 1000,420 1000,470', '#4e3826')}
   ${rock('440,470 452,446 480,440 496,470')}
@@ -191,7 +195,7 @@ export function caveCrumble() {
     <ellipse cx="${x - 22}" cy="448" rx="22" ry="12" fill="#c2a47a" opacity=".5"/>
     <ellipse cx="${x + 20}" cy="444" rx="18" ry="10" fill="#c2a47a" opacity=".5"/></g>`).join('');
   return `<g aria-hidden="true">${fall}${dust}
-    <rect class="cave-haze" width="1000" height="620" fill="#a8875e"/></g>`;
+    <rect class="cave-haze" x="-1000" width="3000" height="620" fill="#a8875e"/></g>`;
 }
 
 /**

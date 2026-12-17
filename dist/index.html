@@ -250,7 +250,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stage-inner { position: relative; height: 100%; width: auto; max-width: 100%; max-height: 100%; aspect-ratio: 1000 / 620; }
 @supports not (aspect-ratio: 1 / 1) { .stage-inner { width: 100%; height: 100%; } }
 .scene { position: absolute; inset: 0; }
-.scene svg { width: 100%; height: 100%; display: block; }
+.scene svg { width: 100%; height: 100%; display: block; overflow: visible; }   /* the art runs on past the frame, to fill wide windows */
 
 .hotspots { position: absolute; inset: 0; }
 .hotspot {
@@ -311,21 +311,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --- overlay ------------------------------------------------------------- */
 
-.overlay { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1rem; }
+.overlay { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: .6rem; }
 .overlay[hidden] { display: none; }
 .overlay-scrim { position: absolute; inset: 0; background: rgba(4,3,3,.82); backdrop-filter: blur(3px); }
 .overlay-panel {
-  position: relative; width: min(58rem, 100%); max-height: 88vh; display: flex; flex-direction: column;
+  position: relative; width: min(66rem, 100%); max-height: calc(100vh - 1.2rem); max-height: calc(100dvh - 1.2rem); display: flex; flex-direction: column;
   border: 1px solid var(--edge); background: linear-gradient(180deg, #22130a, #0e0906);
   box-shadow: var(--shadow-deep); animation: rise .35s var(--ease);
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } }
 .overlay-head {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: .85rem 1.2rem; border-bottom: 1px solid var(--edge);
+  padding: .5rem 1.1rem; border-bottom: 1px solid var(--edge); flex: 0 0 auto;
 }
 .overlay-head h3 { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: var(--step-1); letter-spacing: .04em; color: var(--bone); }
-.overlay-body { padding: 1.4rem clamp(1rem, 3vw, 2rem) 1.8rem; overflow-y: auto; }
+.overlay-body { padding: 1rem clamp(.9rem, 2.4vw, 1.6rem) 1.1rem; overflow-y: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -346,7 +346,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .story-vellum { max-width: 40rem; text-align: center; }
 .story-line { font-size: var(--step-1); line-height: 1.7; min-height: 6rem; }
 
-.puzzle-brief { color: var(--bone-dim); font-style: italic; margin-bottom: 1.2rem; }
+.puzzle-brief { color: var(--bone-dim); font-style: italic; margin: 0 0 .7rem; font-size: var(--step--1); }
 .puzzle-grid { display: grid; gap: 1.2rem; }
 @media (min-width: 52rem) { .puzzle-split { grid-template-columns: 1.05fr .95fr; align-items: start; } }
 
@@ -408,6 +408,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .term-choice { background: none; border: 0; padding: .1rem 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 .term-choice:hover, .term-choice:focus-visible { color: var(--term-pick); outline: none; }
 .terminal .world-grid { margin: .8rem 0; }
+/* wide windows: the text and the choices on the left, the worlds on the right */
+@media (min-width: 52rem) {
+  .terminal { max-width: 60rem; }
+  .term-screen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: 1fr auto; column-gap: 1.2rem; }
+  .term-screen > .term-text { grid-column: 1; grid-row: 1; }
+  .term-screen > .term-choices { grid-column: 1; grid-row: 2; margin: .8rem .6rem 0; }
+  .terminal .term-screen > .world-grid { grid-column: 2; grid-row: 1 / span 2; margin: 0; align-content: center; }
+}
 .terminal .world-card { background: #0d1440; border-color: #2c357a; color: var(--term-ink); }
 .terminal .world-pick:hover, .terminal .world-pick:focus-visible { border-color: var(--term-line); }
 .terminal .world-name { font-family: Consolas, 'Lucida Console', monospace; color: var(--term-ink); }
@@ -491,6 +499,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: #2a2018; border: 1px solid #5a4430; color: #e6d6b4;
 }
 .dune-rules li + li { margin-top: .25rem; }
+@media (min-width: 52rem) { .dune-rules { columns: 2; column-gap: 2.4rem; } .dune-rules li { break-inside: avoid; } }
 .dune-sides { display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; align-items: stretch; margin-top: .5rem; }
 @media (max-width: 36rem) { .dune-sides { grid-template-columns: 1fr; } }
 .dune-side { padding: .6rem; border: 2px solid #1d1611; min-height: 12rem; }
@@ -534,6 +543,17 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .kas-pad-blink { animation: kas-pad 3.2s ease-in-out infinite; }
 @keyframes kas-pad { 50% { opacity: .2; } }
 .kas-fog { animation: kas-fog 14s ease-in-out infinite alternate; }
+
+/* the dead Selkath's datapad, in the forge scene, and what is left on it */
+.forge-pad-glitch { animation: forge-glitch 2.3s steps(1) infinite; }
+@keyframes forge-glitch { 12% { opacity: .15; } 18% { opacity: 1; } 47% { opacity: .5; } 52% { opacity: 1; } 80% { opacity: .1; } }
+.datapad {
+  margin: 0; padding: .9rem 1rem; border-radius: 6px;
+  background: #0b1416; border: 1px solid #1f3b3c; color: #9fe8d8;
+  font: 0.92rem/1.5 Oxanium, monospace; white-space: pre-wrap; text-shadow: 0 0 6px rgba(95,214,196,.35);
+}
+.datapad .dp-head { color: #5fd6c4; letter-spacing: .12em; }
+.datapad .dp-lost { color: #3d6b66; }
 @keyframes kas-fog { to { transform: translateX(40px); } }
 
 /* the hologram, in the scene and in the puzzle */
@@ -588,7 +608,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .holo-bolts path { stroke: #ff6a4a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 60 400; stroke-dashoffset: 460; animation: holo-bolt .5s ease-in 3 both; }
 @keyframes holo-bolt { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .kas-light, .kas-pad-blink, .kas-fog, .holo-fig, .holo-fight, .holo-bolts path { animation: none !important; }
+  .kas-light, .kas-pad-blink, .forge-pad-glitch, .kas-fog, .holo-fig, .holo-fight, .holo-bolts path { animation: none !important; }
   .holo-welcome { transition: none; }
 }
 
@@ -652,7 +672,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-pad-glow { animation: tomb-glow 2.6s ease-in-out infinite alternate; }
 @keyframes tomb-glow { to { opacity: .55; } }
 
-.tomb-room { background: linear-gradient(180deg, #2a1a10, #150d08); border: 1px solid #5a3a22; padding: 1rem; }
+.tomb-room { background: linear-gradient(180deg, #2a1a10, #150d08); border: 1px solid #5a3a22; padding: .7rem; }
 .tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1rem; align-items: start; }
 @media (max-width: 44rem) { .tomb-layout { grid-template-columns: 1fr; } }
 .tomb-main { display: grid; gap: .6rem; }
@@ -669,14 +689,14 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-tier { display: flex; gap: .5rem; justify-content: center; }
 .tomb-plinth { width: 8.4rem; display: flex; flex-direction: column; align-items: center; }
 .tomb-zone {
-  width: 100%; min-height: 5.8rem; display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 4rem; display: flex; align-items: center; justify-content: center;
   border: 1px dashed #6a5040; background: rgba(0,0,0,.18); transition: background .12s, border-color .12s; cursor: pointer;
 }
 .tomb-zone:focus-visible, .tomb-pool:focus-visible { outline: 2px solid #f0b060; outline-offset: 2px; }
 .tomb-zone.is-target, .tomb-pool.is-target { border-color: #c09060; }
 .tomb-zone.is-over, .tomb-pool.is-over { background: rgba(240,176,96,.16); border-color: #ffd08a; }
 .tomb-base { width: 100%; height: .6rem; background: #5a3e26; border: 1px solid #1f1208; }
-.tomb-epitaph { min-height: 2.6em; font-size: .78rem; font-style: italic; line-height: 1.25; color: #e8b88a; text-align: center; padding-top: .2rem; }
+.tomb-epitaph { min-height: 2.5em; font-size: .78rem; font-style: italic; line-height: 1.25; color: #e8b88a; text-align: center; padding-top: .2rem; }
 .tomb-epitaph b { font-family: 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .06em; color: #ffe0b8; }
 .tomb-empty { color: #6a5040; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
 
@@ -684,9 +704,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-label { margin: 0; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #b08060; }
 .tomb-pool {
   display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; justify-items: center; align-content: start;
-  min-height: 18rem; padding: .5rem .3rem; border: 1px dashed #5a4030; background: rgba(154,116,72,.14);
+  min-height: 15rem; padding: .5rem .3rem; border: 1px dashed #5a4030; background: rgba(154,116,72,.14);
 }
-.tomb-pool .tomb-empty { grid-column: 1 / -1; align-self: center; padding-top: 7rem; }
+.tomb-pool .tomb-empty { grid-column: 1 / -1; align-self: center; padding-top: 6rem; }
 .tomb-note { margin: 0; font-size: .72rem; }
 
 /* a statue: no box, just its silhouette, with its lord's name under it */
@@ -752,6 +772,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-panel .offer-row { margin-top: 0; }
 /* the star as a sun: collector nodes at the tips of its rays, each named once filled */
 .forge-panel .forge-sun-board { margin-bottom: 1.1rem; }
+.forge-two { display: grid; gap: 1rem; align-items: center; }
+.forge-two-side { display: grid; gap: .8rem; align-content: center; }
+@media (min-width: 52rem) { .forge-two { grid-template-columns: auto 1fr; } .forge-two .pentagram { width: min(19rem, 52vh); } }
 .forge-sun-board .point {
   width: 3rem; height: 3rem; border-radius: .55rem; border: 1px solid #6a4a2a;
   background: rgba(10,8,6,.88); box-shadow: 0 0 0 3px rgba(10,8,6,.6), inset 0 0 0 2px rgba(200,116,28,.15);
@@ -806,12 +829,12 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 
 /* 3: the foundry floor */
 .forge-settler { display: grid; gap: 1rem; }
-@media (min-width: 52rem) { .forge-settler { grid-template-columns: 1fr 17rem; align-items: start; } }
+@media (min-width: 52rem) { .forge-settler { grid-template-columns: 1fr 19rem; align-items: start; } }
 .forge-settler-main, .forge-settler-side { display: grid; gap: .5rem; }
 .forge-sigil { width: 1em; height: 1em; vertical-align: -.15em; }
 .forge-sigil * { fill: currentColor; }
 .forge-floor {
-  position: relative; height: 19rem; overflow: hidden; border: 1px solid #22303a;
+  position: relative; height: 13rem; overflow: hidden; border: 1px solid #22303a;
   background: radial-gradient(ellipse at 50% 120%, #10222a, #07090c 70%);
 }
 .forge-ghost {
@@ -837,7 +860,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-floor.is-focus .forge-ghost:not(.is-front) { opacity: .3; }
 .forge-floor.is-still .forge-ghost { opacity: .1; pointer-events: none; }
 .forge-speech {
-  min-height: 4.6rem; padding: .55rem .8rem; border: 1px solid #2c5a66; background: #0b171b;
+  min-height: 3.3rem; padding: .45rem .8rem; border: 1px solid #2c5a66; background: #0b171b; font-size: var(--step--1);
   color: #b9d7de; font-style: italic; transition: opacity 1.2s;
 }
 .forge-speech.is-idle { color: #567; }
@@ -849,14 +872,15 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-droid:hover, .forge-droid:focus-visible { border-color: var(--brass-lo); color: var(--bone); outline: none; }
 .forge-droid u { color: var(--brass); }
 .forge-log {
+  position: absolute; left: .5rem; right: .5rem; bottom: .5rem; z-index: 6;
   margin: 0; padding: .5rem .8rem; white-space: pre-wrap; border: 1px solid #264426; background: #071007;
   color: #9f9; font: .78rem/1.5 Consolas, 'Lucida Console', monospace; transition: opacity 1.2s;
 }
-.forge-log.is-gone { opacity: 0; }
+.forge-log.is-gone { opacity: 0; pointer-events: none; }
 .forge-spods { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; padding: .5rem; border: 1px solid #2a2f3a; background: #0b0d10; }
 .forge-spod { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: .45rem .3rem .3rem; border: 1px solid #3a3f46; border-radius: 1.6rem 1.6rem .5rem .5rem; background: #121418; }
 .forge-berth {
-  height: 3rem; display: grid; place-items: end center; padding-bottom: .15rem;
+  height: 2.6rem; display: grid; place-items: end center; padding-bottom: .15rem;
   border: 1px dashed #464b55; border-radius: .75rem .75rem .25rem .25rem;
   font: 700 1rem Consolas, 'Lucida Console', monospace; color: #8a8f99;
 }
@@ -875,7 +899,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 }
 .forge-digit.is-next { border-color: var(--brass); }
 .forge-slots.is-bad .forge-digit { border-color: var(--oxblood); color: var(--oxblood); }
-.forge-keys { justify-content: center; grid-template-columns: repeat(3, 1fr); }
+.forge-keys { justify-content: center; grid-template-columns: repeat(6, 1fr); }   /* two rows, not four */
+.forge-keys .holo-key { height: 2.3rem; }
 
 /* the room scene: a conduit lights for each stage that comes back */
 .forge-conduit { filter: drop-shadow(0 0 6px #ff7a2a); animation: forge-hum 2.6s ease-in-out infinite; }
@@ -1046,8 +1071,10 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   .stage { min-height: 42vh; }
   .scene-caption { font-size: .74rem; padding: .6rem 1rem; }
   .tray { justify-content: center; }
-  .overlay-panel { max-height: 92vh; }
 }
+
+/* a solved puzzle's way on, shown the moment it is solved */
+.continue-row { display: flex; justify-content: center; margin-top: .8rem; }
 
 </style>
 </head>
@@ -1338,7 +1365,6 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   var master = null;
   var ambience = null;
   var muted = false;
-  var motifTimer = null;
   function ensure() {
     if (ctx) return ctx;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -1400,54 +1426,186 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     src.start();
     src.stop(stopAt);
   }
-  var MOTIF = [293.66, 349.23, 440, 349.23, 293.66, 261.63];
-  function startAmbience() {
-    const c = ensure();
-    if (!c || ambience) return;
+  var THEMES = {
+    // the ruins: a detuned D drone and a wandering D minor pluck
+    ruins: {
+      drone: [[73.42, "sawtooth", 0.5], [110, "sawtooth", 0.18], [146.83, "sine", 0.18]],
+      lp: 320,
+      level: 0.1,
+      motif: [293.66, 349.23, 440, 349.23, 293.66, 261.63],
+      every: 2600,
+      chance: 0.55,
+      voice: { type: "triangle", peak: 0.07, decay: 1.4, mult: 2 }
+    },
+    // the Dune Sea: an open A drone, hot wind, and a bright, bent scale
+    tatooine: {
+      drone: [[55, "triangle", 0.5], [82.41, "sine", 0.3], [110, "sawtooth", 0.08]],
+      lp: 520,
+      level: 0.09,
+      wind: { freq: 700, q: 0.8, gain: 0.5, sweep: 400 },
+      motif: [440, 466.16, 554.37, 587.33, 659.25, 587.33, 554.37, 466.16],
+      every: 2200,
+      chance: 0.5,
+      voice: { type: "sawtooth", peak: 0.03, decay: 0.6, mult: 1 }
+    },
+    // the Shadowlands: a deep G under the trees, a woody pentatonic, and things chirping
+    kashyyyk: {
+      drone: [[49, "sine", 0.6], [73.42, "triangle", 0.25], [98, "sawtooth", 0.06]],
+      lp: 260,
+      level: 0.11,
+      motif: [196, 220, 293.66, 329.63, 392, 329.63],
+      every: 3e3,
+      chance: 0.5,
+      voice: { type: "triangle", peak: 0.08, decay: 0.9, mult: 1 },
+      extra: { every: 1900, chance: 0.4, play: () => {
+        const f = 1800 + Math.random() * 1400;
+        [0, 90, 180].slice(0, 1 + Math.floor(Math.random() * 3)).forEach((d) => setTimeout(() => tone(f, { type: "sine", peak: 0.025, decay: 0.07, glide: f * 1.35 }), d));
+      } }
+    },
+    // the rift: everything muffled by deep water, a slow shimmer, bubbles
+    manaan: {
+      drone: [[43.65, "sine", 0.7], [65.41, "sine", 0.35], [87.31, "triangle", 0.12]],
+      lp: 180,
+      level: 0.13,
+      breath: 0.08,
+      motif: [698.46, 783.99, 880, 987.77, 880],
+      every: 3400,
+      chance: 0.45,
+      voice: { type: "sine", peak: 0.04, decay: 2.4, mult: 1 },
+      extra: { every: 1300, chance: 0.45, play: () => {
+        const f = 260 + Math.random() * 200;
+        tone(f, { type: "sine", peak: 0.04, decay: 0.12, glide: f * 2.6 });
+      } }
+    },
+    // the Valley of the Dark Lords: a tritone drone, dry wind, and a slow tolling bell
+    korriban: {
+      drone: [[65.41, "sawtooth", 0.45], [92.5, "sawtooth", 0.2], [130.81, "sine", 0.15]],
+      lp: 240,
+      level: 0.1,
+      wind: { freq: 320, q: 1.2, gain: 0.35, sweep: 160 },
+      motif: [130.81, 155.56, 123.47, 185],
+      every: 4200,
+      chance: 0.6,
+      voice: { type: "sine", peak: 0.09, decay: 3.2, mult: 1, partial: 2.76 }
+    }
+  };
+  var theme = "ruins";
+  var noiseBuf = null;
+  function windNoise(c) {
+    if (!noiseBuf) {
+      const len = c.sampleRate * 2;
+      noiseBuf = c.createBuffer(1, len, c.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    }
+    const src = c.createBufferSource();
+    src.buffer = noiseBuf;
+    src.loop = true;
+    return src;
+  }
+  function bed(c, t) {
     const bus = c.createGain();
-    bus.gain.value = 0.1;
+    bus.gain.setValueAtTime(1e-4, c.currentTime);
+    bus.gain.linearRampToValueAtTime(t.level, c.currentTime + 1.6);
     bus.connect(master);
-    const drone = [73.42, 110, 146.83].map((f, i) => {
+    const nodes = [];
+    const lp = c.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = t.lp;
+    for (const [f, type, gain] of t.drone) {
       const o = c.createOscillator();
-      o.type = i === 2 ? "sine" : "sawtooth";
+      o.type = type;
       o.frequency.value = f;
-      const lp = c.createBiquadFilter();
-      lp.type = "lowpass";
-      lp.frequency.value = 320;
+      o.detune.value = (Math.random() - 0.5) * 8;
       const g = c.createGain();
-      g.gain.value = i === 0 ? 0.5 : 0.18;
-      o.connect(lp);
-      lp.connect(g);
-      g.connect(bus);
+      g.gain.value = gain;
+      o.connect(g);
+      g.connect(lp);
       o.start();
-      return o;
-    });
+      nodes.push(o);
+    }
     const lfo = c.createOscillator();
     const lfoGain = c.createGain();
     lfo.frequency.value = 0.07;
-    lfoGain.gain.value = 0.05;
+    lfoGain.gain.value = (t.breath ?? 0.05) / t.level;
+    const breath = c.createGain();
+    breath.gain.value = 1;
     lfo.connect(lfoGain);
-    lfoGain.connect(bus.gain);
+    lfoGain.connect(breath.gain);
+    lp.connect(breath);
+    breath.connect(bus);
     lfo.start();
-    ambience = { bus, drone, lfo };
+    nodes.push(lfo);
+    if (t.wind) {
+      const src = windNoise(c);
+      const bp = c.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = t.wind.freq;
+      bp.Q.value = t.wind.q;
+      const sweep = c.createOscillator();
+      const sweepGain = c.createGain();
+      sweep.frequency.value = 0.05 + Math.random() * 0.04;
+      sweepGain.gain.value = t.wind.sweep;
+      sweep.connect(sweepGain);
+      sweepGain.connect(bp.frequency);
+      const g = c.createGain();
+      g.gain.value = t.wind.gain;
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(bus);
+      src.start();
+      sweep.start();
+      nodes.push(src, sweep);
+    }
     let step = 0;
-    motifTimer = setInterval(() => {
+    const timers = [setInterval(() => {
       if (muted || !ctx) return;
-      if (Math.random() < 0.55) {
-        tone(MOTIF[step % MOTIF.length] * 2, { type: "triangle", peak: 0.07, decay: 1.4, attack: 0.02 });
+      if (Math.random() < t.chance) {
+        const f = t.motif[step % t.motif.length] * t.voice.mult;
+        tone(f, { type: t.voice.type, peak: t.voice.peak, decay: t.voice.decay, attack: 0.02 });
+        if (t.voice.partial) tone(f * t.voice.partial, { type: "sine", peak: t.voice.peak * 0.25, decay: t.voice.decay * 0.6, attack: 0.02 });
         step++;
       }
-    }, 2600);
+    }, t.every)];
+    if (t.extra) {
+      timers.push(setInterval(() => {
+        if (!muted && ctx && Math.random() < t.extra.chance) t.extra.play();
+      }, t.extra.every));
+    }
+    return { bus, nodes, timers, name: null };
+  }
+  function fadeOut(a) {
+    a.timers.forEach(clearInterval);
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    a.bus.gain.cancelScheduledValues(now);
+    a.bus.gain.setValueAtTime(a.bus.gain.value, now);
+    a.bus.gain.linearRampToValueAtTime(1e-4, now + 1.2);
+    setTimeout(() => {
+      try {
+        a.nodes.forEach((n) => n.stop());
+      } catch {
+      }
+      a.bus.disconnect();
+    }, 1400);
+  }
+  function startAmbience() {
+    const c = ensure();
+    if (!c || ambience) return;
+    ambience = bed(c, THEMES[theme]);
+    ambience.name = theme;
+  }
+  function setAmbience(name) {
+    if (!THEMES[name]) name = "ruins";
+    theme = name;
+    if (!ambience || ambience.name === name) return;
+    fadeOut(ambience);
+    ambience = bed(ctx, THEMES[name]);
+    ambience.name = name;
   }
   function stopAmbience() {
-    clearInterval(motifTimer);
-    motifTimer = null;
     if (!ambience) return;
-    try {
-      ambience.drone.forEach((o) => o.stop());
-      ambience.lfo.stop();
-    } catch {
-    }
+    fadeOut(ambience);
     ambience = null;
   }
   var sfx = {
@@ -1583,6 +1741,33 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => node.classList.remove("is-up"), ms);
   }
+  function continueButton(onGo, label = "Continue") {
+    let gone = false;
+    const go = () => {
+      if (gone || !btn.isConnected) return;
+      gone = true;
+      document.removeEventListener("keydown", onKey);
+      onGo();
+    };
+    const onKey = (e) => {
+      if (!btn.isConnected) {
+        document.removeEventListener("keydown", onKey);
+        return;
+      }
+      if (e.key !== "Enter" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.activeElement === btn) return;
+      e.preventDefault();
+      go();
+    };
+    const btn = el("button", { class: "btn btn-primary btn-continue", type: "button", onClick: go }, label);
+    setTimeout(() => {
+      if (btn.isConnected) {
+        document.addEventListener("keydown", onKey);
+        btn.focus({ preventScroll: false });
+      }
+    }, 250);
+    return el("div", { class: "continue-row" }, btn);
+  }
   function mmss(totalSeconds) {
     const s = Math.max(0, Math.floor(totalSeconds));
     return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
@@ -1638,33 +1823,33 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   }
   function ruinHall() {
     const WALL = "#1c1b26", SHADE = "#14131b", EDGE = "#2a2938", DARK = "#0b0b10";
-    const side = `<path d="M0 184 L176 196 V400 L0 430 Z" fill="${SHADE}"/>
+    const side = `<path d="M-1000 184 L0 184 L176 196 V400 L0 430 L-1000 430 Z" fill="${SHADE}"/>
     ${[0, 1, 2].map((i) => {
       const y = 270 + i * 44, w = 110 + i * 22;
-      return `<rect y="${y}" width="${w}" height="10" fill="${EDGE}"/><rect y="${y + 10}" width="${w}" height="34" fill="#17161f"/>`;
+      return `<rect x="-1000" y="${y}" width="${w + 1e3}" height="10" fill="${EDGE}"/><rect x="-1000" y="${y + 10}" width="${w + 1e3}" height="34" fill="#17161f"/>`;
     }).join("")}`;
     const pillar = `<rect x="180" y="190" width="52" height="256" fill="#1f1e2a"/>
     <rect x="172" y="178" width="68" height="16" fill="${EDGE}"/>
     <rect x="174" y="420" width="64" height="26" fill="#191822"/>`;
     const vy = 300, at = (xb, y) => (500 + (xb - 500) * (y - vy) / (620 - vy)).toFixed(1);
-    const joints = [-3, -2, -1, 0, 1, 2, 3].map((k) => {
+    const joints = [-9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => {
       const xb = 500 + k * 280;
       return `M${at(xb, 400)} 400 L${xb} 620`;
     }).join(" ");
     return `
-  <rect width="1000" height="400" fill="${WALL}"/>
+  <rect x="-1000" width="3000" height="400" fill="${WALL}"/>
   <rect x="232" y="196" width="536" height="204" fill="#111018"/>
 
-  <rect width="1000" height="90" fill="#16151e"/>
-  ${Array.from({ length: 12 }, (_, i) => `<rect x="${14 + i * 84}" y="14" width="60" height="62" fill="${DARK}"/>`).join("")}
-  <rect y="90" width="1000" height="10" fill="#302f40"/>
-  <rect y="100" width="1000" height="30" fill="#1f1e29"/>
-  <rect y="130" width="1000" height="20" fill="${DARK}"/>
-  <rect y="150" width="1000" height="28" fill="#191823"/>
-  <rect y="178" width="1000" height="8" fill="${EDGE}"/>
+  <rect x="-1000" width="3000" height="90" fill="#16151e"/>
+  ${Array.from({ length: 36 }, (_, i) => `<rect x="${14 + (i - 12) * 84}" y="14" width="60" height="62" fill="${DARK}"/>`).join("")}
+  <rect y="90" x="-1000" width="3000" height="10" fill="#302f40"/>
+  <rect y="100" x="-1000" width="3000" height="30" fill="#1f1e29"/>
+  <rect y="130" x="-1000" width="3000" height="20" fill="${DARK}"/>
+  <rect y="150" x="-1000" width="3000" height="28" fill="#191823"/>
+  <rect y="178" x="-1000" width="3000" height="8" fill="${EDGE}"/>
 
-  <rect y="400" width="1000" height="220" fill="#1a1a23"/>
-  <path d="M0 420 H1000 M0 452 H1000 M0 500 H1000 M0 568 H1000 ${joints}" stroke="${DARK}" stroke-width="2"/>
+  <rect y="400" x="-1000" width="3000" height="220" fill="#1a1a23"/>
+  <path d="M-1000 420 H2000 M-1000 452 H2000 M-1000 500 H2000 M-1000 568 H2000 ${joints}" stroke="${DARK}" stroke-width="2"/>
   <rect x="232" y="396" width="536" height="5" fill="${DARK}"/>
 
   ${side}
@@ -1759,18 +1944,20 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     </g>
   </g>`;
     return `
-  <rect width="1000" height="620" fill="#3e2c1f"/>
-  <!-- back wall facets -->
+  <rect x="-1000" width="3000" height="620" fill="#3e2c1f"/>
+  <!-- back wall facets, running on past both edges for wide windows -->
+  ${rock("-1000,150 -620,100 -300,170 0,120 0,470 -1000,470", "#3a2a1d")}
+  ${rock("1000,200 1340,150 1660,220 2000,160 2000,470 1000,470", "#3a2a1d")}
   ${rock("0,120 140,90 230,200 200,470 0,470", "#463222")}
   ${rock("560,150 760,110 820,250 760,470 600,470", "#463222")}
   ${rock("820,250 1000,200 1000,470 760,470", "#36271b")}
   <!-- the ceiling, low and jagged, with cracks -->
-  <polygon points="0,0 1000,0 1000,150 900,190 820,130 700,170 600,120 480,160 380,110 260,150 150,100 60,140 0,110" fill="#2a1e15" ${edge}/>
+  <polygon points="-1000,0 2000,0 2000,130 1720,170 1460,110 1220,160 1000,150 900,190 820,130 700,170 600,120 480,160 380,110 260,150 150,100 60,140 0,110 -240,160 -520,100 -780,150 -1000,120" fill="#2a1e15" ${edge}/>
   <path d="M380 110 L400 150 L392 180 M700 170 L690 205 L708 232 M150 100 L168 140" fill="none" stroke="${LINE2}" stroke-width="2"/>
 
   <!-- the floor -->
-  <rect y="470" width="1000" height="150" fill="#5a4029"/>
-  <path d="M0 540 Q300 526 560 542 T1000 534 V620 H0 Z" fill="#4c3523"/>
+  <rect y="470" x="-1000" width="3000" height="150" fill="#5a4029"/>
+  <path d="M-1000 534 Q-500 548 0 540 Q300 526 560 542 T1000 534 Q1500 522 2000 538 V620 H-1000 Z" fill="#4c3523"/>
 
   <!-- the tunnel out: daylight and sand at the far end, mines along the sides -->
   <path d="M290 470 V360 Q355 280 420 360 V470 Z" fill="#241911" ${edge}/>
@@ -1790,7 +1977,9 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   <path d="M112 330 H160 M112 400 H160 M176 410 H214" stroke="${LINE2}" stroke-width="1.5"/>
 
   <!-- fallen rock heaped against the walls -->
+  ${rock("-260,470 -220,420 -150,404 -60,430 -20,470", "#4e3826")}
   ${rock("0,470 0,400 40,380 90,410 110,470")}
+  ${rock("1120,470 1150,430 1210,418 1260,440 1280,470")}
   ${rock("200,470 214,440 246,432 262,470", "#4e3826")}
   ${rock("900,470 920,420 970,404 1000,420 1000,470", "#4e3826")}
   ${rock("440,470 452,446 480,440 496,470")}
@@ -1816,7 +2005,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     <ellipse cx="${x - 22}" cy="448" rx="22" ry="12" fill="#c2a47a" opacity=".5"/>
     <ellipse cx="${x + 20}" cy="444" rx="18" ry="10" fill="#c2a47a" opacity=".5"/></g>`).join("");
     return `<g aria-hidden="true">${fall}${dust}
-    <rect class="cave-haze" width="1000" height="620" fill="#a8875e"/></g>`;
+    <rect class="cave-haze" x="-1000" width="3000" height="620" fill="#a8875e"/></g>`;
   }
   function minesBlast() {
     const star = (r1, r2, n, rot = 0) => Array.from({ length: n * 2 }, (_, i) => {
@@ -1917,8 +2106,8 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     ${bark ? [0.25, 0.5, 0.75].map((k) => `<path d="M${x + w * k} 0 V${440}" stroke="${bark}" stroke-width="3"/>`).join("") : ""}
   </g>`;
     const tuft = (x, y, s = 1) => `<path d="M${x} ${y} l${-5 * s} ${-14 * s} M${x} ${y} l${1 * s} ${-19 * s} M${x} ${y} l${6 * s} ${-13 * s}" stroke="#2c3a2e" stroke-width="2" stroke-linecap="round"/>`;
-    const tufts = Array.from({ length: 46 }, (_, i) => {
-      const x = (i * 211 + 37) % 1e3;
+    const tufts = Array.from({ length: 138 }, (_, i) => {
+      const x = (i * 211 + 37) % 3e3 - 1e3;
       const y = 478 + i * 53 % 130;
       return tuft(x, y, 0.8 + i * 7 % 5 / 10);
     }).join("");
@@ -1936,25 +2125,26 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       <stop offset="1" stop-color="#8fa8a2" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="1000" height="620" fill="url(#kas-air)"/>
+  <rect x="-1000" width="3000" height="620" fill="url(#kas-air)"/>
 
   <!-- far trunks, faded by the fog -->
-  ${trunk(150, 70, "#1f2a28")}${trunk(560, 90, "#1f2a28")}${trunk(780, 60, "#1f2a28")}
+  ${trunk(-620, 80, "#1f2a28")}${trunk(-300, 60, "#1f2a28")}${trunk(1230, 70, "#1f2a28")}${trunk(1560, 90, "#1f2a28")}${trunk(150, 70, "#1f2a28")}${trunk(560, 90, "#1f2a28")}${trunk(780, 60, "#1f2a28")}
   <!-- cold light, a long way down from the canopy -->
   <polygon points="440,0 500,0 600,470 360,470" fill="url(#kas-shaft)"/>
   <polygon points="700,0 730,0 790,470 660,470" fill="url(#kas-shaft)" opacity=".7"/>
-  <rect class="kas-fog" x="-60" y="330" width="1120" height="130" fill="url(#kas-mist)"/>
+  <rect class="kas-fog" x="-1060" y="330" width="3120" height="130" fill="url(#kas-mist)"/>
 
   <!-- the ground -->
-  <rect y="466" width="1000" height="154" fill="#151c17"/>
-  <path d="M0 500 Q260 486 520 502 T1000 494 V620 H0 Z" fill="#121813"/>
+  <rect y="466" x="-1000" width="3000" height="154" fill="#151c17"/>
+  <path d="M-1000 496 Q-500 508 0 500 Q260 486 520 502 T1000 494 Q1500 484 2000 500 V620 H-1000 Z" fill="#121813"/>
 
   <!-- the giant redwoods, framing the clearing -->
+  ${trunk(-470, 130, "#3a2620", "#2a1a16")}${trunk(1380, 150, "#3a2620", "#2a1a16")}
   ${trunk(-30, 150, "#3a2620", "#2a1a16")}
   ${trunk(890, 140, "#3a2620", "#2a1a16")}
   ${trunk(660, 54, "#2e211c", "#231814")}
   <!-- vines hanging down from somewhere far above -->
-  <path d="M190 0 Q196 90 186 170 M250 0 Q244 60 252 120 M620 0 Q628 110 616 210 M840 0 Q846 70 838 130" fill="none" stroke="#283626" stroke-width="3"/>
+  <path d="M190 0 Q196 90 186 170 M250 0 Q244 60 252 120 M620 0 Q628 110 616 210 M840 0 Q846 70 838 130 M-180 0 Q-174 100 -184 190 M1180 0 Q1188 80 1176 160" fill="none" stroke="#283626" stroke-width="3"/>
 
   <!-- the machine: a low ribbed dome, a pillar of lights, and the emitter pad -->
   <g>
@@ -1973,7 +2163,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   <g transform="translate(760 548) scale(1.5)">${deadSurveyor()}</g>
 
   ${tufts}
-  <rect class="kas-fog" x="-60" y="540" width="1120" height="90" fill="url(#kas-mist)" opacity=".7"/>
+  <rect class="kas-fog" x="-1060" y="540" width="3120" height="90" fill="url(#kas-mist)" opacity=".7"/>
 
   <text x="500" y="56" text-anchor="middle" fill="#6f8a84" font-family="Oxanium, sans-serif" font-size="16" letter-spacing="5">KASHYYYK \xB7 THE SHADOWLANDS</text>`;
   }
@@ -2053,18 +2243,18 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       <stop offset="0" stop-color="#bfe8ff" stop-opacity=".16"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="1000" height="620" fill="url(#sea-water)"/>
+  <rect x="-1000" width="3000" height="620" fill="url(#sea-water)"/>
   <polygon points="300,0 380,0 520,420 340,420" fill="url(#sea-ray)"/>
   <polygon points="560,0 610,0 700,380 590,380" fill="url(#sea-ray)" opacity=".7"/>
 
   <!-- the rift walls -->
-  <path d="M0 0 H130 L160 120 L120 230 L170 360 L140 500 H0 Z" fill="#0d2230" ${edge3}/>
-  <path d="M1000 0 H880 L850 140 L900 260 L860 400 L890 500 H1000 Z" fill="#0d2230" ${edge3}/>
+  <path d="M-1000 0 H130 L160 120 L120 230 L170 360 L140 500 H-1000 Z" fill="#0d2230" ${edge3}/>
+  <path d="M2000 0 H880 L850 140 L900 260 L860 400 L890 500 H2000 Z" fill="#0d2230" ${edge3}/>
 
   <!-- the seabed -->
-  <path d="M0 500 Q240 482 500 498 T1000 492 V620 H0 Z" fill="#132a2e" ${edge3}/>
-  <path d="M0 540 Q300 526 560 544 T1000 536 V620 H0 Z" fill="#0e2024"/>
-  ${kelp(200, 70)}${kelp(216, 50)}${kelp(470, 60)}${kelp(840, 64)}${kelp(856, 44)}
+  <path d="M-1000 496 Q-500 486 0 500 Q240 482 500 498 T1000 492 Q1500 502 2000 490 V620 H-1000 Z" fill="#132a2e" ${edge3}/>
+  <path d="M-1000 536 Q-500 548 0 540 Q300 526 560 544 T1000 536 Q1500 526 2000 540 V620 H-1000 Z" fill="#0e2024"/>
+  ${kelp(-160, 60)}${kelp(-140, 40)}${kelp(1150, 70)}${kelp(1170, 46)}${kelp(200, 70)}${kelp(216, 50)}${kelp(470, 60)}${kelp(840, 64)}${kelp(856, 44)}
 
   <!-- the sharks' nest: a rock arch with sharks circling it -->
   <path d="M400 500 Q410 440 470 436 Q530 440 540 500 Z" fill="#2a2228" ${edge3}/>
@@ -2238,17 +2428,19 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       <stop offset="0" stop-color="#ff7a4a" stop-opacity=".95"/><stop offset="1" stop-color="#ff5a3a" stop-opacity=".2"/>
     </radialGradient>
   </defs>
-  <rect width="1000" height="340" fill="url(#kor-sky)"/>
+  <rect x="-1000" width="3000" height="340" fill="url(#kor-sky)"/>
   <ellipse cx="${VX}" cy="290" rx="260" ry="110" fill="url(#kor-sun)"/>
 
   <!-- long clouds, dark above and lit along the bottom -->
   <path d="M60 90 Q240 60 460 84 Q330 104 120 110 Z" fill="#3a2414" opacity=".55"/>
   <path d="M540 120 Q740 92 960 118 Q800 138 580 138 Z" fill="#3a2414" opacity=".45"/>
+  <path d="M-520 110 Q-300 80 -60 104 Q-240 126 -480 128 Z" fill="#3a2414" opacity=".5"/>
+  <path d="M1100 80 Q1330 56 1560 84 Q1380 102 1140 100 Z" fill="#3a2414" opacity=".5"/>
   <path d="M120 200 Q270 186 400 202 Q300 212 140 212 Z" fill="#ffe0a0" opacity=".35"/>
   <path d="M600 196 Q740 182 880 198 Q760 208 620 208 Z" fill="#ffe0a0" opacity=".3"/>
 
   <!-- far hills -->
-  <path d="M0 330 L90 300 L200 318 L320 296 L400 312 L600 312 L700 298 L820 318 L1000 296 V340 H0 Z" fill="#7a5030"/>
+  <path d="M-1000 330 L-860 306 L-700 320 L-540 292 L-380 314 L-200 298 L-80 318 L0 330 L90 300 L200 318 L320 296 L400 312 L600 312 L700 298 L820 318 L1000 296 L1140 316 L1300 290 L1460 312 L1640 296 L1800 318 L2000 300 V340 H-1000 Z" fill="#7a5030"/>
 
   <!-- the great tomb, at the end of the road -->
   <g>
@@ -2264,11 +2456,11 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   </g>
 
   <!-- the ground and the road -->
-  <rect y="330" width="1000" height="290" fill="url(#kor-ground)"/>
+  <rect y="330" x="-1000" width="3000" height="290" fill="url(#kor-ground)"/>
   <polygon points="${VX - 4},${VY} ${VX + 4},${VY} ${VX + half},620 ${VX - half},620" fill="url(#kor-road)"/>
   <path d="M${VX - 4} ${VY} L${VX - half} 620 M${VX + 4} ${VY} L${VX + half} 620" stroke="#5e4228" stroke-width="2"/>
   ${cracks}
-  ${rock(90, 400, 1.4)}${rock(930, 420, 1.6)}${rock(800, 360, 0.8)}
+  ${rock(-200, 440, 1.8)}${rock(-520, 380, 1)}${rock(1180, 470, 2)}${rock(1460, 390, 1.1)}${rock(90, 400, 1.4)}${rock(930, 420, 1.6)}${rock(800, 360, 0.8)}
 
   <!-- the giant statues, in mirrored pairs down the road -->
   ${giants}
@@ -2282,17 +2474,12 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
 
   // js/art/forge.js
   var edge5 = 'stroke="#05060a" stroke-width="1.6" stroke-linejoin="round"';
-  function seat({ taken, back }) {
+  function seat({ back }) {
     const chair = back ? `<rect x="-20" y="-50" width="40" height="40" rx="5" fill="#1d2129" ${edge5}/>
        <rect x="-22" y="-14" width="44" height="10" rx="3" fill="#252a33" ${edge5}/>` : `<rect x="-22" y="-14" width="44" height="10" rx="3" fill="#252a33" ${edge5}/>
        <rect x="-20" y="-54" width="40" height="42" rx="5" fill="#1d2129" ${edge5}/>`;
     const legs = '<path d="M-14 -4 V0 M14 -4 V0" stroke="#11141a" stroke-width="4"/>';
-    const crew = taken ? `
-    <path d="M-17 -12 Q-19 -34 -8 -40 L8 -40 Q19 -34 17 -12 Z" fill="#4a4640" opacity=".85" ${edge5}/>
-    <circle cx="${back ? 0 : 3}" cy="-46" r="8" fill="#b9b19c" ${edge5}/>
-    ${back ? "" : '<circle cx="0" cy="-47" r="1.8" fill="#151310"/><circle cx="6" cy="-47" r="1.8" fill="#151310"/>'}
-    <path d="M-17 -12 Q-4 -8 17 -12" stroke="#6b665c" stroke-width="1" fill="none" opacity=".6"/>` : "";
-    return back ? `<g>${legs}${crew}${chair}</g>` : `<g>${legs}${chair}${crew}</g>`;
+    return `<g>${legs}${chair}</g>`;
   }
   function seats(front) {
     const out = [];
@@ -2303,9 +2490,25 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       const isFront = Math.sin(a) > 0.2;
       if (isFront !== front) continue;
       const s = 0.8 + 0.3 * ((Math.sin(a) + 1) / 2);
-      out.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})">${seat({ taken: i !== 3, back: !isFront })}</g>`);
+      out.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})">${seat({ back: !isFront })}</g>`);
     }
     return out.join("");
+  }
+  function deadSelkath() {
+    const SKIN = "#6f8f94";
+    const SKIN_DK = "#4d6a70";
+    return `<g>
+    <rect x="24" y="-15" width="58" height="9" rx="4" fill="${SKIN_DK}" ${edge5}/>
+    <rect x="28" y="-8" width="60" height="9" rx="4" fill="${SKIN}" ${edge5}/>
+    <polygon points="-22,-22 30,-20 34,0 -20,1" fill="#3b2f4a" ${edge5}/>
+    <path d="M-20 -12 H30" stroke="#8a6fb0" stroke-width="2" opacity=".7"/>
+    <path d="M-30 -24 Q-58 -26 -60 -12 Q-58 0 -30 0 Q-22 -12 -30 -24 Z" fill="${SKIN}" ${edge5}/>
+    <circle cx="-46" cy="-15" r="3.4" fill="#0e1314"/>
+    <path d="M-60 -8 Q-70 -6 -72 2 M-58 -4 Q-66 0 -66 6 M-55 -1 Q-60 4 -58 8" fill="none" stroke="${SKIN_DK}" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-70" y="-30" width="44" height="7" rx="3" fill="#3b2f4a" ${edge5} transform="rotate(-8 -48 -26)"/>
+    <rect x="-92" y="-14" width="18" height="12" rx="1.5" fill="#22282a" ${edge5}/>
+    <rect class="forge-pad-glitch" x="-90" y="-12" width="14" height="8" fill="#9fe8d8"/>
+  </g>`;
   }
   function figureMasked() {
     const W2 = "#e8e4da";
@@ -2353,11 +2556,11 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         <stop offset="1" stop-color="#000" stop-opacity="0"/>
       </radialGradient>
     </defs>
-    <rect width="1000" height="620" fill="url(#forge-hull)"/>
-    ${waking ? '<rect class="forge-wake-glow" width="1000" height="620" fill="#ff7a2a"/>' : ""}
+    <rect x="-1000" width="3000" height="620" fill="url(#forge-hull)"/>
+    ${waking ? '<rect class="forge-wake-glow" x="-1000" width="3000" height="620" fill="#ff7a2a"/>' : ""}
 
     <!-- hull ribs, curving in overhead -->
-    ${[0, 1, 2, 3].map((k) => {
+    ${[-3, -2, -1, 0, 1, 2, 3].map((k) => {
       const inset = 40 + k * 70;
       const top = 30 + k * 34;
       return `<path d="M${inset} 620 L${inset + 30} 300 Q${inset + 70} ${top} 500 ${top} Q${1e3 - inset - 70} ${top} ${1e3 - inset - 30} 300 L${1e3 - inset} 620"
@@ -2371,7 +2574,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     ${conduit(3, "M330 545 Q500 585 670 545")}
 
     <!-- the floor and the dais -->
-    <rect y="470" width="1000" height="150" fill="#06070a" opacity=".6"/>
+    <rect y="470" x="-1000" width="3000" height="150" fill="#06070a" opacity=".6"/>
     <ellipse cx="500" cy="450" rx="330" ry="96" fill="#0c0e13" stroke="#1c2029" stroke-width="3"/>
     <ellipse cx="500" cy="450" rx="330" ry="96" fill="url(#forge-pool)"/>
 
@@ -2386,6 +2589,9 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     </g>
 
     ${seats(true)}
+
+    <!-- a dead Selkath on the floor at the left, its datapad still flickering -->
+    <g transform="translate(175 532) scale(1.4)">${deadSelkath()}</g>
 
     <!-- the Jedi Student, hanging back at the edge of the light -->
     <g class="forge-jedi" transform="translate(840 540) scale(1.35)">
@@ -2574,6 +2780,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       const root = el("div", { class: "puzzle-grid ruins" });
       const verdict = el("p", { class: "verdict" }, " ");
       const stageHost = el("div");
+      const after = el("div");
       const persist = () => api.save({ done, open, picks });
       const say = (ok, message) => {
         verdict.className = `verdict ${ok ? "is-ok" : "is-no"}`;
@@ -2596,7 +2803,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         solving = true;
         const blaze = "Both channels blaze. Light runs out across the floor and meets in the middle, and the whole chamber hums.";
         say(true, blaze);
-        setTimeout(() => api.solve(), readMs(blaze, 1100));
+        after.replaceChildren(api.won());
       };
       function drawChamber() {
         const row = el("div", { class: "console-pair" });
@@ -2739,7 +2946,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         else drawChamber();
       }
       draw();
-      root.append(stageHost, verdict);
+      root.append(stageHost, verdict, after);
       return root;
     }
   };
@@ -2791,6 +2998,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       let passenger = null;
       const root = el("div", { class: "puzzle-grid dune" });
       const verdict = el("p", { class: "verdict" }, " ");
+      let onward = null;
       const board = el("div");
       const persist = () => api.save({ where, you, trips, seen });
       const say = (ok, message) => {
@@ -2844,8 +3052,8 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
           solving = true;
           const out = "The last of you scrambles out onto the sand, and the chamber roars shut behind you.";
           say(true, out);
+          onward = api.won();
           draw();
-          setTimeout(() => api.solve(), readMs(out, 1100));
           return;
         }
         say(true, notes.join(" ") || " ");
@@ -2888,12 +3096,11 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       }
       function draw() {
         const rider = CREW.find((c) => c.id === passenger);
-        const go = el(
+        const go = onward || el(
           "button",
-          { class: "btn btn-primary dune-go", type: "button", disabled: solving },
+          { class: "btn btn-primary dune-go", type: "button", onClick: travel },
           "Go through the tunnel"
         );
-        go.addEventListener("click", travel);
         const tunnel = el(
           "div",
           { class: `dune-tunnel to-${you === "in" ? "out" : "in"}` },
@@ -3123,8 +3330,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
           speak();
           back.classList.add("is-shown");
         }, 1400);
-        setTimeout(() => api.solve(), 1400 + readMs("Pattern match. \u2026Proceed, conqueror.", 2200));
-        return el("div", {}, line("Pattern match."), back);
+        return el("div", {}, line("Pattern match."), back, api.won());
       }
       if (step === 0) greet();
       else ask();
@@ -3268,7 +3474,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         resetBtn.disabled = true;
         say(`Docked in ${moves} moves. The clamps take hold.`);
         log.after(el("p", { class: "sea-after" }, pulsed ? "Survey beacons offline. The Selkath will want to know why." : "The sharks never knew you were there."));
-        setTimeout(() => api.solve(), readMs(`${log.textContent} ${root.querySelector(".sea-after")?.textContent || ""}`, 2400));
+        root.querySelector(".sea-after").after(api.won());
       }
       pulseBtn.addEventListener("click", () => {
         if (pulsed || busy || done) return;
@@ -3624,7 +3830,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         root.classList.add("is-open");
         api.sfx.open();
         msg.textContent = "The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty. Behind you, the Jedi student says it quietly: \u201CThere\u2019s room for one more.\u201D";
-        setTimeout(() => api.solve(), readMs(msg.textContent, 2800));
+        msg.after(api.won());
       });
       draw();
       root.append(el(
@@ -3644,15 +3850,16 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
             The first lord stands directly above the one who sailed to war.` }),
             tomb,
             el("div", { class: "tomb-door" }, "DOOR")
-          ),
-          el("div", { class: "stack" }, check, msg)
+          )
         ),
         el(
           "div",
           { class: "tomb-side" },
           el("p", { class: "tomb-label" }, "In the sand"),
           pool,
-          el("p", { class: "muted-note tomb-note" }, "Drag a statue onto a plinth, or click it and then click a plinth. The Jedi student outside can read their legends.")
+          el("p", { class: "muted-note tomb-note" }, "Drag a statue onto a plinth, or click it and then click a plinth. The Jedi student outside can read their legends."),
+          el("div", { class: "stack" }, check),
+          msg
         )
       ));
       return root;
@@ -3804,6 +4011,32 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     { side: "neutral", text: "It isn\u2019t mine to decide.", reply: "Nothing\u2019s decided. It\u2019s balanced on a point, and you\u2019re the only weight in the room." },
     { side: "dark", text: "Imagine what I could build with it.", reply: null }
   ];
+  var DATAPAD = [
+    ["head", "SELKATH SURVEY \xB7 PERSONAL LOG \xB7 ENTRY 4\u2588"],
+    ["", "The collectors face nothing. Five rays, five nodes. The old charts say the sun is drawn in [x] stroke, never lifting the [x]. The echoes must go along it in the order they were [x]"],
+    ["", "The battery is cold. Six pods. It will not take ash, or sand, or fire. It wants only what [x]"],
+    ["", "The foundry. Their foreman, Venn, died at the vats. The overseers took the crew two by two, held each pair apart, and made every pair the same [x]. The years are scratched under the berths. Four pods. One still holds a body."],
+    ["", "The console wants their years back. The echoes talk. One of them lies about every[x]"],
+    ["lost", "\u2588\u2588 water is low \u2588\u2588 the seats \u2588\u2588 I should not have sat \u2588\u2588\u2588\u2588\u2588\u2588"]
+  ];
+  function selkathDatapad() {
+    const pad = el("div", { class: "datapad", role: "document" });
+    for (const [kind, text] of DATAPAD) {
+      const parts = text.split("[x]");
+      const p = el("p", { class: kind ? `dp-${kind}` : "", style: "margin:0 0 .6rem" });
+      parts.forEach((t, i) => {
+        p.append(t);
+        if (i < parts.length - 1) p.append(el("span", { class: "dp-lost" }, "\u2591\u2592\u2593\u2588"));
+      });
+      pad.append(p);
+    }
+    return el(
+      "div",
+      {},
+      el("p", { class: "muted-note", style: "margin-top:0" }, "Most of it is gone. What is left flickers."),
+      pad
+    );
+  }
   var HINTS = [
     [
       "The star is drawn in one stroke, without lifting the hand. The echoes go along that line in the order you found them.",
@@ -3826,7 +4059,8 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     id: "forge",
     title: "The Station",
     hotspotLabel: "The dead consoles",
-    brief: "Every echo leads here, to a station that has been silent for ages. The consoles are dead. Waking it means running its shutdown backwards.",
+    brief: "",
+    // the stage strip and each stage's card say it all; space is short here
     hints: HINTS[0],
     hintScope: (saved) => `forge-${STAGES[stageOf(saved)].id}`,
     hintsFor: (saved) => HINTS[stageOf(saved)],
@@ -3862,19 +4096,13 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         persist({});
         api.sfx.open();
         paintStrip();
-        const said = root.querySelector(".verdict")?.textContent || "";
-        if (done >= STAGES.length) {
-          setTimeout(() => {
-            if (root.isConnected) api.finale();
-          }, readMs(said, 1800));
-          return;
-        }
-        setTimeout(() => {
-          if (root.isConnected) {
-            at = done;
-            draw();
-          }
-        }, readMs(said, 1400));
+        const v = root.querySelector(".verdict");
+        const next = done >= STAGES.length ? () => api.finale() : () => {
+          at = done;
+          draw();
+        };
+        if (v) v.after(continueButton(next));
+        else next();
       }
       function paintStrip() {
         strip.replaceChildren(...STAGES.map((s, i) => {
@@ -3962,14 +4190,15 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
           }
         }, online);
         if (online) say(v, "Online. The station faces its sun.", true);
-        return [
-          card("<h4>Turn the station to its sun</h4><p>Five collector nodes ring the hull, each at the tip of one of the sun\u2019s long rays, and all of them face nothing. The console wakes just long enough to say: \u201CFive echoes. One star. Draw it without lifting your hand.\u201D</p>"),
-          board,
-          el("p", { class: "muted-note", style: "text-align:center; margin:0" }, "Click a set of coordinates, then a collector node at the tip of a ray."),
+        return [el("div", { class: "forge-two" }, board, el(
+          "div",
+          { class: "forge-two-side" },
+          card("<h4>Turn the station to its sun</h4><p>\u201CFive echoes. One star. Draw it without lifting your hand.\u201D</p>"),
+          el("p", { class: "muted-note", style: "text-align:center; margin:0" }, "Pick an echo, then a node at the tip of a ray."),
           offers,
           el("div", { class: "stack", style: "justify-content:center" }, go),
           v
-        ];
+        ))];
       }
       function drawBattery() {
         const online = done > 1;
@@ -4005,7 +4234,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         }, online);
         if (online) say(v, "Online. The pods are still empty.", true);
         return [
-          card("<h4>Charge the battery</h4><p>Six pods, each tagged with a kind of world. Empty. Each one just tall enough for a person. The console: \u201CConnect what lives.\u201D</p>"),
+          card("<h4>Charge the battery</h4><p>Six empty pods, one per kind of world. \u201CConnect what lives.\u201D</p>"),
           row,
           el("div", { class: "stack", style: "justify-content:center" }, go),
           v
@@ -4017,6 +4246,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         const floor = el("div", { class: "forge-floor" });
         const speech = el("div", { class: "forge-speech is-idle", "aria-live": "polite" }, "The echoes murmur to themselves. Pick one to listen to.");
         const log = el("pre", { class: "forge-log is-gone", "aria-live": "polite" });
+        floor.append(log);
         const droid = el("button", { class: "forge-droid", type: "button" }, "A cargo droid lies on its side by the vats, its log light blinking. ", el("u", {}, "Play its log"));
         const spods = el("div", { class: "forge-spods" });
         const slots = el("div", { class: "forge-slots" });
@@ -4140,11 +4370,11 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
           el(
             "div",
             { class: "forge-settler-main" },
+            card("<h4>Wake the foundries</h4><p>Seven echoes of the foundry crew, each with a work patch. Their foreman, <b>Ardo Venn</b>, died by the vats; the crew were held in pairs. One berth still holds a worker, a yellow star on her chest.</p>"),
             el("p", { class: "forge-label" }, "The foundry floor (click an echo to listen)"),
             floor,
             speech,
-            droid,
-            log
+            droid
           ),
           el(
             "div",
@@ -4167,10 +4397,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       }
       function drawFloor() {
         if (!floorStage) floorStage = buildFloor();
-        return [
-          card("<h4>Wake the foundries</h4><p>The gauge reads short, and nothing in the chamber gives power. Seven pale echoes wander the foundry floor, each with a glowing work patch on its chest. When their foreman, <b>Ardo Venn</b>, was found dead by the coolant vats, the overseers took the crew in pairs, held each pair apart, and made every pair the same offer. Four pods stand against the wall, a number scratched under every berth. All empty but one: in one berth lies what is left of a worker, a yellow star still on her chest.</p>"),
-          floorStage
-        ];
+        return [floorStage];
       }
       function draw(note, ok = false) {
         paintStrip();
@@ -4202,6 +4429,8 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   var ROOMS = [
     {
       id: "dantooine",
+      sound: "ruins",
+      // the first and last rooms share one bed
       name: "Dantooine \u2014 The Ancient Ruins",
       scene: SCENES.dantooine,
       puzzle: dantooine_default,
@@ -4229,6 +4458,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     },
     {
       id: "tatooine",
+      sound: "tatooine",
       name: "Tatooine \u2014 The Dune Sea",
       scene: SCENES.tatooine,
       puzzle: tatooine_default,
@@ -4279,6 +4509,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     },
     {
       id: "kashyyyk",
+      sound: "kashyyyk",
       name: "Kashyyyk \u2014 The Shadowlands",
       scene: SCENES.kashyyyk,
       puzzle: kashyyyk_default,
@@ -4305,6 +4536,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     },
     {
       id: "manaan",
+      sound: "manaan",
       name: "Manaan \u2014 The Rift",
       scene: SCENES.manaan,
       puzzle: manaan_default,
@@ -4349,6 +4581,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     },
     {
       id: "korriban",
+      sound: "korriban",
       name: "Korriban \u2014 The Valley of the Dark Lords",
       scene: SCENES.korriban,
       puzzle: korriban_default,
@@ -4376,13 +4609,16 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     },
     {
       id: "forge",
+      sound: "ruins",
+      // the first and last rooms share one bed
       name: "The Station \u2014 Control Chamber",
       scene: SCENES.forge,
       puzzle: forge_default,
-      caption: "All five echoes lead here, to a station that has been silent for ages. The hull is dark, the consoles are dead, and someone left a ring of seats around them.",
+      caption: "All five echoes lead here, to a station that has been silent for ages. The hull is dark, the consoles are dead, and a ring of empty seats waits around them. Someone got here first.",
       needsAll: true,
       hotspots: [
         { x: 34, y: 44, w: 32, h: 36, label: "The dead consoles", action: "puzzle" },
+        { x: 4, y: 78, w: 26, h: 10, label: "A dead Selkath", action: "panel", panel: selkathDatapad },
         {
           x: 79,
           y: 57,
@@ -4596,6 +4832,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     const room = roomById(st.currentRoom) || ROOMS[0];
     paintClock();
     $("#hud-room").textContent = room.name;
+    setAmbience(room.sound);
     $("#hints").replaceChildren(...hintIcons(MAX_HINTS, st.hintsUsed));
     $("#btn-hint").disabled = hintsLeft() <= 0 || !!st.finished;
     $("#test-badge").hidden = !st.test;
@@ -4708,6 +4945,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       ));
       return;
     }
+    let won = false;
     const api = {
       sfx,
       say: (m) => toast(m),
@@ -4719,8 +4957,13 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       },
       wrong: () => sfx.wrong(),
       solve: () => {
+        won = true;
         closeOverlay();
-        solveRoom(room);
+      },
+      /** The puzzle is solved: returns the Continue button to show under its last line. */
+      won: () => {
+        won = true;
+        return continueButton(() => closeOverlay());
       },
       finale: () => closeOverlay()
       // the scene repaints, sees the forge is ready and plays the last scene
@@ -4728,10 +4971,10 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     const body = el(
       "div",
       {},
-      el("p", { class: "puzzle-brief" }, room.puzzle.brief),
+      room.puzzle.brief ? el("p", { class: "puzzle-brief" }, room.puzzle.brief) : null,
       room.puzzle.render(api)
     );
-    openOverlay(room.puzzle.title, body, { onClose: () => paintScene(roomById(get().currentRoom)) });
+    openOverlay(room.puzzle.title, body, { onClose: () => won ? solveRoom(room) : paintScene(roomById(get().currentRoom)) });
   }
   function solveRoom(room) {
     const st = get();
@@ -5004,8 +5247,8 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   }
   function enterGame() {
     showScreen("screen-game");
-    startAmbience();
     paint();
+    startAmbience();
     startClock();
     if (testNext && !get().test) {
       testNext = false;

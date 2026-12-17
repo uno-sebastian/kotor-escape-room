@@ -109,6 +109,32 @@ export function toast(message, ms = readMs(message, 3200)) {
   toastTimer = setTimeout(() => node.classList.remove('is-up'), ms);
 }
 
+/**
+ * The button a solved puzzle shows straight away: the closing line stays up
+ * for as long as the player likes, and they move on when they choose. It
+ * fires once, and Enter works too (after the keypress that solved it).
+ */
+export function continueButton(onGo, label = 'Continue') {
+  let gone = false;
+  const go = () => {
+    if (gone || !btn.isConnected) return;
+    gone = true;
+    document.removeEventListener('keydown', onKey);
+    onGo();
+  };
+  const onKey = (e) => {
+    if (!btn.isConnected) { document.removeEventListener('keydown', onKey); return; }
+    if (e.key !== 'Enter' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.activeElement === btn) return;   // the button's own click handles it
+    e.preventDefault();
+    go();
+  };
+  const btn = el('button', { class: 'btn btn-primary btn-continue', type: 'button', onClick: go }, label);
+  // wait a beat so the Enter that solved the puzzle doesn't also skip past it
+  setTimeout(() => { if (btn.isConnected) { document.addEventListener('keydown', onKey); btn.focus({ preventScroll: false }); } }, 250);
+  return el('div', { class: 'continue-row' }, btn);
+}
+
 /* --- misc ----------------------------------------------------------------- */
 
 export function mmss(totalSeconds) {

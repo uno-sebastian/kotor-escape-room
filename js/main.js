@@ -61,8 +61,8 @@ function runStory(i) {
 
 function enterGame() {
   showScreen('screen-game');
+  Game.paint();          // picks this world's ambient bed
   A.startAmbience();
-  Game.paint();
   Game.startClock();
   if (testNext && !S.get().test) { testNext = false; startTest(); }
   else toast('Click anything that glows.', 4200);

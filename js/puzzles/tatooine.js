@@ -11,7 +11,7 @@
  * failing group resets everyone inside. All three outside solves the room.
  */
 
-import { el, readMs } from '../ui.js';
+import { el } from '../ui.js';
 import { FIGURES } from '../art/tatooine.js';
 
 export const CREW = [
@@ -68,6 +68,7 @@ export default {
 
     const root = el('div', { class: 'puzzle-grid dune' });
     const verdict = el('p', { class: 'verdict' }, ' ');
+    let onward = null;   // the Continue button, once everyone is out
     const board = el('div');
 
     const persist = () => api.save({ where, you, trips, seen });
@@ -125,9 +126,9 @@ export default {
         solving = true;
         const out = 'The last of you scrambles out onto the sand, and the chamber roars shut behind you.';
         say(true, out);
+        onward = api.won();   // takes the tunnel button's place
         draw();
         // the mines then go off in the scene's tunnel (rooms.js blastOnSolve)
-        setTimeout(() => api.solve(), readMs(out, 1100));
         return;
       }
       say(true, notes.join(' ') || ' ');
@@ -166,9 +167,8 @@ export default {
 
     function draw() {
       const rider = CREW.find((c) => c.id === passenger);
-      const go = el('button', { class: 'btn btn-primary dune-go', type: 'button', disabled: solving },
+      const go = onward || el('button', { class: 'btn btn-primary dune-go', type: 'button', onClick: travel },
         'Go through the tunnel');
-      go.addEventListener('click', travel);
       const tunnel = el('div', { class: `dune-tunnel to-${you === 'in' ? 'out' : 'in'}` },
         el('div', { class: 'dune-bore', 'aria-hidden': 'true' }),
         el('p', { class: 'dune-plan' }, rider ? `You and ${rider.name.replace(/^The /, 'the ')}` : 'You, alone'),

@@ -22,6 +22,16 @@ function check(label, ok, extra = '') {
   if (!ok) failures++;
 }
 const click = (n) => { if (!n) throw new Error('missing node to click'); n.click(); };
+
+/** A solved puzzle shows Continue straight away: press it. */
+async function carryOn(label = 'Continue is up the moment it is solved') {
+  await sleep(5);
+  const b = $('#overlay-body .btn-continue');
+  check(label, !!b);
+  if (b) b.click();
+  await sleep(30);
+}
+
 const findByText = (sel, needle) => $$(sel).find((n) => txt(n).includes(needle));
 
 await import('../js/main.js');
@@ -68,6 +78,7 @@ await answer('right', ['barren', 'desert', 'volcanic']);
 check('the death console closes once answered', $('#overlay-body .console[data-side="right"]').disabled === true);
 await answer('left', ['grassland', 'oceanic', 'arboreal']);
 check('both channels lit in the chamber', $('#overlay-body .floor-seam.is-lit') !== null);
+await carryOn();
 await sleep(1200);
 check('dantooine solved', $$('.inv-slot.is-held').length === 1);
 check('the main room shows the channels lit', $$('#scene .ruin-channel').length === 2);
@@ -91,6 +102,7 @@ await trip('krayt');
 check('the tech objects to the hatchling going back in', verdictNow().includes('back in there'));
 await trip('cub'); await trip(null); await trip('krayt');
 check('everyone is out on the sand', $$('#overlay-body .dune-side[data-side="out"] .dune-fig').length === 4);
+await carryOn();
 await sleep(1200);
 check('tatooine solved', $$('.inv-slot.is-held').length === 2);
 check('the cave mouth is sealed in the scene', $$('#scene .cave-rubble').length === 1);
@@ -125,7 +137,8 @@ press('Enter'); await sleep(5);
 check('Enter presses Next question', txt(body()).includes('How many rations'));
 await enter('10');
 check('the hologram says proceed, conqueror', txt(body()).includes('Proceed, conqueror'));
-await sleep(3700);
+await carryOn();
+await sleep(600);
 check('kashyyyk map taken', $$('.inv-slot.is-held').length === 3);
 check('the machine answers as the reward', (await rewardText()).includes('The Machine Answers'));
 check('the hologram is gone from the scene', $$('#scene .holo-fig').length === 0);
@@ -153,7 +166,8 @@ check('the dock alone does not stop the sub', seaLog().includes('straight over t
 for (const d of 'DLU') await steer(d);
 check('docked the long way round', seaLog().includes('Docked in 8 moves'));
 check('the sharks never knew', txt(body()).includes('never knew'));
-await sleep(2600);
+await carryOn();
+await sleep(600);
 check('manaan map taken', $$('.inv-slot.is-held').length === 4);
 check('the deep answers as the reward', (await rewardText()).includes('The Deep Answers'));
 await dismissReward();
@@ -197,7 +211,8 @@ await place('A', 'MR');
 await seal();
 check('the seal opens', txt($('#overlay-body .tomb-msg')).includes('still empty'));
 check('room for one more', txt($('#overlay-body .tomb-msg')).includes('room for one more'));
-await sleep(3000);
+await carryOn();
+await sleep(600);
 check('korriban map taken', $$('.inv-slot.is-held').length === 5);
 check('the tomb answers as the reward', (await rewardText()).includes('The Tomb Answers'));
 await dismissReward();
@@ -219,12 +234,12 @@ check('all five points filled', $$('#overlay-body .point.filled').length === 5);
 click(findByText('#overlay-body button', 'Align the collectors'));
 await sleep(20);
 check('the star stage lights', $$('#overlay-body .forge-sec.is-lit').length === 1);
-await sleep(1500);
+await carryOn('the star stage waits for Continue');
 // stage 2: the life worlds
 check('on to the battery', $$('#overlay-body .forge-pod').length === 6);
 for (const w of ['Grassland', 'Oceanic', 'Arboreal']) { click(findByText('#overlay-body .forge-pod', w)); await sleep(3); }
 click(findByText('#overlay-body button', 'Close the circuit'));
-await sleep(1500);
+await carryOn('the battery waits for Continue');
 // stage 3: the foundry floor
 check('seven echoes on the floor', $$('#overlay-body .forge-ghost').length === 7);
 check('a body in one berth', $$('#overlay-body .forge-berth.is-body').length === 1);
@@ -240,7 +255,7 @@ await sleep(700);
 for (const k of '1052') press(k);
 press('Enter'); await sleep(20);
 check('the keyboard enters the code', txt($('#overlay-body .forge-settler .verdict')).includes('foundries wake'));
-await sleep(1900);
+await carryOn('the last stage waits for Continue');
 // the last scene: the puzzle closes, the station powers up, then the seat dialogue
 const cs = () => $('#cutscene');
 const csLine = () => txt($('#cutscene .cs-line'));

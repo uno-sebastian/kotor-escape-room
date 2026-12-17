@@ -66,10 +66,10 @@ export function ruinDroid() {
 export function ruinHall() {
   const WALL = '#1c1b26', SHADE = '#14131b', EDGE = '#2a2938', DARK = '#0b0b10';
 
-  const side = `<path d="M0 184 L176 196 V400 L0 430 Z" fill="${SHADE}"/>
+  const side = `<path d="M-1000 184 L0 184 L176 196 V400 L0 430 L-1000 430 Z" fill="${SHADE}"/>
     ${[0, 1, 2].map((i) => {
       const y = 270 + i * 44, w = 110 + i * 22;
-      return `<rect y="${y}" width="${w}" height="10" fill="${EDGE}"/><rect y="${y + 10}" width="${w}" height="34" fill="#17161f"/>`;
+      return `<rect x="-1000" y="${y}" width="${w + 1000}" height="10" fill="${EDGE}"/><rect x="-1000" y="${y + 10}" width="${w + 1000}" height="34" fill="#17161f"/>`;
     }).join('')}`;
 
   const pillar = `<rect x="180" y="190" width="52" height="256" fill="#1f1e2a"/>
@@ -78,25 +78,25 @@ export function ruinHall() {
 
   // floor joints: a few rows, and lines running back to a point behind the wall
   const vy = 300, at = (xb, y) => (500 + (xb - 500) * (y - vy) / (620 - vy)).toFixed(1);
-  const joints = [-3, -2, -1, 0, 1, 2, 3].map((k) => {
+  const joints = [-9, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => {
     const xb = 500 + k * 280;
     return `M${at(xb, 400)} 400 L${xb} 620`;
   }).join(' ');
 
   return `
-  <rect width="1000" height="400" fill="${WALL}"/>
+  <rect x="-1000" width="3000" height="400" fill="${WALL}"/>
   <rect x="232" y="196" width="536" height="204" fill="#111018"/>
 
-  <rect width="1000" height="90" fill="#16151e"/>
-  ${Array.from({ length: 12 }, (_, i) => `<rect x="${14 + i * 84}" y="14" width="60" height="62" fill="${DARK}"/>`).join('')}
-  <rect y="90" width="1000" height="10" fill="#302f40"/>
-  <rect y="100" width="1000" height="30" fill="#1f1e29"/>
-  <rect y="130" width="1000" height="20" fill="${DARK}"/>
-  <rect y="150" width="1000" height="28" fill="#191823"/>
-  <rect y="178" width="1000" height="8" fill="${EDGE}"/>
+  <rect x="-1000" width="3000" height="90" fill="#16151e"/>
+  ${Array.from({ length: 36 }, (_, i) => `<rect x="${14 + (i - 12) * 84}" y="14" width="60" height="62" fill="${DARK}"/>`).join('')}
+  <rect y="90" x="-1000" width="3000" height="10" fill="#302f40"/>
+  <rect y="100" x="-1000" width="3000" height="30" fill="#1f1e29"/>
+  <rect y="130" x="-1000" width="3000" height="20" fill="${DARK}"/>
+  <rect y="150" x="-1000" width="3000" height="28" fill="#191823"/>
+  <rect y="178" x="-1000" width="3000" height="8" fill="${EDGE}"/>
 
-  <rect y="400" width="1000" height="220" fill="#1a1a23"/>
-  <path d="M0 420 H1000 M0 452 H1000 M0 500 H1000 M0 568 H1000 ${joints}" stroke="${DARK}" stroke-width="2"/>
+  <rect y="400" x="-1000" width="3000" height="220" fill="#1a1a23"/>
+  <path d="M-1000 420 H2000 M-1000 452 H2000 M-1000 500 H2000 M-1000 568 H2000 ${joints}" stroke="${DARK}" stroke-width="2"/>
   <rect x="232" y="396" width="536" height="5" fill="${DARK}"/>
 
   ${side}

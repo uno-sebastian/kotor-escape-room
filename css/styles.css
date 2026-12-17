@@ -239,7 +239,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stage-inner { position: relative; height: 100%; width: auto; max-width: 100%; max-height: 100%; aspect-ratio: 1000 / 620; }
 @supports not (aspect-ratio: 1 / 1) { .stage-inner { width: 100%; height: 100%; } }
 .scene { position: absolute; inset: 0; }
-.scene svg { width: 100%; height: 100%; display: block; }
+.scene svg { width: 100%; height: 100%; display: block; overflow: visible; }   /* the art runs on past the frame, to fill wide windows */
 
 .hotspots { position: absolute; inset: 0; }
 .hotspot {
@@ -300,21 +300,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --- overlay ------------------------------------------------------------- */
 
-.overlay { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 1rem; }
+.overlay { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: .6rem; }
 .overlay[hidden] { display: none; }
 .overlay-scrim { position: absolute; inset: 0; background: rgba(4,3,3,.82); backdrop-filter: blur(3px); }
 .overlay-panel {
-  position: relative; width: min(58rem, 100%); max-height: 88vh; display: flex; flex-direction: column;
+  position: relative; width: min(66rem, 100%); max-height: calc(100vh - 1.2rem); max-height: calc(100dvh - 1.2rem); display: flex; flex-direction: column;
   border: 1px solid var(--edge); background: linear-gradient(180deg, #22130a, #0e0906);
   box-shadow: var(--shadow-deep); animation: rise .35s var(--ease);
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.985); } }
 .overlay-head {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: .85rem 1.2rem; border-bottom: 1px solid var(--edge);
+  padding: .5rem 1.1rem; border-bottom: 1px solid var(--edge); flex: 0 0 auto;
 }
 .overlay-head h3 { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: var(--step-1); letter-spacing: .04em; color: var(--bone); }
-.overlay-body { padding: 1.4rem clamp(1rem, 3vw, 2rem) 1.8rem; overflow-y: auto; }
+.overlay-body { padding: 1rem clamp(.9rem, 2.4vw, 1.6rem) 1.1rem; overflow-y: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -335,7 +335,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .story-vellum { max-width: 40rem; text-align: center; }
 .story-line { font-size: var(--step-1); line-height: 1.7; min-height: 6rem; }
 
-.puzzle-brief { color: var(--bone-dim); font-style: italic; margin-bottom: 1.2rem; }
+.puzzle-brief { color: var(--bone-dim); font-style: italic; margin: 0 0 .7rem; font-size: var(--step--1); }
 .puzzle-grid { display: grid; gap: 1.2rem; }
 @media (min-width: 52rem) { .puzzle-split { grid-template-columns: 1.05fr .95fr; align-items: start; } }
 
@@ -397,6 +397,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .term-choice { background: none; border: 0; padding: .1rem 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 .term-choice:hover, .term-choice:focus-visible { color: var(--term-pick); outline: none; }
 .terminal .world-grid { margin: .8rem 0; }
+/* wide windows: the text and the choices on the left, the worlds on the right */
+@media (min-width: 52rem) {
+  .terminal { max-width: 60rem; }
+  .term-screen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: 1fr auto; column-gap: 1.2rem; }
+  .term-screen > .term-text { grid-column: 1; grid-row: 1; }
+  .term-screen > .term-choices { grid-column: 1; grid-row: 2; margin: .8rem .6rem 0; }
+  .terminal .term-screen > .world-grid { grid-column: 2; grid-row: 1 / span 2; margin: 0; align-content: center; }
+}
 .terminal .world-card { background: #0d1440; border-color: #2c357a; color: var(--term-ink); }
 .terminal .world-pick:hover, .terminal .world-pick:focus-visible { border-color: var(--term-line); }
 .terminal .world-name { font-family: Consolas, 'Lucida Console', monospace; color: var(--term-ink); }
@@ -480,6 +488,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: #2a2018; border: 1px solid #5a4430; color: #e6d6b4;
 }
 .dune-rules li + li { margin-top: .25rem; }
+@media (min-width: 52rem) { .dune-rules { columns: 2; column-gap: 2.4rem; } .dune-rules li { break-inside: avoid; } }
 .dune-sides { display: grid; grid-template-columns: 1fr auto 1fr; gap: .6rem; align-items: stretch; margin-top: .5rem; }
 @media (max-width: 36rem) { .dune-sides { grid-template-columns: 1fr; } }
 .dune-side { padding: .6rem; border: 2px solid #1d1611; min-height: 12rem; }
@@ -523,6 +532,17 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .kas-pad-blink { animation: kas-pad 3.2s ease-in-out infinite; }
 @keyframes kas-pad { 50% { opacity: .2; } }
 .kas-fog { animation: kas-fog 14s ease-in-out infinite alternate; }
+
+/* the dead Selkath's datapad, in the forge scene, and what is left on it */
+.forge-pad-glitch { animation: forge-glitch 2.3s steps(1) infinite; }
+@keyframes forge-glitch { 12% { opacity: .15; } 18% { opacity: 1; } 47% { opacity: .5; } 52% { opacity: 1; } 80% { opacity: .1; } }
+.datapad {
+  margin: 0; padding: .9rem 1rem; border-radius: 6px;
+  background: #0b1416; border: 1px solid #1f3b3c; color: #9fe8d8;
+  font: 0.92rem/1.5 Oxanium, monospace; white-space: pre-wrap; text-shadow: 0 0 6px rgba(95,214,196,.35);
+}
+.datapad .dp-head { color: #5fd6c4; letter-spacing: .12em; }
+.datapad .dp-lost { color: #3d6b66; }
 @keyframes kas-fog { to { transform: translateX(40px); } }
 
 /* the hologram, in the scene and in the puzzle */
@@ -577,7 +597,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .holo-bolts path { stroke: #ff6a4a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 60 400; stroke-dashoffset: 460; animation: holo-bolt .5s ease-in 3 both; }
 @keyframes holo-bolt { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .kas-light, .kas-pad-blink, .kas-fog, .holo-fig, .holo-fight, .holo-bolts path { animation: none !important; }
+  .kas-light, .kas-pad-blink, .forge-pad-glitch, .kas-fog, .holo-fig, .holo-fight, .holo-bolts path { animation: none !important; }
   .holo-welcome { transition: none; }
 }
 
@@ -641,7 +661,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-pad-glow { animation: tomb-glow 2.6s ease-in-out infinite alternate; }
 @keyframes tomb-glow { to { opacity: .55; } }
 
-.tomb-room { background: linear-gradient(180deg, #2a1a10, #150d08); border: 1px solid #5a3a22; padding: 1rem; }
+.tomb-room { background: linear-gradient(180deg, #2a1a10, #150d08); border: 1px solid #5a3a22; padding: .7rem; }
 .tomb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1rem; align-items: start; }
 @media (max-width: 44rem) { .tomb-layout { grid-template-columns: 1fr; } }
 .tomb-main { display: grid; gap: .6rem; }
@@ -658,14 +678,14 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-tier { display: flex; gap: .5rem; justify-content: center; }
 .tomb-plinth { width: 8.4rem; display: flex; flex-direction: column; align-items: center; }
 .tomb-zone {
-  width: 100%; min-height: 5.8rem; display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 4rem; display: flex; align-items: center; justify-content: center;
   border: 1px dashed #6a5040; background: rgba(0,0,0,.18); transition: background .12s, border-color .12s; cursor: pointer;
 }
 .tomb-zone:focus-visible, .tomb-pool:focus-visible { outline: 2px solid #f0b060; outline-offset: 2px; }
 .tomb-zone.is-target, .tomb-pool.is-target { border-color: #c09060; }
 .tomb-zone.is-over, .tomb-pool.is-over { background: rgba(240,176,96,.16); border-color: #ffd08a; }
 .tomb-base { width: 100%; height: .6rem; background: #5a3e26; border: 1px solid #1f1208; }
-.tomb-epitaph { min-height: 2.6em; font-size: .78rem; font-style: italic; line-height: 1.25; color: #e8b88a; text-align: center; padding-top: .2rem; }
+.tomb-epitaph { min-height: 2.5em; font-size: .78rem; font-style: italic; line-height: 1.25; color: #e8b88a; text-align: center; padding-top: .2rem; }
 .tomb-epitaph b { font-family: 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .06em; color: #ffe0b8; }
 .tomb-empty { color: #6a5040; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
 
@@ -673,9 +693,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .tomb-label { margin: 0; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #b08060; }
 .tomb-pool {
   display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; justify-items: center; align-content: start;
-  min-height: 18rem; padding: .5rem .3rem; border: 1px dashed #5a4030; background: rgba(154,116,72,.14);
+  min-height: 15rem; padding: .5rem .3rem; border: 1px dashed #5a4030; background: rgba(154,116,72,.14);
 }
-.tomb-pool .tomb-empty { grid-column: 1 / -1; align-self: center; padding-top: 7rem; }
+.tomb-pool .tomb-empty { grid-column: 1 / -1; align-self: center; padding-top: 6rem; }
 .tomb-note { margin: 0; font-size: .72rem; }
 
 /* a statue: no box, just its silhouette, with its lord's name under it */
@@ -741,6 +761,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-panel .offer-row { margin-top: 0; }
 /* the star as a sun: collector nodes at the tips of its rays, each named once filled */
 .forge-panel .forge-sun-board { margin-bottom: 1.1rem; }
+.forge-two { display: grid; gap: 1rem; align-items: center; }
+.forge-two-side { display: grid; gap: .8rem; align-content: center; }
+@media (min-width: 52rem) { .forge-two { grid-template-columns: auto 1fr; } .forge-two .pentagram { width: min(19rem, 52vh); } }
 .forge-sun-board .point {
   width: 3rem; height: 3rem; border-radius: .55rem; border: 1px solid #6a4a2a;
   background: rgba(10,8,6,.88); box-shadow: 0 0 0 3px rgba(10,8,6,.6), inset 0 0 0 2px rgba(200,116,28,.15);
@@ -795,12 +818,12 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 
 /* 3: the foundry floor */
 .forge-settler { display: grid; gap: 1rem; }
-@media (min-width: 52rem) { .forge-settler { grid-template-columns: 1fr 17rem; align-items: start; } }
+@media (min-width: 52rem) { .forge-settler { grid-template-columns: 1fr 19rem; align-items: start; } }
 .forge-settler-main, .forge-settler-side { display: grid; gap: .5rem; }
 .forge-sigil { width: 1em; height: 1em; vertical-align: -.15em; }
 .forge-sigil * { fill: currentColor; }
 .forge-floor {
-  position: relative; height: 19rem; overflow: hidden; border: 1px solid #22303a;
+  position: relative; height: 13rem; overflow: hidden; border: 1px solid #22303a;
   background: radial-gradient(ellipse at 50% 120%, #10222a, #07090c 70%);
 }
 .forge-ghost {
@@ -826,7 +849,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-floor.is-focus .forge-ghost:not(.is-front) { opacity: .3; }
 .forge-floor.is-still .forge-ghost { opacity: .1; pointer-events: none; }
 .forge-speech {
-  min-height: 4.6rem; padding: .55rem .8rem; border: 1px solid #2c5a66; background: #0b171b;
+  min-height: 3.3rem; padding: .45rem .8rem; border: 1px solid #2c5a66; background: #0b171b; font-size: var(--step--1);
   color: #b9d7de; font-style: italic; transition: opacity 1.2s;
 }
 .forge-speech.is-idle { color: #567; }
@@ -838,14 +861,15 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-droid:hover, .forge-droid:focus-visible { border-color: var(--brass-lo); color: var(--bone); outline: none; }
 .forge-droid u { color: var(--brass); }
 .forge-log {
+  position: absolute; left: .5rem; right: .5rem; bottom: .5rem; z-index: 6;
   margin: 0; padding: .5rem .8rem; white-space: pre-wrap; border: 1px solid #264426; background: #071007;
   color: #9f9; font: .78rem/1.5 Consolas, 'Lucida Console', monospace; transition: opacity 1.2s;
 }
-.forge-log.is-gone { opacity: 0; }
+.forge-log.is-gone { opacity: 0; pointer-events: none; }
 .forge-spods { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; padding: .5rem; border: 1px solid #2a2f3a; background: #0b0d10; }
 .forge-spod { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; padding: .45rem .3rem .3rem; border: 1px solid #3a3f46; border-radius: 1.6rem 1.6rem .5rem .5rem; background: #121418; }
 .forge-berth {
-  height: 3rem; display: grid; place-items: end center; padding-bottom: .15rem;
+  height: 2.6rem; display: grid; place-items: end center; padding-bottom: .15rem;
   border: 1px dashed #464b55; border-radius: .75rem .75rem .25rem .25rem;
   font: 700 1rem Consolas, 'Lucida Console', monospace; color: #8a8f99;
 }
@@ -864,7 +888,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 }
 .forge-digit.is-next { border-color: var(--brass); }
 .forge-slots.is-bad .forge-digit { border-color: var(--oxblood); color: var(--oxblood); }
-.forge-keys { justify-content: center; grid-template-columns: repeat(3, 1fr); }
+.forge-keys { justify-content: center; grid-template-columns: repeat(6, 1fr); }   /* two rows, not four */
+.forge-keys .holo-key { height: 2.3rem; }
 
 /* the room scene: a conduit lights for each stage that comes back */
 .forge-conduit { filter: drop-shadow(0 0 6px #ff7a2a); animation: forge-hum 2.6s ease-in-out infinite; }
@@ -1035,5 +1060,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   .stage { min-height: 42vh; }
   .scene-caption { font-size: .74rem; padding: .6rem 1rem; }
   .tray { justify-content: center; }
-  .overlay-panel { max-height: 92vh; }
 }
+
+/* a solved puzzle's way on, shown the moment it is solved */
+.continue-row { display: flex; justify-content: center; margin-top: .8rem; }

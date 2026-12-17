@@ -11,7 +11,7 @@
  * which is to kick it. Kicking does nothing but hurt.
  */
 
-import { el, readMs } from '../ui.js';
+import { el } from '../ui.js';
 import { ruinConsole } from '../art/ruins.js';
 
 export const CONSOLES = [
@@ -106,6 +106,7 @@ export default {
     const root = el('div', { class: 'puzzle-grid ruins' });
     const verdict = el('p', { class: 'verdict' }, ' ');
     const stageHost = el('div');
+    const after = el('div');
 
     const persist = () => api.save({ done, open, picks });
     const say = (ok, message) => {
@@ -131,7 +132,7 @@ export default {
       solving = true;
       const blaze = 'Both channels blaze. Light runs out across the floor and meets in the middle, and the whole chamber hums.';
       say(true, blaze);
-      setTimeout(() => api.solve(), readMs(blaze, 1100));
+      after.replaceChildren(api.won());
     };
 
     function drawChamber() {
@@ -275,7 +276,7 @@ export default {
     }
 
     draw();
-    root.append(stageHost, verdict);
+    root.append(stageHost, verdict, after);
     return root;
   },
 };

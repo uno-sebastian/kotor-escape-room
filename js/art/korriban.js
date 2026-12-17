@@ -176,17 +176,19 @@ export function valley({ solved = false } = {}) {
       <stop offset="0" stop-color="#ff7a4a" stop-opacity=".95"/><stop offset="1" stop-color="#ff5a3a" stop-opacity=".2"/>
     </radialGradient>
   </defs>
-  <rect width="1000" height="340" fill="url(#kor-sky)"/>
+  <rect x="-1000" width="3000" height="340" fill="url(#kor-sky)"/>
   <ellipse cx="${VX}" cy="290" rx="260" ry="110" fill="url(#kor-sun)"/>
 
   <!-- long clouds, dark above and lit along the bottom -->
   <path d="M60 90 Q240 60 460 84 Q330 104 120 110 Z" fill="#3a2414" opacity=".55"/>
   <path d="M540 120 Q740 92 960 118 Q800 138 580 138 Z" fill="#3a2414" opacity=".45"/>
+  <path d="M-520 110 Q-300 80 -60 104 Q-240 126 -480 128 Z" fill="#3a2414" opacity=".5"/>
+  <path d="M1100 80 Q1330 56 1560 84 Q1380 102 1140 100 Z" fill="#3a2414" opacity=".5"/>
   <path d="M120 200 Q270 186 400 202 Q300 212 140 212 Z" fill="#ffe0a0" opacity=".35"/>
   <path d="M600 196 Q740 182 880 198 Q760 208 620 208 Z" fill="#ffe0a0" opacity=".3"/>
 
   <!-- far hills -->
-  <path d="M0 330 L90 300 L200 318 L320 296 L400 312 L600 312 L700 298 L820 318 L1000 296 V340 H0 Z" fill="#7a5030"/>
+  <path d="M-1000 330 L-860 306 L-700 320 L-540 292 L-380 314 L-200 298 L-80 318 L0 330 L90 300 L200 318 L320 296 L400 312 L600 312 L700 298 L820 318 L1000 296 L1140 316 L1300 290 L1460 312 L1640 296 L1800 318 L2000 300 V340 H-1000 Z" fill="#7a5030"/>
 
   <!-- the great tomb, at the end of the road -->
   <g>
@@ -204,11 +206,11 @@ export function valley({ solved = false } = {}) {
   </g>
 
   <!-- the ground and the road -->
-  <rect y="330" width="1000" height="290" fill="url(#kor-ground)"/>
+  <rect y="330" x="-1000" width="3000" height="290" fill="url(#kor-ground)"/>
   <polygon points="${VX - 4},${VY} ${VX + 4},${VY} ${VX + half},620 ${VX - half},620" fill="url(#kor-road)"/>
   <path d="M${VX - 4} ${VY} L${VX - half} 620 M${VX + 4} ${VY} L${VX + half} 620" stroke="#5e4228" stroke-width="2"/>
   ${cracks}
-  ${rock(90, 400, 1.4)}${rock(930, 420, 1.6)}${rock(800, 360, .8)}
+  ${rock(-200, 440, 1.8)}${rock(-520, 380, 1)}${rock(1180, 470, 2)}${rock(1460, 390, 1.1)}${rock(90, 400, 1.4)}${rock(930, 420, 1.6)}${rock(800, 360, .8)}
 
   <!-- the giant statues, in mirrored pairs down the road -->
   ${giants}

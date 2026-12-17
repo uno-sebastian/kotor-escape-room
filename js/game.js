@@ -2,7 +2,7 @@
 
 import * as S from './state.js';
 import * as A from './audio.js';
-import { $, el, showScreen, openOverlay, closeOverlay, overlayIsOpen, toast, mmss, hintIcons } from './ui.js';
+import { $, el, showScreen, openOverlay, closeOverlay, overlayIsOpen, toast, mmss, hintIcons, continueButton } from './ui.js';
 import { ROOMS, roomById, roomIndex } from './rooms.js';
 import { ITEMS, ITEM_ORDER } from './items.js';
 import { stillInside } from './scenes.js';
@@ -63,6 +63,7 @@ export function paint() {
 
   paintClock();
   $('#hud-room').textContent = room.name;
+  A.setAmbience(room.sound);   // each world has its own bed; it crossfades on the way in
 
   // hints
   $('#hints').replaceChildren(...hintIcons(S.MAX_HINTS, st.hintsUsed));
@@ -192,6 +193,9 @@ function openPuzzle(room) {
     return;
   }
 
+  // set the moment the puzzle is solved: from then on, closing the puzzle in
+  // any way (Continue, the close button, Escape) carries on to the reward
+  let won = false;
   const api = {
     sfx: A.sfx,
     say: (m) => toast(m),
@@ -203,14 +207,16 @@ function openPuzzle(room) {
       if (finaleDue(room)) stopClock();
     },
     wrong: () => A.sfx.wrong(),
-    solve: () => { closeOverlay(); solveRoom(room); },
+    solve: () => { won = true; closeOverlay(); },
+    /** The puzzle is solved: returns the Continue button to show under its last line. */
+    won: () => { won = true; return continueButton(() => closeOverlay()); },
     finale: () => closeOverlay(),   // the scene repaints, sees the forge is ready and plays the last scene
   };
 
   const body = el('div', {},
-    el('p', { class: 'puzzle-brief' }, room.puzzle.brief),
+    room.puzzle.brief ? el('p', { class: 'puzzle-brief' }, room.puzzle.brief) : null,
     room.puzzle.render(api));
-  openOverlay(room.puzzle.title, body, { onClose: () => paintScene(roomById(S.get().currentRoom)) });
+  openOverlay(room.puzzle.title, body, { onClose: () => (won ? solveRoom(room) : paintScene(roomById(S.get().currentRoom))) });
 }
 
 function solveRoom(room) {

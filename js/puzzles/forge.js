@@ -20,7 +20,7 @@
  * Progress is saved per stage. Hints follow the stage you are on.
  */
 
-import { el, readMs } from '../ui.js';
+import { el, readMs, continueButton } from '../ui.js';
 import { ITEMS, ITEM_ORDER } from '../items.js';
 
 export const STAGES = [
@@ -144,6 +144,35 @@ export const THOUGHTS = [
   { side: 'dark',    text: 'Imagine what I could build with it.', reply: null },
 ];
 
+/* --- the dead Selkath's datapad (a hotspot in the room scene) ---------------- */
+
+// [x] marks text the corruption has eaten; everything else is what survives.
+const DATAPAD = [
+  ['head', 'SELKATH SURVEY · PERSONAL LOG · ENTRY 4█'],
+  ['', 'The collectors face nothing. Five rays, five nodes. The old charts say the sun is drawn in [x] stroke, never lifting the [x]. The echoes must go along it in the order they were [x]'],
+  ['', 'The battery is cold. Six pods. It will not take ash, or sand, or fire. It wants only what [x]'],
+  ['', 'The foundry. Their foreman, Venn, died at the vats. The overseers took the crew two by two, held each pair apart, and made every pair the same [x]. The years are scratched under the berths. Four pods. One still holds a body.'],
+  ['', 'The console wants their years back. The echoes talk. One of them lies about every[x]'],
+  ['lost', '██ water is low ██ the seats ██ I should not have sat ██████'],
+];
+
+/** The datapad, as the room's hotspot shows it. */
+export function selkathDatapad() {
+  const pad = el('div', { class: 'datapad', role: 'document' });
+  for (const [kind, text] of DATAPAD) {
+    const parts = text.split('[x]');
+    const p = el('p', { class: kind ? `dp-${kind}` : '', style: 'margin:0 0 .6rem' });
+    parts.forEach((t, i) => {
+      p.append(t);
+      if (i < parts.length - 1) p.append(el('span', { class: 'dp-lost' }, '░▒▓█'));
+    });
+    pad.append(p);
+  }
+  return el('div', {},
+    el('p', { class: 'muted-note', style: 'margin-top:0' }, 'Most of it is gone. What is left flickers.'),
+    pad);
+}
+
 /* --- hints, per stage ------------------------------------------------------ */
 
 const HINTS = [
@@ -170,7 +199,7 @@ export default {
   id: 'forge',
   title: 'The Station',
   hotspotLabel: 'The dead consoles',
-  brief: 'Every echo leads here, to a station that has been silent for ages. The consoles are dead. Waking it means running its shutdown backwards.',
+  brief: '',   // the stage strip and each stage's card say it all; space is short here
   hints: HINTS[0],
   hintScope: (saved) => `forge-${STAGES[stageOf(saved)].id}`,
   hintsFor: (saved) => HINTS[stageOf(saved)],
@@ -208,9 +237,10 @@ export default {
       api.sfx.open();
       paintStrip();
       // the last stage closes the puzzle; the room scene takes it from there
-      const said = root.querySelector('.verdict')?.textContent || '';   // let the verdict be read first
-      if (done >= STAGES.length) { setTimeout(() => { if (root.isConnected) api.finale(); }, readMs(said, 1800)); return; }
-      setTimeout(() => { if (root.isConnected) { at = done; draw(); } }, readMs(said, 1400));
+      // the verdict stays up until the player moves on
+      const v = root.querySelector('.verdict');
+      const next = done >= STAGES.length ? () => api.finale() : () => { at = done; draw(); };
+      if (v) v.after(continueButton(next)); else next();
     }
 
     function paintStrip() {
@@ -272,12 +302,11 @@ export default {
         }
       }, online);
       if (online) say(v, 'Online. The station faces its sun.', true);
-      return [
-        card('<h4>Turn the station to its sun</h4><p>Five collector nodes ring the hull, each at the tip of one of the sun’s long rays, and all of them face nothing. The console wakes just long enough to say: “Five echoes. One star. Draw it without lifting your hand.”</p>'),
-        board,
-        el('p', { class: 'muted-note', style: 'text-align:center; margin:0' }, 'Click a set of coordinates, then a collector node at the tip of a ray.'),
-        offers, el('div', { class: 'stack', style: 'justify-content:center' }, go), v,
-      ];
+      // the star on one side, everything you do with it on the other
+      return [el('div', { class: 'forge-two' }, board, el('div', { class: 'forge-two-side' },
+        card('<h4>Turn the station to its sun</h4><p>“Five echoes. One star. Draw it without lifting your hand.”</p>'),
+        el('p', { class: 'muted-note', style: 'text-align:center; margin:0' }, 'Pick an echo, then a node at the tip of a ray.'),
+        offers, el('div', { class: 'stack', style: 'justify-content:center' }, go), v))];
     }
 
     /* 2 — the battery */
@@ -305,7 +334,7 @@ export default {
       }, online);
       if (online) say(v, 'Online. The pods are still empty.', true);
       return [
-        card('<h4>Charge the battery</h4><p>Six pods, each tagged with a kind of world. Empty. Each one just tall enough for a person. The console: “Connect what lives.”</p>'),
+        card('<h4>Charge the battery</h4><p>Six empty pods, one per kind of world. “Connect what lives.”</p>'),
         row, el('div', { class: 'stack', style: 'justify-content:center' }, go), v,
       ];
     }
@@ -317,6 +346,7 @@ export default {
       const floor = el('div', { class: 'forge-floor' });
       const speech = el('div', { class: 'forge-speech is-idle', 'aria-live': 'polite' }, 'The echoes murmur to themselves. Pick one to listen to.');
       const log = el('pre', { class: 'forge-log is-gone', 'aria-live': 'polite' });
+      floor.append(log);   // the droid's log plays over the floor, so it takes no room of its own
       const droid = el('button', { class: 'forge-droid', type: 'button' }, 'A cargo droid lies on its side by the vats, its log light blinking. ', el('u', {}, 'Play its log'));
       const spods = el('div', { class: 'forge-spods' });
       const slots = el('div', { class: 'forge-slots' });
@@ -401,8 +431,9 @@ export default {
 
       const node = el('div', { class: 'forge-settler' },
         el('div', { class: 'forge-settler-main' },
+          card('<h4>Wake the foundries</h4><p>Seven echoes of the foundry crew, each with a work patch. Their foreman, <b>Ardo Venn</b>, died by the vats; the crew were held in pairs. One berth still holds a worker, a yellow star on her chest.</p>'),
           el('p', { class: 'forge-label' }, 'The foundry floor (click an echo to listen)'),
-          floor, speech, droid, log),
+          floor, speech, droid),
         el('div', { class: 'forge-settler-side' },
           el('p', { class: 'forge-label' }, 'The pods'), spods,
           el('div', { class: 'forge-console' },
@@ -415,10 +446,7 @@ export default {
     }
     function drawFloor() {
       if (!floorStage) floorStage = buildFloor();
-      return [
-        card('<h4>Wake the foundries</h4><p>The gauge reads short, and nothing in the chamber gives power. Seven pale echoes wander the foundry floor, each with a glowing work patch on its chest. When their foreman, <b>Ardo Venn</b>, was found dead by the coolant vats, the overseers took the crew in pairs, held each pair apart, and made every pair the same offer. Four pods stand against the wall, a number scratched under every berth. All empty but one: in one berth lies what is left of a worker, a yellow star still on her chest.</p>'),
-        floorStage,
-      ];
+      return [floorStage];
     }
 
     function draw(note, ok = false) {

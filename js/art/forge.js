@@ -1,7 +1,7 @@
 /**
  * The forge's control chamber: a dark hull, dead consoles in the middle, and
- * a ring of six seats around them. Five hold what is left of their last crew;
- * the front one is empty. Three conduits run along the hull, one per stage of
+ * a ring of six empty seats around them. A dead Selkath lies on the floor at
+ * the left, a corrupted datapad by its hand. Three conduits run along the hull, one per stage of
  * the room, and light up as each stage comes back online; the fourth, round
  * the dais, comes on when the station powers up (`waking`).
  */
@@ -11,24 +11,17 @@ import { jediFigure } from './korriban.js';
 const edge = 'stroke="#05060a" stroke-width="1.6" stroke-linejoin="round"';
 
 /** One seat, base at (0, 0), facing the viewer when `back` is false. */
-function seat({ taken, back }) {
+function seat({ back }) {
   const chair = back
     ? `<rect x="-20" y="-50" width="40" height="40" rx="5" fill="#1d2129" ${edge}/>
        <rect x="-22" y="-14" width="44" height="10" rx="3" fill="#252a33" ${edge}/>`
     : `<rect x="-22" y="-14" width="44" height="10" rx="3" fill="#252a33" ${edge}/>
        <rect x="-20" y="-54" width="40" height="42" rx="5" fill="#1d2129" ${edge}/>`;
   const legs = '<path d="M-14 -4 V0 M14 -4 V0" stroke="#11141a" stroke-width="4"/>';
-  // what is left of the crew: a slumped heap of grey cloth and a skull
-  const crew = taken ? `
-    <path d="M-17 -12 Q-19 -34 -8 -40 L8 -40 Q19 -34 17 -12 Z" fill="#4a4640" opacity=".85" ${edge}/>
-    <circle cx="${back ? 0 : 3}" cy="-46" r="8" fill="#b9b19c" ${edge}/>
-    ${back ? '' : '<circle cx="0" cy="-47" r="1.8" fill="#151310"/><circle cx="6" cy="-47" r="1.8" fill="#151310"/>'}
-    <path d="M-17 -12 Q-4 -8 17 -12" stroke="#6b665c" stroke-width="1" fill="none" opacity=".6"/>` : '';
-  // seen from behind, the backrest hides most of whoever sits there
-  return back ? `<g>${legs}${crew}${chair}</g>` : `<g>${legs}${chair}${crew}</g>`;
+  return `<g>${legs}${chair}</g>`;
 }
 
-/** Seats on an ellipse round the console; index 3 is the front one, and empty. */
+/** Six empty seats on an ellipse round the console. */
 function seats(front) {
   const out = [];
   for (let i = 0; i < 6; i++) {
@@ -38,9 +31,32 @@ function seats(front) {
     const isFront = Math.sin(a) > 0.2;
     if (isFront !== front) continue;
     const s = 0.8 + 0.3 * ((Math.sin(a) + 1) / 2);
-    out.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})">${seat({ taken: i !== 3, back: !isFront })}</g>`);
+    out.push(`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})">${seat({ back: !isFront })}</g>`);
   }
   return out.join('');
+}
+
+/**
+ * A dead Selkath explorer, lying on its side with one arm out: a long domed
+ * head with a fringe of mouth tendrils, a dark survey robe, and a datapad by
+ * the hand whose screen still stutters. Head to the left, ground line at
+ * y 0. About 150 long.
+ */
+export function deadSelkath() {
+  const SKIN = '#6f8f94';
+  const SKIN_DK = '#4d6a70';
+  return `<g>
+    <rect x="24" y="-15" width="58" height="9" rx="4" fill="${SKIN_DK}" ${edge}/>
+    <rect x="28" y="-8" width="60" height="9" rx="4" fill="${SKIN}" ${edge}/>
+    <polygon points="-22,-22 30,-20 34,0 -20,1" fill="#3b2f4a" ${edge}/>
+    <path d="M-20 -12 H30" stroke="#8a6fb0" stroke-width="2" opacity=".7"/>
+    <path d="M-30 -24 Q-58 -26 -60 -12 Q-58 0 -30 0 Q-22 -12 -30 -24 Z" fill="${SKIN}" ${edge}/>
+    <circle cx="-46" cy="-15" r="3.4" fill="#0e1314"/>
+    <path d="M-60 -8 Q-70 -6 -72 2 M-58 -4 Q-66 0 -66 6 M-55 -1 Q-60 4 -58 8" fill="none" stroke="${SKIN_DK}" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-70" y="-30" width="44" height="7" rx="3" fill="#3b2f4a" ${edge} transform="rotate(-8 -48 -26)"/>
+    <rect x="-92" y="-14" width="18" height="12" rx="1.5" fill="#22282a" ${edge}/>
+    <rect class="forge-pad-glitch" x="-90" y="-12" width="14" height="8" fill="#9fe8d8"/>
+  </g>`;
 }
 
 /**
@@ -97,11 +113,11 @@ export function forgeChamber({ lit = 0, waking = false } = {}) {
         <stop offset="1" stop-color="#000" stop-opacity="0"/>
       </radialGradient>
     </defs>
-    <rect width="1000" height="620" fill="url(#forge-hull)"/>
-    ${waking ? '<rect class="forge-wake-glow" width="1000" height="620" fill="#ff7a2a"/>' : ''}
+    <rect x="-1000" width="3000" height="620" fill="url(#forge-hull)"/>
+    ${waking ? '<rect class="forge-wake-glow" x="-1000" width="3000" height="620" fill="#ff7a2a"/>' : ''}
 
     <!-- hull ribs, curving in overhead -->
-    ${[0, 1, 2, 3].map((k) => {
+    ${[-3, -2, -1, 0, 1, 2, 3].map((k) => {
       const inset = 40 + k * 70;
       const top = 30 + k * 34;
       return `<path d="M${inset} 620 L${inset + 30} 300 Q${inset + 70} ${top} 500 ${top} Q${1000 - inset - 70} ${top} ${1000 - inset - 30} 300 L${1000 - inset} 620"
@@ -115,7 +131,7 @@ export function forgeChamber({ lit = 0, waking = false } = {}) {
     ${conduit(3, 'M330 545 Q500 585 670 545')}
 
     <!-- the floor and the dais -->
-    <rect y="470" width="1000" height="150" fill="#06070a" opacity=".6"/>
+    <rect y="470" x="-1000" width="3000" height="150" fill="#06070a" opacity=".6"/>
     <ellipse cx="500" cy="450" rx="330" ry="96" fill="#0c0e13" stroke="#1c2029" stroke-width="3"/>
     <ellipse cx="500" cy="450" rx="330" ry="96" fill="url(#forge-pool)"/>
 
@@ -130,6 +146,9 @@ export function forgeChamber({ lit = 0, waking = false } = {}) {
     </g>
 
     ${seats(true)}
+
+    <!-- a dead Selkath on the floor at the left, its datapad still flickering -->
+    <g transform="translate(175 532) scale(1.4)">${deadSelkath()}</g>
 
     <!-- the Jedi Student, hanging back at the edge of the light -->
     <g class="forge-jedi" transform="translate(840 540) scale(1.35)">

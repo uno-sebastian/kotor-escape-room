@@ -107,18 +107,18 @@ export function rift({ solved = false, beaconOn = true } = {}) {
       <stop offset="0" stop-color="#bfe8ff" stop-opacity=".16"/><stop offset="1" stop-color="#bfe8ff" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="1000" height="620" fill="url(#sea-water)"/>
+  <rect x="-1000" width="3000" height="620" fill="url(#sea-water)"/>
   <polygon points="300,0 380,0 520,420 340,420" fill="url(#sea-ray)"/>
   <polygon points="560,0 610,0 700,380 590,380" fill="url(#sea-ray)" opacity=".7"/>
 
   <!-- the rift walls -->
-  <path d="M0 0 H130 L160 120 L120 230 L170 360 L140 500 H0 Z" fill="#0d2230" ${edge}/>
-  <path d="M1000 0 H880 L850 140 L900 260 L860 400 L890 500 H1000 Z" fill="#0d2230" ${edge}/>
+  <path d="M-1000 0 H130 L160 120 L120 230 L170 360 L140 500 H-1000 Z" fill="#0d2230" ${edge}/>
+  <path d="M2000 0 H880 L850 140 L900 260 L860 400 L890 500 H2000 Z" fill="#0d2230" ${edge}/>
 
   <!-- the seabed -->
-  <path d="M0 500 Q240 482 500 498 T1000 492 V620 H0 Z" fill="#132a2e" ${edge}/>
-  <path d="M0 540 Q300 526 560 544 T1000 536 V620 H0 Z" fill="#0e2024"/>
-  ${kelp(200, 70)}${kelp(216, 50)}${kelp(470, 60)}${kelp(840, 64)}${kelp(856, 44)}
+  <path d="M-1000 496 Q-500 486 0 500 Q240 482 500 498 T1000 492 Q1500 502 2000 490 V620 H-1000 Z" fill="#132a2e" ${edge}/>
+  <path d="M-1000 536 Q-500 548 0 540 Q300 526 560 544 T1000 536 Q1500 526 2000 540 V620 H-1000 Z" fill="#0e2024"/>
+  ${kelp(-160, 60)}${kelp(-140, 40)}${kelp(1150, 70)}${kelp(1170, 46)}${kelp(200, 70)}${kelp(216, 50)}${kelp(470, 60)}${kelp(840, 64)}${kelp(856, 44)}
 
   <!-- the sharks' nest: a rock arch with sharks circling it -->
   <path d="M400 500 Q410 440 470 436 Q530 440 540 500 Z" fill="#2a2228" ${edge}/>

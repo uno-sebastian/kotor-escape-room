@@ -6,7 +6,7 @@ import tatooine from './puzzles/tatooine.js';
 import kashyyyk from './puzzles/kashyyyk.js';
 import manaan from './puzzles/manaan.js';
 import korriban, { jediDatapad } from './puzzles/korriban.js';
-import forge from './puzzles/forge.js';
+import forge, { selkathDatapad } from './puzzles/forge.js';
 
 export const STORY = [
   'Dantooine. Under the hills there is a ruin that has been sealed for longer than anyone can remember. Somehow, you have found your way down into it.',
@@ -17,6 +17,7 @@ export const STORY = [
 export const ROOMS = [
   {
     id: 'dantooine',
+    sound: 'ruins',   // the first and last rooms share one bed
     name: 'Dantooine — The Ancient Ruins',
     scene: SCENES.dantooine,
     puzzle: dantooine,
@@ -36,6 +37,7 @@ export const ROOMS = [
   },
   {
     id: 'tatooine',
+    sound: 'tatooine',
     name: 'Tatooine — The Dune Sea',
     scene: SCENES.tatooine,
     puzzle: tatooine,
@@ -61,6 +63,7 @@ export const ROOMS = [
   },
   {
     id: 'kashyyyk',
+    sound: 'kashyyyk',
     name: 'Kashyyyk — The Shadowlands',
     scene: SCENES.kashyyyk,
     puzzle: kashyyyk,
@@ -80,6 +83,7 @@ export const ROOMS = [
   },
   {
     id: 'manaan',
+    sound: 'manaan',
     name: 'Manaan — The Rift',
     scene: SCENES.manaan,
     puzzle: manaan,
@@ -103,6 +107,7 @@ export const ROOMS = [
   },
   {
     id: 'korriban',
+    sound: 'korriban',
     name: 'Korriban — The Valley of the Dark Lords',
     scene: SCENES.korriban,
     puzzle: korriban,
@@ -123,13 +128,15 @@ export const ROOMS = [
   },
   {
     id: 'forge',
+    sound: 'ruins',   // the first and last rooms share one bed
     name: 'The Station — Control Chamber',
     scene: SCENES.forge,
     puzzle: forge,
-    caption: 'All five echoes lead here, to a station that has been silent for ages. The hull is dark, the consoles are dead, and someone left a ring of seats around them.',
+    caption: 'All five echoes lead here, to a station that has been silent for ages. The hull is dark, the consoles are dead, and a ring of empty seats waits around them. Someone got here first.',
     needsAll: true,
     hotspots: [
       { x: 34, y: 44, w: 32, h: 36, label: 'The dead consoles', action: 'puzzle' },
+      { x: 4, y: 78, w: 26, h: 10, label: 'A dead Selkath', action: 'panel', panel: selkathDatapad },
       { x: 79, y: 57, w: 10, h: 31, label: 'Jedi Student', action: 'flavour',
         text: 'He walks the edge of the chamber and touches nothing. “Five worlds, and every one of them was pointing here. Somebody wanted it found, and somebody else wanted it lost.” He looks at the seats for a long time.' },
     ],

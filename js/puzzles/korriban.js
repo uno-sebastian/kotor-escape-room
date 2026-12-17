@@ -16,7 +16,7 @@
  *            Naga Sadow · (empty) · Ludo Kressh
  */
 
-import { el, readMs } from '../ui.js';
+import { el } from '../ui.js';
 import { statueGlyph } from '../art/korriban.js';
 
 export const STATUES = [
@@ -263,7 +263,7 @@ export default {
       root.classList.add('is-open');
       api.sfx.open();
       msg.textContent = 'The seal splits. Five lords. Six plinths. The one in the middle of the base is still empty. Behind you, the Jedi student says it quietly: “There’s room for one more.”';
-      setTimeout(() => api.solve(), readMs(msg.textContent, 2800));
+      msg.after(api.won());
     });
 
     draw();
@@ -278,12 +278,12 @@ export default {
             The two who fought over the ruler’s crown hold the two ends of the base.<br>
             The first lord stands directly above the one who sailed to war.` }),
           tomb,
-          el('div', { class: 'tomb-door' }, 'DOOR')),
-        el('div', { class: 'stack' }, check, msg)),
+          el('div', { class: 'tomb-door' }, 'DOOR'))),
       el('div', { class: 'tomb-side' },
         el('p', { class: 'tomb-label' }, 'In the sand'),
         pool,
-        el('p', { class: 'muted-note tomb-note' }, 'Drag a statue onto a plinth, or click it and then click a plinth. The Jedi student outside can read their legends.'))));
+        el('p', { class: 'muted-note tomb-note' }, 'Drag a statue onto a plinth, or click it and then click a plinth. The Jedi student outside can read their legends.'),
+        el('div', { class: 'stack' }, check), msg)));
     return root;
   },
 };
