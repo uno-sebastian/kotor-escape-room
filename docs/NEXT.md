@@ -201,16 +201,30 @@ wireframe has this; `settler-prototype.html` is still the eight-echo version
 
 **Done (2026-12-16):** `settler-prototype.html` now carries a "Superseded"
 banner pointing at the wireframe (kept for its eight-echo notes and
-reasoning). The wireframe's stage 4 is the Jedi Student dialogue: you sit,
-nothing happens; he says "It's listening. Not to your hands." (draft); the
-three thoughts are numbered (click or press 1–3); light and neutral get the
-round 3 replies and disappear; the dark thought → "The thought is barely
-finished when the forge answers it." → ending.
+reasoning). The wireframe's stage 4 is the Jedi Student dialogue.
+
+**Seat dialogue DECIDED (user, 2026-12-16), in the wireframe as written.**
+It follows Alek's own fall, from afraid to tempting. Each beat is inspired by
+a line of Malak's the user picked (sealed archway on Dantooine, "a taste of
+the dark side", "this is survival" from KOTOR II, the scales/balance line);
+our own words, none quoted. The empty seat is the front one, facing the
+console.
+- Before you sit, he hangs back: "Whoever shut this place down meant it to
+  stay shut. If you sit there, I don't think either of us walks out the same."
+- You sit: *You sit at the front console. Deep below you, something huge hums
+  once, then goes quiet.* He: "Did you feel that? That was it barely stirring."
+- Thoughts, numbered (click or press 1–3): light "This should never wake
+  again." → "Sleep doesn't keep it safe. Someone will find it. Better it's
+  us." · neutral "It isn't mine to decide." → "Nothing's decided. It's
+  balanced on a point, and you're the only weight in the room." Answered
+  thoughts disappear, no penalty.
+- Dark "Imagine what I could build with it." → the forge wakes; he says
+  nothing, just smiles (ending below).
+(This replaces the round 3 draft replies.)
 
 **Handover / next:**
 - Show the user the seven-echo stage; ask if the body makes the table too
   easy or too confusing.
-- Show the user the seat dialogue; confirm the Jedi Student's opening line.
 - Then build room 6 for real (see "Next steps" above).
 
 Ending: light runs along the hull, "something heavy rolls out of the dark.
