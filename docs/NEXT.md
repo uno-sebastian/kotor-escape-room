@@ -164,8 +164,16 @@ under the 1/1 pod. Solution and reasoning are in the page's notes.
 screen. Echoes wander with only a work tag; click one to hear it say its
 name and its line, which fade after a few seconds (the droid's log too).
 Players need pen and paper. The answer is a start-up code on a keypad: the
-tag in each pod's first berth (the one questioned first), top row first:
-**4295** (Tilla #4, Sefa #2, Dace #9, Juna #5). Waiting on feedback.
+tag in each pod's first berth (the one questioned first), top row first.
+
+**Revised again (user): "numbers can't fly".** The echoes wear glowing work
+patches, a coloured shape each (shapes alone are unique, for colour-blind
+players), and the keypad has the eight patches instead of digits. Code:
+**blue circle, yellow star, purple diamond, orange hexagon** (Tilla, Sefa,
+Dace, Juna). Brask is the red triangle (Oren's line and the droid's log name
+him by it). The user's other idea, Aurebesh letters, would need a font file
+from outside the project (the fan fonts' licences vary); not done. Waiting
+on feedback.
 
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
