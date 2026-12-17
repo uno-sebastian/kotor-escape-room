@@ -90,6 +90,24 @@ no lightning). More foundry ideas offered, none picked:
   (g) The Kashyyyk hologram returns as the foundry's overseer and asks for
   the line you already gave it.
 
+**Round 3: the seat is DECIDED (user, 2026-12-16).** A conversation with the
+Jedi Student in the chamber, like a dialogue scene in the original game (keep
+the wording ours). You sit in the empty seat and nothing happens. The
+dialogue choices are your thoughts:
+- "This should never wake again." (light)
+- "It isn't mine to decide." (neutral)
+- "Imagine what I could build with it." (dark; user loves this line)
+
+Pick the dark one and the forge wakes at once. Pick another and nothing
+happens: the Jedi Student answers, and that choice disappears. Then choose
+from the two left, and so on, until the dark one is the only line left. No
+time penalty. Draft replies, to show the user:
+- after light: "Then why did you sit down?"
+- after neutral: "Whose, then? There's nobody else here."
+
+Still open: the foundry stage(s): ideas (a)–(g) above, none picked. Update
+the wireframe's stage 5 to this dialogue before building.
+
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
 "It knows you" didn't make sense; it's gone.)
