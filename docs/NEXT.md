@@ -125,6 +125,18 @@ ghosts into the batteries" is too direct. Proposal offered, to confirm:
 - Room would then be: star → echoes/battery → seat dialogue. Shorter, and
   every stage has a lesson.
 
+**Round 5 (user): "10" is a stretch.** Use the Kashyyyk prisoner's-dilemma
+table instead (silent/silent 1/1, silent/talks 5/0, talks/silent 0/5,
+talks/talks 2/2). Proposal offered, to confirm:
+- The echoes are prisoners, held in pairs. Each says one fragment about
+  what they did ("I kept quiet. I thought he would too.", "I told them
+  everything, the first night.") and names their partner.
+- Pair them, read each pair off the table: that's how many years each one
+  was kept in a pod, feeding the forge. The pods are numbered with years
+  (0, 1, 2, 5). Put each echo back in its pod and the gauge fills.
+- The "0" pods are the ones who talked first and walked free: the forge ran
+  on the ones who trusted. Kashyyyk's lesson made concrete.
+
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
 "It knows you" didn't make sense; it's gone.)
