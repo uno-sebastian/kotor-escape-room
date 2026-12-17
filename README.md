@@ -24,7 +24,7 @@ and sound is generated at runtime.
 ## Playing it
 
 ```bash
-git clone <this repo> && cd escape-room-website
+git clone https://github.com/uno-sebastian/kotor-escape-room.git && cd kotor-escape-room
 npm start                 # serves on http://localhost:8080
 ```
 
