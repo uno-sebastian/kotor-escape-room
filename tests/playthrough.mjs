@@ -207,8 +207,8 @@ check('the forge unlocked', $$('.room-seal:not([disabled])').length === 6);
 check('standing in the forge', txt($('#hud-room')) === 'The Forge — Control Chamber');
 check('no Addams left in the room', !/Itt|séance/i.test(txt($('#scene-caption'))));
 await openPuzzleHere();
-check('four stages on the schematic', $$('#overlay-body .forge-sec').length === 4);
-// stage 1: collected order along the stroke, from the crown
+check('three stages on the schematic', $$('#overlay-body .forge-sec').length === 3);
+// stage 1: collected order along the stroke, from the top
 const STROKE = [0, 2, 4, 1, 3];
 for (let step = 0; step < 5; step++) {
   click($$('#overlay-body .offer')[step]); await sleep(3);
@@ -239,19 +239,35 @@ await sleep(700);
 for (const k of '1052') press(k);
 press('Enter'); await sleep(20);
 check('the keyboard enters the code', txt($('#overlay-body .forge-settler .verdict')).includes('foundries wake'));
-await sleep(1500);
-// stage 4: the command seat
-check('the Jedi Student hangs back', txt(body()).includes('meant it to stay shut'));
-click(findByText('#overlay-body .forge-you', 'You')); await sleep(3);
-click(findByText('#overlay-body .forge-seat', 'empty')); await sleep(5);
-check('you sit at the front console', txt(body()).includes('barely stirring') && $$('#overlay-body .forge-thought').length === 3);
-click(findByText('#overlay-body .forge-thought', 'never wake again')); await sleep(5);
-check('the light thought gets an answer', txt(body()).includes('Better it’s us') && $$('#overlay-body .forge-thought').length === 2);
+await sleep(1900);
+// the last scene: the puzzle closes, the station powers up, then the seat dialogue
+const cs = () => $('#cutscene');
+const csLine = () => txt($('#cutscene .cs-line'));
+const csName = () => txt($('#cutscene .cs-name'));
+check('the puzzle closes after three stages', $('#overlay').hidden && !!cs());
+check('the station powers up in the scene', $$('#scene .forge-conduit.is-waking').length === 4);
+press('Enter'); await sleep(5); press('Enter'); await sleep(5);
+check('the Jedi Student hangs back', csLine().includes('meant it to stay shut') && csName() === 'Jedi Student');
+press('Enter'); await sleep(5);
+check('then you, with one reply', csName() === 'You' && $$('#cutscene .cs-reply').length === 1);
+click($('#cutscene .cs-reply')); await sleep(5);
+check('you sit at the front console', csLine().includes('You sit at the front console'));
+press('Enter'); await sleep(5);
+check('he felt it stir', csLine().includes('barely stirring') && csName() === 'Jedi Student');
+press('Enter'); await sleep(5);
+check('three thoughts', $$('#cutscene .cs-reply').length === 3);
+click(findByText('#cutscene .cs-reply', 'never wake again')); await sleep(5);
+check('the light thought gets an answer', csLine().includes('Better it’s us'));
+press('Enter'); await sleep(5);
+check('two thoughts left', $$('#cutscene .cs-reply').length === 2);
 press('1'); await sleep(5);
-check('the neutral thought too (by number)', txt(body()).includes('only weight in the room') && $$('#overlay-body .forge-thought').length === 1);
-click(findByText('#overlay-body .forge-thought', 'what I could build')); await sleep(20);
-check('the forge answers the dark thought', txt(body()).includes('forge answers it'));
+check('the neutral thought too (by number)', csLine().includes('only weight in the room'));
+press('Enter'); await sleep(5);
+check('one thought left', $$('#cutscene .cs-reply').length === 1);
+click(findByText('#cutscene .cs-reply', 'what I could build')); await sleep(20);
+check('the forge answers the dark thought', csLine().includes('forge answers it'));
 await sleep(2800);
+check('the scene is gone', !cs());
 check('ending screen shown', $('#screen-end').classList.contains('is-active'));
 check('escaped ending', txt($('#end-title')) === 'The forge wakes' && txt($('#end-blurb')).includes('smiles'));
 const stats = $$('#end-stats dd').map(txt);

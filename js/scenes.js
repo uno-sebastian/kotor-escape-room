@@ -76,5 +76,5 @@ export const SCENES = {
 
   korriban: (st) => `<svg ${VB}>${valley({ solved: !!st?.solved?.includes('korriban') })}</svg>`,
 
-  forge: (st) => `<svg ${VB}>${forgeChamber({ lit: Number(st?.puzzles?.forge?.done) || 0 })}</svg>`,
+  forge: (st, { waking = false } = {}) => `<svg ${VB}>${forgeChamber({ lit: Number(st?.puzzles?.forge?.done) || 0, waking })}</svg>`,
 };

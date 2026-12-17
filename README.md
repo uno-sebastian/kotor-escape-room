@@ -15,7 +15,7 @@ and sound is generated at runtime.
 
 <p align="center">
   <img src="docs/screenshots/title.jpg" alt="Title screen of Echoes of the Old Republic" width="49%" />
-  <img src="docs/screenshots/forge.jpg" alt="The last room, the forge's control chamber, with three of its four conduits lit" width="49%" />
+  <img src="docs/screenshots/forge.jpg" alt="The last room, the forge's control chamber, with its stage conduits lit" width="49%" />
 </p>
 <p align="center"><em>Title screen · The Forge, three stages awake</em></p>
 
@@ -43,7 +43,7 @@ that (see *Building* below), or just push to GitHub Pages.
 | 3 | Kashyyyk — The Shadowlands | A Rakatan machine asks three questions on a keypad and wants each answered the way one cold, self-serving mind would: a prisoner's dilemma, a broken enemy code, a famine. A wrong answer wakes its droids for a short fight, then the same question again | Coordinates — Kashyyyk |
 | 4 | Manaan — The Rift | Steer a submersible across a grid of currents that only stop at rock, to land exactly on a Rakatan dock. A sharks' nest blocks the short line: fire the hidden stun pulse (it also knocks out two Selkath beacons), or take the long way round | Coordinates — Manaan |
 | 5 | Korriban — The Valley of the Dark Lords | Drag five named statues of Sith lords onto a pyramid of six plinths. The Jedi student outside reads each lord's legend off his datapad; the seal's inscriptions say by deed who stands where | Coordinates — Korriban |
-| 6 | The Forge — Control Chamber | All five routes end at a dormant forge; waking it runs its shutdown backwards, in four short stages. Lay the coordinates on a star along its one-stroke line; charge a battery of person-sized pods with the life worlds; on the foundry floor, listen to seven wandering echoes (and one dead droid) to solve a murder and work out the years four workers were held; then take the empty command seat and talk it over with the Jedi Student. Only one thought wakes it | The ending |
+| 6 | The Forge — Control Chamber | All five routes end at a dormant forge; waking it runs its shutdown backwards, in three short stages. Lay the coordinates on a sun's five rays along its one-stroke line; charge a battery of person-sized pods with the life worlds; on the foundry floor, listen to seven wandering echoes (and one dead droid) to solve a murder and work out the years four workers were held; then the station powers up and a dialogue with the Jedi Student plays over the room: take the empty seat and choose your thoughts. Only one wakes it | The ending |
 
 Rooms unlock in sequence. Each one teaches you a set of coordinates, and the
 finale needs all five.

@@ -773,7 +773,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-label { margin: 0; font: 600 .68rem/1.3 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
 
 /* the forge's schematic: one section per stage, lit as each comes online */
-.forge-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.forge-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
 .forge-sec {
   display: grid; gap: .1rem; text-align: left; padding: .45rem .7rem; cursor: pointer;
   border: 1px solid #2a2f3a; background: #0b0d12; color: #6a7386;
@@ -872,39 +872,58 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-slots.is-bad .forge-digit { border-color: var(--oxblood); color: var(--oxblood); }
 .forge-keys { justify-content: center; grid-template-columns: repeat(3, 1fr); }
 
-/* 4: the command seat */
-.forge-ring { position: relative; width: min(19rem, 80vw); aspect-ratio: 1; margin: 0 auto; }
-.forge-core {
-  position: absolute; left: 50%; top: 50%; width: 28%; aspect-ratio: 1; transform: translate(-50%, -50%);
-  display: grid; place-items: center; border: 2px dashed var(--brass-lo); border-radius: 50%;
-  color: var(--brass-lo); font: 600 .7rem 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .12em; text-transform: uppercase;
-}
-.forge-seat {
-  position: absolute; width: 4.6rem; height: 3.2rem; transform: translate(-50%, -50%); cursor: pointer;
-  border: 1px solid #3a3f46; background: #111318; color: #6a7386; font: .72rem 'Oxanium', 'Arial Narrow', sans-serif;
-}
-.forge-seat.is-empty { border-style: dashed; border-color: var(--brass-lo); color: var(--bone-dim); }
-.forge-seat.is-you { border-color: var(--brass); color: var(--brass); background: #2a1408; }
-.forge-you {
-  padding: .35rem .9rem; cursor: pointer; border: 1px solid var(--brass-lo); background: #1a100a;
-  color: var(--bone); font: 600 .85rem 'Oxanium', 'Arial Narrow', sans-serif;
-}
-.forge-talk { display: grid; gap: .5rem; padding: .8rem 1rem; border: 1px solid var(--edge); background: #120c08; }
-.forge-talk p { margin: 0; }
-.forge-talk-scene { color: var(--bone-dim); font-style: italic; font-size: var(--step--1); }
-.forge-talk-line { color: var(--bone); }
-.forge-who { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-weight: 600; color: #b9bce0; margin-right: .3rem; }
-.forge-thoughts { margin: 0; padding-left: 1.6rem; list-style: decimal; color: var(--faint); }
-.forge-thought {
-  display: block; width: 100%; text-align: left; padding: .3rem .45rem; cursor: pointer;
-  border: 1px solid transparent; background: none; color: #ffe08a; font: inherit;
-}
-.forge-thought:hover:not(:disabled), .forge-thought:focus-visible { border-color: var(--brass-lo); background: rgba(255,200,58,.06); outline: none; }
-.forge-thought:disabled { opacity: .4; cursor: default; }
-
 /* the room scene: a conduit lights for each stage that comes back */
 .forge-conduit { filter: drop-shadow(0 0 6px #ff7a2a); animation: forge-hum 2.6s ease-in-out infinite; }
 @keyframes forge-hum { 50% { opacity: .7; } }
+/* the station powering up: each conduit runs in turn, then the screens, then a glow */
+.forge-conduit.is-waking {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: forge-run .9s ease-out calc(var(--i) * .55s) forwards, forge-hum 2.6s ease-in-out calc(var(--i) * .55s + .9s) infinite;
+}
+@keyframes forge-run { to { stroke-dashoffset: 0; } }
+.forge-screen-on { opacity: 0; animation: forge-flicker .6s steps(3) calc(2.2s + var(--i) * .2s) forwards; }
+@keyframes forge-flicker { 0% { opacity: .2; } 40% { opacity: 0; } 100% { opacity: 1; } }
+.forge-wake-glow { opacity: 0; animation: forge-glow 2s ease-in 2.6s forwards; }
+@keyframes forge-glow { to { opacity: .08; } }
+
+/* the seat dialogue over the room scene (js/finale.js): line on top, speaker
+   framed in the middle, numbered replies below, teal like the old games */
+.cutscene {
+  position: fixed; inset: 0; z-index: 45; display: grid; grid-template-rows: auto 1fr auto;
+  background: linear-gradient(#000 0, rgba(0,0,0,.92) 18%, rgba(0,0,0,.25) 34%, rgba(0,0,0,.25) 64%, rgba(0,0,0,.92) 78%, #000 100%);
+  transition: background .9s ease; cursor: default;
+}
+.cutscene.is-powering { background: transparent; }
+.cutscene.is-powering > * { opacity: 0; }
+.cutscene > * { transition: opacity .7s ease; }
+.cs-top { padding: 2.2rem 1.5rem 0; text-align: center; max-width: 46rem; justify-self: center; min-height: 7.5rem; }
+.cs-who { margin: 0 0 .35rem; font: 600 .72rem/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #3e9e94; min-height: .72rem; }
+.cs-line { margin: 0; color: #5fe0d2; font-size: var(--step-1, 1.2rem); line-height: 1.45; text-shadow: 0 0 12px rgba(95,224,210,.25); }
+.cs-line.is-narration { color: #a8c8c4; font-style: italic; font-size: var(--step-0); }
+.cs-frame {
+  position: relative; align-self: center; justify-self: center; width: min(17rem, 52vw); aspect-ratio: 1;
+  border: 1px solid #2f6e68; background: radial-gradient(circle at 50% 40%, rgba(40,70,68,.55), rgba(4,8,10,.92) 70%);
+  box-shadow: 0 0 0 4px rgba(0,0,0,.6), 0 0 30px rgba(95,224,210,.12), inset 0 0 24px rgba(0,0,0,.8);
+}
+.cs-frame::before, .cs-frame::after { content: ''; position: absolute; width: 14px; height: 14px; border: 2px solid #5fe0d2; }
+.cs-frame::before { left: -6px; top: -6px; border-right: 0; border-bottom: 0; }
+.cs-frame::after { right: -6px; bottom: -6px; border-left: 0; border-top: 0; }
+.cs-figure { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+.cs-figure.is-on { opacity: 1; }
+.cs-figure svg { width: 100%; height: 100%; }
+.cs-name {
+  position: absolute; left: 50%; bottom: -1.6rem; transform: translateX(-50%); margin: 0; white-space: nowrap;
+  font: 600 .7rem/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #3e9e94;
+}
+.cs-bottom { padding: 0 1.5rem 2.4rem; display: grid; justify-items: center; min-height: 8rem; }
+.cs-replies { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; width: min(40rem, 100%); }
+.cs-reply {
+  display: block; width: 100%; text-align: left; padding: .35rem .6rem; cursor: pointer;
+  border: 1px solid transparent; background: none; color: #5fe0d2; font: inherit; font-size: var(--step-0);
+}
+.cs-reply:hover, .cs-reply:focus-visible { color: #c8fff8; border-color: #2f6e68; background: rgba(95,224,210,.07); outline: none; }
+.cs-num { color: #3e9e94; margin-right: .2rem; }
+.cutscene.is-waking { background: linear-gradient(#000 0, rgba(0,0,0,.9) 18%, rgba(255,122,42,.12) 45%, rgba(0,0,0,.9) 78%, #000 100%); }
 
 @media (max-width: 44rem) {
   .forge-strip { grid-template-columns: 1fr 1fr; }
@@ -912,6 +931,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 }
 @media (prefers-reduced-motion: reduce) {
   .forge-ghost-body, .forge-conduit { animation: none !important; }
+  .forge-conduit.is-waking { stroke-dashoffset: 0; }
+  .forge-screen-on, .forge-wake-glow { animation: none !important; opacity: 1; }
+  .forge-wake-glow { opacity: .08; }
 }
 
 /* --- journal -------------------------------------------------------------- */
@@ -2182,9 +2204,37 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     }
     return out.join("");
   }
-  function forgeChamber({ lit = 0 } = {}) {
+  function figureMasked() {
+    const W2 = "#e8e4da";
+    const W_DK = "#bdb6a6";
+    const LEATHER = "#7a5434";
+    const LEATHER_DK = "#4e3420";
+    const MASK = "#8a6240";
+    return `<g>
+    <rect x="-14" y="-10" width="12" height="10" rx="2" fill="${LEATHER_DK}" ${edge5}/>
+    <rect x="2" y="-10" width="12" height="10" rx="2" fill="${LEATHER_DK}" ${edge5}/>
+    <polygon points="-20,-58 0,-58 0,-9 -25,-9" fill="${W2}" ${edge5}/>
+    <polygon points="0,-58 20,-58 25,-9 0,-9" fill="${W_DK}" ${edge5}/>
+    <polygon points="-18,-98 18,-98 18,-56 -18,-56" fill="${W2}" ${edge5}/>
+    <path d="M-13 -96 L13 -96 L14 -68 Q0 -62 -14 -68 Z" fill="${LEATHER}" ${edge5}/>
+    <path d="M-13 -86 H13 M-14 -77 H14 M0 -96 V-65" stroke="${LEATHER_DK}" stroke-width="1.6"/>
+    <rect x="-19" y="-62" width="38" height="7" fill="${LEATHER_DK}" ${edge5}/>
+    <rect x="-5" y="-63.5" width="10" height="10" fill="${LEATHER}" ${edge5}/>
+    <polygon points="-18,-96 -30,-90 -34,-50 -21,-50 -18,-78" fill="${W_DK}" ${edge5}/>
+    <polygon points="18,-96 30,-90 34,-50 21,-50 18,-78" fill="${W_DK}" ${edge5}/>
+    <circle cx="-27" cy="-47" r="4" fill="${LEATHER_DK}" ${edge5}/>
+    <circle cx="27" cy="-47" r="4" fill="${LEATHER_DK}" ${edge5}/>
+    <path d="M-24 -92 Q-20 -104 0 -104 Q20 -104 24 -92 Q12 -88 0 -88 Q-12 -88 -24 -92 Z" fill="${W_DK}" ${edge5}/>
+    <path d="M-15 -100 Q-19 -132 0 -134 Q19 -132 15 -100 Q0 -94 -15 -100 Z" fill="${W2}" ${edge5}/>
+    <ellipse cx="0" cy="-115" rx="9.5" ry="12" fill="#17120d"/>
+    <path d="M-7.5 -123 Q0 -126 7.5 -123 L7 -109 Q0 -103 -7 -109 Z" fill="${MASK}" ${edge5}/>
+    <rect x="-5.5" y="-119" width="11" height="2.4" rx="1" fill="#1a1209"/>
+  </g>`;
+  }
+  function forgeChamber({ lit = 0, waking = false } = {}) {
     const ON = "#ff9a3c";
-    const conduit = (i, d) => `<path d="${d}" fill="none" stroke="${i < lit ? ON : "#1a1d24"}" stroke-width="${i < lit ? 5 : 4}"${i < lit ? ' class="forge-conduit"' : ""}/>`;
+    if (waking) lit = 4;
+    const conduit = (i, d) => `<path d="${d}" fill="none" stroke="${i < lit ? ON : "#1a1d24"}" stroke-width="${i < lit ? 5 : 4}"${i < lit ? ` class="forge-conduit${waking ? " is-waking" : ""}" pathLength="1" style="--i:${i}"` : ""}/>`;
     return `
     <defs>
       <linearGradient id="forge-hull" x1="0" y1="0" x2="0" y2="1">
@@ -2196,6 +2246,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       </radialGradient>
     </defs>
     <rect width="1000" height="620" fill="url(#forge-hull)"/>
+    ${waking ? '<rect class="forge-wake-glow" width="1000" height="620" fill="#ff7a2a"/>' : ""}
 
     <!-- hull ribs, curving in overhead -->
     ${[0, 1, 2, 3].map((k) => {
@@ -2205,7 +2256,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         fill="none" stroke="#151922" stroke-width="${16 - k * 3}"/>`;
     }).join("")}
 
-    <!-- four conduits along the hull, one per stage -->
+    <!-- three conduits along the hull, one per stage, and one round the dais -->
     ${conduit(0, "M250 150 Q500 70 750 150")}
     ${conduit(1, "M120 330 L235 300 M880 330 L765 300")}
     ${conduit(2, "M90 470 L215 420 M910 470 L785 420")}
@@ -2222,7 +2273,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     <g transform="translate(500 452)">
       <path d="M-70 0 L-58 -64 L58 -64 L70 0 Z" fill="#171a21" ${edge5}/>
       <path d="M-58 -64 L-40 -84 L40 -84 L58 -64 Z" fill="#20242d" ${edge5}/>
-      ${[-38, 0, 38].map((x) => `<rect x="${x - 14}" y="-56" width="28" height="18" rx="2" fill="${lit ? "#3a1c0c" : "#0a0c10"}" stroke="#2a2f3a" stroke-width="1.4"/>`).join("")}
+      ${[-38, 0, 38].map((x, k) => `<rect x="${x - 14}" y="-56" width="28" height="18" rx="2" fill="${waking ? "#ff9a3c" : lit ? "#3a1c0c" : "#0a0c10"}"${waking ? ` class="forge-screen-on" style="--i:${k}"` : ""} stroke="#2a2f3a" stroke-width="1.4"/>`).join("")}
       <circle cx="0" cy="-20" r="9" fill="${lit ? "#ff9a3c" : "#14171d"}" opacity="${lit ? 0.4 + lit * 0.12 : 1}" stroke="#2a2f3a" stroke-width="1.4"/>
     </g>
 
@@ -2299,7 +2350,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     kashyyyk: (st) => `<svg ${VB}>${shadowlands({ solved: !!st?.solved?.includes("kashyyyk") })}</svg>`,
     manaan: (st) => `<svg ${VB}>${rift({ solved: !!st?.solved?.includes("manaan"), beaconOn: !st?.puzzles?.manaan?.pulsed })}</svg>`,
     korriban: (st) => `<svg ${VB}>${valley({ solved: !!st?.solved?.includes("korriban") })}</svg>`,
-    forge: (st) => `<svg ${VB}>${forgeChamber({ lit: Number(st?.puzzles?.forge?.done) || 0 })}</svg>`
+    forge: (st, { waking = false } = {}) => `<svg ${VB}>${forgeChamber({ lit: Number(st?.puzzles?.forge?.done) || 0, waking })}</svg>`
   };
 
   // js/puzzles/dantooine.js
@@ -3558,8 +3609,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   var STAGES = [
     { id: "sun", name: "Solar draw" },
     { id: "battery", name: "Battery" },
-    { id: "floor", name: "Foundry floor" },
-    { id: "command", name: "Command" }
+    { id: "floor", name: "Foundry floor" }
   ];
   var POINTS = [
     { x: 50, y: 8, label: "top node" },
@@ -3634,9 +3684,11 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     'Red triangle, to the overseers: "Ask the yellow star. She was here."',
     "Unit 7 is not asked. Unit 7 is not asked. Unit 7 is not"
   ];
-  var SEATS = 6;
-  var EMPTY = 3;
+  var HANG_BACK = "Whoever shut this place down meant it to stay shut. If you sit there, I don\u2019t think either of us walks out the same.";
+  var SIT = "Take the empty seat.";
+  var SAT = "You sit at the front console. Deep below you, something huge hums once, then goes quiet.";
   var STIRRING = "Did you feel that? That was it barely stirring.";
+  var WAKES = "The thought is barely finished when the forge answers it.";
   var THOUGHTS = [
     { side: "light", text: "This should never wake again.", reply: "Sleep doesn\u2019t keep it safe. Someone will find it. Better it\u2019s us." },
     { side: "neutral", text: "It isn\u2019t mine to decide.", reply: "Nothing\u2019s decided. It\u2019s balanced on a point, and you\u2019re the only weight in the room." },
@@ -3657,11 +3709,6 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       "The numbers under the berths: you have seen that table before, on Kashyyyk. Each pod held one pair, and what each partner did, quiet or talking, decides how many years each one got.",
       "One of them never left her pod: look at which berth she is lying in, and ask who says otherwise. The one who killed Venn lies about everyone.",
       "Green square 1, red triangle 0, white crescent 5, teal cross 2. The code is 1052."
-    ],
-    [
-      "Nothing here is a test you can fail. Take the empty seat at the front first.",
-      "He answers your doubts one at a time. Keep thinking until there is only one thought left.",
-      "\u201CImagine what I could build with it.\u201D"
     ]
   ];
   var stageOf = (saved) => Math.min(Math.max(Number(saved.done) || 0, 0), STAGES.length - 1);
@@ -3673,18 +3720,16 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
     hints: HINTS[0],
     hintScope: (saved) => `forge-${STAGES[stageOf(saved)].id}`,
     hintsFor: (saved) => HINTS[stageOf(saved)],
+    /** All three stages online: the seat dialogue is next (old four-stage saves stopped at 3 too). */
+    finaleDue: (saved) => (Number(saved.done) || 0) >= STAGES.length,
     render(api) {
       const saved = api.load();
       let done = stageOf(saved);
       let at = done;
       let onStar = saved.onStar || {};
       let pods = new Set(saved.pods || []);
-      let gone = saved.gone || [];
-      let seated = !!saved.seated;
       let entered = "";
       let picked = null;
-      let youPicked = false;
-      let solving = false;
       const root = el("div", { class: "forge-room" });
       const strip = el("div", { class: "forge-strip", role: "list" });
       const panel = el("div", { class: "forge-panel" });
@@ -3707,7 +3752,12 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         persist({});
         api.sfx.open();
         paintStrip();
-        if (done >= STAGES.length) return;
+        if (done >= STAGES.length) {
+          setTimeout(() => {
+            if (root.isConnected) api.finale();
+          }, 1800);
+          return;
+        }
         setTimeout(() => {
           if (root.isConnected) {
             at = done;
@@ -4011,107 +4061,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
           floorStage
         ];
       }
-      function drawSeat() {
-        const v = verdict();
-        const out = [card("<h4>Take the command seat</h4><p>Six seats around the console. Five are taken by what is left of their last crew: dust, and bones, and nothing else. One is empty.</p>")];
-        if (!seated) {
-          out.push(el("div", { class: "forge-talk" }, el(
-            "p",
-            { class: "forge-talk-line" },
-            el("span", { class: "forge-who" }, "Jedi Student"),
-            " (hanging back) \u201CWhoever shut this place down meant it to stay shut. If you sit there, I don\u2019t think either of us walks out the same.\u201D"
-          )));
-        }
-        const ring = el("div", { class: "forge-ring" }, el("div", { class: "forge-core", "aria-hidden": "true" }, "console"));
-        for (let i = 0; i < SEATS; i++) {
-          const a = i / SEATS * Math.PI * 2 - Math.PI / 2;
-          const empty = i === EMPTY;
-          const s = el("button", {
-            class: `forge-seat${empty ? seated ? " is-you" : " is-empty" : ""}`,
-            type: "button",
-            style: `left:${50 + 38 * Math.cos(a)}%; top:${50 + 38 * Math.sin(a)}%`
-          }, empty ? seated ? "You" : "empty" : "dust & bones");
-          s.addEventListener("click", () => {
-            if (seated || solving) return;
-            if (!youPicked) {
-              say(v, empty ? "Click yourself first, then the seat." : "Taken. It has been taken for a very long time.");
-              return;
-            }
-            if (!empty) {
-              say(v, "Taken. It has been taken for a very long time.");
-              return;
-            }
-            seated = true;
-            youPicked = false;
-            api.sfx.thud();
-            persist({ seated });
-            draw();
-          });
-          ring.append(s);
-        }
-        out.push(ring);
-        if (!seated) {
-          const you = el("button", { class: `forge-you${youPicked ? " picked" : ""}`, type: "button" }, "You");
-          you.addEventListener("click", () => {
-            youPicked = !youPicked;
-            api.sfx.pick();
-            draw();
-          });
-          out.push(el("div", { class: "stack", style: "justify-content:center" }, el("span", { class: "muted-note" }, "Click yourself, then a seat."), you));
-        } else {
-          out.push(dialogue(v));
-        }
-        out.push(v);
-        return out;
-      }
-      function dialogue(v) {
-        const last = THOUGHTS.find((t) => t.side === gone[gone.length - 1]);
-        const left = THOUGHTS.filter((t) => !gone.includes(t.side));
-        const said = solving ? "\u2026" : last ? last.reply : STIRRING;
-        const list = el("ol", { class: "forge-thoughts" }, ...left.map((t) => {
-          const b = el("button", { class: "forge-thought", type: "button", disabled: solving }, t.text);
-          b.addEventListener("click", () => think(t, v));
-          return el("li", {}, b);
-        }));
-        const onKey = (e) => {
-          if (!list.isConnected) {
-            document.removeEventListener("keydown", onKey);
-            return;
-          }
-          if (solving || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-          const t = left[Number(e.key) - 1];
-          if (!t) return;
-          e.preventDefault();
-          document.removeEventListener("keydown", onKey);
-          think(t, v);
-        };
-        document.addEventListener("keydown", onKey);
-        return el(
-          "div",
-          { class: "forge-talk" },
-          el("p", { class: "forge-talk-scene" }, "You sit at the front console. Deep below you, something huge hums once, then goes quiet."),
-          el("p", { class: "forge-talk-line" }, el("span", { class: "forge-who" }, "Jedi Student"), ` \u201C${said}\u201D`),
-          el("p", { class: "forge-label" }, solving ? "Your thoughts" : "Your thoughts (click one, or press its number)"),
-          list
-        );
-      }
-      function think(t, v) {
-        if (solving) return;
-        if (t.side === "dark") {
-          solving = true;
-          api.sfx.doom();
-          draw("The thought is barely finished when the forge answers it.", true);
-          setTimeout(() => api.solve(), 2600);
-          return;
-        }
-        api.sfx.click();
-        gone = [...gone, t.side];
-        persist({ gone });
-        draw();
-      }
       function draw(note, ok = false) {
         paintStrip();
-        const parts = [drawStar, drawBattery, drawFloor, drawSeat][at]();
+        const parts = [drawStar, drawBattery, drawFloor][at]();
         panel.replaceChildren(...parts);
         if (note) {
           const v = panel.querySelector(":scope > .verdict") || panel.querySelector(".verdict");
@@ -4335,6 +4287,143 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   var roomById = (id) => ROOMS.find((r) => r.id === id);
   var roomIndex = (id) => ROOMS.findIndex((r) => r.id === id);
 
+  // js/finale.js
+  var PORTRAIT = 'viewBox="-46 -142 92 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"';
+  var finaleIsOn = () => !!document.getElementById("cutscene");
+  function endFinale() {
+    document.getElementById("cutscene")?.remove();
+  }
+  function playFinale({ saved, save: save2, sfx: sfx2, done, still = false }) {
+    endFinale();
+    let sat = !!(saved.sat || saved.seated);
+    let gone = [...saved.gone || []];
+    const pace = (ms) => still ? Math.min(ms, 400) : ms;
+    const line = el("p", { class: "cs-line", "aria-live": "polite" });
+    const who = el("p", { class: "cs-who" });
+    const top = el("div", { class: "cs-top" }, who, line);
+    const jedi = el("div", { class: "cs-figure", html: `<svg ${PORTRAIT}>${jediFigure()}</svg>` });
+    const you = el("div", { class: "cs-figure", html: `<svg ${PORTRAIT}>${figureMasked()}</svg>` });
+    const name = el("p", { class: "cs-name" });
+    const frame = el("div", { class: "cs-frame" }, jedi, you, name);
+    const replies = el("ol", { class: "cs-replies" });
+    const root = el("div", {
+      id: "cutscene",
+      class: "cutscene is-powering",
+      role: "dialog",
+      "aria-modal": "true",
+      "aria-label": "The command seat"
+    }, top, frame, el("div", { class: "cs-bottom" }, replies));
+    document.body.append(root);
+    let skip = null;
+    const wait = (ms) => new Promise((r) => {
+      const t = setTimeout(() => {
+        skip = null;
+        r();
+      }, pace(ms));
+      skip = () => {
+        clearTimeout(t);
+        skip = null;
+        r();
+      };
+    });
+    let choose = null;
+    root.addEventListener("click", (e) => {
+      if (!e.target.closest(".cs-reply") && skip) skip();
+    });
+    const onKey = (e) => {
+      if (!root.isConnected) {
+        document.removeEventListener("keydown", onKey);
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (choose && /^[1-9]$/.test(e.key)) {
+        e.preventDefault();
+        choose(Number(e.key) - 1);
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && skip) {
+        e.preventDefault();
+        skip();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    const show = (speaker) => {
+      jedi.classList.toggle("is-on", speaker === "jedi");
+      you.classList.toggle("is-on", speaker === "you");
+      name.textContent = speaker === "jedi" ? "Jedi Student" : speaker === "you" ? "You" : "";
+    };
+    const speak = (text) => {
+      show("jedi");
+      who.textContent = "Jedi Student";
+      line.className = "cs-line";
+      line.textContent = `\u201C${text}\u201D`;
+    };
+    const narrate = (text, speaker) => {
+      show(speaker);
+      who.textContent = "";
+      line.className = "cs-line is-narration";
+      line.textContent = text;
+    };
+    const ask = (texts) => new Promise((r) => {
+      show("you");
+      choose = (i) => {
+        if (i < 0 || i >= texts.length) return;
+        choose = null;
+        replies.replaceChildren();
+        sfx2.click();
+        r(i);
+      };
+      replies.replaceChildren(...texts.map((t, i) => {
+        const b = el("button", { class: "cs-reply", type: "button" }, el("span", { class: "cs-num" }, `${i + 1}.`), ` ${t}`);
+        b.addEventListener("click", () => choose?.(i));
+        return el("li", {}, b);
+      }));
+      replies.querySelector("button")?.focus();
+    });
+    const alive = () => root.isConnected;
+    (async () => {
+      await wait(3400);
+      if (!alive()) return;
+      root.classList.remove("is-powering");
+      sfx2.open();
+      await wait(900);
+      if (!alive()) return;
+      if (!sat) {
+        speak(HANG_BACK);
+        await wait(1800);
+        if (!alive()) return;
+        await ask([`[${SIT}]`]);
+        if (!alive()) return;
+        sat = true;
+        save2({ sat });
+        sfx2.thud();
+        narrate(SAT, "you");
+        await wait(3600);
+        if (!alive()) return;
+      }
+      for (; ; ) {
+        const last = THOUGHTS.find((t2) => t2.side === gone[gone.length - 1]);
+        speak(last ? last.reply : STIRRING);
+        await wait(1800);
+        if (!alive()) return;
+        const left = THOUGHTS.filter((t2) => !gone.includes(t2.side));
+        const t = left[await ask(left.map((x) => x.text))];
+        if (!alive()) return;
+        if (t.side === "dark") break;
+        gone = [...gone, t.side];
+        save2({ gone });
+      }
+      sfx2.doom();
+      root.classList.add("is-waking");
+      narrate(WAKES, "jedi");
+      await wait(2600);
+      if (!alive()) return;
+      endFinale();
+      done();
+    })();
+    return root;
+  }
+
   // js/game.js
   var ticker = null;
   var warned = false;
@@ -4412,7 +4501,8 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   function paintScene(room, extra = {}) {
     const st = get();
     const intro = !!room.intro && !(st.seen || []).includes(room.id);
-    $("#scene").innerHTML = room.scene(st, { intro, ...extra });
+    const finale = finaleDue(room);
+    $("#scene").innerHTML = room.scene(st, { intro, waking: finale, ...extra });
     $("#scene-caption").textContent = room.caption;
     const layer = $("#hotspots");
     const shown = room.hotspots.filter((h) => !h.who || stillInside(st, h.who));
@@ -4437,6 +4527,21 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       setTimeout(() => showIntro(room), still ? 0 : 2100);
     }
+    if (finale && !finaleIsOn() && !overlayIsOpen()) startFinale(room);
+  }
+  function finaleDue(room) {
+    const st = get();
+    return !!room.puzzle.finaleDue?.(puzzleState(room.id)) && !st.solved.includes(room.id) && !st.finished;
+  }
+  function startFinale(room) {
+    sfx.thunder();
+    playFinale({
+      saved: puzzleState(room.id),
+      save: (patch) => puzzleState(room.id, patch),
+      sfx,
+      still: !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+      done: () => solveRoom(room)
+    });
   }
   function showIntro(room) {
     if (get().currentRoom !== room.id) return;
@@ -4460,6 +4565,10 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   }
   function openPuzzle(room) {
     const st = get();
+    if (finaleDue(room)) {
+      if (!finaleIsOn()) startFinale(room);
+      return;
+    }
     if (st.solved.includes(room.id)) {
       openOverlay(room.puzzle.title, el(
         "div",
@@ -4478,7 +4587,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       solve: () => {
         closeOverlay();
         solveRoom(room);
-      }
+      },
+      finale: () => closeOverlay()
+      // the scene repaints, sees the forge is ready and plays the last scene
     };
     const body = el(
       "div",
@@ -4597,6 +4708,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   }
   function finish(how) {
     stopClock();
+    endFinale();
     const st = get();
     update({ finished: how });
     clearSave();

@@ -6,6 +6,7 @@ import { $, el, showScreen, openOverlay, closeOverlay, overlayIsOpen, toast, mms
 import { ROOMS, roomById, roomIndex } from './rooms.js';
 import { ITEMS, ITEM_ORDER } from './items.js';
 import { stillInside } from './scenes.js';
+import { playFinale, finaleIsOn, endFinale } from './finale.js';
 
 let ticker = null;
 let warned = false;
@@ -101,7 +102,8 @@ function paintScene(room, extra = {}) {
   const st = S.get();
   // a room's intro (animation plus one line) plays on the first visit only
   const intro = !!room.intro && !(st.seen || []).includes(room.id);
-  $('#scene').innerHTML = room.scene(st, { intro, ...extra });
+  const finale = finaleDue(room);
+  $('#scene').innerHTML = room.scene(st, { intro, waking: finale, ...extra });
   $('#scene-caption').textContent = room.caption;
 
   const layer = $('#hotspots');
@@ -130,6 +132,27 @@ function paintScene(room, extra = {}) {
     const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     setTimeout(() => showIntro(room), still ? 0 : 2100);
   }
+
+  // the forge's last stage is done: the station powers up, then the seat dialogue
+  if (finale && !finaleIsOn() && !overlayIsOpen()) startFinale(room);
+}
+
+/* --- the forge's last scene ------------------------------------------------ */
+
+function finaleDue(room) {
+  const st = S.get();
+  return !!room.puzzle.finaleDue?.(S.puzzleState(room.id)) && !st.solved.includes(room.id) && !st.finished;
+}
+
+function startFinale(room) {
+  A.sfx.thunder();
+  playFinale({
+    saved: S.puzzleState(room.id),
+    save: (patch) => S.puzzleState(room.id, patch),
+    sfx: A.sfx,
+    still: !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+    done: () => solveRoom(room),
+  });
 }
 
 function showIntro(room) {
@@ -154,6 +177,7 @@ export function goTo(roomId) {
 
 function openPuzzle(room) {
   const st = S.get();
+  if (finaleDue(room)) { if (!finaleIsOn()) startFinale(room); return; }
   if (st.solved.includes(room.id)) {
     openOverlay(room.puzzle.title, el('div', { class: 'vellum' },
       el('p', {}, 'Done. The ruin has given up what it knew, and there is nothing left here for you.')));
@@ -168,6 +192,7 @@ function openPuzzle(room) {
     save: (patch) => S.puzzleState(room.id, patch),
     wrong: () => A.sfx.wrong(),
     solve: () => { closeOverlay(); solveRoom(room); },
+    finale: () => closeOverlay(),   // the scene repaints, sees the forge is ready and plays the last scene
   };
 
   const body = el('div', {},
@@ -276,6 +301,7 @@ export function openJournal() {
 
 export function finish(how) {
   stopClock();
+  endFinale();
   const st = S.get();
   S.update({ finished: how });
   S.clearSave();

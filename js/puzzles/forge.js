@@ -11,9 +11,11 @@
  *   3. Foundry floor, "the murdered settler" (Kashyyyk's table of years).
  *      Seven echoes, a droid's log and a body in one berth; the console
  *      wants the years four workers were held. Code 1052.
- *   4. Command seat (Korriban: room for one more). Sit in the empty seat, then
- *      a conversation with the Jedi Student. Your thoughts are the choices;
- *      only the dark one wakes the forge. No penalty in this stage.
+ *
+ * When all three are online the puzzle closes. The station powers up in the
+ * room scene and a dialogue with the Jedi Student plays over it (js/finale.js,
+ * with the lines below): Korriban's "room for one more", the empty seat.
+ * Your thoughts are the choices; only the dark one wakes the forge.
  *
  * Progress is saved per stage. Hints follow the stage you are on.
  */
@@ -25,7 +27,6 @@ export const STAGES = [
   { id: 'sun', name: 'Solar draw' },
   { id: 'battery', name: 'Battery' },
   { id: 'floor', name: 'Foundry floor' },
-  { id: 'command', name: 'Command' },
 ];
 
 /* --- 1: the star ----------------------------------------------------------- */
@@ -130,11 +131,13 @@ const LOG = [
   'Unit 7 is not asked. Unit 7 is not asked. Unit 7 is not',
 ];
 
-/* --- 4: the command seat --------------------------------------------------- */
+/* --- the command seat: the dialogue after the last stage (js/finale.js) ----- */
 
-const SEATS = 6;
-const EMPTY = 3; // the front seat, facing the console
-const STIRRING = 'Did you feel that? That was it barely stirring.';
+export const HANG_BACK = 'Whoever shut this place down meant it to stay shut. If you sit there, I don’t think either of us walks out the same.';
+export const SIT = 'Take the empty seat.';
+export const SAT = 'You sit at the front console. Deep below you, something huge hums once, then goes quiet.';
+export const STIRRING = 'Did you feel that? That was it barely stirring.';
+export const WAKES = 'The thought is barely finished when the forge answers it.';
 export const THOUGHTS = [
   { side: 'light',   text: 'This should never wake again.',       reply: 'Sleep doesn’t keep it safe. Someone will find it. Better it’s us.' },
   { side: 'neutral', text: 'It isn’t mine to decide.',            reply: 'Nothing’s decided. It’s balanced on a point, and you’re the only weight in the room.' },
@@ -159,11 +162,6 @@ const HINTS = [
     'One of them never left her pod: look at which berth she is lying in, and ask who says otherwise. The one who killed Venn lies about everyone.',
     'Green square 1, red triangle 0, white crescent 5, teal cross 2. The code is 1052.',
   ],
-  [
-    'Nothing here is a test you can fail. Take the empty seat at the front first.',
-    'He answers your doubts one at a time. Keep thinking until there is only one thought left.',
-    '“Imagine what I could build with it.”',
-  ],
 ];
 
 const stageOf = (saved) => Math.min(Math.max(Number(saved.done) || 0, 0), STAGES.length - 1);
@@ -176,19 +174,17 @@ export default {
   hints: HINTS[0],
   hintScope: (saved) => `forge-${STAGES[stageOf(saved)].id}`,
   hintsFor: (saved) => HINTS[stageOf(saved)],
+  /** All three stages online: the seat dialogue is next (old four-stage saves stopped at 3 too). */
+  finaleDue: (saved) => (Number(saved.done) || 0) >= STAGES.length,
 
   render(api) {
     const saved = api.load();
-    let done = stageOf(saved);             // stages finished (0–3; 4 only once solved)
+    let done = stageOf(saved);             // stages finished (0–2; 3 means the dialogue is next)
     let at = done;                         // stage on screen
     let onStar = saved.onStar || {};       // pointIndex -> itemId
     let pods = new Set(saved.pods || []);
-    let gone = saved.gone || [];           // thought sides already answered, in order
-    let seated = !!saved.seated;
     let entered = '';
     let picked = null;
-    let youPicked = false;
-    let solving = false;
 
     const root = el('div', { class: 'forge-room' });
     const strip = el('div', { class: 'forge-strip', role: 'list' });
@@ -211,7 +207,8 @@ export default {
       persist({});
       api.sfx.open();
       paintStrip();
-      if (done >= STAGES.length) return;
+      // the last stage closes the puzzle; the room scene takes it from there
+      if (done >= STAGES.length) { setTimeout(() => { if (root.isConnected) api.finale(); }, 1800); return; }
       setTimeout(() => { if (root.isConnected) { at = done; draw(); } }, 1400);
     }
 
@@ -423,86 +420,9 @@ export default {
       ];
     }
 
-    /* 4 — the command seat */
-    function drawSeat() {
-      const v = verdict();
-      const out = [card('<h4>Take the command seat</h4><p>Six seats around the console. Five are taken by what is left of their last crew: dust, and bones, and nothing else. One is empty.</p>')];
-      if (!seated) {
-        out.push(el('div', { class: 'forge-talk' }, el('p', { class: 'forge-talk-line' },
-          el('span', { class: 'forge-who' }, 'Jedi Student'), ' (hanging back) “Whoever shut this place down meant it to stay shut. If you sit there, I don’t think either of us walks out the same.”')));
-      }
-      const ring = el('div', { class: 'forge-ring' }, el('div', { class: 'forge-core', 'aria-hidden': 'true' }, 'console'));
-      for (let i = 0; i < SEATS; i++) {
-        const a = (i / SEATS) * Math.PI * 2 - Math.PI / 2;
-        const empty = i === EMPTY;
-        const s = el('button', {
-          class: `forge-seat${empty ? (seated ? ' is-you' : ' is-empty') : ''}`, type: 'button',
-          style: `left:${50 + 38 * Math.cos(a)}%; top:${50 + 38 * Math.sin(a)}%`,
-        }, empty ? (seated ? 'You' : 'empty') : 'dust & bones');
-        s.addEventListener('click', () => {
-          if (seated || solving) return;
-          if (!youPicked) { say(v, empty ? 'Click yourself first, then the seat.' : 'Taken. It has been taken for a very long time.'); return; }
-          if (!empty) { say(v, 'Taken. It has been taken for a very long time.'); return; }
-          seated = true; youPicked = false; api.sfx.thud(); persist({ seated }); draw();
-        });
-        ring.append(s);
-      }
-      out.push(ring);
-      if (!seated) {
-        const you = el('button', { class: `forge-you${youPicked ? ' picked' : ''}`, type: 'button' }, 'You');
-        you.addEventListener('click', () => { youPicked = !youPicked; api.sfx.pick(); draw(); });
-        out.push(el('div', { class: 'stack', style: 'justify-content:center' }, el('span', { class: 'muted-note' }, 'Click yourself, then a seat.'), you));
-      } else {
-        out.push(dialogue(v));
-      }
-      out.push(v);
-      return out;
-    }
-
-    function dialogue(v) {
-      const last = THOUGHTS.find((t) => t.side === gone[gone.length - 1]);
-      const left = THOUGHTS.filter((t) => !gone.includes(t.side));
-      const said = solving ? '…' : last ? last.reply : STIRRING;
-      const list = el('ol', { class: 'forge-thoughts' }, ...left.map((t) => {
-        const b = el('button', { class: 'forge-thought', type: 'button', disabled: solving }, t.text);
-        b.addEventListener('click', () => think(t, v));
-        return el('li', {}, b);
-      }));
-      const onKey = (e) => {
-        if (!list.isConnected) { document.removeEventListener('keydown', onKey); return; }
-        if (solving || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-        const t = left[Number(e.key) - 1];
-        if (!t) return;
-        e.preventDefault();
-        document.removeEventListener('keydown', onKey);
-        think(t, v);
-      };
-      document.addEventListener('keydown', onKey);
-      return el('div', { class: 'forge-talk' },
-        el('p', { class: 'forge-talk-scene' }, 'You sit at the front console. Deep below you, something huge hums once, then goes quiet.'),
-        el('p', { class: 'forge-talk-line' }, el('span', { class: 'forge-who' }, 'Jedi Student'), ` “${said}”`),
-        el('p', { class: 'forge-label' }, solving ? 'Your thoughts' : 'Your thoughts (click one, or press its number)'),
-        list);
-    }
-
-    function think(t, v) {
-      if (solving) return;
-      if (t.side === 'dark') {
-        solving = true;
-        api.sfx.doom();
-        draw('The thought is barely finished when the forge answers it.', true);
-        setTimeout(() => api.solve(), 2600);
-        return;
-      }
-      api.sfx.click();
-      gone = [...gone, t.side];
-      persist({ gone });
-      draw();
-    }
-
     function draw(note, ok = false) {
       paintStrip();
-      const parts = [drawStar, drawBattery, drawFloor, drawSeat][at]();
+      const parts = [drawStar, drawBattery, drawFloor][at]();
       panel.replaceChildren(...parts);
       if (note) {
         const v = panel.querySelector(':scope > .verdict') || panel.querySelector('.verdict');

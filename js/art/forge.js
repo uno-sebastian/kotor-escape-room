@@ -1,8 +1,9 @@
 /**
  * The forge's control chamber: a dark hull, dead consoles in the middle, and
  * a ring of six seats around them. Five hold what is left of their last crew;
- * the front one is empty. Four conduits run along the hull, one per stage of
- * the room, and light up as each stage comes back online.
+ * the front one is empty. Three conduits run along the hull, one per stage of
+ * the room, and light up as each stage comes back online; the fourth, round
+ * the dais, comes on when the station powers up (`waking`).
  */
 
 import { jediFigure } from './korriban.js';
@@ -42,10 +43,45 @@ function seats(front) {
   return out.join('');
 }
 
-/** The chamber. `lit` is how many stages are online (0–4). */
-export function forgeChamber({ lit = 0 } = {}) {
+/**
+ * You, at the end: a hooded figure in a plain mask, so nobody can say who is
+ * under it. White hood and robes, a brown face mask with one dark slit,
+ * brown leather over the chest and a leather belt. Feet at (0, 0), about
+ * 130 tall, the same build as the Jedi Student.
+ */
+export function figureMasked() {
+  const W = '#e8e4da';
+  const W_DK = '#bdb6a6';
+  const LEATHER = '#7a5434';
+  const LEATHER_DK = '#4e3420';
+  const MASK = '#8a6240';
+  return `<g>
+    <rect x="-14" y="-10" width="12" height="10" rx="2" fill="${LEATHER_DK}" ${edge}/>
+    <rect x="2" y="-10" width="12" height="10" rx="2" fill="${LEATHER_DK}" ${edge}/>
+    <polygon points="-20,-58 0,-58 0,-9 -25,-9" fill="${W}" ${edge}/>
+    <polygon points="0,-58 20,-58 25,-9 0,-9" fill="${W_DK}" ${edge}/>
+    <polygon points="-18,-98 18,-98 18,-56 -18,-56" fill="${W}" ${edge}/>
+    <path d="M-13 -96 L13 -96 L14 -68 Q0 -62 -14 -68 Z" fill="${LEATHER}" ${edge}/>
+    <path d="M-13 -86 H13 M-14 -77 H14 M0 -96 V-65" stroke="${LEATHER_DK}" stroke-width="1.6"/>
+    <rect x="-19" y="-62" width="38" height="7" fill="${LEATHER_DK}" ${edge}/>
+    <rect x="-5" y="-63.5" width="10" height="10" fill="${LEATHER}" ${edge}/>
+    <polygon points="-18,-96 -30,-90 -34,-50 -21,-50 -18,-78" fill="${W_DK}" ${edge}/>
+    <polygon points="18,-96 30,-90 34,-50 21,-50 18,-78" fill="${W_DK}" ${edge}/>
+    <circle cx="-27" cy="-47" r="4" fill="${LEATHER_DK}" ${edge}/>
+    <circle cx="27" cy="-47" r="4" fill="${LEATHER_DK}" ${edge}/>
+    <path d="M-24 -92 Q-20 -104 0 -104 Q20 -104 24 -92 Q12 -88 0 -88 Q-12 -88 -24 -92 Z" fill="${W_DK}" ${edge}/>
+    <path d="M-15 -100 Q-19 -132 0 -134 Q19 -132 15 -100 Q0 -94 -15 -100 Z" fill="${W}" ${edge}/>
+    <ellipse cx="0" cy="-115" rx="9.5" ry="12" fill="#17120d"/>
+    <path d="M-7.5 -123 Q0 -126 7.5 -123 L7 -109 Q0 -103 -7 -109 Z" fill="${MASK}" ${edge}/>
+    <rect x="-5.5" y="-119" width="11" height="2.4" rx="1" fill="#1a1209"/>
+  </g>`;
+}
+
+/** The chamber. `lit` is how many stages are online (0–3); `waking` plays the station powering up. */
+export function forgeChamber({ lit = 0, waking = false } = {}) {
   const ON = '#ff9a3c';
-  const conduit = (i, d) => `<path d="${d}" fill="none" stroke="${i < lit ? ON : '#1a1d24'}" stroke-width="${i < lit ? 5 : 4}"${i < lit ? ' class="forge-conduit"' : ''}/>`;
+  if (waking) lit = 4;
+  const conduit = (i, d) => `<path d="${d}" fill="none" stroke="${i < lit ? ON : '#1a1d24'}" stroke-width="${i < lit ? 5 : 4}"${i < lit ? ` class="forge-conduit${waking ? ' is-waking' : ''}" pathLength="1" style="--i:${i}"` : ''}/>`;
   return `
     <defs>
       <linearGradient id="forge-hull" x1="0" y1="0" x2="0" y2="1">
@@ -57,6 +93,7 @@ export function forgeChamber({ lit = 0 } = {}) {
       </radialGradient>
     </defs>
     <rect width="1000" height="620" fill="url(#forge-hull)"/>
+    ${waking ? '<rect class="forge-wake-glow" width="1000" height="620" fill="#ff7a2a"/>' : ''}
 
     <!-- hull ribs, curving in overhead -->
     ${[0, 1, 2, 3].map((k) => {
@@ -66,7 +103,7 @@ export function forgeChamber({ lit = 0 } = {}) {
         fill="none" stroke="#151922" stroke-width="${16 - k * 3}"/>`;
     }).join('')}
 
-    <!-- four conduits along the hull, one per stage -->
+    <!-- three conduits along the hull, one per stage, and one round the dais -->
     ${conduit(0, 'M250 150 Q500 70 750 150')}
     ${conduit(1, 'M120 330 L235 300 M880 330 L765 300')}
     ${conduit(2, 'M90 470 L215 420 M910 470 L785 420')}
@@ -83,7 +120,7 @@ export function forgeChamber({ lit = 0 } = {}) {
     <g transform="translate(500 452)">
       <path d="M-70 0 L-58 -64 L58 -64 L70 0 Z" fill="#171a21" ${edge}/>
       <path d="M-58 -64 L-40 -84 L40 -84 L58 -64 Z" fill="#20242d" ${edge}/>
-      ${[-38, 0, 38].map((x) => `<rect x="${x - 14}" y="-56" width="28" height="18" rx="2" fill="${lit ? '#3a1c0c' : '#0a0c10'}" stroke="#2a2f3a" stroke-width="1.4"/>`).join('')}
+      ${[-38, 0, 38].map((x, k) => `<rect x="${x - 14}" y="-56" width="28" height="18" rx="2" fill="${waking ? '#ff9a3c' : lit ? '#3a1c0c' : '#0a0c10'}"${waking ? ` class="forge-screen-on" style="--i:${k}"` : ''} stroke="#2a2f3a" stroke-width="1.4"/>`).join('')}
       <circle cx="0" cy="-20" r="9" fill="${lit ? '#ff9a3c' : '#14171d'}" opacity="${lit ? 0.4 + lit * 0.12 : 1}" stroke="#2a2f3a" stroke-width="1.4"/>
     </g>
 

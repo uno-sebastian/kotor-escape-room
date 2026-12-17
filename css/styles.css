@@ -762,7 +762,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-label { margin: 0; font: 600 .68rem/1.3 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
 
 /* the forge's schematic: one section per stage, lit as each comes online */
-.forge-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.forge-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
 .forge-sec {
   display: grid; gap: .1rem; text-align: left; padding: .45rem .7rem; cursor: pointer;
   border: 1px solid #2a2f3a; background: #0b0d12; color: #6a7386;
@@ -861,39 +861,58 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-slots.is-bad .forge-digit { border-color: var(--oxblood); color: var(--oxblood); }
 .forge-keys { justify-content: center; grid-template-columns: repeat(3, 1fr); }
 
-/* 4: the command seat */
-.forge-ring { position: relative; width: min(19rem, 80vw); aspect-ratio: 1; margin: 0 auto; }
-.forge-core {
-  position: absolute; left: 50%; top: 50%; width: 28%; aspect-ratio: 1; transform: translate(-50%, -50%);
-  display: grid; place-items: center; border: 2px dashed var(--brass-lo); border-radius: 50%;
-  color: var(--brass-lo); font: 600 .7rem 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .12em; text-transform: uppercase;
-}
-.forge-seat {
-  position: absolute; width: 4.6rem; height: 3.2rem; transform: translate(-50%, -50%); cursor: pointer;
-  border: 1px solid #3a3f46; background: #111318; color: #6a7386; font: .72rem 'Oxanium', 'Arial Narrow', sans-serif;
-}
-.forge-seat.is-empty { border-style: dashed; border-color: var(--brass-lo); color: var(--bone-dim); }
-.forge-seat.is-you { border-color: var(--brass); color: var(--brass); background: #2a1408; }
-.forge-you {
-  padding: .35rem .9rem; cursor: pointer; border: 1px solid var(--brass-lo); background: #1a100a;
-  color: var(--bone); font: 600 .85rem 'Oxanium', 'Arial Narrow', sans-serif;
-}
-.forge-talk { display: grid; gap: .5rem; padding: .8rem 1rem; border: 1px solid var(--edge); background: #120c08; }
-.forge-talk p { margin: 0; }
-.forge-talk-scene { color: var(--bone-dim); font-style: italic; font-size: var(--step--1); }
-.forge-talk-line { color: var(--bone); }
-.forge-who { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-weight: 600; color: #b9bce0; margin-right: .3rem; }
-.forge-thoughts { margin: 0; padding-left: 1.6rem; list-style: decimal; color: var(--faint); }
-.forge-thought {
-  display: block; width: 100%; text-align: left; padding: .3rem .45rem; cursor: pointer;
-  border: 1px solid transparent; background: none; color: #ffe08a; font: inherit;
-}
-.forge-thought:hover:not(:disabled), .forge-thought:focus-visible { border-color: var(--brass-lo); background: rgba(255,200,58,.06); outline: none; }
-.forge-thought:disabled { opacity: .4; cursor: default; }
-
 /* the room scene: a conduit lights for each stage that comes back */
 .forge-conduit { filter: drop-shadow(0 0 6px #ff7a2a); animation: forge-hum 2.6s ease-in-out infinite; }
 @keyframes forge-hum { 50% { opacity: .7; } }
+/* the station powering up: each conduit runs in turn, then the screens, then a glow */
+.forge-conduit.is-waking {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: forge-run .9s ease-out calc(var(--i) * .55s) forwards, forge-hum 2.6s ease-in-out calc(var(--i) * .55s + .9s) infinite;
+}
+@keyframes forge-run { to { stroke-dashoffset: 0; } }
+.forge-screen-on { opacity: 0; animation: forge-flicker .6s steps(3) calc(2.2s + var(--i) * .2s) forwards; }
+@keyframes forge-flicker { 0% { opacity: .2; } 40% { opacity: 0; } 100% { opacity: 1; } }
+.forge-wake-glow { opacity: 0; animation: forge-glow 2s ease-in 2.6s forwards; }
+@keyframes forge-glow { to { opacity: .08; } }
+
+/* the seat dialogue over the room scene (js/finale.js): line on top, speaker
+   framed in the middle, numbered replies below, teal like the old games */
+.cutscene {
+  position: fixed; inset: 0; z-index: 45; display: grid; grid-template-rows: auto 1fr auto;
+  background: linear-gradient(#000 0, rgba(0,0,0,.92) 18%, rgba(0,0,0,.25) 34%, rgba(0,0,0,.25) 64%, rgba(0,0,0,.92) 78%, #000 100%);
+  transition: background .9s ease; cursor: default;
+}
+.cutscene.is-powering { background: transparent; }
+.cutscene.is-powering > * { opacity: 0; }
+.cutscene > * { transition: opacity .7s ease; }
+.cs-top { padding: 2.2rem 1.5rem 0; text-align: center; max-width: 46rem; justify-self: center; min-height: 7.5rem; }
+.cs-who { margin: 0 0 .35rem; font: 600 .72rem/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #3e9e94; min-height: .72rem; }
+.cs-line { margin: 0; color: #5fe0d2; font-size: var(--step-1, 1.2rem); line-height: 1.45; text-shadow: 0 0 12px rgba(95,224,210,.25); }
+.cs-line.is-narration { color: #a8c8c4; font-style: italic; font-size: var(--step-0); }
+.cs-frame {
+  position: relative; align-self: center; justify-self: center; width: min(17rem, 52vw); aspect-ratio: 1;
+  border: 1px solid #2f6e68; background: radial-gradient(circle at 50% 40%, rgba(40,70,68,.55), rgba(4,8,10,.92) 70%);
+  box-shadow: 0 0 0 4px rgba(0,0,0,.6), 0 0 30px rgba(95,224,210,.12), inset 0 0 24px rgba(0,0,0,.8);
+}
+.cs-frame::before, .cs-frame::after { content: ''; position: absolute; width: 14px; height: 14px; border: 2px solid #5fe0d2; }
+.cs-frame::before { left: -6px; top: -6px; border-right: 0; border-bottom: 0; }
+.cs-frame::after { right: -6px; bottom: -6px; border-left: 0; border-top: 0; }
+.cs-figure { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
+.cs-figure.is-on { opacity: 1; }
+.cs-figure svg { width: 100%; height: 100%; }
+.cs-name {
+  position: absolute; left: 50%; bottom: -1.6rem; transform: translateX(-50%); margin: 0; white-space: nowrap;
+  font: 600 .7rem/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #3e9e94;
+}
+.cs-bottom { padding: 0 1.5rem 2.4rem; display: grid; justify-items: center; min-height: 8rem; }
+.cs-replies { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; width: min(40rem, 100%); }
+.cs-reply {
+  display: block; width: 100%; text-align: left; padding: .35rem .6rem; cursor: pointer;
+  border: 1px solid transparent; background: none; color: #5fe0d2; font: inherit; font-size: var(--step-0);
+}
+.cs-reply:hover, .cs-reply:focus-visible { color: #c8fff8; border-color: #2f6e68; background: rgba(95,224,210,.07); outline: none; }
+.cs-num { color: #3e9e94; margin-right: .2rem; }
+.cutscene.is-waking { background: linear-gradient(#000 0, rgba(0,0,0,.9) 18%, rgba(255,122,42,.12) 45%, rgba(0,0,0,.9) 78%, #000 100%); }
 
 @media (max-width: 44rem) {
   .forge-strip { grid-template-columns: 1fr 1fr; }
@@ -901,6 +920,9 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 }
 @media (prefers-reduced-motion: reduce) {
   .forge-ghost-body, .forge-conduit { animation: none !important; }
+  .forge-conduit.is-waking { stroke-dashoffset: 0; }
+  .forge-screen-on, .forge-wake-glow { animation: none !important; opacity: 1; }
+  .forge-wake-glow { opacity: .08; }
 }
 
 /* --- journal -------------------------------------------------------------- */

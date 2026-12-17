@@ -56,12 +56,12 @@ sailed to war) on the left and Kressh on the right.
 
 ## 6. The Forge
 
-Four stages, each saved as you go. Hints follow the stage you're on.
+Three stages, each saved as you go, then a dialogue. Hints follow the stage you're on.
 
 1. **Solar draw.** Lay the coordinates on the star in the order collected
    (Dantooine, Tatooine, Kashyyyk, Manaan, Korriban), each one a stroke of the
-   star on from the last. Any starting point, either direction. From the crown:
-   Dantooine crown, Tatooine lower right, Kashyyyk upper left, Manaan upper
+   star (the sun's long rays) on from the last. Any starting point, either
+   direction. From the top: Dantooine top, Tatooine lower right, Kashyyyk upper left, Manaan upper
    right, Korriban lower left.
 2. **Battery.** Connect Grassland, Oceanic and Arboreal (the life worlds).
 3. **Foundry floor: code 1052.** The pods are the Kashyyyk table
@@ -71,6 +71,8 @@ Four stages, each saved as you go. Hints follow the stage you're on.
    droid's log has him blaming her. White crescent (Mira) **5**: silent while
    Dace talked. Teal cross (Kel) **2**: he and Juna named each other.
    Believing Brask gives 1552 (Sefa talked) or 1055 (Kel kept quiet).
-4. **Command seat.** Click yourself, then the empty front seat. Light and
-   neutral thoughts get an answer and vanish, at no cost. "Imagine what I
-   could build with it." wakes the forge.
+4. **The seat dialogue** (not a stage: the puzzle closes, the station powers
+   up, and the scene plays over the room). Take the empty seat (reply 1).
+   Light and neutral thoughts get an answer and vanish, at no cost. "Imagine
+   what I could build with it." wakes the forge. Click, Enter or Space skips
+   a wait; 1–3 pick a reply.
