@@ -18,7 +18,7 @@
 import { el } from '../ui.js';
 import { hologram, holoPad } from '../art/kashyyyk.js';
 
-export const INTRO = 'What the builders knew is sealed here. Only one mind may open it. Answer as it would. Stray from the pattern, and my defenses wake.';
+export const INTRO = 'What this place knows is sealed inside it. Only one mind may open it. Answer as it would. Stray from the pattern, and my defenses wake.';
 
 export const QUESTIONS = [
   {

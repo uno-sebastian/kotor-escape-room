@@ -9,9 +9,9 @@ import korriban, { jediDatapad } from './puzzles/korriban.js';
 import forge from './puzzles/forge.js';
 
 export const STORY = [
-  'Dantooine. The Jedi Council has sent you down into a ruin under the hills, one they have kept sealed for longer than anyone can remember.',
+  'Dantooine. Under the hills there is a ruin that has been sealed for longer than anyone can remember. Somehow, you have found your way down into it.',
   'At the sealed door the Force shows you something that has not happened yet: a Jedi woman fighting at your side on a world of sand, and walking ahead of you, a face you know and cannot place.',
-  'Whatever the builders left down here points somewhere else. Follow it, world by world, and find out where that face is leading you.',
+  'Nobody knows who made this place, only that it is very, very old. Whatever is down here points somewhere else. Follow it, world by world, and find out where that face is leading you.',
 ];
 
 export const ROOMS = [

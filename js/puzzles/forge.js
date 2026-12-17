@@ -115,7 +115,7 @@ const HINTS = [
     'One way that works: Dantooine at the crown, Tatooine lower right, Kashyyyk upper left, Manaan upper right, Korriban lower left.',
   ],
   [
-    'Dantooine taught you which worlds the builders gave life and which they ended.',
+    'The Dantooine consoles told you which worlds were given life and which were ended.',
     'The forge feeds on life. Three pods, not six.',
     'Grassland, Oceanic and Arboreal. Nothing else.',
   ],

@@ -192,7 +192,7 @@ await sleep(1000);
 check('…and empties the pods', $$('#overlay-body .forge-pod.is-on').length === 0);
 $('.overlay-close').click(); await sleep(10);
 $('#btn-hint').click(); await sleep(20);
-check('the hint is for the stage you are on', txt($('#overlay-body')).includes('Dantooine taught you'));
+check('the hint is for the stage you are on', txt($('#overlay-body')).includes('Dantooine consoles told you'));
 $('.overlay-close').click(); await sleep(10);
 await sleep(320);
 S.load();

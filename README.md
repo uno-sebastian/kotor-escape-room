@@ -38,7 +38,7 @@ that (see *Building* below), or just push to GitHub Pages.
 
 | # | Room | Mechanic | Reward |
 |---|------|----------|--------|
-| 1 | Dantooine — The Ancient Ruins | Two consoles, either order: one wants the worlds the builders gave life, the other the worlds they ended. Pictures only appear after the first hint, and one wrong answer resets both | Coordinates — Dantooine |
+| 1 | Dantooine — The Ancient Ruins | Two consoles, either order: one wants the worlds the ruin says it gave life, the other the worlds it ended. Pictures only appear after the first hint, and one wrong answer resets both | Coordinates — Dantooine |
 | 2 | Tatooine — The Dune Sea | A river crossing under a collapsing roof. Lead a Czerka tech, a baby krayt dragon and a bantha cub out through a tunnel that takes you and one other per trip, without ever leaving the hatchling alone with either of the others. The trick is bringing someone back *in* | Coordinates — Tatooine |
 | 3 | Kashyyyk — The Shadowlands | A Rakatan machine asks three questions on a keypad and wants each answered the way one cold, self-serving mind would: a prisoner's dilemma, a broken enemy code, a famine. A wrong answer wakes its droids for a short fight, then the same question again | Coordinates — Kashyyyk |
 | 4 | Manaan — The Rift | Steer a submersible across a grid of currents that only stop at rock, to land exactly on a Rakatan dock. A sharks' nest blocks the short line: fire the hidden stun pulse (it also knocks out two Selkath beacons), or take the long way round | Coordinates — Manaan |

@@ -1,7 +1,7 @@
 /**
  * Room 1 — Dantooine, the ancient ruins.
  *
- * Two consoles, in either order. The left one asks which worlds the builders
+ * Two consoles, in either order. The left one asks which worlds the ruin's makers
  * brought life to; the right one asks which they brought death to. A correct
  * console closes and lights the floor channel under it. Both lit solves the
  * room. Any wrong answer resets BOTH consoles.
