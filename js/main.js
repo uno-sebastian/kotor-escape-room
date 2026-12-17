@@ -5,6 +5,7 @@ import * as A from './audio.js';
 import { $, showScreen, initOverlay, closeOverlay, toast, mmss, hintIcons } from './ui.js';
 import { STORY } from './rooms.js';
 import * as Game from './game.js';
+import { watchForPhrase } from './testmode.js';
 
 initOverlay();
 S.subscribe(() => { if ($('#screen-game').classList.contains('is-active')) Game.paint(); });
@@ -23,6 +24,21 @@ $('#btn-resume').addEventListener('click', () => {
   A.unlock();
   if (S.load()) enterGame();
 });
+
+/* --- test mode: type "kotor is the best" anywhere ----------------------------- */
+
+let testNext = false;   // typed before a run started: the next run is a test run
+watchForPhrase(() => {
+  const inGame = $('#screen-game').classList.contains('is-visible') && !S.get().finished;
+  if (!inGame) { testNext = true; toast('Test mode: the next run you start or resume is a test run.'); return; }
+  if (S.get().test) { toast('Test mode is already on for this run.'); return; }
+  startTest();
+});
+function startTest() {
+  A.sfx.hint();
+  S.update({ test: true });
+  toast('Test mode: every seal opens, and hints are free. This run is flagged as a test.', 4200);
+}
 
 $('#btn-gm').addEventListener('click', () => { A.unlock(); showScreen('screen-gm'); });
 $('#gm-back').addEventListener('click', () => showScreen('screen-title'));
@@ -48,7 +64,8 @@ function enterGame() {
   A.startAmbience();
   Game.paint();
   Game.startClock();
-  toast('Click anything that glows.', 4200);
+  if (testNext && !S.get().test) { testNext = false; startTest(); }
+  else toast('Click anything that glows.', 4200);
 }
 
 $('#btn-hint').addEventListener('click', () => Game.takeHint());

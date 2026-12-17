@@ -24,6 +24,7 @@ function blank() {
     seen: [],            // roomIds whose first-entry intro has already played
     muted: false,
     finished: null,      // 'escaped' | 'trapped'
+    test: false,         // test mode (the typed cheat): this run is flagged, never a normal one
   };
 }
 
@@ -118,7 +119,7 @@ export function clearSave() {
 
 export const isSolved = (roomId) => state.solved.includes(roomId);
 export const hasItem = (itemId) => state.items.includes(itemId);
-export const hintsLeft = () => MAX_HINTS - state.hintsUsed;
+export const hintsLeft = () => (state.test ? Infinity : MAX_HINTS - state.hintsUsed);
 
 /** Puzzle modules stash their own progress here without knowing about storage. */
 export function puzzleState(roomId, patch) {

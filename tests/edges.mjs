@@ -272,6 +272,44 @@ check('save is cleared after an ending', S.hasSave() === false);
 check('the last scene goes with it', !$('#cutscene'));
 check('rank for a loss', txt($$('#end-stats dd')[3]) === 'Stranded');
 
+console.log('\n— test mode (the typed cheat) —');
+const typePhrase = async (text) => { for (const c of text) key(c); await sleep(5); };
+$('#btn-again').click(); await sleep(20);
+$('#btn-begin').click(); await sleep(20);
+for (let i = 0; i < 3; i++) { $('#btn-story-next').click(); await sleep(10); }
+check('a normal run starts without it', S.get().test === false && $('#test-badge').hidden);
+await typePhrase('kotor is not the best');
+check('a near miss does nothing', S.get().test === false);
+await typePhrase('kotor is the best');
+check('typing the phrase turns test mode on', S.get().test === true && !$('#test-badge').hidden);
+check('every seal opens', $$('.room-seal:not([disabled])').length === 6);
+const tBefore = S.get().secondsLeft;
+for (let i = 0; i < 5; i++) { $('#btn-hint').click(); await sleep(10); $('.overlay-close').click(); await sleep(5); }
+check('hints are free and unlimited', S.get().hintsUsed === 0 && S.get().secondsLeft >= tBefore - 1
+  && !$('#btn-hint').disabled && S.get().journal.length === 5);
+Game.goTo('kashyyyk'); await sleep(10);
+check('any world can be picked', txt($('#hud-room')).startsWith('Kashyyyk'));
+$$('.room-seal')[5].click(); await sleep(10);
+check('the forge opens with the coordinates it needs', txt($('#hud-room')).startsWith('The Forge') && S.get().items.length === 5);
+Game.goTo('manaan'); await sleep(10);
+const posBefore = JSON.stringify(S.puzzleState('manaan'));
+$$('.hotspot').find((h) => txt(h).includes('submersible')).click(); await sleep(20);
+await typePhrase('kotor is the best');
+check('the phrase does not steer the sub', JSON.stringify(S.puzzleState('manaan')) === posBefore);
+$('.overlay-close').click(); await sleep(10);
+await sleep(320);
+check('the save is flagged as a test', JSON.parse(localStorage.getItem('kotor-escape-run-v1')).test === true);
+$('#btn-menu').click(); await sleep(10);
+findByText('#overlay-body button', 'Abandon').click(); await sleep(20);
+$('#btn-begin').click(); await sleep(20);
+check('a new run is a normal one again', S.get().test === false);
+$('#btn-again').click(); await sleep(10);
+await typePhrase('kotor is the best');
+$('#btn-begin').click(); await sleep(20);
+for (let i = 0; i < 3; i++) { $('#btn-story-next').click(); await sleep(10); }
+check('typed on the title screen, the next run is a test run', S.get().test === true && !$('#test-badge').hidden);
+Game.stopClock();
+
 console.log('\n— the game-master timer —');
 $('#btn-again').click(); await sleep(20);
 $('#btn-gm').click(); await sleep(20);

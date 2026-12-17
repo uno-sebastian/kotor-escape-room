@@ -15,6 +15,7 @@ let warned = false;
 
 export function isUnlocked(room) {
   const st = S.get();
+  if (st.test) return true;   // test mode: every seal opens
   if (room.needsAll) return ITEM_ORDER.every((i) => st.items.includes(i));
   const i = roomIndex(room.id);
   return i === 0 || st.solved.includes(ROOMS[i - 1].id);
@@ -66,6 +67,7 @@ export function paint() {
   // hints
   $('#hints').replaceChildren(...hintIcons(S.MAX_HINTS, st.hintsUsed));
   $('#btn-hint').disabled = S.hintsLeft() <= 0 || !!st.finished;
+  $('#test-badge').hidden = !st.test;
 
   // room seals
   const nav = $('#roomnav');
@@ -169,6 +171,11 @@ function showIntro(room) {
 export function goTo(roomId) {
   const room = roomById(roomId);
   if (!room || !isUnlocked(room)) return;
+  // test mode: hand over the coordinates the forge needs
+  const st = S.get();
+  if (st.test && room.needsAll && !ITEM_ORDER.every((i) => st.items.includes(i))) {
+    S.update({ items: [...ITEM_ORDER] }, { silent: true });
+  }
   S.update({ currentRoom: roomId });
   A.sfx.open();
 }
@@ -264,16 +271,17 @@ export function takeHint() {
   const tier = Math.min(hints.length - 1, st.hintTier[scope] || 0);
   const text = hints[tier];
 
+  // test mode: hints cost nothing and never run out
   S.update({
-    hintsUsed: st.hintsUsed + 1,
-    secondsLeft: Math.max(0, st.secondsLeft - S.HINT_PENALTY),
+    hintsUsed: st.test ? st.hintsUsed : st.hintsUsed + 1,
+    secondsLeft: st.test ? st.secondsLeft : Math.max(0, st.secondsLeft - S.HINT_PENALTY),
     hintTier: { ...st.hintTier, [scope]: tier + 1 },
     journal: [...st.journal, { id: `${scope}-hint-${tier}`, title: `${room.name} — through the Force`, text }],
   });
   A.sfx.hint();
   openOverlay('Through the Force', el('div', { class: 'vellum' },
     el('p', {}, text),
-    el('p', { class: 'muted-note' }, 'Three minutes, gone. Even the Force takes its time.')));
+    el('p', { class: 'muted-note' }, st.test ? 'Test mode: this one was free.' : 'Three minutes, gone. Even the Force takes its time.')));
 }
 
 /* --- journal -------------------------------------------------------------- */
@@ -320,7 +328,7 @@ export function finish(how) {
     el('div', {}, el('dt', {}, 'Time taken'), el('dd', {}, mmss(spent))),
     el('div', {}, el('dt', {}, 'Hints used'), el('dd', {}, `${st.hintsUsed} of ${S.MAX_HINTS}`)),
     el('div', {}, el('dt', {}, 'Rooms cleared'), el('dd', {}, `${st.solved.length} of ${ROOMS.length}`)),
-    el('div', {}, el('dt', {}, 'Rank'), el('dd', {}, rank(escaped, spent, st.hintsUsed))),
+    el('div', {}, el('dt', {}, 'Rank'), el('dd', {}, st.test ? 'Test run' : rank(escaped, spent, st.hintsUsed))),
   );
   showScreen('screen-end');
 }
