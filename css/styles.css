@@ -734,6 +734,28 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-panel { display: grid; gap: 1rem; }
 .forge-panel .pentagram { width: min(20rem, 74vw); }
 .forge-panel .offer-row { margin-top: 0; }
+/* the star as a sun: collector nodes at the tips of its rays, each named once filled */
+.forge-panel .forge-sun-board { margin-bottom: 1.1rem; }
+.forge-sun-board .point {
+  width: 3rem; height: 3rem; border-radius: .55rem; border: 1px solid #6a4a2a;
+  background: rgba(10,8,6,.88); box-shadow: 0 0 0 3px rgba(10,8,6,.6), inset 0 0 0 2px rgba(200,116,28,.15);
+}
+.forge-sun-board .point:hover:not(:disabled) { border-color: var(--brass); }
+.forge-sun-board .point.filled { border-color: var(--brass); background: rgba(40,24,8,.92); }
+.forge-sun-board .point:disabled { cursor: default; }
+.point-empty { width: .55rem; height: .55rem; border-radius: 50%; background: #6a4a2a; box-shadow: 0 0 6px rgba(200,116,28,.5); }
+.point-name, .offer-name {
+  font: 600 .62rem/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .06em; color: var(--brass);
+  white-space: nowrap; pointer-events: none;
+}
+.point-name { position: absolute; top: calc(100% + .25rem); left: 50%; transform: translateX(-50%); text-shadow: 0 0 4px #000, 0 0 2px #000; }
+.forge-panel .offer { width: 4.6rem; height: auto; display: grid; justify-items: center; gap: .25rem; }
+.forge-panel .offer svg { width: 2.4rem; height: 2.4rem; }
+.offer-name { color: var(--faint); }
+.offer.picked .offer-name { color: var(--brass); }
+.forge-sun-on { animation: forge-sun-pulse 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes forge-sun-pulse { 50% { filter: brightness(1.18); } }
+@media (prefers-reduced-motion: reduce) { .forge-sun-on { animation: none; } }
 .forge-card { padding: 1rem 1.3rem; }
 .forge-card h4 { font-size: var(--step-0); }
 .forge-card p { margin: 0; }

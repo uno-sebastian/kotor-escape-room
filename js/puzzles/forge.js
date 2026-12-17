@@ -32,11 +32,11 @@ export const STAGES = [
 
 // Point 0 is the crown; the rest run clockwise.
 const POINTS = [
-  { x: 50, y: 8, label: 'crown' },
-  { x: 89.9, y: 37, label: 'upper right' },
-  { x: 74.7, y: 84, label: 'lower right' },
-  { x: 25.3, y: 84, label: 'lower left' },
-  { x: 10.1, y: 37, label: 'upper left' },
+  { x: 50, y: 8, label: 'top node' },
+  { x: 89.9, y: 37, label: 'upper right node' },
+  { x: 74.7, y: 84, label: 'lower right node' },
+  { x: 25.3, y: 84, label: 'lower left node' },
+  { x: 10.1, y: 37, label: 'upper left node' },
 ];
 // One continuous stroke: crown → lower right → upper left → upper right → lower left.
 export const STROKE = [0, 2, 4, 1, 3];
@@ -49,6 +49,41 @@ export function starIsRight(onStar) {
 
 const starPath = () => [...STROKE, STROKE[0]]
   .map((p, i) => `${i ? 'L' : 'M'}${POINTS[p].x} ${POINTS[p].y}`).join(' ');
+
+/** The world's own name, for labels: "Coordinates — Tatooine" → "Tatooine". */
+export const worldName = (id) => ITEMS[id].name.split(' — ').pop();
+
+/**
+ * The star as a sun: a burning disc in the middle whose five long rays are the
+ * one-stroke line, each ending at a collector node on the hull. The disc
+ * covers where the strokes cross, so it reads as a sun, not a drawn sign.
+ */
+function sunSvg(online) {
+  const rays = Array.from({ length: 20 }, (_, k) => {
+    const a = (k / 20) * Math.PI * 2;
+    const r1 = 18.5; const r2 = k % 2 ? 21 : 23;
+    return `M${(50 + r1 * Math.cos(a)).toFixed(2)} ${(50 + r1 * Math.sin(a)).toFixed(2)}L${(50 + r2 * Math.cos(a)).toFixed(2)} ${(50 + r2 * Math.sin(a)).toFixed(2)}`;
+  }).join('');
+  const hot = online ? '#ffb347' : '#c8741c';
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="forge-sun" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="${online ? '#fff6d8' : '#e8b070'}"/>
+        <stop offset=".55" stop-color="${online ? '#ffc04a' : '#b8641c'}"/>
+        <stop offset="1" stop-color="${online ? '#e8741c' : '#6a3410'}"/>
+      </radialGradient>
+      <radialGradient id="forge-corona" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffb347" stop-opacity="${online ? 0.5 : 0.22}"/>
+        <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="50" cy="50" r="34" fill="url(#forge-corona)"/>
+    <path d="${starPath()}" fill="none" stroke="${hot}" stroke-width="2.4" opacity="${online ? 0.25 : 0.12}" stroke-linejoin="round"/>
+    <path d="${starPath()}" fill="none" stroke="${hot}" stroke-width=".7" opacity="${online ? 0.95 : 0.6}" stroke-dasharray="${online ? 'none' : '2 1.4'}" stroke-linejoin="round"/>
+    <path d="${rays}" stroke="${hot}" stroke-width=".9" stroke-linecap="round" opacity="${online ? 0.9 : 0.55}"/>
+    <circle cx="50" cy="50" r="17.5" fill="url(#forge-sun)"${online ? ' class="forge-sun-on"' : ''}/>
+  </svg>`;
+}
 
 /* --- 2: the battery -------------------------------------------------------- */
 
@@ -112,7 +147,7 @@ const HINTS = [
   [
     'The star is drawn in one stroke, without lifting the hand. The coordinates go along that line in the order you found them.',
     'Start at any point and go either way, but never skip one: each set of coordinates sits one stroke on from the last.',
-    'One way that works: Dantooine at the crown, Tatooine lower right, Kashyyyk upper left, Manaan upper right, Korriban lower left.',
+    'One way that works: Dantooine at the top, Tatooine lower right, Kashyyyk upper left, Manaan upper right, Korriban lower left.',
   ],
   [
     'The Dantooine consoles told you which worlds were given life and which were ended.',
@@ -196,11 +231,8 @@ export default {
     function drawStar() {
       const online = done > 0;
       const v = verdict();
-      const board = el('div', { class: 'pentagram' });
-      board.innerHTML = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="50" cy="50" r="46" fill="rgba(12,7,6,.6)" stroke="#4a2a14" stroke-width=".6"/>
-        <path d="${starPath()}" fill="none" stroke="${online ? '#ffb347' : '#c8741c'}" stroke-width=".8" opacity="${online ? 0.95 : 0.6}"/>
-      </svg>`;
+      const board = el('div', { class: 'pentagram forge-sun-board' });
+      board.innerHTML = sunSvg(online);
       POINTS.forEach((p, i) => {
         const held = onStar[i];
         const node = el('button', {
@@ -208,7 +240,9 @@ export default {
           style: `left:${p.x}%; top:${p.y}%`,
           'aria-label': held ? `${p.label}: ${ITEMS[held].name}` : `${p.label}, empty`,
         });
-        node.innerHTML = held ? ITEMS[held].icon : `<span>${p.label}</span>`;
+        node.innerHTML = held
+          ? `${ITEMS[held].icon}<span class="point-name">${worldName(held)}</span>`
+          : '<span class="point-empty" aria-hidden="true"></span>';
         node.addEventListener('click', () => {
           if (held) { const next = { ...onStar }; delete next[i]; onStar = next; api.sfx.click(); }
           else if (picked) { onStar = { ...onStar, [i]: picked }; picked = null; api.sfx.place(); }
@@ -222,7 +256,8 @@ export default {
         const used = Object.values(onStar).includes(id);
         const b = el('button', {
           class: `offer${used ? ' used' : ''}${picked === id ? ' picked' : ''}`, type: 'button',
-          disabled: used || online, 'aria-label': ITEMS[id].name, title: ITEMS[id].name, html: ITEMS[id].icon,
+          disabled: used || online, 'aria-label': ITEMS[id].name, title: ITEMS[id].name,
+          html: `${ITEMS[id].icon}<span class="offer-name">${worldName(id)}</span>`,
         });
         b.addEventListener('click', () => { picked = picked === id ? null : id; api.sfx.pick(); draw(); });
         return b;
@@ -240,9 +275,9 @@ export default {
       }, online);
       if (online) say(v, 'Online. The forge faces its star.', true);
       return [
-        card('<h4>Turn the forge to its star</h4><p>The collectors on the hull face nothing. The console wakes just long enough to say: “Five routes. One star. Draw it without lifting your hand.”</p>'),
+        card('<h4>Turn the forge to its star</h4><p>Five collector nodes ring the hull, each at the tip of one of the sun’s long rays, and all of them face nothing. The console wakes just long enough to say: “Five routes. One star. Draw it without lifting your hand.”</p>'),
         board,
-        el('p', { class: 'muted-note', style: 'text-align:center; margin:0' }, 'Click a set of coordinates, then a point of the star.'),
+        el('p', { class: 'muted-note', style: 'text-align:center; margin:0' }, 'Click a set of coordinates, then a collector node at the tip of a ray.'),
         offers, el('div', { class: 'stack', style: 'justify-content:center' }, go), v,
       ];
     }
