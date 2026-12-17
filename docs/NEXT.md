@@ -108,6 +108,23 @@ time penalty. Draft replies, to show the user:
 Still open: the foundry stage(s): ideas (a)–(g) above, none picked. Update
 the wireframe's stage 5 to this dialogue before building.
 
+**Round 4 (user, 2026-12-16): Force ghosts as life force (direction picked,
+details open).** The user likes Force ghosts / echoes of the builders'
+workers as the forge's fuel, carrying Kashyyyk's lesson (use the lesser to
+serve your rule) into a practical, no-alternative situation. "Push the
+ghosts into the batteries" is too direct. Proposal offered, to confirm:
+- Merge battery and foundry into one stage. The gauge shows the forge is
+  short; the star and the cells are spent; nothing else in the room gives
+  power.
+- The echoes drift over the floor saying fragments (idea f): put them in
+  order and the story comes out: they were the workers, sent into the pods
+  "for one shift", and the forge ran on them. Nobody tells you what to do.
+- The shortfall is a number the player already knows: Kashyyyk's famine
+  answer, 10 ("rations for the sick"). Ten echoes, ten empty pods. The
+  player works out the cruel arithmetic alone, as the pattern taught.
+- Room would then be: star → echoes/battery → seat dialogue. Shorter, and
+  every stage has a lesson.
+
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
 "It knows you" didn't make sense; it's gone.)
