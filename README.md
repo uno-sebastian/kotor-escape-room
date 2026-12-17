@@ -12,7 +12,7 @@ Old Republic, each as something you actually play rather than something a game
 master narrates. The original timer is still in here, under **Open game-master
 timer** on the title screen.
 
-**No frameworks. No build step required. No asset files at all** — every room, icon,
+**No frameworks. No build step. No asset files at all** — every room, icon,
 and sound is generated at runtime.
 
 <p align="center">
@@ -27,12 +27,16 @@ and sound is generated at runtime.
 
 ```bash
 git clone https://github.com/uno-sebastian/kotor-escape-room.git && cd kotor-escape-room
-npm start                 # serves on http://localhost:8080
+python -m http.server 8080   # then open http://localhost:8080
 ```
 
-Any static server works. ES modules need to be served over HTTP, so opening
-`index.html` straight off the filesystem won't work — use `dist/index.html` for
-that (see *Building* below), or just push to GitHub Pages.
+Any static server works. The game uses ES modules, which browsers only load over
+HTTP, so opening `index.html` straight off the filesystem won't work. Forking and
+turning on GitHub Pages for the repo works too, with no build step.
+
+**You don't need npm.** There's nothing to install to play, edit or fork the
+game: change a file, refresh the browser. npm is only there for the automated
+tests (see *Tests* below), which GitHub runs for you on every push.
 
 ---
 
@@ -80,7 +84,7 @@ js/
   testmode.js         watches for the typed test-mode phrase
   puzzles/*.js        one module per puzzle, uniform interface
 tests/                headless playthroughs driven through jsdom
-build.js              bundles everything into dist/index.html
+.github/workflows/    runs the tests on GitHub Actions
 ```
 
 **State.** One object, mutated only through `update()`, which persists and notifies
@@ -122,40 +126,34 @@ traps focus and closes on Escape, hotspots have visible focus rings, and
 
 ## Tests
 
+This is the only thing npm is for. The tests play through the game in Node, using
+[jsdom](https://github.com/jsdom/jsdom) as a stand-in browser, and that one dev
+dependency is all `npm` installs.
+
+**On GitHub, it's automatic.** [GitHub Actions](.github/workflows/test.yml) runs
+the tests on every push and pull request and marks the commit ✅ or ❌. Forks
+get this too, once Actions is enabled on the fork.
+
+**To run them locally** (needs Node):
+
 ```bash
+npm ci
 npm test
 ```
 
-Three jsdom suites:
+Two suites:
 
 - **playthrough** — solves all six rooms by clicking through the real UI, then
   asserts the ending, the stats and the rank.
 - **edges** — hint tiers and their time cost, wrong answers, save/resume across a
   reload, the timeout ending, and the game-master timer.
-- **dist-playthrough** — the same full run against the bundled single file.
-
-The bundle test earns its keep: it caught a build bug where `String.replace`
-interpreted `$$` in the bundle as a substitution pattern and quietly collapsed a
-DOM helper.
-
----
-
-## Building
-
-```bash
-npm install
-npm run build     # → dist/index.html, ~250 kB, everything inlined
-```
-
-One file, openable by double-click, droppable into any host. The multi-file
-version under `js/` is the one to read and edit.
 
 ---
 
 ## Credits
 
 Puzzle design adapted from an Addams Family escape room I ran as a live event.
-Built with no dependencies; esbuild and jsdom are dev-only.
+Built with no dependencies; jsdom is used only by the tests.
 
 ### Source project
 
