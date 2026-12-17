@@ -1,9 +1,8 @@
 # Next steps
 
-Updated 2026-12-17. Pushed through a84e3a2. The two commits after it (text pass +
-T-visor mask; reading-time pacing) are **committed, not pushed**: ask first.
+Updated 2026-12-17. **Everything is pushed** through 43dcdd3 (text pass, T-visor, reading time).
 
-## Reading time (done 2026-12-17, committed, not pushed)
+## Reading time (done 2026-12-17, pushed)
 
 User: the ending dialogue went by too fast; re-time all conversation and timed text.
 `readMs(text, min)` in `js/ui.js`: 1.4 s + 60 ms a character (~200 wpm), never
@@ -19,7 +18,7 @@ Tests set `__echoesReadScale = 0` so every pause sits at its old minimum (the
 tests sleep for those). Edge tests stay a bit timing-flaky (reload clock /
 test-mode checks fail now and then, pass on rerun).
 
-## Spoiler text pass + T-visor mask (done 2026-12-17, committed, not pushed)
+## Spoiler text pass + T-visor mask (done 2026-12-17, pushed)
 
 Rules from the user, for all player text: never say Revan or Malak, Star
 Forge or Star Map, never name the builders/Rakata, and never spoil that the
