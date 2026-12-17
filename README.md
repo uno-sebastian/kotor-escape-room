@@ -4,6 +4,8 @@ A point-and-click escape room in the browser, set across five worlds of the Old
 Republic. Five ancient locks, five echoes, a forty-five minute clock,
 and three hints: using the Force costs one, and three minutes.
 
+**[Play it in your browser →](https://uno-sebastian.github.io/kotor-escape-room/)**
+
 This started life as a countdown timer I built to run a real escape room event
 (originally an Addams Family one). The rooms have since been rebuilt around the
 Old Republic, each as something you actually play rather than something a game
@@ -154,3 +156,10 @@ version under `js/` is the one to read and edit.
 
 Puzzle design adapted from an Addams Family escape room I ran as a live event.
 Built with no dependencies; esbuild and jsdom are dev-only.
+
+### Source project
+
+This is built on **The Addams Mansion** escape room:
+
+- Repository: [Kahaan83/escape-room-website](https://github.com/Kahaan83/escape-room-website)
+- Live: [kahaan83.github.io/escape-room-website](https://kahaan83.github.io/escape-room-website/)
