@@ -708,14 +708,23 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 }
 .tomb-pool .tomb-empty { grid-column: 1 / -1; align-self: center; padding-top: 6rem; }
 .tomb-note { margin: 0; font-size: .72rem; }
+/* once the seal opens the sand is empty and the drag note is moot: the message and Continue take their place */
+.tomb-room.is-open .tomb-side > :is(.tomb-label, .tomb-pool, .tomb-note) { display: none; }
 
 /* a statue: no box, just its silhouette, with its lord's name under it */
 .tomb-statue {
   display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; background: none; border: 0;
   color: #e8d0b0; font: inherit; font-size: .74rem; line-height: 1.2; text-align: center; max-width: 7.2rem; cursor: grab; user-select: none; touch-action: none;
 }
-.tomb-statue-svg { width: 2.8rem; height: 4.2rem; display: block; transition: filter .12s; }
+.tomb-statue-svg { width: 2.55rem; height: 3.8rem; display: block; transition: filter .12s; }
 .tomb-zone .tomb-statue-svg { width: 2.4rem; height: 3.5rem; }
+/* on a plinth the name sits beside the figure, so a full plinth is no taller than an empty one */
+.tomb-zone .tomb-statue {
+  display: grid; grid-template-columns: auto auto; column-gap: .3rem; align-items: center; text-align: left; max-width: none;
+}
+.tomb-zone .tomb-statue-svg { grid-row: 1 / 3; }
+.tomb-zone .tomb-statue-label { align-self: end; }
+.tomb-zone .tomb-statue i { align-self: start; }
 .tomb-statue:hover .tomb-statue-svg, .tomb-statue:focus-visible .tomb-statue-svg { filter: drop-shadow(0 0 4px rgba(255,220,150,.7)); }
 .tomb-statue:focus-visible { outline: none; }
 .tomb-statue.is-picked .tomb-statue-svg { filter: drop-shadow(0 0 3px #ffd27a) drop-shadow(0 0 6px #ffd27a); }
@@ -901,6 +910,7 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-slots.is-bad .forge-digit { border-color: var(--oxblood); color: var(--oxblood); }
 .forge-keys { justify-content: center; grid-template-columns: repeat(6, 1fr); }   /* two rows, not four */
 .forge-keys .holo-key { height: 2.3rem; }
+.forge-console.is-done :is(.forge-console-say, .forge-keys) { display: none; }
 
 /* the room scene: a conduit lights for each stage that comes back */
 .forge-conduit { filter: drop-shadow(0 0 6px #ff7a2a); animation: forge-hum 2.6s ease-in-out infinite; }
@@ -981,6 +991,11 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
 /* --- journal -------------------------------------------------------------- */
 
 .journal-list { display: grid; gap: 1rem; }
+/* wide screens: two columns, so five rewards and three hints fit without scrolling */
+@media (min-width: 52rem) {
+  .journal-list { display: block; columns: 2; column-gap: 2rem; }
+  .journal-list > * { break-inside: avoid; margin-bottom: 1rem; }
+}
 .journal-entry { border-left: 2px solid var(--brass-lo); padding: .3rem 0 .3rem 1rem; }
 .journal-entry h4 { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: .78rem; letter-spacing: .1em; color: var(--brass); margin: 0 0 .2rem; }
 .journal-entry p { margin: 0; color: var(--bone-dim); }
@@ -4250,6 +4265,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         const droid = el("button", { class: "forge-droid", type: "button" }, "A cargo droid lies on its side by the vats, its log light blinking. ", el("u", {}, "Play its log"));
         const spods = el("div", { class: "forge-spods" });
         const slots = el("div", { class: "forge-slots" });
+        const consoleBox = el("div", { class: "forge-console" });
         let speechTimer = null;
         let logTimer = null;
         const spot = () => [8 + Math.random() * 84, 14 + Math.random() * 44];
@@ -4359,6 +4375,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
           spods.innerHTML = SPODS.map((yrs, pi) => `<div class="forge-spod">${yrs.map((y, side) => pi === 1 && side === 0 ? `<div class="forge-berth is-body${on ? " is-lit" : ""}" title="A body, long dead. Its patch is a yellow star."><span class="forge-bones" aria-label="a body with a yellow star patch">${bones()}${sigil("star")}</span><b>${y}</b></div>` : `<div class="forge-berth${on ? " is-lit" : ""}"><b>${y}</b></div>`).join("")}</div>`).join("");
           slots.innerHTML = ASK.map((id, i) => `<div class="forge-slot">${sigil(id)}<div class="forge-digit${i === entered.length && !on ? " is-next" : ""}">${on ? CODE[i] : entered[i] || ""}</div></div>`).join("");
           floor.classList.toggle("is-still", on);
+          consoleBox.classList.toggle("is-done", on);
           pad.querySelectorAll("button").forEach((b) => {
             b.disabled = on;
           });
@@ -4381,14 +4398,12 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
             { class: "forge-settler-side" },
             el("p", { class: "forge-label" }, "The pods"),
             spods,
-            el(
-              "div",
-              { class: "forge-console" },
+            (consoleBox.append(
               el("p", { class: "forge-label" }, "Start-up console"),
               el("p", { class: "forge-console-say" }, "\u201CBERTH RECORDS LOST. Re-enter the years each worker was held.\u201D"),
               slots,
               pad
-            ),
+            ), consoleBox),
             v
           )
         );

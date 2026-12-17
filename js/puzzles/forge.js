@@ -350,6 +350,7 @@ export default {
       const droid = el('button', { class: 'forge-droid', type: 'button' }, 'A cargo droid lies on its side by the vats, its log light blinking. ', el('u', {}, 'Play its log'));
       const spods = el('div', { class: 'forge-spods' });
       const slots = el('div', { class: 'forge-slots' });
+      const consoleBox = el('div', { class: 'forge-console' });
       let speechTimer = null; let logTimer = null;
 
       const spot = () => [8 + Math.random() * 84, 14 + Math.random() * 44];
@@ -425,6 +426,8 @@ export default {
         slots.innerHTML = ASK.map((id, i) =>
           `<div class="forge-slot">${sigil(id)}<div class="forge-digit${i === entered.length && !on ? ' is-next' : ''}">${on ? CODE[i] : entered[i] || ''}</div></div>`).join('');
         floor.classList.toggle('is-still', on);
+        // once the code is in, the console shows it lit; the prompt and keypad step aside for the verdict
+        consoleBox.classList.toggle('is-done', on);
         pad.querySelectorAll('button').forEach((b) => { b.disabled = on; });
       }
       paint();
@@ -436,10 +439,10 @@ export default {
           floor, speech, droid),
         el('div', { class: 'forge-settler-side' },
           el('p', { class: 'forge-label' }, 'The pods'), spods,
-          el('div', { class: 'forge-console' },
+          (consoleBox.append(
             el('p', { class: 'forge-label' }, 'Start-up console'),
             el('p', { class: 'forge-console-say' }, '“BERTH RECORDS LOST. Re-enter the years each worker was held.”'),
-            slots, pad),
+            slots, pad), consoleBox),
           v));
       if (done > 2) say(v, 'Online. The berths are full again.', true);
       return node;
