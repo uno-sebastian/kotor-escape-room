@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Forge — last room wireframe</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: #111; color: #ddd;
+         display: flex; justify-content: center; padding: 24px; }
+  .frame { width: 900px; border: 2px dashed #555; padding: 16px; position: relative; overflow: hidden; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #444;
+           padding-bottom: 8px; margin-bottom: 14px; }
+  .clock { font: 700 26px monospace; }
+  .label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #888; }
+  button { font: inherit; background: #2a2a2a; color: #ddd; border: 1px solid #666; padding: 8px; cursor: pointer; }
+  button:hover:not(:disabled) { background: #333; }
+  button:disabled { opacity: .35; cursor: default; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+  .stage { display: grid; grid-template-columns: 230px 1fr; gap: 16px; min-height: 430px; }
+
+  /* the forge schematic: one section per stage, lights as you go */
+  .forge { border: 1px dashed #666; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .sun { height: 40px; border: 1px dashed #a84; border-radius: 0 0 50% 50% / 0 0 100% 100%; text-align: center;
+         font-size: 11px; color: #a84; padding-top: 4px; }
+  .sec { border: 1px solid #444; padding: 7px 9px; font-size: 13px; color: #666; cursor: pointer; transition: .4s; }
+  .sec small { display: block; font-size: 11px; color: #555; }
+  .sec.open { border-color: #888; color: #bbb; }
+  .sec.here { outline: 2px solid #ddd; }
+  .sec.lit { border-color: #e83; color: #fc8; background: #2a1408; box-shadow: 0 0 12px #e8330055; }
+  .sec.lit small { color: #c96; }
+  .sec.locked { cursor: not-allowed; }
+
+  .panel { display: flex; flex-direction: column; gap: 10px; }
+  .panel h3 { margin: 0; font-size: 16px; }
+  .lesson { border: 1px solid #4a6; color: #9d9; padding: 6px 10px; font-size: 12px; }
+  .card { border: 1px solid #555; padding: 10px; background: #1a1a1a; }
+  .msg { min-height: 1.5em; color: #fc8; font-style: italic; }
+  .msg.bad { color: #f77; }
+  .tray { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tok { border: 1px solid #777; padding: 6px 10px; font-size: 13px; cursor: pointer; background: #222; }
+  .tok.picked { border-color: #fc8; color: #fc8; }
+  .tok.used { opacity: .25; pointer-events: none; }
+
+  /* stage 1: star */
+  .star { position: relative; width: 300px; height: 280px; margin: 0 auto; }
+  .star svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pt { position: absolute; transform: translate(-50%, -50%); width: 92px; min-height: 30px; border: 1px dashed #888;
+        background: #181818; font-size: 11px; text-align: center; padding: 4px; cursor: pointer; }
+  .pt.full { border-style: solid; border-color: #fc8; color: #fc8; }
+
+  /* stage 2: pods */
+  .pods { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .pod { border: 1px solid #666; border-radius: 30px 30px 6px 6px; height: 130px; display: flex; flex-direction: column;
+         justify-content: flex-end; align-items: center; padding: 8px 4px; font-size: 12px; cursor: pointer; }
+  .pod .shape { width: 22px; height: 60px; border: 1px dashed #555; border-radius: 11px 11px 4px 4px; margin-bottom: auto; margin-top: 10px; }
+  .pod.on { border-color: #e83; background: #2a1408; color: #fc8; }
+
+  /* stage 3: two lines */
+  .lines { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .bin { border: 1px dashed #666; min-height: 170px; padding: 6px; display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+  .bin .label { margin-bottom: 4px; }
+  .bin.boom { animation: boom .5s; border-color: #f44; }
+  @keyframes boom { 30% { background: #511; transform: translateX(4px); } }
+  .hazard li { font-size: 13px; }
+
+  /* stage 4 */
+  .voice { color: #7ee; font-style: italic; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .choices button { text-align: left; padding: 10px; }
+
+  /* stage 5: seats */
+  .ring { position: relative; width: 300px; height: 300px; margin: 0 auto; }
+  .core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px;
+          border: 2px dashed #a84; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #a84; }
+  .seat { position: absolute; transform: translate(-50%, -50%); width: 72px; height: 52px; border: 1px solid #666;
+          font-size: 11px; text-align: center; display: grid; place-items: center; cursor: pointer; background: #1a1a1a; }
+  .seat.empty { border-style: dashed; color: #888; }
+  .seat.you { border-color: #fc8; color: #fc8; border-style: solid; }
+
+  .overlay { position: absolute; inset: 0; background: rgba(20,6,0,.95); display: none; flex-direction: column;
+             align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 50px; }
+  .overlay.on { display: flex; animation: wake 2.5s; }
+  @keyframes wake { 0% { background: #000; } 40% { background: #3a1200; } }
+  .overlay p { max-width: 560px; }
+  .overlay .ominous { color: #fc8; font-style: italic; }
+  .notes { margin-top: 14px; border-top: 1px solid #333; padding-top: 8px; font-size: 12px; color: #888; }
+  .notes li { margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header>
+    <div><span class="label">Room 6 · wireframe</span><br><b>THE FORGE · CONTROL CHAMBER</b></div>
+    <div class="row"><button id="reset">Reset mock-up</button><div class="clock">12:34</div></div>
+  </header>
+
+  <div class="stage">
+    <div class="forge" id="forge">
+      <div class="label">The forge (schematic)</div>
+      <div class="sun">[ the star ]</div>
+      <!-- sections filled by script -->
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+
+  <div class="overlay" id="end">
+    <div class="label">The forge wakes</div>
+    <p>Light runs along the hull, section by section, all the way down to the foundries. The floor starts to hum.</p>
+    <p class="ominous">Somewhere below you, something heavy rolls out of the dark. Then another. It does not stop.</p>
+    <p>Behind you, the Jedi Student watches the lights come on, and smiles.</p>
+    <button id="again">[ → escape stats screen ]</button>
+  </div>
+
+  <div class="notes">
+    <b>Notes</b>
+    <ul>
+      <li>Waking the forge runs the shutdown in reverse: <b>star → battery → foundries → command</b>. Each finished stage lights its section on the left.</li>
+      <li>Stage 1 reuses the old star puzzle (coordinates in the order the star is <i>drawn</i>, not collected). Manaan has no lesson of its own and only counts here.</li>
+      <li>Lessons: Dantooine life/death worlds → battery. Tatooine "some things destroy each other" → foundry I. Kashyyyk "answer as the pattern would" → foundry II. Korriban "room for one more" → command seat.</li>
+      <li>Each stage should be one short screen: the room is the last 5–10 minutes of a 45-minute run.</li>
+      <li>Undertones, never stated: the battery pods are person-sized; foundry II's right answer is the cruel one; the forge accepts you without asking.</li>
+      <li>Stage 1: any starting point and either direction count, as long as the coordinates follow the star's line in the order collected.</li>
+      <li>Stage 5: after sitting, three controls (light / neutral / dark). Light and neutral do nothing and cost nothing; only the dark choice wakes the forge.</li>
+      <li><b>Open: Foundry I (stage 3) needs a new design.</b> The user doesn't like the parts-sorting version. Keep the Tatooine lesson (some things destroy each other) and maybe the light/neutral/dark idea.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const STAGES = [
+  { id: 'sun',  name: 'Solar draw',  lesson: 'All five coordinates' },
+  { id: 'batt', name: 'Battery',     lesson: 'Dantooine · life and death' },
+  { id: 'f1',   name: 'Foundry I',   lesson: 'Tatooine · what destroys what' },
+  { id: 'f2',   name: 'Foundry II',  lesson: 'Kashyyyk · the pattern' },
+  { id: 'cmd',  name: 'Command',     lesson: 'Korriban · room for one more' },
+];
+let done = 0, at = 0;
+
+function paintForge() {
+  document.querySelectorAll('.sec').forEach((n) => n.remove());
+  STAGES.forEach((s, i) => {
+    const d = document.createElement('div');
+    d.className = 'sec' + (i < done ? ' lit' : i === done ? ' open' : ' locked') + (i === at ? ' here' : '');
+    d.innerHTML = `${s.name}<small>${i < done ? 'online' : i === done ? 'dead · reachable' : 'dead · no power'} — ${s.lesson}</small>`;
+    d.onclick = () => { if (i <= done) { at = i; render(); } };
+    $('#forge').appendChild(d);
+  });
+}
+function finishStage(i) { if (done === i) done++; at = Math.min(done, 4); setTimeout(render, 700); if (i === 4) setTimeout(() => $('#end').classList.add('on'), 900); }
+function render() { paintForge(); const p = $('#panel'); p.innerHTML = ''; [stage1, stage2, stage3, stage4, stage5][at](p); }
+const h = (html) => { const t = document.createElement('div'); t.innerHTML = html.trim(); return t.firstChild; };
+const msg = (p, text, bad) => { const m = p.querySelector('.msg'); m.textContent = text; m.className = 'msg' + (bad ? ' bad' : ''); };
+
+/* 1 — solar draw: the old star puzzle */
+const POINTS = [[50, 8, 'crown'], [89.9, 37, 'upper right'], [74.7, 84, 'lower right'], [25.3, 84, 'lower left'], [10.1, 37, 'upper left']];
+const STROKE = [0, 2, 4, 1, 3];
+const COORDS = ['Dantooine', 'Tatooine', 'Kashyyyk', 'Manaan', 'Korriban'];
+let onStar = {}, picked = null;
+function stage1(p) {
+  p.append(h(`<h3>1 · Turn the forge to its star</h3>`),
+    h(`<div class="lesson">Uses: all five sets of coordinates (the tray), in the order collected, following the star's one-stroke line. Start at any point, go either way.</div>`),
+    h(`<div class="card">Console: “Five routes. One star. Draw it without lifting your hand.”</div>`));
+  const star = h(`<div class="star"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${[...STROKE, 0].map((q, i) => `${i ? 'L' : 'M'}${POINTS[q][0]} ${POINTS[q][1]}`).join(' ')}" fill="none" stroke="#555" stroke-width=".6" stroke-dasharray="2 1.5"/></svg></div>`);
+  POINTS.forEach(([x, y, label], id) => {
+    const pt = h(`<div class="pt${onStar[id] ? ' full' : ''}" style="left:${x}%;top:${y}%">${onStar[id] || label}</div>`);
+    pt.onclick = () => { if (onStar[id]) delete onStar[id]; else if (picked) { onStar[id] = picked; picked = null; } render(); };
+    star.appendChild(pt);
+  });
+  const tray = h(`<div class="tray"></div>`);
+  COORDS.forEach((c) => {
+    const t = h(`<span class="tok${picked === c ? ' picked' : ''}${Object.values(onStar).includes(c) ? ' used' : ''}">Coordinates — ${c}</span>`);
+    t.onclick = () => { picked = picked === c ? null : c; render(); };
+    tray.appendChild(t);
+  });
+  const go = h(`<button ${done > 0 ? 'disabled' : ''}>Align the collectors</button>`);
+  go.onclick = () => {
+    if (Object.keys(onStar).length < 5) return msg(p, 'Five routes. Not fewer.', true);
+    // Any starting point, either direction: the coordinates must follow the
+    // star's single stroke in the order they were collected.
+    const ok = [1, -1].some((dir) => [0, 1, 2, 3, 4].some((k) =>
+      COORDS.every((c, step) => onStar[STROKE[(((k + dir * step) % 5) + 5) % 5]] === c)));
+    if (ok) { msg(p, 'The whole structure turns, slowly, until it faces the sun. It starts to drink.'); finishStage(0); }
+    else { msg(p, 'The collectors grind and fall back. The coordinates spill.', true); onStar = {}; setTimeout(render, 900); }
+  };
+  p.append(star, h(`<div class="label">Tray (click one, then a point)</div>`), tray, h(`<div class="row"></div>`), h(`<div class="msg"></div>`));
+  p.querySelector('.row').appendChild(go);
+  if (done > 0) msg(p, 'Online. The forge faces its star.');
+}
+
+/* 2 — battery: the life worlds charge it */
+const WORLDS = ['Grassland', 'Barren', 'Oceanic', 'Desert', 'Arboreal', 'Volcanic'];
+const LIFE = ['Grassland', 'Oceanic', 'Arboreal'];
+let podsOn = new Set();
+function stage2(p) {
+  p.append(h(`<h3>2 · Charge the battery</h3>`),
+    h(`<div class="lesson">Lesson from Dantooine: which worlds hold life, which hold death. The forge feeds on life.</div>`),
+    h(`<div class="card">Six pods, each tagged with a kind of world. Empty. Each one just tall enough for a person. Console: “Connect what lives.”</div>`));
+  const pods = h(`<div class="pods"></div>`);
+  WORLDS.forEach((w) => {
+    const pod = h(`<div class="pod${podsOn.has(w) ? ' on' : ''}"><div class="shape"></div>${w}</div>`);
+    pod.onclick = () => { if (done > 1) return; podsOn.has(w) ? podsOn.delete(w) : podsOn.add(w); render(); };
+    pods.appendChild(pod);
+  });
+  const go = h(`<button ${done > 1 ? 'disabled' : ''}>Close the circuit</button>`);
+  go.onclick = () => {
+    const ok = podsOn.size === 3 && LIFE.every((w) => podsOn.has(w));
+    if (ok) { msg(p, 'The empty pods glow faintly, as if something were already in them.'); finishStage(1); }
+    else { msg(p, 'The battery stays cold. It wants what lives.', true); podsOn = new Set(); setTimeout(render, 900); }
+  };
+  p.append(pods, go, h(`<div class="msg"></div>`));
+  if (done > 1) msg(p, 'Online. The pods are still empty.');
+}
+
+/* 3 — foundry I: two lines, some parts destroy each other */
+const PARTS = ['Plasma feed', 'Coolant', 'Ion coil', 'Power core', 'Shield emitter', 'Targeting unit'];
+const CLASH = [['Plasma feed', 'Coolant'], ['Coolant', 'Ion coil'], ['Ion coil', 'Power core'], ['Power core', 'Shield emitter'], ['Shield emitter', 'Targeting unit']];
+let where = {}, pickedPart = null;
+function stage3(p) {
+  p.append(h(`<h3>3 · Load the first foundry</h3>`),
+    h(`<div class="lesson">Lesson from Tatooine: some things can't be left together. Put each part on a line so nothing on the same line destroys its neighbour.</div>`));
+  const card = h(`<div class="card"><div class="label">Hazard plate</div><ul class="hazard">${CLASH.map(([a, b]) => `<li>${a} ✕ ${b}</li>`).join('')}</ul></div>`);
+  const lines = h(`<div class="lines"></div>`);
+  [['bay', 'Parts bay'], ['A', 'Line A'], ['B', 'Line B']].forEach(([key, name]) => {
+    const bin = h(`<div class="bin" data-k="${key}"><div class="label">${name}</div></div>`);
+    PARTS.filter((x) => (where[x] || 'bay') === key).forEach((x) => {
+      const t = h(`<span class="tok${pickedPart === x ? ' picked' : ''}">${x}</span>`);
+      t.onclick = (e) => { e.stopPropagation(); pickedPart = pickedPart === x ? null : x; render(); };
+      bin.appendChild(t);
+    });
+    bin.onclick = () => { if (pickedPart && done <= 2) { where[pickedPart] = key; pickedPart = null; render(); } };
+    lines.appendChild(bin);
+  });
+  const go = h(`<button ${done > 2 ? 'disabled' : ''}>Start the line</button>`);
+  go.onclick = () => {
+    if (PARTS.some((x) => !where[x] || where[x] === 'bay')) return msg(p, 'The bay is not empty.', true);
+    const bad = CLASH.find(([a, b]) => where[a] === where[b]);
+    if (bad) {
+      msg(p, `${bad[0]} and ${bad[1]} share Line ${where[bad[0]]}. The line tears itself apart. Everything back to the bay.`, true);
+      p.querySelector(`.bin[data-k="${where[bad[0]]}"]`).classList.add('boom');
+      where = {}; setTimeout(render, 1200);
+    } else { msg(p, 'Both lines start. Neither explodes.'); finishStage(2); }
+  };
+  p.append(card, h(`<div class="label">Click a part, then a line</div>`), lines, go, h(`<div class="msg"></div>`));
+  if (done > 2) msg(p, 'Online. Both lines running.');
+}
+
+/* 4 — foundry II: answer as the pattern would */
+function stage4(p) {
+  p.append(h(`<h3>4 · Set the second foundry</h3>`),
+    h(`<div class="lesson">Lesson from Kashyyyk: answer as the pattern would, not as you would.</div>`),
+    h(`<div class="card voice">“Raw metal is short. The derelict hulls in the outer ring would take forty days to strip. The colony on the third moon has shelters enough for ten. Which do I take?”</div>`));
+  const ch = h(`<div class="choices"></div>`);
+  [['Strip the derelict hulls (forty days)', false, 'Forty days. The pattern does not wait forty days.'],
+   ['Take the colony’s shelters (ten days)', true, '“Ten days.” The foundry does not ask what happens to the colonists.']].forEach(([t, ok, line]) => {
+    const b = h(`<button ${done > 3 ? 'disabled' : ''}>${t}</button>`);
+    b.onclick = () => { msg(p, line, !ok); if (ok) finishStage(3); };
+    ch.appendChild(b);
+  });
+  p.append(ch, h(`<div class="msg"></div>`));
+  if (done > 3) msg(p, 'Online. Ten days.');
+}
+
+/* 5 — command: room for one more */
+const SEATS = 6, EMPTY = 4;
+let seated = false, youPicked = false;
+function stage5(p) {
+  p.append(h(`<h3>5 · Take the command seat</h3>`),
+    h(`<div class="lesson">Lesson from Korriban: “There’s room for one more.” Five seats are taken by what's left of their last crew. One is empty.</div>`));
+  const ring = h(`<div class="ring"><div class="core">[ controls ]</div></div>`);
+  for (let i = 0; i < SEATS; i++) {
+    const a = (i / SEATS) * Math.PI * 2 - Math.PI / 2;
+    const s = h(`<div class="seat${i === EMPTY ? (seated ? ' you' : ' empty') : ''}" style="left:${50 + 38 * Math.cos(a)}%;top:${50 + 38 * Math.sin(a)}%">${i === EMPTY ? (seated ? 'YOU' : '[ empty ]') : 'dust &amp; bones'}</div>`);
+    s.onclick = () => {
+      if (!youPicked || seated) return;
+      if (i !== EMPTY) { msg(p, 'Taken. It has been taken for a very long time.', true); return; }
+      seated = true; youPicked = false; render();
+      msg($('#panel'), 'The seat fits. Three controls wake under your hand.');
+    };
+    ring.appendChild(s);
+  }
+  const you = h(`<span class="tok${youPicked ? ' picked' : ''}${seated ? ' used' : ''}">You</span>`);
+  you.onclick = () => { youPicked = !youPicked; render(); };
+  p.append(ring, h(`<div class="label">Click yourself, then a seat</div>`), you);
+  if (seated) {
+    // Light and neutral: nothing happens, no penalty, choose again. Dark: the forge starts.
+    const ch = h(`<div class="choices" style="grid-template-columns:1fr 1fr 1fr"></div>`);
+    [['Light · Seal it for good', false, 'You lock every control. The forge stays dark. Nothing happens. The seat is still warm.'],
+     ['Neutral · Leave it as it is', false, 'You take your hand away. The forge stays dark. Nothing happens.'],
+     ['Dark · Wake it', true, 'You push the master control forward.']].forEach(([t, dark, line]) => {
+      const b = h(`<button ${done > 4 ? 'disabled' : ''}>${t}</button>`);
+      b.onclick = () => { msg($('#panel'), line, false); if (dark) finishStage(4); };
+      ch.appendChild(b);
+    });
+    p.append(h(`<div class="label">The controls (no penalty: only one of them does anything)</div>`), ch);
+  }
+  p.append(h(`<div class="msg"></div>`));
+}
+
+$('#again').onclick = () => $('#end').classList.remove('on');
+$('#reset').onclick = () => { done = 0; at = 0; onStar = {}; picked = null; podsOn = new Set(); where = {}; pickedPart = null; seated = false; youPicked = false; $('#end').classList.remove('on'); render(); };
+render();
+</script>
+</body>

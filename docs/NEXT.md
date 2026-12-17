@@ -33,6 +33,43 @@ puzzle changes.
   reward text says "pillar" / "sphere of light" instead of Star Map.
 - Old saves get their journal titles renamed on load (`retitle` in `state.js`).
 
+## NEXT: the last room is the forge (design in progress, 2026-12-16)
+
+Wireframe: `docs/forge-wireframe.html` (open it at
+localhost:8080/docs/forge-wireframe.html; it doesn't touch the save). The
+five routes meet at a dormant forge that hasn't made anything in ages. No new
+world. Waking it is the shutdown in reverse (foundries → battery → star),
+and each stage uses a lesson from an earlier world (a meta-puzzle). Each
+finished stage lights its section of the forge. In-game it's "the forge",
+not its name from the original game.
+
+1. **Solar draw** (all five coordinates; Manaan has no lesson of its own,
+   user OK): the old star puzzle. Coordinates in collected order must
+   follow the star's one-stroke line. **Any starting point, either
+   direction** (user, 2026-12-16).
+2. **Battery** (Dantooine, life/death worlds): six empty, person-sized pods
+   tagged with world types; connect the three life worlds.
+3. **Foundry I** (Tatooine, "some things destroy each other"): **OPEN. The
+   user doesn't like the parts-sorting version in the wireframe.** Design a
+   new one: offer options first. It could use the light/neutral/dark idea.
+4. **Foundry II** (Kashyyyk, "answer as the pattern would"): strip the
+   derelict hulls (forty days) or the colony's shelters (ten days); the cruel
+   one is right.
+5. **Command seat** (Korriban, "room for one more"): five seats of dust and
+   bones, one empty; put yourself in it. Then three controls: **light (seal
+   it), neutral (leave it), dark (wake it)**. Light and neutral do nothing
+   and cost nothing; only dark starts the forge (user's idea: the game lets
+   you pick light, neutral or dark throughout).
+
+Ending: light runs along the hull, "something heavy rolls out of the dark.
+Then another. It does not stop." The Jedi Student just smiles. (User:
+"It knows you" didn't make sense; it's gone.)
+
+Next steps: settle Foundry I with the user, then build room 6 for real
+(replacing `ritual.js`, the séance scene, `curse-*` CSS), rewrite `finish()`,
+update tests, `SOLUTIONS.md`, README and its screenshots. Five stages may run
+long for the last minutes of the run; keep each to one short screen.
+
 ## Still Mansion-flavoured, left for the last room
 
 - The final room (`js/puzzles/ritual.js`, the séance scene in `scenes.js`,
