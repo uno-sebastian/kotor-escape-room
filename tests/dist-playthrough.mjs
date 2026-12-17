@@ -244,6 +244,12 @@ check('ending screen shown', $('#screen-end').classList.contains('is-active'));
 check('escaped ending', txt($('#end-title')) === 'The forge wakes' && txt($('#end-blurb')).includes('smiles'));
 const stats = $$('#end-stats dd').map(txt);
 check('stats populated', stats.length === 4 && /^\d\d:\d\d$/.test(stats[0]), stats.join(' | '));
+check('the story comes first, the results wait', !$('#end-story').hidden && $('#end-results').hidden);
+click($('#btn-end-next')); await sleep(5);
+check('then the results: you did it', $('#end-story').hidden && !$('#end-results').hidden
+  && txt($('#end-kicker')) === 'You did it!' && txt($('#end-headline')) === 'Run complete');
+check('every world ticked off', $$('#end-worlds li.is-done').length === 6);
+check('the rank says what it took', txt($('#end-rank-note')).length > 0 && /^\d\d:\d\d$/.test(stats[1]));
 
 console.log(`\n${failures ? `${failures} FAILURE(S)` : 'full playthrough passed'}\n`);
 process.exit(failures ? 1 : 0);

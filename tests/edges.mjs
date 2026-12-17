@@ -272,6 +272,8 @@ check('ending copy matches the loss', txt($('#end-title')).includes('trail goes 
 check('save is cleared after an ending', S.hasSave() === false);
 check('the last scene goes with it', !$('#cutscene') && !document.body.classList.contains('is-cutscene'));
 check('rank for a loss', txt($$('#end-stats dd')[3]) === 'Stranded');
+check('a loss: out of time, fewer ticks', txt($('#end-kicker')) === 'Out of time' && $$('#end-worlds li.is-done').length === 5
+  && $$('#end-burst span').length === 0);
 
 console.log('\n— test mode (the typed cheat) —');
 const typePhrase = async (text) => { for (const c of text) key(c); await sleep(5); };

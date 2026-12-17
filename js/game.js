@@ -317,28 +317,57 @@ export function finish(how) {
 
   const spent = S.START_SECONDS - st.secondsLeft;
   const escaped = how === 'escaped';
-  escaped ? A.sfx.victory() : A.sfx.thunder();
+  if (!escaped) A.sfx.thunder();
 
+  // first card: what happened
   $('#end-title').textContent = escaped ? 'The forge wakes' : 'The trail goes cold';
   $('#end-blurb').textContent = escaped
     ? 'Light runs along the hull, section by section, all the way down to the foundries. The floor starts to hum. Somewhere below you, something heavy rolls out of the dark. Then another. It does not stop. Behind you, the Jedi Student watches the lights come on, and smiles.'
     : 'The clock runs out. The routes still glow somewhere in the dark, and whatever waits at the end of them goes on sleeping. Whoever comes looking next will have to start again from Dantooine.';
 
+  // second card: how you did
+  const r = st.test ? null : rank(escaped, spent, st.hintsUsed);
+  $('#end-kicker').textContent = escaped ? 'You did it!' : 'Out of time';
+  $('#end-headline').textContent = escaped ? 'Run complete' : 'So close';
+  $('#end-cheer').textContent = escaped
+    ? `Five worlds, one forge, and you found your way through all of it${st.secondsLeft > 0 ? `, with ${mmss(st.secondsLeft)} to spare` : ''}. Well played.`
+    : `You cleared ${st.solved.length} of ${ROOMS.length} rooms before the clock ran out. The ruins will wait for you.`;
+  $('#end-worlds').replaceChildren(...ROOMS.map((room) => {
+    const done = st.solved.includes(room.id) || (escaped && room === ROOMS[ROOMS.length - 1]);
+    return el('li', { class: done ? 'is-done' : '' },
+      el('span', { class: 'end-tick', 'aria-hidden': 'true' }, done ? '✓' : '·'),
+      el('span', {}, room.name.split(' — ')[0]),
+      el('span', { class: 'sr-only' }, done ? ' (cleared)' : ' (not cleared)'));
+  }));
   $('#end-stats').replaceChildren(
     el('div', {}, el('dt', {}, 'Time taken'), el('dd', {}, mmss(spent))),
+    el('div', {}, el('dt', {}, 'Time to spare'), el('dd', {}, mmss(Math.max(0, st.secondsLeft)))),
     el('div', {}, el('dt', {}, 'Hints used'), el('dd', {}, `${st.hintsUsed} of ${S.MAX_HINTS}`)),
-    el('div', {}, el('dt', {}, 'Rooms cleared'), el('dd', {}, `${st.solved.length} of ${ROOMS.length}`)),
-    el('div', {}, el('dt', {}, 'Rank'), el('dd', {}, st.test ? 'Test run' : rank(escaped, spent, st.hintsUsed))),
+    el('div', { class: 'end-rank' }, el('dt', {}, 'Rank'), el('dd', {}, r ? r.name : 'Test run')),
   );
+  $('#end-rank-note').textContent = r ? r.note : 'Test mode was on, so this run doesn’t get a rank.';
+  $('#end-burst').replaceChildren(...(escaped ? Array.from({ length: 18 }, (_, i) =>
+    el('span', { style: `--a:${i * 20}deg; --d:${(i % 3) * 0.12}s` })) : []));
+
+  $('#end-story').hidden = false;
+  $('#end-results').hidden = true;
+  $('#end-results').classList.toggle('is-escaped', escaped);
+  $('#btn-end-next').onclick = () => {
+    $('#end-story').hidden = true;
+    $('#end-results').hidden = false;
+    if (escaped) A.sfx.victory();
+    $('#btn-again').focus();
+  };
   showScreen('screen-end');
 }
 
+/** Your rank, and what it took (or what the next one takes). */
 function rank(escaped, spent, hints) {
-  if (!escaped) return 'Stranded';
-  if (spent <= 15 * 60 && hints === 0) return 'Jedi Master';
-  if (spent <= 25 * 60 && hints <= 1) return 'Jedi Knight';
-  if (hints <= 2) return 'Padawan';
-  return 'Initiate';
+  if (!escaped) return { name: 'Stranded', note: 'Reach the forge before the clock runs out to earn a rank.' };
+  if (spent <= 15 * 60 && hints === 0) return { name: 'Jedi Master', note: 'Under 15 minutes with no hints. The highest rank there is.' };
+  if (spent <= 25 * 60 && hints <= 1) return { name: 'Jedi Knight', note: 'Next rank, Jedi Master: under 15 minutes with no hints.' };
+  if (hints <= 2) return { name: 'Padawan', note: 'Next rank, Jedi Knight: under 25 minutes with at most one hint.' };
+  return { name: 'Initiate', note: 'Next rank, Padawan: finish with at most two hints.' };
 }
 
 /* --- menu ----------------------------------------------------------------- */

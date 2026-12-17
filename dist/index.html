@@ -985,6 +985,48 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
 .end-stats dt { font-size: .62rem; letter-spacing: .16em; color: var(--faint); font-family: 'Oxanium', 'Arial Narrow', sans-serif; }
 .end-stats dd { margin: .2rem 0 0; font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: var(--step-1); color: var(--brass); }
 
+/* the results card: a burst of light, the worlds ticked off, stats, rank */
+.end-results { position: relative; overflow: hidden; }
+.end-results.is-escaped { border-color: rgba(255,210,58,.45); box-shadow: var(--shadow-deep), 0 0 70px rgba(240,120,28,.25); }
+.end-kicker { margin: 0 0 .3rem; font: 600 var(--step--1)/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--bone-dim); }
+.is-escaped .end-kicker { color: #ffd23a; }
+.end-headline { font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-size: var(--step-3); letter-spacing: .04em; margin: 0 0 .7rem; }
+.is-escaped .end-headline {
+  background: linear-gradient(180deg, #ffe36a, #f0781c 70%, #c8341c); -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: end-pop .7s cubic-bezier(.2,1.4,.4,1) both;
+}
+.end-cheer { color: var(--bone-dim); margin: 0 0 1.3rem; }
+.end-worlds { list-style: none; margin: 0 0 1.4rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.end-worlds li {
+  display: flex; align-items: center; gap: .35rem; padding: .25rem .65rem; border: 1px solid var(--edge);
+  font: 600 .72rem/1.2 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
+}
+.end-worlds li.is-done { color: var(--bone); border-color: rgba(255,210,58,.4); }
+.end-worlds li.is-done .end-tick { color: #ffd23a; }
+.is-escaped .end-worlds li { animation: end-pop .45s cubic-bezier(.2,1.4,.4,1) both; }
+.is-escaped .end-worlds li:nth-child(2) { animation-delay: .1s; } .is-escaped .end-worlds li:nth-child(3) { animation-delay: .2s; }
+.is-escaped .end-worlds li:nth-child(4) { animation-delay: .3s; } .is-escaped .end-worlds li:nth-child(5) { animation-delay: .4s; }
+.is-escaped .end-worlds li:nth-child(6) { animation-delay: .5s; }
+.end-rank dd { color: #ffd23a; }
+.end-rank-note { color: var(--bone-dim); font-size: var(--step--1); margin: -1rem 0 1.6rem; }
+.end-burst { position: absolute; left: 50%; top: 3.2rem; width: 0; height: 0; pointer-events: none; }
+.end-burst span {
+  position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+  background: #ffd23a; box-shadow: 0 0 8px #f0781c; opacity: 0;
+  transform: rotate(var(--a)) translateY(0);
+  animation: end-spark 1.4s ease-out var(--d) both;
+}
+.end-burst span:nth-child(even) { background: #fff3c4; }
+@keyframes end-spark {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-11rem) scale(.4); }
+}
+@keyframes end-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .end-burst { display: none; }
+  .is-escaped .end-headline, .is-escaped .end-worlds li { animation: none; }
+}
+
 .gm-kicker { font-style: italic; color: var(--bone-dim); font-size: var(--step--1); }
 .gm-clock { display: block; font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-weight: 600; font-size: var(--step-3);
   font-variant-numeric: tabular-nums; letter-spacing: .04em; }
@@ -1107,10 +1149,22 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
 
 <!-- ───────────────── Endings ───────────────── -->
 <section id="screen-end" class="screen">
-  <div class="end-plate">
+  <!-- first what happened, then how you did -->
+  <div id="end-story" class="end-plate end-story">
     <h2 id="end-title" class="end-title"></h2>
     <p id="end-blurb" class="end-blurb"></p>
+    <div class="title-actions">
+      <button id="btn-end-next" class="btn btn-primary">See how you did</button>
+    </div>
+  </div>
+  <div id="end-results" class="end-plate end-results" hidden>
+    <div id="end-burst" class="end-burst" aria-hidden="true"></div>
+    <p id="end-kicker" class="end-kicker"></p>
+    <h2 id="end-headline" class="end-headline"></h2>
+    <p id="end-cheer" class="end-cheer"></p>
+    <ol id="end-worlds" class="end-worlds" aria-label="Worlds"></ol>
     <dl id="end-stats" class="end-stats"></dl>
+    <p id="end-rank-note" class="end-rank-note"></p>
     <div class="title-actions">
       <button id="btn-again" class="btn btn-primary">Play again</button>
     </div>
@@ -4753,23 +4807,48 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     stopAmbience();
     const spent = START_SECONDS - st.secondsLeft;
     const escaped = how === "escaped";
-    escaped ? sfx.victory() : sfx.thunder();
+    if (!escaped) sfx.thunder();
     $("#end-title").textContent = escaped ? "The forge wakes" : "The trail goes cold";
     $("#end-blurb").textContent = escaped ? "Light runs along the hull, section by section, all the way down to the foundries. The floor starts to hum. Somewhere below you, something heavy rolls out of the dark. Then another. It does not stop. Behind you, the Jedi Student watches the lights come on, and smiles." : "The clock runs out. The routes still glow somewhere in the dark, and whatever waits at the end of them goes on sleeping. Whoever comes looking next will have to start again from Dantooine.";
+    const r = st.test ? null : rank(escaped, spent, st.hintsUsed);
+    $("#end-kicker").textContent = escaped ? "You did it!" : "Out of time";
+    $("#end-headline").textContent = escaped ? "Run complete" : "So close";
+    $("#end-cheer").textContent = escaped ? `Five worlds, one forge, and you found your way through all of it${st.secondsLeft > 0 ? `, with ${mmss(st.secondsLeft)} to spare` : ""}. Well played.` : `You cleared ${st.solved.length} of ${ROOMS.length} rooms before the clock ran out. The ruins will wait for you.`;
+    $("#end-worlds").replaceChildren(...ROOMS.map((room) => {
+      const done = st.solved.includes(room.id) || escaped && room === ROOMS[ROOMS.length - 1];
+      return el(
+        "li",
+        { class: done ? "is-done" : "" },
+        el("span", { class: "end-tick", "aria-hidden": "true" }, done ? "\u2713" : "\xB7"),
+        el("span", {}, room.name.split(" \u2014 ")[0]),
+        el("span", { class: "sr-only" }, done ? " (cleared)" : " (not cleared)")
+      );
+    }));
     $("#end-stats").replaceChildren(
       el("div", {}, el("dt", {}, "Time taken"), el("dd", {}, mmss(spent))),
+      el("div", {}, el("dt", {}, "Time to spare"), el("dd", {}, mmss(Math.max(0, st.secondsLeft)))),
       el("div", {}, el("dt", {}, "Hints used"), el("dd", {}, `${st.hintsUsed} of ${MAX_HINTS}`)),
-      el("div", {}, el("dt", {}, "Rooms cleared"), el("dd", {}, `${st.solved.length} of ${ROOMS.length}`)),
-      el("div", {}, el("dt", {}, "Rank"), el("dd", {}, st.test ? "Test run" : rank(escaped, spent, st.hintsUsed)))
+      el("div", { class: "end-rank" }, el("dt", {}, "Rank"), el("dd", {}, r ? r.name : "Test run"))
     );
+    $("#end-rank-note").textContent = r ? r.note : "Test mode was on, so this run doesn\u2019t get a rank.";
+    $("#end-burst").replaceChildren(...escaped ? Array.from({ length: 18 }, (_, i) => el("span", { style: `--a:${i * 20}deg; --d:${i % 3 * 0.12}s` })) : []);
+    $("#end-story").hidden = false;
+    $("#end-results").hidden = true;
+    $("#end-results").classList.toggle("is-escaped", escaped);
+    $("#btn-end-next").onclick = () => {
+      $("#end-story").hidden = true;
+      $("#end-results").hidden = false;
+      if (escaped) sfx.victory();
+      $("#btn-again").focus();
+    };
     showScreen("screen-end");
   }
   function rank(escaped, spent, hints) {
-    if (!escaped) return "Stranded";
-    if (spent <= 15 * 60 && hints === 0) return "Jedi Master";
-    if (spent <= 25 * 60 && hints <= 1) return "Jedi Knight";
-    if (hints <= 2) return "Padawan";
-    return "Initiate";
+    if (!escaped) return { name: "Stranded", note: "Reach the forge before the clock runs out to earn a rank." };
+    if (spent <= 15 * 60 && hints === 0) return { name: "Jedi Master", note: "Under 15 minutes with no hints. The highest rank there is." };
+    if (spent <= 25 * 60 && hints <= 1) return { name: "Jedi Knight", note: "Next rank, Jedi Master: under 15 minutes with no hints." };
+    if (hints <= 2) return { name: "Padawan", note: "Next rank, Jedi Knight: under 25 minutes with at most one hint." };
+    return { name: "Initiate", note: "Next rank, Padawan: finish with at most two hints." };
   }
   function openMenu(onQuit) {
     const body = el(

@@ -1,7 +1,7 @@
 # Next steps
 
-Updated 2026-12-17. **The letterbox cutscene is done, round 2 included**
-(below, not pushed). Next: the user's verdict on it.
+Updated 2026-12-17. **The letterbox cutscene is done** (user: "that looks
+great") **and so is the results screen** (below). Neither is pushed.
 Everything up to `91d44c0` is pushed; the forge build and round 5 are not. After each step:
 `npm run build`, `npm test`, check it in the browser, and commit. Don't push
 without asking.
@@ -14,6 +14,19 @@ The local server caches hard: after editing, fetch changed files with
 
 Answers for every room: `docs/SOLUTIONS.md`. Keep it up to date when a
 puzzle changes.
+
+## Results screen (done 2026-12-17, not pushed)
+
+The user asked for a final "you did it, you finished; here are your stats"
+screen. `#screen-end` is now two cards (`finish()` in `js/game.js`):
+1. `#end-story`: what happened ("The forge wakes" / "The trail goes cold"
+   and the ending text), button "See how you did".
+2. `#end-results`: "You did it!" / "Run complete" (or "Out of time" / "So
+   close"), a cheer line with the time to spare, the six rooms as ticked
+   chips, stats (time taken, time to spare, hints used, rank), and a note on
+   what the rank took or what the next one needs. On a win: a spark burst,
+   the chips pop in one by one, and the victory chime plays on reveal.
+   Reduced motion: no burst or pops. Test runs say they get no rank.
 
 ## Letterbox cutscene (done 2026-12-17, not pushed; round 2 same day)
 

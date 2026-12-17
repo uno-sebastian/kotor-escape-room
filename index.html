@@ -108,10 +108,22 @@
 
 <!-- ───────────────── Endings ───────────────── -->
 <section id="screen-end" class="screen">
-  <div class="end-plate">
+  <!-- first what happened, then how you did -->
+  <div id="end-story" class="end-plate end-story">
     <h2 id="end-title" class="end-title"></h2>
     <p id="end-blurb" class="end-blurb"></p>
+    <div class="title-actions">
+      <button id="btn-end-next" class="btn btn-primary">See how you did</button>
+    </div>
+  </div>
+  <div id="end-results" class="end-plate end-results" hidden>
+    <div id="end-burst" class="end-burst" aria-hidden="true"></div>
+    <p id="end-kicker" class="end-kicker"></p>
+    <h2 id="end-headline" class="end-headline"></h2>
+    <p id="end-cheer" class="end-cheer"></p>
+    <ol id="end-worlds" class="end-worlds" aria-label="Worlds"></ol>
     <dl id="end-stats" class="end-stats"></dl>
+    <p id="end-rank-note" class="end-rank-note"></p>
     <div class="title-actions">
       <button id="btn-again" class="btn btn-primary">Play again</button>
     </div>
