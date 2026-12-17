@@ -38,24 +38,31 @@ function seats(front) {
 
 /**
  * A dead Selkath explorer, lying on its side with one arm out: a long domed
- * head with a fringe of mouth tendrils, a dark survey robe, and a datapad by
- * the hand whose screen still stutters. Head to the left, ground line at
- * y 0. About 150 long.
+ * head with a fringe of mouth tendrils under a hood, a dark survey robe,
+ * boots, and a datapad under the outstretched hand whose screen still
+ * stutters. Head to the left, ground line at y 0. About 210 long.
  */
 export function deadSelkath() {
   const SKIN = '#6f8f94';
   const SKIN_DK = '#4d6a70';
+  const ROBE = '#3b2f4a';
+  const BOOT = '#2a2430';
   return `<g>
     <rect x="24" y="-15" width="58" height="9" rx="4" fill="${SKIN_DK}" ${edge}/>
     <rect x="28" y="-8" width="60" height="9" rx="4" fill="${SKIN}" ${edge}/>
-    <polygon points="-22,-22 30,-20 34,0 -20,1" fill="#3b2f4a" ${edge}/>
+    <rect x="80" y="-20" width="7" height="13" rx="2" fill="${BOOT}" ${edge}/>
+    <rect x="86" y="-12" width="7" height="13" rx="2" fill="${BOOT}" ${edge}/>
+    <polygon points="-22,-22 30,-20 34,0 -20,1" fill="${ROBE}" ${edge}/>
     <path d="M-20 -12 H30" stroke="#8a6fb0" stroke-width="2" opacity=".7"/>
+    <rect x="-94" y="-6" width="80" height="6" rx="3" fill="${SKIN_DK}" ${edge}/>
+    <rect x="-44" y="-8" width="34" height="9" rx="3" fill="${ROBE}" ${edge}/>
     <path d="M-30 -24 Q-58 -26 -60 -12 Q-58 0 -30 0 Q-22 -12 -30 -24 Z" fill="${SKIN}" ${edge}/>
     <circle cx="-46" cy="-15" r="3.4" fill="#0e1314"/>
     <path d="M-60 -8 Q-70 -6 -72 2 M-58 -4 Q-66 0 -66 6 M-55 -1 Q-60 4 -58 8" fill="none" stroke="${SKIN_DK}" stroke-width="3" stroke-linecap="round"/>
-    <rect x="-70" y="-30" width="44" height="7" rx="3" fill="#3b2f4a" ${edge} transform="rotate(-8 -48 -26)"/>
-    <rect x="-92" y="-14" width="18" height="12" rx="1.5" fill="#22282a" ${edge}/>
-    <rect class="forge-pad-glitch" x="-90" y="-12" width="14" height="8" fill="#9fe8d8"/>
+    <path d="M-20 -22 Q-30 -33 -50 -27 Q-40 -25 -32 -18 L-22 -12 Z" fill="${ROBE}" ${edge}/>
+    <rect x="-114" y="-13" width="18" height="12" rx="1.5" fill="#22282a" ${edge}/>
+    <rect class="forge-pad-glitch" x="-112" y="-11" width="14" height="8" fill="#9fe8d8"/>
+    <ellipse cx="-96" cy="-4" rx="5" ry="3.5" fill="${SKIN}" ${edge}/>
   </g>`;
 }
 

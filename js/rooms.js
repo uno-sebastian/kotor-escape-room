@@ -136,7 +136,7 @@ export const ROOMS = [
     needsAll: true,
     hotspots: [
       { x: 34, y: 44, w: 32, h: 36, label: 'The dead consoles', action: 'puzzle' },
-      { x: 4, y: 78, w: 26, h: 10, label: 'A dead Selkath', action: 'panel', panel: selkathDatapad },
+      { x: 1, y: 78, w: 30, h: 10, label: 'A dead Selkath', action: 'panel', panel: selkathDatapad },
       { x: 79, y: 57, w: 10, h: 31, label: 'Jedi Student', action: 'flavour',
         text: 'He walks the edge of the chamber and touches nothing. “Five worlds, and every one of them was pointing here. Somebody wanted it found, and somebody else wanted it lost.” He looks at the seats for a long time.' },
     ],
