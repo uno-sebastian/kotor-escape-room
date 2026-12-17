@@ -891,44 +891,45 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .forge-wake-glow { opacity: 0; animation: forge-glow 2s ease-in 2.6s forwards; }
 @keyframes forge-glow { to { opacity: .08; } }
 
-/* the seat dialogue over the room scene (js/finale.js): line on top, speaker
-   framed in the middle, numbered replies below, teal like the old games */
+/* the seat dialogue over the room scene (js/finale.js), letterboxed like the
+   old games: the HUD goes, black bars slide in top and bottom, you step in
+   from the right, and all the text sits in the bottom bar */
 .cutscene {
-  position: fixed; inset: 0; z-index: 45; display: grid; grid-template-rows: auto 1fr auto;
-  background: linear-gradient(#000 0, rgba(0,0,0,.92) 18%, rgba(0,0,0,.25) 34%, rgba(0,0,0,.25) 64%, rgba(0,0,0,.92) 78%, #000 100%);
-  transition: background .9s ease; cursor: default;
+  position: fixed; inset: 0; z-index: 45; display: grid; grid-template-rows: 10vh 1fr auto;
+  overflow: hidden; cursor: default;
 }
-.cutscene.is-powering { background: transparent; }
-.cutscene.is-powering > * { opacity: 0; }
-.cutscene > * { transition: opacity .7s ease; }
-.cs-top { padding: 2.2rem 1.5rem 0; text-align: center; max-width: 46rem; justify-self: center; min-height: 7.5rem; }
-.cs-who { margin: 0 0 .35rem; font: 600 .72rem/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #3e9e94; min-height: .72rem; }
-.cs-line { margin: 0; color: #5fe0d2; font-size: var(--step-1, 1.2rem); line-height: 1.45; text-shadow: 0 0 12px rgba(95,224,210,.25); }
+.cs-bar { background: #000; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.cs-bar-top { box-shadow: 0 1px 0 #0c1716; }
+.cs-bar-bottom { box-shadow: 0 -1px 0 #0c1716; min-height: 22vh; display: grid; justify-items: center; align-content: start; padding: 1rem 1.5rem 1.2rem; }
+.cutscene.is-powering .cs-bar-top { transform: translateY(-101%); }
+.cutscene.is-powering .cs-bar-bottom { transform: translateY(101%); }
+.cs-middle { position: relative; }
+.cs-you {
+  position: absolute; right: 27%; bottom: -1.5vh; height: 104%; aspect-ratio: 80 / 156;
+  transform: translateX(calc(100% + 40vw)); transition: transform 1.3s cubic-bezier(.2,.7,.2,1);
+  filter: drop-shadow(0 0 18px rgba(0,0,0,.7));
+}
+.cs-you.is-in { transform: none; }
+.cs-you svg { width: 100%; height: 100%; display: block; }
+.cs-text { width: min(46rem, 100%); }
+.cs-who { margin: 0 0 .4rem; font: 600 .72rem/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #3e9e94; min-height: .72rem; text-align: center; }
+.cs-line { margin: 0 0 .7rem; color: #e6efee; text-align: center; font-family: 'News Cycle', 'Arial', sans-serif; font-size: var(--step-1, 1.2rem); line-height: 1.45; }
 .cs-line.is-narration { color: #a8c8c4; font-style: italic; font-size: var(--step-0); }
-.cs-frame {
-  position: relative; align-self: center; justify-self: center; width: min(17rem, 52vw); aspect-ratio: 1;
-  border: 1px solid #2f6e68; background: radial-gradient(circle at 50% 40%, rgba(40,70,68,.55), rgba(4,8,10,.92) 70%);
-  box-shadow: 0 0 0 4px rgba(0,0,0,.6), 0 0 30px rgba(95,224,210,.12), inset 0 0 24px rgba(0,0,0,.8);
-}
-.cs-frame::before, .cs-frame::after { content: ''; position: absolute; width: 14px; height: 14px; border: 2px solid #5fe0d2; }
-.cs-frame::before { left: -6px; top: -6px; border-right: 0; border-bottom: 0; }
-.cs-frame::after { right: -6px; bottom: -6px; border-left: 0; border-top: 0; }
-.cs-figure { position: absolute; inset: 0; opacity: 0; transition: opacity .45s ease; }
-.cs-figure.is-on { opacity: 1; }
-.cs-figure svg { width: 100%; height: 100%; }
-.cs-name {
-  position: absolute; left: 50%; bottom: -1.6rem; transform: translateX(-50%); margin: 0; white-space: nowrap;
-  font: 600 .7rem/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #3e9e94;
-}
-.cs-bottom { padding: 0 1.5rem 2.4rem; display: grid; justify-items: center; min-height: 8rem; }
-.cs-replies { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; width: min(40rem, 100%); }
+.cs-replies { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
 .cs-reply {
-  display: block; width: 100%; text-align: left; padding: .35rem .6rem; cursor: pointer;
-  border: 1px solid transparent; background: none; color: #5fe0d2; font: inherit; font-size: var(--step-0);
+  display: block; width: 100%; text-align: left; padding: .3rem .6rem; cursor: pointer;
+  border: 0; background: none; color: #4fb8ad; font: inherit; font-size: var(--step-0);
 }
-.cs-reply:hover, .cs-reply:focus-visible { color: #c8fff8; border-color: #2f6e68; background: rgba(95,224,210,.07); outline: none; }
-.cs-num { color: #3e9e94; margin-right: .2rem; }
-.cutscene.is-waking { background: linear-gradient(#000 0, rgba(0,0,0,.9) 18%, rgba(255,122,42,.12) 45%, rgba(0,0,0,.9) 78%, #000 100%); }
+.cs-reply:hover, .cs-reply:focus-visible { color: #ffe36a; outline: none; }
+.cs-replies:hover .cs-reply:not(:hover) { color: #4fb8ad; }
+.cs-reply.is-used { opacity: .45; }
+.cs-reply.is-used:hover, .cs-reply.is-used:focus-visible { opacity: .8; }
+.cs-num { margin-right: .2rem; }
+.cutscene.is-waking .cs-middle { background: radial-gradient(ellipse at 50% 60%, rgba(255,122,42,.14), transparent 70%); }
+body.is-cutscene .hud, body.is-cutscene .roomnav, body.is-cutscene .tray, body.is-cutscene .scene-caption { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .cs-bar, .cs-you { transition: none; }
+}
 
 @media (max-width: 44rem) {
   .forge-strip { grid-template-columns: 1fr 1fr; }
@@ -4296,32 +4297,36 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
   var roomIndex = (id) => ROOMS.findIndex((r) => r.id === id);
 
   // js/finale.js
-  var PORTRAIT = 'viewBox="-46 -142 92 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"';
+  var STANDING = 'viewBox="-40 -150 80 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"';
   var finaleIsOn = () => !!document.getElementById("cutscene");
   function endFinale() {
     document.getElementById("cutscene")?.remove();
+    document.body.classList.remove("is-cutscene");
   }
   function playFinale({ saved, save: save2, sfx: sfx2, done, still = false }) {
     endFinale();
     let sat = !!(saved.sat || saved.seated);
     let gone = [...saved.gone || []];
     const pace = (ms) => still ? Math.min(ms, 400) : ms;
-    const line = el("p", { class: "cs-line", "aria-live": "polite" });
     const who = el("p", { class: "cs-who" });
-    const top = el("div", { class: "cs-top" }, who, line);
-    const jedi = el("div", { class: "cs-figure", html: `<svg ${PORTRAIT}>${jediFigure()}</svg>` });
-    const you = el("div", { class: "cs-figure", html: `<svg ${PORTRAIT}>${figureMasked()}</svg>` });
-    const name = el("p", { class: "cs-name" });
-    const frame = el("div", { class: "cs-frame" }, jedi, you, name);
+    const line = el("p", { class: "cs-line", "aria-live": "polite" });
     const replies = el("ol", { class: "cs-replies" });
-    const root = el("div", {
-      id: "cutscene",
-      class: "cutscene is-powering",
-      role: "dialog",
-      "aria-modal": "true",
-      "aria-label": "The command seat"
-    }, top, frame, el("div", { class: "cs-bottom" }, replies));
+    const you = el("div", { class: "cs-you", html: `<svg ${STANDING}>${figureMasked()}</svg>` });
+    const root = el(
+      "div",
+      {
+        id: "cutscene",
+        class: "cutscene is-powering",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": "The command seat"
+      },
+      el("div", { class: "cs-bar cs-bar-top" }),
+      el("div", { class: "cs-middle" }, you),
+      el("div", { class: "cs-bar cs-bar-bottom" }, el("div", { class: "cs-text" }, who, line, replies))
+    );
     document.body.append(root);
+    document.body.classList.add("is-cutscene");
     let skip = null;
     const wait = (ms) => new Promise((r) => {
       const t = setTimeout(() => {
@@ -4355,25 +4360,17 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       }
     };
     document.addEventListener("keydown", onKey);
-    const show = (speaker) => {
-      jedi.classList.toggle("is-on", speaker === "jedi");
-      you.classList.toggle("is-on", speaker === "you");
-      name.textContent = speaker === "jedi" ? "Jedi Student" : speaker === "you" ? "You" : "";
-    };
     const speak = (text) => {
-      show("jedi");
       who.textContent = "Jedi Student";
       line.className = "cs-line";
       line.textContent = `\u201C${text}\u201D`;
     };
-    const narrate = (text, speaker) => {
-      show(speaker);
+    const narrate = (text) => {
       who.textContent = "";
       line.className = "cs-line is-narration";
       line.textContent = text;
     };
-    const ask = (texts) => new Promise((r) => {
-      show("you");
+    const ask = (texts, used = []) => new Promise((r) => {
       choose = (i) => {
         if (i < 0 || i >= texts.length) return;
         choose = null;
@@ -4382,11 +4379,16 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         r(i);
       };
       replies.replaceChildren(...texts.map((t, i) => {
-        const b = el("button", { class: "cs-reply", type: "button" }, el("span", { class: "cs-num" }, `${i + 1}.`), ` ${t}`);
+        const b = el(
+          "button",
+          { class: `cs-reply${used[i] ? " is-used" : ""}`, type: "button" },
+          el("span", { class: "cs-num" }, `${i + 1}.`),
+          ` ${t}`
+        );
         b.addEventListener("click", () => choose?.(i));
         return el("li", {}, b);
       }));
-      replies.querySelector("button")?.focus();
+      (replies.querySelector(".cs-reply:not(.is-used)") || replies.querySelector("button"))?.focus();
     });
     const alive = () => root.isConnected;
     (async () => {
@@ -4394,7 +4396,10 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
       if (!alive()) return;
       root.classList.remove("is-powering");
       sfx2.open();
-      await wait(900);
+      await wait(800);
+      if (!alive()) return;
+      you.classList.add("is-in");
+      await wait(1300);
       if (!alive()) return;
       if (!sat) {
         speak(HANG_BACK);
@@ -4405,25 +4410,27 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
         sat = true;
         save2({ sat });
         sfx2.thud();
-        narrate(SAT, "you");
+        narrate(SAT);
         await wait(3600);
         if (!alive()) return;
       }
+      let last = THOUGHTS.find((t) => t.side === gone[gone.length - 1]);
       for (; ; ) {
-        const last = THOUGHTS.find((t2) => t2.side === gone[gone.length - 1]);
         speak(last ? last.reply : STIRRING);
         await wait(1800);
         if (!alive()) return;
-        const left = THOUGHTS.filter((t2) => !gone.includes(t2.side));
-        const t = left[await ask(left.map((x) => x.text))];
+        const t = THOUGHTS[await ask(THOUGHTS.map((x) => x.text), THOUGHTS.map((x) => gone.includes(x.side)))];
         if (!alive()) return;
         if (t.side === "dark") break;
-        gone = [...gone, t.side];
-        save2({ gone });
+        last = t;
+        if (!gone.includes(t.side)) {
+          gone = [...gone, t.side];
+          save2({ gone });
+        }
       }
       sfx2.doom();
       root.classList.add("is-waking");
-      narrate(WAKES, "jedi");
+      narrate(WAKES);
       await wait(2600);
       if (!alive()) return;
       endFinale();

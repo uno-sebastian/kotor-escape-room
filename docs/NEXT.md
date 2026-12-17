@@ -1,7 +1,7 @@
 # Next steps
 
-Updated 2026-12-17. **Feedback round 5 is done** (below). **Next: the cutscene
-letterbox (just below).**
+Updated 2026-12-17. **The letterbox cutscene is done** (below, not pushed).
+**Next: show it to the user and settle the Jedi Student question.**
 Everything up to `91d44c0` is pushed; the forge build and round 5 are not. After each step:
 `npm run build`, `npm test`, check it in the browser, and commit. Don't push
 without asking.
@@ -15,7 +15,30 @@ The local server caches hard: after editing, fetch changed files with
 Answers for every room: `docs/SOLUTIONS.md`. Keep it up to date when a
 puzzle changes.
 
-## Next: forge cutscene as a KOTOR letterbox (asked 2026-12-17)
+## Letterbox cutscene (done 2026-12-17, not pushed)
+
+Built as asked below. `js/finale.js`, `.cutscene` / `.cs-*` in
+`css/styles.css`:
+- The HUD, room nav, tray and caption hide (`body.is-cutscene`) and come
+  back when the scene ends.
+- After the power-up the top bar (`.cs-bar-top`, empty) slides down and the
+  bottom bar (`.cs-bar-bottom`) slides up; then the masked figure
+  (`.cs-you`, full height) slides in from the right and stands right of
+  centre, in front of the console. The framed portrait is gone.
+- All text in the bottom bar: speaker label, his line (white, centred),
+  numbered replies (teal, yellow on hover/focus).
+- Used thoughts stay in the list, faded (`.is-used`), numbers fixed
+  (1 light, 2 neutral, 3 dark), and can be picked again for his answer.
+- Reduced motion: no slide transitions.
+- Tests updated in all three suites.
+
+**Open (ask the user):** the Jedi Student is only the small figure already in
+the room scene (right edge, half behind the bottom bar). Should he also get
+a large figure, sliding in from the left, so the shot frames you both? And
+"You sit at the front console" plays while you stand; fine, or should the
+figure drop out of frame when you sit?
+
+### The request, as queued
 
 The user's words: "the final conversation needs to have the black bars at the
 top and bottom come in (top shifts down into place, bottom shifts up into

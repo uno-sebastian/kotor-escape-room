@@ -73,6 +73,7 @@ Three stages, each saved as you go, then a dialogue. Hints follow the stage you'
    Believing Brask gives 1552 (Sefa talked) or 1055 (Kel kept quiet).
 4. **The seat dialogue** (not a stage: the puzzle closes, the station powers
    up, and the scene plays over the room). Take the empty seat (reply 1).
-   Light and neutral thoughts get an answer and vanish, at no cost. "Imagine
-   what I could build with it." wakes the forge. Click, Enter or Space skips
+   Light (1) and neutral (2) get an answer and stay in the list, faded, at no
+   cost (they can be picked again). "Imagine what I could build with it." (3)
+   wakes the forge. Click, Enter or Space skips
    a wait; 1–3 pick a reply.

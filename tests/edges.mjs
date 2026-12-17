@@ -219,11 +219,11 @@ check('1052 wakes the foundries', S.puzzleState('forge').done === 3);
 await sleep(1900);
 const Finale = await import('../js/finale.js');
 const csLine = () => txt($('#cutscene .cs-line'));
-const csName = () => txt($('#cutscene .cs-name'));
+const csWho = () => txt($('#cutscene .cs-who'));
 check('the last stage closes the puzzle', $('#overlay').hidden && !!$('#cutscene'));
 check('the station powers up in the scene', $$('#scene .forge-conduit.is-waking').length === 4);
-key('Enter'); await sleep(5); key('Enter'); await sleep(5);
-check('he hangs back first', csLine().includes('meant it to stay shut') && csName() === 'Jedi Student');
+key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5);
+check('he hangs back first', csLine().includes('meant it to stay shut') && csWho() === 'Jedi Student');
 key('1'); await sleep(5);
 check('no reply while he is still speaking', !S.puzzleState('forge').sat && $$('#cutscene .cs-reply').length === 0);
 key('Enter'); await sleep(5);
@@ -232,26 +232,27 @@ check('you sit', S.puzzleState('forge').sat === true && csLine().includes('You s
 key('Enter'); await sleep(5); key('Enter'); await sleep(5);
 const timeBefore = S.get().secondsLeft;
 key('1'); await sleep(5); key('Enter'); await sleep(5);
+key('2'); await sleep(5); key('Enter'); await sleep(5);
 key('1'); await sleep(5); key('Enter'); await sleep(5);
 check('light and neutral do nothing', !S.get().solved.includes('forge') && S.get().secondsLeft === timeBefore
-  && $$('#cutscene .cs-reply').length === 1 && txt($('#cutscene .cs-reply')).includes('build'));
-check('answered thoughts are saved', S.puzzleState('forge').gone.length === 2);
+  && $$('#cutscene .cs-reply:not(.is-used)').length === 1 && txt($('#cutscene .cs-reply:not(.is-used)')).includes('build'));
+check('answered thoughts are saved once each', S.puzzleState('forge').gone.length === 2);
 // a reload mid-dialogue goes straight back to it, at the thought you left
 Finale.endFinale(); await sleep(320);
 S.load(); Game.paint(); await sleep(5);
 check('reload plays the last scene again', !!$('#cutscene'));
-key('Enter'); await sleep(5); key('Enter'); await sleep(5);
+key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5);
 check('…without sitting down twice', csLine().includes('only weight in the room'));
 key('Enter'); await sleep(5);
-check('…with only the dark thought left', $$('#cutscene .cs-reply').length === 1);
+check('…with only the dark thought fresh', $$('#cutscene .cs-reply').length === 3 && $$('#cutscene .cs-reply.is-used').length === 2);
 // a save from the four-stage forge, sitting in the seat: straight to the thoughts
 Finale.endFinale();
 S.puzzleState('forge', { done: 3, seated: true, gone: [], sat: undefined });
 Game.paint(); await sleep(5);
-key('Enter'); await sleep(5); key('Enter'); await sleep(5);
+key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5);
 check('an old seated save goes straight to the thoughts', csLine().includes('barely stirring'));
 key('Enter'); await sleep(5);
-check('…all three of them', $$('#cutscene .cs-reply').length === 3);
+check('…all three of them, none faded', $$('#cutscene .cs-reply').length === 3 && !$('#cutscene .cs-reply.is-used'));
 Finale.endFinale();
 
 // an old save, still in the séance parlour
@@ -269,7 +270,7 @@ await sleep(2400);
 check('the trapped ending fires', $('#screen-end').classList.contains('is-active'));
 check('ending copy matches the loss', txt($('#end-title')).includes('trail goes cold'));
 check('save is cleared after an ending', S.hasSave() === false);
-check('the last scene goes with it', !$('#cutscene'));
+check('the last scene goes with it', !$('#cutscene') && !document.body.classList.contains('is-cutscene'));
 check('rank for a loss', txt($$('#end-stats dd')[3]) === 'Stranded');
 
 console.log('\n— test mode (the typed cheat) —');
