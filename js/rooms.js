@@ -55,7 +55,7 @@ export const ROOMS = [
     ],
     reward: {
       title: 'The Chamber Seals',
-      text: 'The roof comes down behind you, and the ruin is sealed for good. No one will raid it again. Out on the sand, the Czerka tech finally springs her net. The hatchling snatches her pearl necklace, swallows it whole, tears straight through the net and trots off into a dune cave to grow up. Somewhere inside it, a krayt pearl has just begun.',
+      text: 'Out on the sand, the Czerka tech springs an electric trap. Sparks arc everywhere, detonating the mines behind you in a deafening chain of explosions. In the confusion, you lose track of the tech. Through the dust, the krayt dragon waddles away, looking considerably fuller than before.',
       clue: 'The second route on the map leads to a world of giant trees, where the ground is a long way down and the people who live in the branches are not free. Czerka has been there too.',
     },
   },
