@@ -75,6 +75,21 @@ not its name from the original game.
   (c) Drop the foundries. The droids roll out on their own in the ending,
   and the room is star → battery → seat.
 
+**Round 2 (user):** code-echo wording felt silly. Wanted: it's a
+Force-sensitive place, so the seat should go by what you *think or feel*,
+not buttons. Offered: you reach out and the forge listens; pick the thought
+in your head: "This should never wake again." (light) / "It isn't mine to
+decide." (neutral) / "Imagine what I could build with it." (dark: ambition,
+no lightning). More foundry ideas offered, none picked:
+  (d) Manaan callback: steer a half-built droid along a jammed conveyor grid
+  (gives Manaan a role after all).
+  (e) Korriban's statues held a sceptre, sword, mask, hull plate and half a
+  crown: the foundry's blueprint asks for parts shaped like those.
+  (f) Force echoes of the builders' workers on the foundry floor: put the
+  fragments in order to learn the start-up sequence.
+  (g) The Kashyyyk hologram returns as the foundry's overseer and asks for
+  the line you already gave it.
+
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
 "It knows you" didn't make sense; it's gone.)
