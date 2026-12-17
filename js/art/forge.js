@@ -127,7 +127,7 @@ export function forgeChamber({ lit = 0, waking = false } = {}) {
     ${seats(true)}
 
     <!-- the Jedi Student, hanging back at the edge of the light -->
-    <g transform="translate(840 540) scale(1.35)">
+    <g class="forge-jedi" transform="translate(840 540) scale(1.35)">
       <ellipse cx="0" cy="0" rx="24" ry="4" fill="#000" opacity=".5"/>
       ${jediFigure()}
     </g>

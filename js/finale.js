@@ -2,20 +2,24 @@
  * The forge's last scene: once its three stages are online the puzzle closes,
  * the station powers up in the room scene, and then a dialogue with the Jedi
  * Student plays over it, letterboxed like a dialogue in the old games: the
- * HUD goes, black bars slide in from the top and bottom, you step into frame
- * from the right, and all the text sits in the bottom bar (his line, then
- * your numbered replies; click, or press 1–3).
+ * HUD goes, black bars slide in from the top and bottom, and the two of you
+ * come into frame chest up, you on the left, him on the right. Whoever isn't
+ * speaking shrinks back and darkens.
  *
- * The Jedi Student stays where he stands in the room scene. Only the dark
- * thought wakes the forge; the others get an answer and stay in the list,
- * faded. Waits can be skipped with a click, Enter or Space.
+ * While someone speaks, the line sits centred at the top of the bottom bar.
+ * When it's your turn, that line moves up into the top bar and your numbered
+ * replies fill the bottom bar (click, or press 1–3). Only the dark thought
+ * wakes the forge; the others get an answer and stay in the list, faded.
+ * Waits can be skipped with a click, Enter or Space.
  */
 
 import { el } from './ui.js';
+import { jediFigure } from './art/korriban.js';
 import { figureMasked } from './art/forge.js';
 import { HANG_BACK, SIT, SAT, STIRRING, WAKES, THOUGHTS } from './puzzles/forge.js';
 
-const STANDING = 'viewBox="-40 -150 80 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"';
+// chest up: from the top of the hood to the belt
+const BUST = 'viewBox="-45 -142 90 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"';
 
 /** Is the scene showing? */
 export const finaleIsOn = () => !!document.getElementById('cutscene');
@@ -37,16 +41,15 @@ export function playFinale({ saved, save, sfx, done, still = false }) {
   let gone = [...(saved.gone || [])];
   const pace = (ms) => (still ? Math.min(ms, 400) : ms);
 
-  const who = el('p', { class: 'cs-who' });
   const line = el('p', { class: 'cs-line', 'aria-live': 'polite' });
   const replies = el('ol', { class: 'cs-replies' });
-  const you = el('div', { class: 'cs-you', html: `<svg ${STANDING}>${figureMasked()}</svg>` });
+  const you = el('div', { class: 'cs-bust cs-you', html: `<svg ${BUST}>${figureMasked()}</svg>` });
+  const jedi = el('div', { class: 'cs-bust cs-jedi', html: `<svg ${BUST}>${jediFigure()}</svg>` });
+  const topBar = el('div', { class: 'cs-bar cs-bar-top' });
+  const bottomBar = el('div', { class: 'cs-bar cs-bar-bottom' }, line, replies);
   const root = el('div', {
     id: 'cutscene', class: 'cutscene is-powering', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'The command seat',
-  },
-  el('div', { class: 'cs-bar cs-bar-top' }),
-  el('div', { class: 'cs-middle' }, you),
-  el('div', { class: 'cs-bar cs-bar-bottom' }, el('div', { class: 'cs-text' }, who, line, replies)));
+  }, topBar, el('div', { class: 'cs-middle' }, you, jedi), bottomBar);
   document.body.append(root);
   document.body.classList.add('is-cutscene');
 
@@ -66,14 +69,23 @@ export function playFinale({ saved, save, sfx, done, still = false }) {
   };
   document.addEventListener('keydown', onKey);
 
-  const speak = (text) => { who.textContent = 'Jedi Student'; line.className = 'cs-line'; line.textContent = `“${text}”`; };
-  const narrate = (text) => { who.textContent = ''; line.className = 'cs-line is-narration'; line.textContent = text; };
+  /** Who is speaking: they come forward; the other shrinks back and darkens. */
+  const focus = (who) => {
+    you.classList.toggle('is-speaking', who === 'you');
+    jedi.classList.toggle('is-speaking', who === 'jedi');
+  };
+  const say = (text, cls) => { bottomBar.prepend(line); line.className = cls; line.textContent = text; };
+  const speak = (text) => { focus('jedi'); say(`“${text}”`, 'cs-line'); };
+  const narrate = (text, who) => { focus(who); say(text, 'cs-line is-narration'); };
 
   /**
-   * Put up numbered replies under his line and wait for one. `used` marks the
-   * ones already picked: they stay, faded. Resolves with the index picked.
+   * Move the last line up into the top bar, put numbered replies in the
+   * bottom bar and wait for one. `used` marks the ones already picked: they
+   * stay, faded. Resolves with the index picked.
    */
   const ask = (texts, used = []) => new Promise((r) => {
+    topBar.append(line);   // the last thing said goes up top while you choose
+    focus('you');
     choose = (i) => {
       if (i < 0 || i >= texts.length) return;
       choose = null; replies.replaceChildren(); sfx.click(); r(i);
@@ -90,14 +102,14 @@ export function playFinale({ saved, save, sfx, done, still = false }) {
   const alive = () => root.isConnected;
 
   (async () => {
-    // the station powers up in the room behind; the bars close in, you step in
+    // the station powers up in the room behind; the bars close in, you both step in
     await wait(3400);
     if (!alive()) return;
     root.classList.remove('is-powering');
     sfx.open();
     await wait(800);
     if (!alive()) return;
-    you.classList.add('is-in');
+    you.classList.add('is-in'); jedi.classList.add('is-in');
     await wait(1300);
     if (!alive()) return;
 
@@ -109,7 +121,7 @@ export function playFinale({ saved, save, sfx, done, still = false }) {
       if (!alive()) return;
       sat = true; save({ sat });
       sfx.thud();
-      narrate(SAT);
+      narrate(SAT, 'you');
       await wait(3600);
       if (!alive()) return;
     }
@@ -129,7 +141,7 @@ export function playFinale({ saved, save, sfx, done, still = false }) {
     // the forge answers; he says nothing
     sfx.doom();
     root.classList.add('is-waking');
-    narrate(WAKES);
+    narrate(WAKES, 'jedi');
     await wait(2600);
     if (!alive()) return;
     endFinale();

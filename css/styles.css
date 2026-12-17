@@ -881,43 +881,54 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 @keyframes forge-glow { to { opacity: .08; } }
 
 /* the seat dialogue over the room scene (js/finale.js), letterboxed like the
-   old games: the HUD goes, black bars slide in top and bottom, you step in
-   from the right, and all the text sits in the bottom bar */
+   old games: the HUD goes, black bars slide in top and bottom, the two of you
+   come in chest up (you left, him right; the one not speaking shrinks back
+   and darkens). A spoken line sits centred at the top of the bottom bar;
+   while you choose it moves up into the top bar and the replies take the
+   bottom bar. All text blue; the reply under the pointer turns yellow. */
 .cutscene {
-  position: fixed; inset: 0; z-index: 45; display: grid; grid-template-rows: 10vh 1fr auto;
-  overflow: hidden; cursor: default;
+  position: fixed; inset: 0; z-index: 45; display: grid; grid-template-rows: auto 1fr auto;
+  overflow: hidden; cursor: default; --cs-blue: #4fa6e8; --cs-yellow: #ffe14d; --cs-size: clamp(1rem, 1.55vw, 1.3rem);
 }
 .cs-bar { background: #000; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
-.cs-bar-top { box-shadow: 0 1px 0 #0c1716; }
-.cs-bar-bottom { box-shadow: 0 -1px 0 #0c1716; min-height: 22vh; display: grid; justify-items: center; align-content: start; padding: 1rem 1.5rem 1.2rem; }
+.cs-bar-top {
+  min-height: 13vh; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: .8rem 1.5rem .7rem;
+}
+.cs-bar-bottom { min-height: 24vh; display: flex; flex-direction: column; justify-content: flex-start; padding: .9rem 0 1.2rem; }
 .cutscene.is-powering .cs-bar-top { transform: translateY(-101%); }
 .cutscene.is-powering .cs-bar-bottom { transform: translateY(101%); }
-.cs-middle { position: relative; }
-.cs-you {
-  position: absolute; right: 27%; bottom: -1.5vh; height: 104%; aspect-ratio: 80 / 156;
-  transform: translateX(calc(100% + 40vw)); transition: transform 1.3s cubic-bezier(.2,.7,.2,1);
-  filter: drop-shadow(0 0 18px rgba(0,0,0,.7));
+.cs-middle { position: relative; overflow: hidden; }
+.cs-bust {
+  position: absolute; bottom: 0; height: 92%; aspect-ratio: 90 / 84;
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+  filter: brightness(.35) saturate(.6);
 }
-.cs-you.is-in { transform: none; }
-.cs-you svg { width: 100%; height: 100%; display: block; }
-.cs-text { width: min(46rem, 100%); }
-.cs-who { margin: 0 0 .4rem; font: 600 .72rem/1 'Oxanium', 'Arial Narrow', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #3e9e94; min-height: .72rem; text-align: center; }
-.cs-line { margin: 0 0 .7rem; color: #e6efee; text-align: center; font-family: 'News Cycle', 'Arial', sans-serif; font-size: var(--step-1, 1.2rem); line-height: 1.45; }
-.cs-line.is-narration { color: #a8c8c4; font-style: italic; font-size: var(--step-0); }
-.cs-replies { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.cs-you { left: 6%; transform-origin: 50% 100%; transform: translateX(calc(-100% - 12vw)) scale(.82); }
+.cs-jedi { right: 6%; transform-origin: 50% 100%; transform: translateX(calc(100% + 12vw)) scale(.82); }
+.cs-bust.is-in { transform: scale(.82); }
+.cs-bust.is-in.is-speaking { transform: none; filter: drop-shadow(0 0 22px rgba(0,0,0,.8)); }
+.cs-bust svg { width: 100%; height: 100%; display: block; }
+.cs-line {
+  margin: 0 auto; width: min(52rem, 100%); padding: 0 1.5rem; text-align: center;
+  color: var(--cs-blue); font-family: 'News Cycle', 'Arial', sans-serif; font-size: var(--cs-size); line-height: 1.4;
+}
+.cs-line.is-narration { font-style: italic; }
+.cs-replies { list-style: none; margin: 0; padding: 0 4vw; display: grid; gap: .05rem; }
 .cs-reply {
-  display: block; width: 100%; text-align: left; padding: .3rem .6rem; cursor: pointer;
-  border: 0; background: none; color: #4fb8ad; font: inherit; font-size: var(--step-0);
+  display: block; width: 100%; text-align: left; padding: .2rem 0; cursor: pointer;
+  border: 0; background: none; color: var(--cs-blue); font: inherit; font-size: var(--cs-size); line-height: 1.35;
 }
-.cs-reply:hover, .cs-reply:focus-visible { color: #ffe36a; outline: none; }
-.cs-replies:hover .cs-reply:not(:hover) { color: #4fb8ad; }
+.cs-reply:hover, .cs-reply:focus-visible { color: var(--cs-yellow); outline: none; }
+.cs-replies:hover .cs-reply:not(:hover) { color: var(--cs-blue); }
 .cs-reply.is-used { opacity: .45; }
 .cs-reply.is-used:hover, .cs-reply.is-used:focus-visible { opacity: .8; }
 .cs-num { margin-right: .2rem; }
 .cutscene.is-waking .cs-middle { background: radial-gradient(ellipse at 50% 60%, rgba(255,122,42,.14), transparent 70%); }
-body.is-cutscene .hud, body.is-cutscene .roomnav, body.is-cutscene .tray, body.is-cutscene .scene-caption { visibility: hidden; }
+body.is-cutscene .hud, body.is-cutscene .roomnav, body.is-cutscene .tray, body.is-cutscene .scene-caption,
+body.is-cutscene #scene .forge-jedi { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  .cs-bar, .cs-you { transition: none; }
+  .cs-bar, .cs-bust { transition: none; }
 }
 
 @media (max-width: 44rem) {

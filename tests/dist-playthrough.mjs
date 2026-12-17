@@ -200,7 +200,9 @@ await sleep(1900);
 // the last scene: the puzzle closes, the station powers up, then the seat dialogue
 const cs = () => $('#cutscene');
 const csLine = () => txt($('#cutscene .cs-line'));
-const csWho = () => txt($('#cutscene .cs-who'));
+const inBottom = () => !!$('#cutscene .cs-bar-bottom .cs-line');
+const inTop = () => !!$('#cutscene .cs-bar-top .cs-line');
+const speaking = () => $('#cutscene .cs-bust.is-speaking')?.classList.contains('cs-jedi') ? 'jedi' : $('#cutscene .cs-you.is-speaking') ? 'you' : '';
 const fresh = () => $$('#cutscene .cs-reply:not(.is-used)').length;
 const used = () => $$('#cutscene .cs-reply.is-used').length;
 check('the puzzle closes after three stages', $('#overlay').hidden && !!cs());
@@ -209,16 +211,17 @@ check('the HUD is hidden', dom.window.document.body.classList.contains('is-cutsc
 press('Enter'); await sleep(5);
 check('the letterbox bars close in', !cs().classList.contains('is-powering'));
 press('Enter'); await sleep(5);
-check('you step in from the right', !!$('#cutscene .cs-you.is-in'));
+check('you both come into frame', !!$('#cutscene .cs-you.is-in') && !!$('#cutscene .cs-jedi.is-in'));
+check('his figure in the room scene is hidden', dom.window.document.defaultView.getComputedStyle($('#scene .forge-jedi')).visibility === 'hidden');
 press('Enter'); await sleep(5);
-check('the Jedi Student hangs back, in the bottom bar', csLine().includes('meant it to stay shut') && csWho() === 'Jedi Student'
-  && !!$('#cutscene .cs-bar-bottom .cs-line') && !$('#cutscene .cs-bar-top').textContent);
+check('the Jedi Student hangs back, in the bottom bar', csLine().includes('meant it to stay shut') && speaking() === 'jedi'
+  && inBottom() && !$('#cutscene .cs-bar-top').textContent && !$('#cutscene .cs-who'));
 press('Enter'); await sleep(5);
-check('then one reply, under his line', $$('#cutscene .cs-bar-bottom .cs-reply').length === 1 && csLine().includes('stay shut'));
+check('then his line moves up and one reply waits below', $$('#cutscene .cs-bar-bottom .cs-reply').length === 1 && inTop() && csLine().includes('stay shut') && speaking() === 'you');
 click($('#cutscene .cs-reply')); await sleep(5);
-check('you sit at the front console', csLine().includes('You sit at the front console'));
+check('you sit at the front console', csLine().includes('You sit at the front console') && inBottom());
 press('Enter'); await sleep(5);
-check('he felt it stir', csLine().includes('barely stirring') && csWho() === 'Jedi Student');
+check('he felt it stir', csLine().includes('barely stirring') && speaking() === 'jedi');
 press('Enter'); await sleep(5);
 check('three thoughts', fresh() === 3 && used() === 0);
 click(findByText('#cutscene .cs-reply', 'never wake again')); await sleep(5);

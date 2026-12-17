@@ -1,7 +1,7 @@
 # Next steps
 
-Updated 2026-12-17. **The letterbox cutscene is done** (below, not pushed).
-**Next: show it to the user and settle the Jedi Student question.**
+Updated 2026-12-17. **The letterbox cutscene is done, round 2 included**
+(below, not pushed). Next: the user's verdict on it.
 Everything up to `91d44c0` is pushed; the forge build and round 5 are not. After each step:
 `npm run build`, `npm test`, check it in the browser, and commit. Don't push
 without asking.
@@ -15,28 +15,29 @@ The local server caches hard: after editing, fetch changed files with
 Answers for every room: `docs/SOLUTIONS.md`. Keep it up to date when a
 puzzle changes.
 
-## Letterbox cutscene (done 2026-12-17, not pushed)
+## Letterbox cutscene (done 2026-12-17, not pushed; round 2 same day)
 
-Built as asked below. `js/finale.js`, `.cutscene` / `.cs-*` in
-`css/styles.css`:
-- The HUD, room nav, tray and caption hide (`body.is-cutscene`) and come
-  back when the scene ends.
-- After the power-up the top bar (`.cs-bar-top`, empty) slides down and the
-  bottom bar (`.cs-bar-bottom`) slides up; then the masked figure
-  (`.cs-you`, full height) slides in from the right and stands right of
-  centre, in front of the console. The framed portrait is gone.
-- All text in the bottom bar: speaker label, his line (white, centred),
-  numbered replies (teal, yellow on hover/focus).
+Built in `js/finale.js`, `.cutscene` / `.cs-*` in `css/styles.css`, then
+reworked after the user's two KOTOR screenshots (round 2):
+- The HUD, room nav, tray, caption and the Jedi Student's own figure in the
+  room scene (`.forge-jedi` in `js/art/forge.js`) hide (`body.is-cutscene`)
+  and come back when the scene ends.
+- After the power-up the top bar slides down and the bottom bar slides up;
+  then the two come in chest up (`.cs-bust`): you (`figureMasked()`) from
+  the left, him (`jediFigure()`) from the right. The one not speaking is
+  scaled down and darkened (`.is-speaking` on the other). While you choose,
+  you're the one forward.
+- No speaker names. All text is one blue (`--cs-blue`), one size.
+- While someone speaks, the line is centred at the top of the bottom bar.
+  When it's your turn, the same `.cs-line` moves up into the top bar
+  (centred, sitting at the bar's bottom edge) and the numbered replies fill
+  the bottom bar, left-aligned with padding, from the top. Hover/focus turns
+  a reply yellow.
 - Used thoughts stay in the list, faded (`.is-used`), numbers fixed
   (1 light, 2 neutral, 3 dark), and can be picked again for his answer.
-- Reduced motion: no slide transitions.
-- Tests updated in all three suites.
+- Reduced motion: no slide transitions. Tests updated in all three suites.
 
-**Open (ask the user):** the Jedi Student is only the small figure already in
-the room scene (right edge, half behind the bottom bar). Should he also get
-a large figure, sliding in from the left, so the shot frames you both? And
-"You sit at the front console" plays while you stand; fine, or should the
-figure drop out of frame when you sit?
+Open: show the user; push when they say.
 
 ### The request, as queued
 
