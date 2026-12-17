@@ -61,7 +61,7 @@ export default {
   id: 'manaan',
   title: 'The Rift',
   hotspotLabel: 'Take the submersible down',
-  brief: 'The rift drops away under the sub. Somewhere below is a Rakatan ruin with an old dock. The currents down here grab hold and don’t let go. Selkath survey beacons blink on the rift floor, pinging the water to map those currents.',
+  brief: 'The rift drops away under the sub. Somewhere below is a sunken ruin with an old dock. The currents down here grab hold and don’t let go. Selkath survey beacons blink on the rift floor, pinging the water to chart those currents.',
   hints: [
     'Your sub carries a stun pulse, and it is armed now. It will scatter the sharks, but it is loud. Or leave them alone and find the long way round. Either way: the dock can’t stop you on its own. Something right behind it has to.',
     'Work backwards from the dock: you can only arrive moving up, with the rock above it to stop you. The firaxan nest blocks the short way to that column. Clear it with the pulse, or go around.',

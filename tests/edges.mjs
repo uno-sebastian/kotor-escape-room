@@ -166,7 +166,7 @@ S.update({ items: [...ITEM_ORDER], solved: ['dantooine', 'tatooine', 'kashyyyk',
 await sleep(1500); // let Tatooine's late reward land, then put it away
 if (!$('#overlay').hidden) { $('.overlay-close').click(); await sleep(10); }
 Game.goTo('forge'); await sleep(20);
-check('standing in the forge', txt($('#hud-room')) === 'The Forge — Control Chamber');
+check('standing in the station', txt($('#hud-room')) === 'The Station — Control Chamber');
 const openForge = async () => { $$('.hotspot').find((h) => txt(h).includes('consoles')).click(); await sleep(20); };
 await openForge();
 const placeStar = async (order) => {
@@ -179,7 +179,7 @@ const placeStar = async (order) => {
 findByText('#overlay-body button', 'Align the collectors').click(); await sleep(5);
 check('the star wants all five', txt($('#overlay-body .verdict')).includes('Not fewer'));
 await placeStar([0, 1, 2, 3, 4]);
-check('a wrong star order spills', txt($('#overlay-body .verdict')).includes('spill'));
+check('a wrong star order scatters', txt($('#overlay-body .verdict')).includes('scatter'));
 await sleep(1000);
 check('…and empties the star', $$('#overlay-body .point.filled').length === 0 && (S.puzzleState('forge').done || 0) === 0);
 await placeStar([3, 0, 2, 4, 1]); // from the lower left, backwards along the stroke
@@ -267,6 +267,19 @@ S.load();
 check('an old save moves to the forge', S.get().currentRoom === 'forge' && !S.get().puzzles.ritual && !S.get().hintTier.ritual);
 check('…and keeps the rest', S.get().puzzles.forge?.done === 3 && S.get().items.length === 5);
 
+// an old save whose journal still has the map and pillar wording
+localStorage.setItem('kotor-escape-run-v1', JSON.stringify({ ...S.get(), journal: [
+  { id: 'dantooine', title: 'The Pillar Opens', text: 'The lit route points to a world of twin suns and endless sand.' },
+  { id: 'tatooine', title: 'The Chamber Seals', text: 'The second route on the map leads to a world of giant trees.' },
+  { id: 'manaan', title: 'The Ruin Opens', text: 'The last route on the map leads to a dead red world of tombs.' },
+  { id: 'forge-sun-hint-0', title: 'The Forge — Control Chamber — through the Force', text: 'The coordinates go along that line in the order you found them.' },
+] }));
+S.load();
+const jr = S.get().journal;
+check('old journal titles are renamed', jr[0].title === 'The Ruin Answers' && jr[2].title === 'The Deep Answers'
+  && jr[3].title === 'The Station — Control Chamber — through the Force');
+check('…and the map wording is gone', !/route|map|coordinates|pillar|forge/i.test(jr.map((e) => e.title + e.text).join(' ')));
+
 console.log('\n— running out of time —');
 S.update({ secondsLeft: 2 });
 Game.startClock();
@@ -297,7 +310,7 @@ check('hints are free and unlimited', S.get().hintsUsed === 0 && S.get().seconds
 Game.goTo('kashyyyk'); await sleep(10);
 check('any world can be picked', txt($('#hud-room')).startsWith('Kashyyyk'));
 $$('.room-seal')[5].click(); await sleep(10);
-check('the forge opens with the coordinates it needs', txt($('#hud-room')).startsWith('The Forge') && S.get().items.length === 5);
+check('the station opens with the echoes it needs', txt($('#hud-room')).startsWith('The Station') && S.get().items.length === 5);
 Game.goTo('manaan'); await sleep(10);
 const posBefore = JSON.stringify(S.puzzleState('manaan'));
 $$('.hotspot').find((h) => txt(h).includes('submersible')).click(); await sleep(20);

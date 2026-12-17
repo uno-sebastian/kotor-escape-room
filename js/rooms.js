@@ -1,4 +1,4 @@
-/** The worlds, one by one. They unlock in order; the last room needs all five sets of coordinates. */
+/** The worlds, one by one. They unlock in order; the last room needs all five echoes. */
 
 import { SCENES } from './scenes.js';
 import dantooine from './puzzles/dantooine.js';
@@ -29,9 +29,9 @@ export const ROOMS = [
         text: 'Spindly, scored, and older than anything on this planet has a right to be. It paces the same circle, over and over, and ignores you completely.' },
     ],
     reward: {
-      title: 'The Pillar Opens',
-      text: 'The floor splits along a seam you had not seen. A tall stone pillar rises out of it and opens like a flower, and inside, a slow-turning sphere of light, full of points like stars. Most of them are dark. One route glows.',
-      clue: 'The lit route points to a world of twin suns and endless sand, where water is worth more than credits and the Sand People take what they want.',
+      title: 'The Ruin Answers',
+      text: 'The floor splits along a seam you had not seen. Something rises out of it, old and patient, and for a heartbeat it looks straight through you. Then you are somewhere else.',
+      clue: 'The echo shows you a world of twin suns and endless sand, where water is worth more than credits and the Sand People take what they want.',
     },
   },
   {
@@ -42,8 +42,8 @@ export const ROOMS = [
     item: 'map_tatooine',
     blastOnSolve: true,   // the mines go off in the tunnel: the bookend to the cave-in
     rewardDelay: 2400,
-    intro: 'The pillar has given you its coordinates, but Czerka’s mines just brought the ruin down around you. There are more of them in the tunnel out.',
-    caption: 'The pillar chamber under the Dune Sea. The pillar has given up its route. Now the ceiling is giving up too.',
+    intro: 'The ruin has shown you what it knows, but Czerka’s mines just brought it down around you. There are more of them in the tunnel out.',
+    caption: 'A chamber under the Dune Sea. Whatever was waiting here has said its piece. Now the ceiling is giving way.',
     hotspots: [
       { x: 28, y: 44, w: 15, h: 33, label: 'The tunnel', action: 'puzzle' },
       { x: 50, y: 56, w: 9, h: 22, label: 'The Czerka tech', action: 'flavour', who: 'tech',
@@ -56,7 +56,7 @@ export const ROOMS = [
     reward: {
       title: 'The Chamber Seals',
       text: 'Out on the sand, the Czerka tech springs an electric trap. Sparks arc everywhere, detonating the mines behind you in a deafening chain of explosions. In the confusion, you lose track of the tech. Through the dust, the krayt dragon waddles away, looking considerably fuller than before.',
-      clue: 'The second route on the map leads to a world of giant trees, where the ground is a long way down and the people who live in the branches are not free. Czerka has been there too.',
+      clue: 'The echo you carry out shows you a world of giant trees, where the ground is a long way down and the people who live in the branches are not free. Czerka has been there too.',
     },
   },
   {
@@ -73,9 +73,9 @@ export const ROOMS = [
         text: 'Czerka grey, a long time dead, half sunk in the grass. One hand still grips a datapad. The last entry reads: “The machine wants a mind it already knows. Not a good one. A winning one. I told it I’d save the city. The droids came.”' },
     ],
     reward: {
-      title: 'The Machine Opens',
-      text: 'The hologram flickers out. Panels along the dome slide back one after another, and inside, a third pillar of light turns slowly in the dark. For a moment, the whole clearing feels familiar.',
-      clue: 'The next route on the map leads to a world with no land at all, only ocean, where the Selkath keep the peace and something huge moves in the deep water.',
+      title: 'The Machine Answers',
+      text: 'The hologram flickers out. Panels along the dome slide back one after another, and something inside turns its attention to you. For a moment, the whole clearing feels familiar.',
+      clue: 'The echo: no land at all, only ocean, where the Selkath keep the peace and something huge moves in the deep water.',
     },
   },
   {
@@ -85,20 +85,20 @@ export const ROOMS = [
     puzzle: manaan,
     item: 'map_manaan',
     rewardDelay: 500,
-    caption: 'Hundreds of metres under Manaan’s endless ocean, the rift drops away into the dark. At the bottom, a Rakatan ruin with an old dock.',
+    caption: 'Hundreds of metres under Manaan’s endless ocean, the rift drops away into the dark. At the bottom, a sunken ruin with an old dock.',
     hotspots: [
       { x: 14, y: 28, w: 26, h: 20, label: 'Your submersible', action: 'puzzle' },
       { x: 38, y: 55, w: 18, h: 27, label: 'The sharks’ nest', action: 'flavour',
         text: 'A hollow rock arch, and firaxan sharks circling it, slow and patient. Every so often one turns and looks at the sub as if measuring it.' },
       { x: 57, y: 64, w: 7, h: 18, label: 'A Selkath survey beacon', action: 'flavour',
         text: 'Selkath markings, a slow yellow blink. It is counting the sharks and watching the ruin, and it would notice anything loud happening down here.' },
-      { x: 64, y: 42, w: 26, h: 40, label: 'The Rakatan ruin', action: 'flavour',
+      { x: 64, y: 42, w: 26, h: 40, label: 'The sunken ruin', action: 'flavour',
         text: 'Older than the Selkath cities overhead. The dock ring on its side is still the right size for your sub, which is not a comforting thought.' },
     ],
     reward: {
-      title: 'The Ruin Opens',
-      text: 'The dock clamps on with a long groan. Behind the hatch the air is dry and cold, and a fourth pillar of light is turning slowly in the dark, as if it had been waiting for you.',
-      clue: 'The last route on the map leads to a dead red world of tombs, where the Sith buried their lords and their academy still trains new ones.',
+      title: 'The Deep Answers',
+      text: 'The dock clamps on with a long groan. Behind the hatch the air is dry and cold, and something in the dark has been waiting for you.',
+      clue: 'It shows you a dead red world of tombs, where the Sith buried their lords and their academy still trains new ones.',
     },
   },
   {
@@ -116,22 +116,22 @@ export const ROOMS = [
         text: 'Lords nobody remembers, worn down by the wind until they are barely people any more. They still line both sides of the road to the tomb, facing each other across it.' },
     ],
     reward: {
-      title: 'The Tomb Opens',
-      text: 'The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth pillar of light is turning in the dark. The Jedi student goes in first.',
-      clue: 'Five pillars, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star.',
+      title: 'The Tomb Answers',
+      text: 'The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, something is waiting in the dark. The Jedi student goes in first.',
+      clue: 'Five echoes, and every one of them was pointing at the same place, somewhere no chart has ever shown. Lay them on the star.',
     },
   },
   {
     id: 'forge',
-    name: 'The Forge — Control Chamber',
+    name: 'The Station — Control Chamber',
     scene: SCENES.forge,
     puzzle: forge,
-    caption: 'All five routes meet here, at a forge that has not made anything in ages. The hull is dark, the consoles are dead, and someone left a ring of seats around them.',
+    caption: 'All five echoes lead here, to a station that has been silent for ages. The hull is dark, the consoles are dead, and someone left a ring of seats around them.',
     needsAll: true,
     hotspots: [
       { x: 34, y: 44, w: 32, h: 36, label: 'The dead consoles', action: 'puzzle' },
       { x: 79, y: 57, w: 10, h: 31, label: 'Jedi Student', action: 'flavour',
-        text: 'He walks the edge of the chamber and touches nothing. “Five routes, and every one ends here. Somebody wanted it found, and somebody else wanted it lost.” He looks at the seats for a long time.' },
+        text: 'He walks the edge of the chamber and touches nothing. “Five worlds, and every one of them was pointing here. Somebody wanted it found, and somebody else wanted it lost.” He looks at the seats for a long time.' },
     ],
   },
 ];

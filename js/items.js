@@ -1,10 +1,10 @@
-/** The five sets of coordinates. Every icon is inline SVG — no image files anywhere. */
+/** The five echoes. Every icon is inline SVG — no image files anywhere. */
 
 const wrap = (inner) => `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
 
 export const ITEMS = {
   map_dantooine: {
-    name: 'Coordinates — Dantooine',
+    name: 'Echo — Dantooine',
     icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#1c1b18" stroke="#6d665c" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#0f2522" stroke="#5fd6c4" stroke-width="1.2"/>
@@ -14,7 +14,7 @@ export const ITEMS = {
     `),
   },
   map_tatooine: {
-    name: 'Coordinates — Tatooine',
+    name: 'Echo — Tatooine',
     icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a2016" stroke="#8a6a44" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#2a2214" stroke="#e8c27a" stroke-width="1.2"/>
@@ -24,7 +24,7 @@ export const ITEMS = {
     `),
   },
   map_kashyyyk: {
-    name: 'Coordinates — Kashyyyk',
+    name: 'Echo — Kashyyyk',
     icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#161d18" stroke="#4e6a56" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#10201c" stroke="#7fe6ff" stroke-width="1.2"/>
@@ -34,7 +34,7 @@ export const ITEMS = {
     `),
   },
   map_manaan: {
-    name: 'Coordinates — Manaan',
+    name: 'Echo — Manaan',
     icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#12202a" stroke="#3f6a80" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#0c2030" stroke="#6ec3ff" stroke-width="1.2"/>
@@ -44,7 +44,7 @@ export const ITEMS = {
     `),
   },
   map_korriban: {
-    name: 'Coordinates — Korriban',
+    name: 'Echo — Korriban',
     icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a1414" stroke="#7a3a2a" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#2a100c" stroke="#ff7a5a" stroke-width="1.2"/>

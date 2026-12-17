@@ -137,7 +137,7 @@ export const HANG_BACK = 'Whoever shut this place down meant it to stay shut. If
 export const SIT = 'Take the empty seat.';
 export const SAT = 'You sit at the front console. Deep below you, something huge hums once, then goes quiet.';
 export const STIRRING = 'Did you feel that? That was it barely stirring.';
-export const WAKES = 'The thought is barely finished when the forge answers it.';
+export const WAKES = 'The thought is barely finished when the station answers it.';
 export const THOUGHTS = [
   { side: 'light',   text: 'This should never wake again.',       reply: 'Sleep doesn’t keep it safe. Someone will find it. Better it’s us.' },
   { side: 'neutral', text: 'It isn’t mine to decide.',            reply: 'Nothing’s decided. It’s balanced on a point, and you’re the only weight in the room.' },
@@ -148,13 +148,13 @@ export const THOUGHTS = [
 
 const HINTS = [
   [
-    'The star is drawn in one stroke, without lifting the hand. The coordinates go along that line in the order you found them.',
-    'Start at any point and go either way, but never skip one: each set of coordinates sits one stroke on from the last.',
+    'The star is drawn in one stroke, without lifting the hand. The echoes go along that line in the order you found them.',
+    'Start at any point and go either way, but never skip one: each echo sits one stroke on from the last.',
     'One way that works: Dantooine at the top, Tatooine lower right, Kashyyyk upper left, Manaan upper right, Korriban lower left.',
   ],
   [
     'The Dantooine consoles told you which worlds were given life and which were ended.',
-    'The forge feeds on life. Three pods, not six.',
+    'The station feeds on life. Three pods, not six.',
     'Grassland, Oceanic and Arboreal. Nothing else.',
   ],
   [
@@ -168,9 +168,9 @@ const stageOf = (saved) => Math.min(Math.max(Number(saved.done) || 0, 0), STAGES
 
 export default {
   id: 'forge',
-  title: 'The Forge',
+  title: 'The Station',
   hotspotLabel: 'The dead consoles',
-  brief: 'Every route ends here, at a forge that has not made anything in ages. The consoles are dead. Waking it means running its shutdown backwards.',
+  brief: 'Every echo leads here, to a station that has been silent for ages. The consoles are dead. Waking it means running its shutdown backwards.',
   hints: HINTS[0],
   hintScope: (saved) => `forge-${STAGES[stageOf(saved)].id}`,
   hintsFor: (saved) => HINTS[stageOf(saved)],
@@ -260,19 +260,19 @@ export default {
         return b;
       }));
       const go = button('Align the collectors', () => {
-        if (Object.keys(onStar).length < 5) { say(v, 'Five routes. Not fewer.'); return; }
+        if (Object.keys(onStar).length < 5) { say(v, 'Five echoes. Not fewer.'); return; }
         if (starIsRight(onStar)) {
           say(v, 'The whole structure turns, slowly, until it faces the sun. It starts to drink.', true);
           finishStage(0);
         } else {
-          say(v, 'The collectors grind and fall back. The coordinates spill.');
+          say(v, 'The collectors grind and fall back. The echoes scatter.');
           onStar = {}; persist({ onStar }); api.wrong();
           setTimeout(() => { if (v.isConnected) draw(v.textContent); }, 900);
         }
       }, online);
-      if (online) say(v, 'Online. The forge faces its star.', true);
+      if (online) say(v, 'Online. The station faces its sun.', true);
       return [
-        card('<h4>Turn the forge to its star</h4><p>Five collector nodes ring the hull, each at the tip of one of the sun’s long rays, and all of them face nothing. The console wakes just long enough to say: “Five routes. One star. Draw it without lifting your hand.”</p>'),
+        card('<h4>Turn the station to its sun</h4><p>Five collector nodes ring the hull, each at the tip of one of the sun’s long rays, and all of them face nothing. The console wakes just long enough to say: “Five echoes. One star. Draw it without lifting your hand.”</p>'),
         board,
         el('p', { class: 'muted-note', style: 'text-align:center; margin:0' }, 'Click a set of coordinates, then a collector node at the tip of a ray.'),
         offers, el('div', { class: 'stack', style: 'justify-content:center' }, go), v,

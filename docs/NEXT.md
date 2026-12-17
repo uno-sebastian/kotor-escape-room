@@ -1,8 +1,44 @@
 # Next steps
 
-Updated 2026-12-17. **Everything is pushed** (letterbox cutscene, results
-screen, clock stop). Nothing is queued; the open questions under "Waiting on
-the user" still stand.
+Updated 2026-12-17. Pushed through a84e3a2. The commit after it (text pass
++ T-visor mask, below) is **committed, not pushed**: ask before pushing.
+
+## NEXT UP: reading time for the ending dialogue and timed text
+
+User: "when malak talks at the end, i think the timer for reading his text
+is too short. re-calculate the time to read for all the conversation and
+text prompts". Not started.
+
+- The ending dialogue is `js/finale.js` (around lines 104–146). The pauses are
+  fixed numbers in `wait(ms)`: 1800 after each Jedi Student line, before the
+  replies show (`HANG_BACK`, `STIRRING`, each thought's `reply`), 3600 after
+  `SAT`, 2600 after `WAKES`. The lines themselves are in `js/puzzles/forge.js`
+  (`HANG_BACK`, `SIT`, `SAT`, `STIRRING`, `WAKES`, `THOUGHTS`).
+- Idea: one helper, e.g. `readMs(text)` = a base of about 1.2 s plus about
+  60 ms per character (~200 wpm, with a floor and a cap), so long lines get
+  more time. Use it everywhere in place of fixed numbers. `pace()` already
+  cuts pauses short for `still` (reduced motion/tests); keep that.
+- Other timed text: `toast(msg, ms = 3200)` in `js/ui.js` (callers in
+  `js/main.js` and `js/game.js` pass their own durations: 4200 etc.), the
+  intro delay in `js/game.js` (~line 135, 2100), and `rewardDelay` per room
+  in `js/rooms.js` (only the delay before the reward panel opens).
+- Edge tests drive the cutscene with Enter/sleeps; check that they still pass.
+- Edge tests are timing-flaky right now (the "reload restores the clock" and
+  test-mode checks fail now and then and pass on rerun). This was true
+  before the text pass. Worth making them less sleep-dependent at some point.
+
+## Spoiler text pass + T-visor mask (done 2026-12-17, committed, not pushed)
+
+Rules from the user, for all player text: never say Revan or Malak, Star
+Forge or Star Map, never name the builders/Rakata, and never spoil that the
+relics open and show a map. Decisions: the relics stay **nameless**, each
+world leaves you with an **echo** (tray "Echoes", items "Echo — World"),
+reward titles "The Ruin Answers / The Chamber Seals / The Machine Answers /
+The Deep Answers / The Tomb Answers", and the last room is **The Station**
+(also in the SVG label in `js/art/forge.js`). `js/state.js` rewrites old
+journal titles/text in saves (`OLD_TITLES`, `OLD_TEXT`). README matches.
+The player's mask (`figureMasked`) is now a T-visor: wide bar, thin upright,
+see-through triangle clipped to the mask.
 
 ## Clock stops at the last puzzle (done 2026-12-17)
 

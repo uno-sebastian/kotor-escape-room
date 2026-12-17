@@ -71,7 +71,7 @@ await sleep(1200);
 check('dantooine solved', $$('.inv-slot.is-held').length === 1);
 check('the main room shows the channels lit', $$('#scene .ruin-channel').length === 2);
 await sleep(1100);
-check('the coordinates are the reward', (await rewardText(), txt($('#overlay-title'))).includes('Coordinates — Dantooine'));
+check('the echo is the reward', (await rewardText(), txt($('#overlay-title'))).includes('Echo — Dantooine'));
 await dismissReward();
 check('moved to Tatooine', txt($('#hud-room')) === 'Tatooine — The Dune Sea');
 
@@ -126,7 +126,7 @@ await enter('10');
 check('the hologram says proceed, conqueror', txt(body()).includes('Proceed, conqueror'));
 await sleep(3700);
 check('kashyyyk map taken', $$('.inv-slot.is-held').length === 3);
-check('the machine opens as the reward', (await rewardText()).includes('The Machine Opens'));
+check('the machine answers as the reward', (await rewardText()).includes('The Machine Answers'));
 check('the hologram is gone from the scene', $$('#scene .holo-fig').length === 0);
 await dismissReward();
 
@@ -154,7 +154,7 @@ check('docked the long way round', seaLog().includes('Docked in 8 moves'));
 check('the sharks never knew', txt(body()).includes('never knew'));
 await sleep(2600);
 check('manaan map taken', $$('.inv-slot.is-held').length === 4);
-check('the ruin opens as the reward', (await rewardText()).includes('The Ruin Opens'));
+check('the deep answers as the reward', (await rewardText()).includes('The Deep Answers'));
 await dismissReward();
 
 /* ---------------- room 5: Korriban ---------------- */
@@ -198,13 +198,13 @@ check('the seal opens', txt($('#overlay-body .tomb-msg')).includes('still empty'
 check('room for one more', txt($('#overlay-body .tomb-msg')).includes('room for one more'));
 await sleep(3000);
 check('korriban map taken', $$('.inv-slot.is-held').length === 5);
-check('the tomb opens as the reward', (await rewardText()).includes('The Tomb Opens'));
+check('the tomb answers as the reward', (await rewardText()).includes('The Tomb Answers'));
 await dismissReward();
 
 /* ---------------- room 6: the forge ---------------- */
 console.log('\n— the forge —');
 check('the forge unlocked', $$('.room-seal:not([disabled])').length === 6);
-check('standing in the forge', txt($('#hud-room')) === 'The Forge — Control Chamber');
+check('standing in the station', txt($('#hud-room')) === 'The Station — Control Chamber');
 check('no Addams left in the room', !/Itt|séance/i.test(txt($('#scene-caption'))));
 await openPuzzleHere();
 check('three stages on the schematic', $$('#overlay-body .forge-sec').length === 3);
@@ -279,12 +279,12 @@ press('1'); await sleep(5);
 check('a faded thought can be picked again', csLine().includes('Better it’s us'));
 press('Enter'); await sleep(5);
 click(findByText('#cutscene .cs-reply', 'what I could build')); await sleep(20);
-check('the forge answers the dark thought', csLine().includes('forge answers it'));
+check('the station answers the dark thought', csLine().includes('station answers it'));
 await sleep(2800);
 check('the scene is gone', !cs());
 check('the HUD is back', !document.body.classList.contains('is-cutscene'));
 check('ending screen shown', $('#screen-end').classList.contains('is-active'));
-check('escaped ending', txt($('#end-title')) === 'The forge wakes' && txt($('#end-blurb')).includes('smiles'));
+check('escaped ending', txt($('#end-title')) === 'The station wakes' && txt($('#end-blurb')).includes('smiles'));
 const stats = $$('#end-stats dd').map(txt);
 check('stats populated', stats.length === 4 && /^\d\d:\d\d$/.test(stats[0]), stats.join(' | '));
 check('the story comes first, the results wait', !$('#end-story').hidden && $('#end-results').hidden);

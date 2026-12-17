@@ -1123,7 +1123,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
 
   <footer class="tray">
     <div class="tray-items">
-      <span class="tray-label">Coordinates</span>
+      <span class="tray-label">Echoes</span>
       <ul id="inventory" class="inventory"></ul>
     </div>
     <div class="tray-actions">
@@ -1261,9 +1261,32 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       return false;
     }
   }
+  var OLD_TITLES = [
+    [/ — the house whispers$/, " \u2014 through the Force"],
+    [/^The Star Map opens$/, "The Ruin Answers"],
+    [/^The Pillar Opens$/, "The Ruin Answers"],
+    [/^The Machine Opens$/, "The Machine Answers"],
+    [/^The Ruin Opens$/, "The Deep Answers"],
+    [/^The Tomb Opens$/, "The Tomb Answers"],
+    [/^The Forge — Control Chamber — /, "The Station \u2014 Control Chamber \u2014 "]
+  ];
+  var OLD_TEXT = [
+    ["The lit route points to a world of twin suns", "The echo shows you a world of twin suns"],
+    ["The second route on the map leads to a world of giant trees", "The echo you carry out shows you a world of giant trees"],
+    ["The next route on the map leads to a world with no land at all", "The echo: no land at all"],
+    ["The last route on the map leads to a dead red world", "It shows you a dead red world"],
+    [
+      "Five pillars, five routes, and every one of them ends at the same point that no chart has ever shown.",
+      "Five echoes, and every one of them was pointing at the same place, somewhere no chart has ever shown."
+    ],
+    ["The coordinates go along that line", "The echoes go along that line"],
+    ["each set of coordinates sits one stroke on", "each echo sits one stroke on"],
+    ["The forge feeds on life.", "The station feeds on life."]
+  ];
   function retitle(entry) {
-    const title = entry.title.replace(/ — the house whispers$/, " \u2014 through the Force").replace(/^The Star Map opens$/, "The Pillar Opens");
-    return title === entry.title ? entry : { ...entry, title };
+    const title = OLD_TITLES.reduce((t, [from, to]) => t.replace(from, to), entry.title);
+    const text = OLD_TEXT.reduce((t, [from, to]) => t.replace(from, to), entry.text ?? "");
+    return title === entry.title && text === (entry.text ?? "") ? entry : { ...entry, title, text };
   }
   function fromRitual(s) {
     if (!s.puzzles?.ritual && s.currentRoom !== "ritual" && !s.solved.includes("ritual") && !s.hintTier?.ritual) return s;
@@ -2302,7 +2325,12 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     <path d="M-15 -100 Q-19 -132 0 -134 Q19 -132 15 -100 Q0 -94 -15 -100 Z" fill="${W2}" ${edge5}/>
     <ellipse cx="0" cy="-115" rx="9.5" ry="12" fill="#17120d"/>
     <path d="M-7.5 -123 Q0 -126 7.5 -123 L7 -109 Q0 -103 -7 -109 Z" fill="${MASK}" ${edge5}/>
-    <rect x="-5.5" y="-119" width="11" height="2.4" rx="1" fill="#1a1209"/>
+    <clipPath id="you-mask-face"><path d="M-7.5 -123 Q0 -126 7.5 -123 L7 -109 Q0 -103 -7 -109 Z"/></clipPath>
+    <g clip-path="url(#you-mask-face)">
+      <polygon points="-5.5,-118.5 5.5,-118.5 0,-99" fill="#1a1209" fill-opacity=".35"/>
+      <rect x="-0.6" y="-119" width="1.2" height="15" fill="#1a1209"/>
+    </g>
+    <rect x="-8.6" y="-119.6" width="17.2" height="2" fill="#1a1209"/>
   </g>`;
   }
   function forgeChamber({ lit = 0, waking = false } = {}) {
@@ -2359,7 +2387,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       ${jediFigure()}
     </g>
 
-    <text x="500" y="62" text-anchor="middle" fill="#4a5266" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">THE FORGE \xB7 CONTROL CHAMBER</text>`;
+    <text x="500" y="62" text-anchor="middle" fill="#4a5266" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">THE STATION \xB7 CONTROL CHAMBER</text>`;
   }
 
   // js/scenes.js
@@ -2947,7 +2975,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     id: "kashyyyk",
     title: "The Evaluation",
     hotspotLabel: "The hologram",
-    brief: "An old Rakatan machine in a clearing on the forest floor. Its hologram flickers into focus as you come close, and studies you.",
+    brief: "An old machine in a clearing on the forest floor. Its hologram flickers into focus as you come close, and studies you.",
     hints: [
       "The machine isn\u2019t asking what\u2019s right. It wants the pattern: it serves itself, whatever the others choose. It never shows what it knows. It feeds only those who could unseat it.",
       "Your ally reasons exactly as you do, so what does each of you choose? Telos gets no warning, and the fleet arrives on day 10. Feed the soldiers and the workers first; the sick get what is left.",
@@ -3138,7 +3166,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     id: "manaan",
     title: "The Rift",
     hotspotLabel: "Take the submersible down",
-    brief: "The rift drops away under the sub. Somewhere below is a Rakatan ruin with an old dock. The currents down here grab hold and don\u2019t let go. Selkath survey beacons blink on the rift floor, pinging the water to map those currents.",
+    brief: "The rift drops away under the sub. Somewhere below is a sunken ruin with an old dock. The currents down here grab hold and don\u2019t let go. Selkath survey beacons blink on the rift floor, pinging the water to chart those currents.",
     hints: [
       "Your sub carries a stun pulse, and it is armed now. It will scatter the sharks, but it is loud. Or leave them alone and find the long way round. Either way: the dock can\u2019t stop you on its own. Something right behind it has to.",
       "Work backwards from the dock: you can only arrive moving up, with the rock above it to stop you. The firaxan nest blocks the short way to that column. Clear it with the pulse, or go around.",
@@ -3627,7 +3655,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   var wrap = (inner) => `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
   var ITEMS = {
     map_dantooine: {
-      name: "Coordinates \u2014 Dantooine",
+      name: "Echo \u2014 Dantooine",
       icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#1c1b18" stroke="#6d665c" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#0f2522" stroke="#5fd6c4" stroke-width="1.2"/>
@@ -3637,7 +3665,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     `)
     },
     map_tatooine: {
-      name: "Coordinates \u2014 Tatooine",
+      name: "Echo \u2014 Tatooine",
       icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a2016" stroke="#8a6a44" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#2a2214" stroke="#e8c27a" stroke-width="1.2"/>
@@ -3647,7 +3675,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     `)
     },
     map_kashyyyk: {
-      name: "Coordinates \u2014 Kashyyyk",
+      name: "Echo \u2014 Kashyyyk",
       icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#161d18" stroke="#4e6a56" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#10201c" stroke="#7fe6ff" stroke-width="1.2"/>
@@ -3657,7 +3685,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     `)
     },
     map_manaan: {
-      name: "Coordinates \u2014 Manaan",
+      name: "Echo \u2014 Manaan",
       icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#12202a" stroke="#3f6a80" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#0c2030" stroke="#6ec3ff" stroke-width="1.2"/>
@@ -3667,7 +3695,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     `)
     },
     map_korriban: {
-      name: "Coordinates \u2014 Korriban",
+      name: "Echo \u2014 Korriban",
       icon: wrap(`
       <path d="M24 4 34 10v28l-10 6-10-6V10Z" fill="#2a1414" stroke="#7a3a2a" stroke-width="1.6"/>
       <circle cx="24" cy="24" r="11" fill="#2a100c" stroke="#ff7a5a" stroke-width="1.2"/>
@@ -3762,7 +3790,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   var SIT = "Take the empty seat.";
   var SAT = "You sit at the front console. Deep below you, something huge hums once, then goes quiet.";
   var STIRRING = "Did you feel that? That was it barely stirring.";
-  var WAKES = "The thought is barely finished when the forge answers it.";
+  var WAKES = "The thought is barely finished when the station answers it.";
   var THOUGHTS = [
     { side: "light", text: "This should never wake again.", reply: "Sleep doesn\u2019t keep it safe. Someone will find it. Better it\u2019s us." },
     { side: "neutral", text: "It isn\u2019t mine to decide.", reply: "Nothing\u2019s decided. It\u2019s balanced on a point, and you\u2019re the only weight in the room." },
@@ -3770,13 +3798,13 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   ];
   var HINTS = [
     [
-      "The star is drawn in one stroke, without lifting the hand. The coordinates go along that line in the order you found them.",
-      "Start at any point and go either way, but never skip one: each set of coordinates sits one stroke on from the last.",
+      "The star is drawn in one stroke, without lifting the hand. The echoes go along that line in the order you found them.",
+      "Start at any point and go either way, but never skip one: each echo sits one stroke on from the last.",
       "One way that works: Dantooine at the top, Tatooine lower right, Kashyyyk upper left, Manaan upper right, Korriban lower left."
     ],
     [
       "The Dantooine consoles told you which worlds were given life and which were ended.",
-      "The forge feeds on life. Three pods, not six.",
+      "The station feeds on life. Three pods, not six.",
       "Grassland, Oceanic and Arboreal. Nothing else."
     ],
     [
@@ -3788,9 +3816,9 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
   var stageOf = (saved) => Math.min(Math.max(Number(saved.done) || 0, 0), STAGES.length - 1);
   var forge_default = {
     id: "forge",
-    title: "The Forge",
+    title: "The Station",
     hotspotLabel: "The dead consoles",
-    brief: "Every route ends here, at a forge that has not made anything in ages. The consoles are dead. Waking it means running its shutdown backwards.",
+    brief: "Every echo leads here, to a station that has been silent for ages. The consoles are dead. Waking it means running its shutdown backwards.",
     hints: HINTS[0],
     hintScope: (saved) => `forge-${STAGES[stageOf(saved)].id}`,
     hintsFor: (saved) => HINTS[stageOf(saved)],
@@ -3908,14 +3936,14 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         }));
         const go = button("Align the collectors", () => {
           if (Object.keys(onStar).length < 5) {
-            say(v, "Five routes. Not fewer.");
+            say(v, "Five echoes. Not fewer.");
             return;
           }
           if (starIsRight(onStar)) {
             say(v, "The whole structure turns, slowly, until it faces the sun. It starts to drink.", true);
             finishStage(0);
           } else {
-            say(v, "The collectors grind and fall back. The coordinates spill.");
+            say(v, "The collectors grind and fall back. The echoes scatter.");
             onStar = {};
             persist({ onStar });
             api.wrong();
@@ -3924,9 +3952,9 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
             }, 900);
           }
         }, online);
-        if (online) say(v, "Online. The forge faces its star.", true);
+        if (online) say(v, "Online. The station faces its sun.", true);
         return [
-          card("<h4>Turn the forge to its star</h4><p>Five collector nodes ring the hull, each at the tip of one of the sun\u2019s long rays, and all of them face nothing. The console wakes just long enough to say: \u201CFive routes. One star. Draw it without lifting your hand.\u201D</p>"),
+          card("<h4>Turn the station to its sun</h4><p>Five collector nodes ring the hull, each at the tip of one of the sun\u2019s long rays, and all of them face nothing. The console wakes just long enough to say: \u201CFive echoes. One star. Draw it without lifting your hand.\u201D</p>"),
           board,
           el("p", { class: "muted-note", style: "text-align:center; margin:0" }, "Click a set of coordinates, then a collector node at the tip of a ray."),
           offers,
@@ -4185,9 +4213,9 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         }
       ],
       reward: {
-        title: "The Pillar Opens",
-        text: "The floor splits along a seam you had not seen. A tall stone pillar rises out of it and opens like a flower, and inside, a slow-turning sphere of light, full of points like stars. Most of them are dark. One route glows.",
-        clue: "The lit route points to a world of twin suns and endless sand, where water is worth more than credits and the Sand People take what they want."
+        title: "The Ruin Answers",
+        text: "The floor splits along a seam you had not seen. Something rises out of it, old and patient, and for a heartbeat it looks straight through you. Then you are somewhere else.",
+        clue: "The echo shows you a world of twin suns and endless sand, where water is worth more than credits and the Sand People take what they want."
       }
     },
     {
@@ -4199,8 +4227,8 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       blastOnSolve: true,
       // the mines go off in the tunnel: the bookend to the cave-in
       rewardDelay: 2400,
-      intro: "The pillar has given you its coordinates, but Czerka\u2019s mines just brought the ruin down around you. There are more of them in the tunnel out.",
-      caption: "The pillar chamber under the Dune Sea. The pillar has given up its route. Now the ceiling is giving up too.",
+      intro: "The ruin has shown you what it knows, but Czerka\u2019s mines just brought it down around you. There are more of them in the tunnel out.",
+      caption: "A chamber under the Dune Sea. Whatever was waiting here has said its piece. Now the ceiling is giving way.",
       hotspots: [
         { x: 28, y: 44, w: 15, h: 33, label: "The tunnel", action: "puzzle" },
         {
@@ -4237,7 +4265,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       reward: {
         title: "The Chamber Seals",
         text: "Out on the sand, the Czerka tech springs an electric trap. Sparks arc everywhere, detonating the mines behind you in a deafening chain of explosions. In the confusion, you lose track of the tech. Through the dust, the krayt dragon waddles away, looking considerably fuller than before.",
-        clue: "The second route on the map leads to a world of giant trees, where the ground is a long way down and the people who live in the branches are not free. Czerka has been there too."
+        clue: "The echo you carry out shows you a world of giant trees, where the ground is a long way down and the people who live in the branches are not free. Czerka has been there too."
       }
     },
     {
@@ -4261,9 +4289,9 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         }
       ],
       reward: {
-        title: "The Machine Opens",
-        text: "The hologram flickers out. Panels along the dome slide back one after another, and inside, a third pillar of light turns slowly in the dark. For a moment, the whole clearing feels familiar.",
-        clue: "The next route on the map leads to a world with no land at all, only ocean, where the Selkath keep the peace and something huge moves in the deep water."
+        title: "The Machine Answers",
+        text: "The hologram flickers out. Panels along the dome slide back one after another, and something inside turns its attention to you. For a moment, the whole clearing feels familiar.",
+        clue: "The echo: no land at all, only ocean, where the Selkath keep the peace and something huge moves in the deep water."
       }
     },
     {
@@ -4273,7 +4301,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
       puzzle: manaan_default,
       item: "map_manaan",
       rewardDelay: 500,
-      caption: "Hundreds of metres under Manaan\u2019s endless ocean, the rift drops away into the dark. At the bottom, a Rakatan ruin with an old dock.",
+      caption: "Hundreds of metres under Manaan\u2019s endless ocean, the rift drops away into the dark. At the bottom, a sunken ruin with an old dock.",
       hotspots: [
         { x: 14, y: 28, w: 26, h: 20, label: "Your submersible", action: "puzzle" },
         {
@@ -4299,15 +4327,15 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
           y: 42,
           w: 26,
           h: 40,
-          label: "The Rakatan ruin",
+          label: "The sunken ruin",
           action: "flavour",
           text: "Older than the Selkath cities overhead. The dock ring on its side is still the right size for your sub, which is not a comforting thought."
         }
       ],
       reward: {
-        title: "The Ruin Opens",
-        text: "The dock clamps on with a long groan. Behind the hatch the air is dry and cold, and a fourth pillar of light is turning slowly in the dark, as if it had been waiting for you.",
-        clue: "The last route on the map leads to a dead red world of tombs, where the Sith buried their lords and their academy still trains new ones."
+        title: "The Deep Answers",
+        text: "The dock clamps on with a long groan. Behind the hatch the air is dry and cold, and something in the dark has been waiting for you.",
+        clue: "It shows you a dead red world of tombs, where the Sith buried their lords and their academy still trains new ones."
       }
     },
     {
@@ -4332,17 +4360,17 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         }
       ],
       reward: {
-        title: "The Tomb Opens",
-        text: "The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, the fifth pillar of light is turning in the dark. The Jedi student goes in first.",
-        clue: "Five pillars, five routes, and every one of them ends at the same point that no chart has ever shown. Lay them on the star."
+        title: "The Tomb Answers",
+        text: "The seal splits down the middle and the door grinds back into the cliff. Past five stone lords and one empty plinth, something is waiting in the dark. The Jedi student goes in first.",
+        clue: "Five echoes, and every one of them was pointing at the same place, somewhere no chart has ever shown. Lay them on the star."
       }
     },
     {
       id: "forge",
-      name: "The Forge \u2014 Control Chamber",
+      name: "The Station \u2014 Control Chamber",
       scene: SCENES.forge,
       puzzle: forge_default,
-      caption: "All five routes meet here, at a forge that has not made anything in ages. The hull is dark, the consoles are dead, and someone left a ring of seats around them.",
+      caption: "All five echoes lead here, to a station that has been silent for ages. The hull is dark, the consoles are dead, and someone left a ring of seats around them.",
       needsAll: true,
       hotspots: [
         { x: 34, y: 44, w: 32, h: 36, label: "The dead consoles", action: "puzzle" },
@@ -4353,7 +4381,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
           h: 31,
           label: "Jedi Student",
           action: "flavour",
-          text: "He walks the edge of the chamber and touches nothing. \u201CFive routes, and every one ends here. Somebody wanted it found, and somebody else wanted it lost.\u201D He looks at the seats for a long time."
+          text: "He walks the edge of the chamber and touches nothing. \u201CFive worlds, and every one of them was pointing here. Somebody wanted it found, and somebody else wanted it lost.\u201D He looks at the seats for a long time."
         }
       ]
     }
@@ -4812,12 +4840,12 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     const spent = START_SECONDS - st.secondsLeft;
     const escaped = how === "escaped";
     if (!escaped) sfx.thunder();
-    $("#end-title").textContent = escaped ? "The forge wakes" : "The trail goes cold";
-    $("#end-blurb").textContent = escaped ? "Light runs along the hull, section by section, all the way down to the foundries. The floor starts to hum. Somewhere below you, something heavy rolls out of the dark. Then another. It does not stop. Behind you, the Jedi Student watches the lights come on, and smiles." : "The clock runs out. The routes still glow somewhere in the dark, and whatever waits at the end of them goes on sleeping. Whoever comes looking next will have to start again from Dantooine.";
+    $("#end-title").textContent = escaped ? "The station wakes" : "The trail goes cold";
+    $("#end-blurb").textContent = escaped ? "Light runs along the hull, section by section, all the way down to the foundries. The floor starts to hum. Somewhere below you, something heavy rolls out of the dark. Then another. It does not stop. Behind you, the Jedi Student watches the lights come on, and smiles." : "The clock runs out. The echoes fade, and whatever they were pointing at goes on sleeping. Whoever comes looking next will have to start again from Dantooine.";
     const r = st.test ? null : rank(escaped, spent, st.hintsUsed);
     $("#end-kicker").textContent = escaped ? "You did it!" : "Out of time";
     $("#end-headline").textContent = escaped ? "Run complete" : "So close";
-    $("#end-cheer").textContent = escaped ? `Five worlds, one forge, and you found your way through all of it${st.secondsLeft > 0 ? `, with ${mmss(st.secondsLeft)} to spare` : ""}. Well played.` : `You cleared ${st.solved.length} of ${ROOMS.length} rooms before the clock ran out. The ruins will wait for you.`;
+    $("#end-cheer").textContent = escaped ? `Five worlds, one station, and you found your way through all of it${st.secondsLeft > 0 ? `, with ${mmss(st.secondsLeft)} to spare` : ""}. Well played.` : `You cleared ${st.solved.length} of ${ROOMS.length} rooms before the clock ran out. The ruins will wait for you.`;
     $("#end-worlds").replaceChildren(...ROOMS.map((room) => {
       const done = st.solved.includes(room.id) || escaped && room === ROOMS[ROOMS.length - 1];
       return el(
@@ -4848,7 +4876,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
     showScreen("screen-end");
   }
   function rank(escaped, spent, hints) {
-    if (!escaped) return { name: "Stranded", note: "Reach the forge before the clock runs out to earn a rank." };
+    if (!escaped) return { name: "Stranded", note: "Reach the station before the clock runs out to earn a rank." };
     if (spent <= 15 * 60 && hints === 0) return { name: "Jedi Master", note: "Under 15 minutes with no hints. The highest rank there is." };
     if (spent <= 25 * 60 && hints <= 1) return { name: "Jedi Knight", note: "Next rank, Jedi Master: under 15 minutes with no hints." };
     if (hints <= 2) return { name: "Padawan", note: "Next rank, Jedi Knight: under 25 minutes with at most one hint." };
@@ -4862,7 +4890,7 @@ body.is-cutscene #scene .forge-jedi { visibility: hidden; }
         "div",
         { class: "vellum" },
         el("h4", {}, "How this works"),
-        el("p", {}, "Click anything that glows. Worlds open one at a time, and each one teaches you a set of coordinates. Your progress is saved as you go."),
+        el("p", {}, "Click anything that glows. Worlds open one at a time, and each one leaves you with an echo. Your progress is saved as you go."),
         el("p", {}, "Using the Force costs a hint and three minutes, and gives you a nudge for the world you are standing on: up to three per world, each one plainer than the last.")
       ),
       el(

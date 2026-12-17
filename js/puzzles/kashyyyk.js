@@ -94,7 +94,7 @@ export default {
   id: 'kashyyyk',
   title: 'The Evaluation',
   hotspotLabel: 'The hologram',
-  brief: 'An old Rakatan machine in a clearing on the forest floor. Its hologram flickers into focus as you come close, and studies you.',
+  brief: 'An old machine in a clearing on the forest floor. Its hologram flickers into focus as you come close, and studies you.',
   hints: [
     'The machine isn’t asking what’s right. It wants the pattern: it serves itself, whatever the others choose. It never shows what it knows. It feeds only those who could unseat it.',
     'Your ally reasons exactly as you do, so what does each of you choose? Telos gets no warning, and the fleet arrives on day 10. Feed the soldiers and the workers first; the sick get what is left.',

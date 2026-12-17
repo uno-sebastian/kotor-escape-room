@@ -325,17 +325,17 @@ export function finish(how) {
   if (!escaped) A.sfx.thunder();
 
   // first card: what happened
-  $('#end-title').textContent = escaped ? 'The forge wakes' : 'The trail goes cold';
+  $('#end-title').textContent = escaped ? 'The station wakes' : 'The trail goes cold';
   $('#end-blurb').textContent = escaped
     ? 'Light runs along the hull, section by section, all the way down to the foundries. The floor starts to hum. Somewhere below you, something heavy rolls out of the dark. Then another. It does not stop. Behind you, the Jedi Student watches the lights come on, and smiles.'
-    : 'The clock runs out. The routes still glow somewhere in the dark, and whatever waits at the end of them goes on sleeping. Whoever comes looking next will have to start again from Dantooine.';
+    : 'The clock runs out. The echoes fade, and whatever they were pointing at goes on sleeping. Whoever comes looking next will have to start again from Dantooine.';
 
   // second card: how you did
   const r = st.test ? null : rank(escaped, spent, st.hintsUsed);
   $('#end-kicker').textContent = escaped ? 'You did it!' : 'Out of time';
   $('#end-headline').textContent = escaped ? 'Run complete' : 'So close';
   $('#end-cheer').textContent = escaped
-    ? `Five worlds, one forge, and you found your way through all of it${st.secondsLeft > 0 ? `, with ${mmss(st.secondsLeft)} to spare` : ''}. Well played.`
+    ? `Five worlds, one station, and you found your way through all of it${st.secondsLeft > 0 ? `, with ${mmss(st.secondsLeft)} to spare` : ''}. Well played.`
     : `You cleared ${st.solved.length} of ${ROOMS.length} rooms before the clock ran out. The ruins will wait for you.`;
   $('#end-worlds').replaceChildren(...ROOMS.map((room) => {
     const done = st.solved.includes(room.id) || (escaped && room === ROOMS[ROOMS.length - 1]);
@@ -368,7 +368,7 @@ export function finish(how) {
 
 /** Your rank, and what it took (or what the next one takes). */
 function rank(escaped, spent, hints) {
-  if (!escaped) return { name: 'Stranded', note: 'Reach the forge before the clock runs out to earn a rank.' };
+  if (!escaped) return { name: 'Stranded', note: 'Reach the station before the clock runs out to earn a rank.' };
   if (spent <= 15 * 60 && hints === 0) return { name: 'Jedi Master', note: 'Under 15 minutes with no hints. The highest rank there is.' };
   if (spent <= 25 * 60 && hints <= 1) return { name: 'Jedi Knight', note: 'Next rank, Jedi Master: under 15 minutes with no hints.' };
   if (hints <= 2) return { name: 'Padawan', note: 'Next rank, Jedi Knight: under 25 minutes with at most one hint.' };
@@ -381,7 +381,7 @@ export function openMenu(onQuit) {
   const body = el('div', {},
     el('div', { class: 'vellum' },
       el('h4', {}, 'How this works'),
-      el('p', {}, 'Click anything that glows. Worlds open one at a time, and each one teaches you a set of coordinates. Your progress is saved as you go.'),
+      el('p', {}, 'Click anything that glows. Worlds open one at a time, and each one leaves you with an echo. Your progress is saved as you go.'),
       el('p', {}, 'Using the Force costs a hint and three minutes, and gives you a nudge for the world you are standing on: up to three per world, each one plainer than the last.')),
     el('div', { class: 'stack', style: 'justify-content:center; margin-top:1.2rem' },
       el('button', { class: 'btn', type: 'button', onClick: () => { closeOverlay(); S.update({ running: !S.get().running }); paintClock(); toast(S.get().running ? 'The clock resumes.' : 'The clock is held.'); } },

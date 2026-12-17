@@ -1,7 +1,7 @@
 # Echoes of the Old Republic
 
 A point-and-click escape room in the browser, set across five worlds of the Old
-Republic. Five ancient locks, five sets of coordinates, a forty-five minute clock,
+Republic. Five ancient locks, five echoes, a forty-five minute clock,
 and three hints: using the Force costs one, and three minutes.
 
 This started life as a countdown timer I built to run a real escape room event
@@ -15,9 +15,9 @@ and sound is generated at runtime.
 
 <p align="center">
   <img src="docs/screenshots/title.jpg" alt="Title screen of Echoes of the Old Republic" width="49%" />
-  <img src="docs/screenshots/forge.jpg" alt="The last room, the forge's control chamber, with its stage conduits lit" width="49%" />
+  <img src="docs/screenshots/forge.jpg" alt="The last room, the station's control chamber, with its stage conduits lit" width="49%" />
 </p>
-<p align="center"><em>Title screen · The Forge, three stages awake</em></p>
+<p align="center"><em>Title screen · The Station, three stages awake</em></p>
 
 ---
 
@@ -38,18 +38,18 @@ that (see *Building* below), or just push to GitHub Pages.
 
 | # | Room | Mechanic | Reward |
 |---|------|----------|--------|
-| 1 | Dantooine — The Ancient Ruins | Two consoles, either order: one wants the worlds the ruin says it gave life, the other the worlds it ended. Pictures only appear after the first hint, and one wrong answer resets both | Coordinates — Dantooine |
-| 2 | Tatooine — The Dune Sea | A river crossing under a collapsing roof. Lead a Czerka tech, a baby krayt dragon and a bantha cub out through a tunnel that takes you and one other per trip, without ever leaving the hatchling alone with either of the others. The trick is bringing someone back *in* | Coordinates — Tatooine |
-| 3 | Kashyyyk — The Shadowlands | A Rakatan machine asks three questions on a keypad and wants each answered the way one cold, self-serving mind would: a prisoner's dilemma, a broken enemy code, a famine. A wrong answer wakes its droids for a short fight, then the same question again | Coordinates — Kashyyyk |
-| 4 | Manaan — The Rift | Steer a submersible across a grid of currents that only stop at rock, to land exactly on a Rakatan dock. A sharks' nest blocks the short line: fire the hidden stun pulse (it also knocks out two Selkath beacons), or take the long way round | Coordinates — Manaan |
-| 5 | Korriban — The Valley of the Dark Lords | Drag five named statues of Sith lords onto a pyramid of six plinths. The Jedi student outside reads each lord's legend off his datapad; the seal's inscriptions say by deed who stands where | Coordinates — Korriban |
-| 6 | The Forge — Control Chamber | All five routes end at a dormant forge; waking it runs its shutdown backwards, in three short stages. Lay the coordinates on a sun's five rays along its one-stroke line; charge a battery of person-sized pods with the life worlds; on the foundry floor, listen to seven wandering echoes (and one dead droid) to solve a murder and work out the years four workers were held; then the station powers up and a dialogue with the Jedi Student plays over the room: take the empty seat and choose your thoughts. Only one wakes it | The ending |
+| 1 | Dantooine — The Ancient Ruins | Two consoles, either order: one wants the worlds the ruin says it gave life, the other the worlds it ended. Pictures only appear after the first hint, and one wrong answer resets both | Echo — Dantooine |
+| 2 | Tatooine — The Dune Sea | A river crossing under a collapsing roof. Lead a Czerka tech, a baby krayt dragon and a bantha cub out through a tunnel that takes you and one other per trip, without ever leaving the hatchling alone with either of the others. The trick is bringing someone back *in* | Echo — Tatooine |
+| 3 | Kashyyyk — The Shadowlands | An old machine asks three questions on a keypad and wants each answered the way one cold, self-serving mind would: a prisoner's dilemma, a broken enemy code, a famine. A wrong answer wakes its droids for a short fight, then the same question again | Echo — Kashyyyk |
+| 4 | Manaan — The Rift | Steer a submersible across a grid of currents that only stop at rock, to land exactly on a sunken dock. A sharks' nest blocks the short line: fire the hidden stun pulse (it also knocks out two Selkath beacons), or take the long way round | Echo — Manaan |
+| 5 | Korriban — The Valley of the Dark Lords | Drag five named statues of Sith lords onto a pyramid of six plinths. The Jedi student outside reads each lord's legend off his datapad; the seal's inscriptions say by deed who stands where | Echo — Korriban |
+| 6 | The Station — Control Chamber | All five echoes lead to a dormant station; waking it runs its shutdown backwards, in three short stages. Lay the echoes on a sun's five rays along its one-stroke line; charge a battery of person-sized pods with the life worlds; on the foundry floor, listen to seven wandering echoes (and one dead droid) to solve a murder and work out the years four workers were held; then the station powers up and a dialogue with the Jedi Student plays over the room: take the empty seat and choose your thoughts. Only one wakes it | The ending |
 
-Rooms unlock in sequence. Each one teaches you a set of coordinates, and the
+Rooms unlock in sequence. Each one leaves you with an echo, and the
 finale needs all five.
 
 **Test mode.** Type `kotor is the best` anywhere (no text field needed): every
-room seal opens, the forge gets its coordinates, and hints are free and
+room seal opens, the station gets its echoes, and hints are free and
 unlimited. The run shows a "Test mode" badge and ends ranked "Test run"; the
 next new run is a normal one.
 
@@ -66,10 +66,10 @@ js/
   state.js            single state object, pub/sub, localStorage persistence
   rooms.js            room definitions: scene, hotspots, rewards, story beats
   scenes.js           the six room scenes (their drawings live in js/art/)
-  items.js            the five sets of coordinates and their icons
+  items.js            the five echoes and their icons
   audio.js            Web Audio synthesis — drone, motif, effects
   ui.js               DOM helpers, focus-trapped overlay, toasts
-  finale.js           the forge's last scene: the seat dialogue over the room
+  finale.js           the station's last scene: the seat dialogue over the room
   testmode.js         watches for the typed test-mode phrase
   puzzles/*.js        one module per puzzle, uniform interface
 tests/                headless playthroughs driven through jsdom

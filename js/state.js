@@ -68,12 +68,35 @@ export function hasSave() {
   } catch { return false; }
 }
 
-/** Saves from before the reskin carry the old journal titles; bring them up to date. */
+/** Old journal titles, oldest wording first, and what they read now. */
+const OLD_TITLES = [
+  [/ — the house whispers$/, ' — through the Force'],
+  [/^The Star Map opens$/, 'The Ruin Answers'],
+  [/^The Pillar Opens$/, 'The Ruin Answers'],
+  [/^The Machine Opens$/, 'The Machine Answers'],
+  [/^The Ruin Opens$/, 'The Deep Answers'],
+  [/^The Tomb Opens$/, 'The Tomb Answers'],
+  [/^The Forge — Control Chamber — /, 'The Station — Control Chamber — '],
+];
+
+/** Old clue and hint wording that gave the trail away; journal entries keep their text, so swap it. */
+const OLD_TEXT = [
+  ['The lit route points to a world of twin suns', 'The echo shows you a world of twin suns'],
+  ['The second route on the map leads to a world of giant trees', 'The echo you carry out shows you a world of giant trees'],
+  ['The next route on the map leads to a world with no land at all', 'The echo: no land at all'],
+  ['The last route on the map leads to a dead red world', 'It shows you a dead red world'],
+  ['Five pillars, five routes, and every one of them ends at the same point that no chart has ever shown.',
+    'Five echoes, and every one of them was pointing at the same place, somewhere no chart has ever shown.'],
+  ['The coordinates go along that line', 'The echoes go along that line'],
+  ['each set of coordinates sits one stroke on', 'each echo sits one stroke on'],
+  ['The forge feeds on life.', 'The station feeds on life.'],
+];
+
+/** Saves from before a rewrite carry the old journal wording; bring them up to date. */
 function retitle(entry) {
-  const title = entry.title
-    .replace(/ — the house whispers$/, ' — through the Force')
-    .replace(/^The Star Map opens$/, 'The Pillar Opens');
-  return title === entry.title ? entry : { ...entry, title };
+  const title = OLD_TITLES.reduce((t, [from, to]) => t.replace(from, to), entry.title);
+  const text = OLD_TEXT.reduce((t, [from, to]) => t.replace(from, to), entry.text ?? '');
+  return title === entry.title && text === (entry.text ?? '') ? entry : { ...entry, title, text };
 }
 
 /**

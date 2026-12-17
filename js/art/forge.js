@@ -45,7 +45,7 @@ function seats(front) {
 
 /**
  * You, at the end: a hooded figure in a plain mask, so nobody can say who is
- * under it. White hood and robes, a brown face mask with one dark slit,
+ * under it. White hood and robes, a brown face mask with a T-shaped visor,
  * brown leather over the chest and a leather belt. Feet at (0, 0), about
  * 130 tall, the same build as the Jedi Student.
  */
@@ -73,7 +73,12 @@ export function figureMasked() {
     <path d="M-15 -100 Q-19 -132 0 -134 Q19 -132 15 -100 Q0 -94 -15 -100 Z" fill="${W}" ${edge}/>
     <ellipse cx="0" cy="-115" rx="9.5" ry="12" fill="#17120d"/>
     <path d="M-7.5 -123 Q0 -126 7.5 -123 L7 -109 Q0 -103 -7 -109 Z" fill="${MASK}" ${edge}/>
-    <rect x="-5.5" y="-119" width="11" height="2.4" rx="1" fill="#1a1209"/>
+    <clipPath id="you-mask-face"><path d="M-7.5 -123 Q0 -126 7.5 -123 L7 -109 Q0 -103 -7 -109 Z"/></clipPath>
+    <g clip-path="url(#you-mask-face)">
+      <polygon points="-5.5,-118.5 5.5,-118.5 0,-99" fill="#1a1209" fill-opacity=".35"/>
+      <rect x="-0.6" y="-119" width="1.2" height="15" fill="#1a1209"/>
+    </g>
+    <rect x="-8.6" y="-119.6" width="17.2" height="2" fill="#1a1209"/>
   </g>`;
 }
 
@@ -132,5 +137,5 @@ export function forgeChamber({ lit = 0, waking = false } = {}) {
       ${jediFigure()}
     </g>
 
-    <text x="500" y="62" text-anchor="middle" fill="#4a5266" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">THE FORGE · CONTROL CHAMBER</text>`;
+    <text x="500" y="62" text-anchor="middle" fill="#4a5266" font-family="Oxanium, sans-serif" font-size="17" letter-spacing="7">THE STATION · CONTROL CHAMBER</text>`;
 }
