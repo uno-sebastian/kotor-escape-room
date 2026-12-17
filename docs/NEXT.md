@@ -45,6 +45,12 @@ What to build in `js/finale.js` and `css/styles.css` (the `.cutscene` styles):
    brackets is probably replaced by figures standing in the scene.
 3. Move `.cs-top` text into the bottom bar; the top bar is empty black.
 4. Hide the HUD while the cutscene is on; restore it afterwards.
+4b. The user also said: "the text that is used is not removed, only fades a
+   bit since it's been used". Today used thoughts drop out of the reply list.
+   Instead keep all three thoughts in the list every time; ones already
+   picked (saved in `gone`) stay clickable but show faded (lower opacity).
+   Keep the numbering fixed. Tests that count "three/two/one thoughts" must
+   change to check faded vs. fresh replies instead.
 5. Update the cutscene checks in `tests/playthrough.mjs`,
    `tests/dist-playthrough.mjs` and `tests/edges.mjs` if class names change.
    Then build, test, back up the save, check in the browser, restore, commit.
