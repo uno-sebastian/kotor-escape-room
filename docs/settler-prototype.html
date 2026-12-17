@@ -22,26 +22,30 @@
 
   .layout { display: grid; grid-template-columns: 1fr 330px; gap: 16px; margin-top: 12px; }
 
-  /* the floor: the echoes wander; click one to hear it, once, for a few seconds */
-  .floor { position: relative; height: 330px; border: 1px solid #2a3036;
+  /* the floor: the echoes wander; click one and it comes to the front to speak */
+  .floor { position: relative; height: 360px; border: 1px solid #2a3036;
            background: radial-gradient(ellipse at 50% 120%, #10222a, #0b0d10 70%); overflow: hidden; }
   .ghost { position: absolute; width: 54px; height: 74px; transform: translate(-50%, -50%); cursor: pointer;
-           transition: left 5s ease-in-out, top 5s ease-in-out, opacity .4s; }
+           transition: left 5s ease-in-out, top 5s ease-in-out, transform 1.2s, opacity .6s; }
   .ghost .body { position: absolute; inset: 0; border-radius: 27px 27px 10px 10px;
                  background: linear-gradient(#9ee9ff55, #4cd4ff11); box-shadow: 0 0 16px #4cd4ff55;
                  animation: bob 3s ease-in-out infinite; }
   .ghost .tag { position: absolute; left: 50%; top: 30px; transform: translateX(-50%); width: 22px; height: 22px;
                 opacity: .9; filter: drop-shadow(0 0 4px currentColor); }
-  .sigil { width: 1em; height: 1em; vertical-align: -.15em; }
-  .sigil * { fill: currentColor; }
-  .ghost.talking .body { box-shadow: 0 0 26px #9ee9ffcc; background: linear-gradient(#cff4ff88, #4cd4ff22); }
   .ghost:nth-child(3n) .body { animation-delay: -1s; }
   .ghost:nth-child(3n+1) .body { animation-delay: -2s; }
   @keyframes bob { 50% { transform: translateY(-5px); } }
+  /* the one speaking: centre front, larger, brighter; the rest fade back */
+  .ghost.front { left: 50% !important; top: 74% !important; transform: translate(-50%, -50%) scale(1.7); z-index: 5;
+                 transition: left 1.2s ease-out, top 1.2s ease-out, transform 1.2s ease-out; }
+  .ghost.front .body { box-shadow: 0 0 30px #9ee9ffcc; background: linear-gradient(#cff4ff88, #4cd4ff22); }
+  .floor.focus .ghost:not(.front) { opacity: .3; }
 
-  .speech { min-height: 96px; border: 1px solid #2c5a66; background: #0f1d22; padding: 10px 12px; margin-top: 8px;
+  .sigil { width: 1em; height: 1em; vertical-align: -.15em; }
+  .sigil * { fill: currentColor; }
+
+  .speech { min-height: 76px; border: 1px solid #2c5a66; background: #0f1d22; padding: 10px 12px; margin-top: 8px;
             color: #b9d7de; font-style: italic; transition: opacity 1.2s; }
-  .speech b { color: #9ee9ff; font-style: normal; }
   .speech.gone { opacity: 0; }
   .speech.idle { color: #567; }
 
@@ -55,20 +59,22 @@
   .bank { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; border: 1px solid #3a3f46; background: #121417; }
   .pod { border: 1px solid #555; border-radius: 30px 30px 8px 8px; padding: 8px 6px 6px; display: grid;
          grid-template-columns: 1fr 1fr; gap: 5px; background: #181b1f; }
-  .berth { height: 62px; border: 1px dashed #555; border-radius: 14px 14px 4px 4px; display: grid; place-items: end center;
+  .berth { height: 56px; border: 1px dashed #555; border-radius: 14px 14px 4px 4px; display: grid; place-items: end center;
            padding-bottom: 4px; font: 700 18px monospace; color: #777; }
   .berth.lit { border: 1px solid #e83; background: #2a1408; color: #fc8; box-shadow: 0 0 12px #e8330066; }
 
-  /* the start-up keypad */
+  /* the start-up console: like the Kashyyyk keypad */
   .pad { border: 1px solid #555; background: #15181c; padding: 10px; }
-  .screen { font: 700 26px monospace; text-align: center; background: #0a0c0a; color: #665;
-            border: 1px solid #333; padding: 6px; margin: 6px 0 8px; display: flex; justify-content: center; gap: 14px; height: 48px; align-items: center; }
-  .screen .sigil { filter: drop-shadow(0 0 4px currentColor); }
-  .screen.bad { border-color: #f66; animation: shake .4s; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .slot .sigil { width: 22px; height: 22px; filter: drop-shadow(0 0 4px currentColor); }
+  .slot .digit { width: 100%; text-align: center; font: 700 26px monospace; color: #fc8; background: #0a0c0a;
+                 border: 1px solid #333; height: 42px; line-height: 40px; }
+  .slot .digit.next { border-color: #fc8; }
+  .slots.bad .digit { border-color: #f66; color: #f66; animation: shake .4s; }
   @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .keys button { font: 700 22px monospace; padding: 6px 0; }
-  .keys button.wide { grid-column: span 2; font-size: 15px; }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .keys button { font: 700 18px monospace; padding: 7px 0; }
 
   .hints li { margin-bottom: 4px; }
 
@@ -97,9 +103,9 @@
   <div class="card" style="margin-top:8px">
     The forge's gauge reads short. Eight pale echoes wander the foundry floor, each with a glowing work patch on its chest: a coloured shape.
     They worked here once. When their foreman, <b>Ardo Venn</b>, was found dead by the coolant vats, the overseers
-    took the crew in pairs, questioned each pair one at a time, and made every pair the same offer.
+    took the crew in pairs, held each pair apart, and made every pair the same offer.
     Four empty pods stand against the wall, two berths each, a number scratched under every berth.
-    The start-up console wants a code.
+    The start-up console blinks: its records are gone.
   </div>
 
   <div class="layout">
@@ -115,8 +121,8 @@
       <div class="bank" id="bank"></div>
       <div class="pad">
         <div class="label">Start-up console</div>
-        <div style="font-size:13px;color:#bbb;margin-top:4px">“Name who lies in each pod's first berth. Top row first.”</div>
-        <div class="screen" id="screen"></div>
+        <div style="font-size:13px;color:#bbb;margin-top:4px">“BERTH RECORDS LOST. Re-enter the years each worker was held.”</div>
+        <div class="slots" id="slots"></div>
         <div class="keys" id="keys"></div>
       </div>
       <div class="msg" id="msg"></div>
@@ -127,7 +133,7 @@
 
   <div class="overlay" id="end">
     <div class="label">The foundries wake</div>
-    <p>The console takes the code. One by one the berths close, and the echoes stop wandering: each one is drawn back into the place the table gave it.</p>
+    <p>The console takes the records. One by one the berths close, and the echoes stop wandering: each one is drawn back into the place the table gave it.</p>
     <p>The gauge climbs past the line and stays there. Down the hall the foundry floor shudders, and the first press comes down.</p>
     <p class="ominous">The two who kept quiet glow brightest. They always will.</p>
     <button id="close">[ → on to the command seat ]</button>
@@ -137,19 +143,19 @@
     <b>Notes for the designer (not shown in the game)</b>
     <ul>
       <li>Replaces Foundry I and Foundry II. Room becomes: star → (battery) → <b>this</b> → command seat dialogue.</li>
-      <li>Echoes are known only by the patch on their chest (a coloured shape; the shapes alone are unique, for colour-blind players); each says its name when it speaks. One echo speaks at a time, and the words fade after a few seconds, as does the droid's log. Listening again is allowed, but nothing stays on screen: players write it down.</li>
-      <li>The pods are the Kashyyyk table with the headings scraped off: <code>1|1 5|0</code> over <code>0|5 2|2</code>. First (left) berth = "you", the one questioned first.</li>
-      <li>Tilla + Oren kept quiet (1|1); Juna + Kel both talked (2|2). Tilla and Juna say they went in first.</li>
-      <li>Sefa and Brask both claim silence; the only both-quiet pod is taken, so one lies. The droid's log: Brask (red triangle) killed Venn and named Sefa. Sefa kept quiet, 5 years.</li>
-      <li>Mira hears "the two above us" who never spoke, so her pair sits under 1|1, in 0|5: Dace (talked, questioned first) left, Mira right. Sefa + Brask take 5|0, Sefa left.</li>
+      <li>Echoes are known only by the patch on their chest (the shapes alone are unique, for colour-blind players). Click one and it glides to the front, says its name and one line, and the words fade; the droid's log fades too. Listening again is allowed, but nothing stays on screen: players write it down.</li>
+      <li>The pods are the Kashyyyk table with the headings scraped off: <code>1|1 5|0</code> over <code>0|5 2|2</code>. Juna's "two years" is the anchor that the numbers are years.</li>
+      <li>The console shows four patches, one from each pod, and wants the years each was held. Numeric keypad like Kashyyyk's (keyboard works too).</li>
+      <li>Tilla + Oren both kept quiet: 1 each. Juna + Kel both talked: 2 each. Dace talked, Mira kept quiet: 0 and 5.</li>
+      <li>The murder: Sefa and Brask are partners and contradict each other: each says they kept quiet and Brask says Sefa talked, so one of them is lying. Brask also says Kel kept quiet, which Kel denies. Oren and the droid's log put the red triangle at the vats; the log hears the red triangle name Sefa. Brask is the killer and the liar: he talked, 0 years. Sefa kept quiet, 5.</li>
       <li>Wrong code: the console rejects it. No time penalty, no partial feedback.</li>
       <li>Beats echoed from the original side quest: a dead settler, witnesses who contradict each other, a recording that settles it. Names and lines are ours.</li>
     </ul>
-    <b>Solution: blue circle, yellow star, purple diamond, orange hexagon</b>
+    <b>Solution: 1052</b> (green square 1, red triangle 0, white crescent 5, teal cross 2)
     <table id="soltable">
-      <tr><th>patch</th><th>name</th><th>pod (first / second)</th></tr>
+      <tr><th>patch</th><th>name</th><th>kept quiet?</th><th>years</th><th>on the console</th></tr>
     </table>
-    Traps: believing Brask puts the red triangle second; missing Mira's clue swaps the mixed pods (circle, crescent, triangle, hexagon); guessing the order in 2|2 can end on the cross.
+    Traps: believing Brask gives 1<b>5</b>52; believing Brask about Kel (Kel quiet, Juna talked) gives 105<b>5</b>; swapping the mixed pairs' years (quiet one 0, talker 5) gives 1<b>5</b><b>0</b>2.
   </div>
 </div>
 
@@ -170,19 +176,30 @@ const SIGILS = {
 const sigil = (id, cls = 'sigil') =>
   `<svg class="${cls}" viewBox="0 0 24 24" style="color:${SIGILS[id].colour}" aria-label="${SIGILS[id].label}">${SIGILS[id].svg}</svg>`;
 
-const CODE = ['circle', 'star', 'diamond', 'hexagon'];
 const PODS = [[1, 1], [5, 0], [0, 5], [2, 2]];
+
+// The console asks for one worker from each pod.
+const ASK = ['square', 'triangle', 'crescent', 'cross'];
+const CODE = '1052';
 
 // Patch shown on the echo; the name only when it speaks.
 const ECHOES = [
-  { tag: 'circle', name: 'Tilla', says: 'I never said a word, and neither did Oren. They took me in first. A year each, and they let us out on the same morning.' },
-  { tag: 'square', name: 'Oren', says: 'Venn was alive at shift change. I saw him at the vats with the one who wears the red triangle. Shouting, the pair of them.' },
-  { tag: 'star', name: 'Sefa', says: 'I was Brask’s partner. I kept my mouth shut. I would have died first. Whatever he tells you, he’s lying.' },
-  { tag: 'triangle', name: 'Brask', says: 'Sefa sold me out the first night. I never said a thing. Ask anyone.' },
-  { tag: 'diamond', name: 'Dace', says: 'Yes, I talked. I gave them Mira the moment they sat me down. She was still waiting outside the door.' },
-  { tag: 'crescent', name: 'Mira', says: 'I said nothing. Dace said enough for us both. Through the roof of our pod I could hear the two above us. In all that time they never spoke.' },
-  { tag: 'hexagon', name: 'Juna', says: 'I named Kel. I knew he’d name me too.' },
-  { tag: 'cross', name: 'Kel', says: 'They had Juna in before me. By my turn she’d already given them my name, so I gave them hers. Two years apiece.' },
+  { tag: 'circle', name: 'Tilla', quiet: 'yes', years: 1,
+    says: 'I never said a word, and neither did Oren. They let us out on the same morning.' },
+  { tag: 'square', name: 'Oren', quiet: 'yes', years: 1,
+    says: 'Venn was alive at shift change. I saw him at the vats with the one who wears the red triangle. Shouting, the pair of them.' },
+  { tag: 'star', name: 'Sefa', quiet: 'yes', years: 5,
+    says: 'I was Brask’s partner. I kept my mouth shut. I would have died first. Whatever he tells you, he’s lying.' },
+  { tag: 'triangle', name: 'Brask', quiet: 'no (lies)', years: 0,
+    says: 'Sefa sold me out the first night. I never said a thing. Neither did Kel, mind. He’s a good one.' },
+  { tag: 'diamond', name: 'Dace', quiet: 'no', years: 0,
+    says: 'Yes, I talked. I gave them Mira the moment they sat me down. I walked out that same day, and I’ve never looked her in the eye since.' },
+  { tag: 'crescent', name: 'Mira', quiet: 'yes', years: 5,
+    says: 'I said nothing. Not one word. Dace said enough for us both.' },
+  { tag: 'hexagon', name: 'Juna', quiet: 'no', years: 2,
+    says: 'I named Kel. I knew he’d name me too. Two years. I counted every day of them.' },
+  { tag: 'cross', name: 'Kel', quiet: 'no', years: 2,
+    says: 'Juna gave them my name, so I gave them hers. Anyone who says I kept quiet is lying for a reason.' },
 ];
 
 const LOG = [
@@ -196,16 +213,16 @@ const LOG = [
 
 const HINTS = [
   'The numbers under the berths. You have seen that table before, on Kashyyyk.',
-  'Each pod held one pair. The first berth is “you” in the table: the one they questioned first.',
-  'Sefa and Brask can’t both have kept quiet: the one pod where nobody talked is Tilla and Oren’s. The droid saw who talked.',
-  'Mira’s pod sits right under the pod where nobody spoke.',
+  'Each pod held one pair. What each partner did, quiet or talking, decides how many years each one got.',
+  'Two of them claim they kept quiet, and they can’t both be telling the truth. The droid saw who did more than talk.',
+  'The one who killed Venn lies about everything. Don’t trust what he says about anyone.',
 ];
 
-let entered = [], hintsUsed = 0, solved = false, speechTimer = null, logTimer = null;
+let entered = '', hintsUsed = 0, solved = false, speechTimer = null, logTimer = null;
 
-/* floor: echoes wander between random spots */
+/* floor: echoes wander between random spots, clear of the front */
 const floor = $('#floor');
-const spot = () => [8 + Math.random() * 84, 14 + Math.random() * 72];
+const spot = () => [8 + Math.random() * 84, 13 + Math.random() * 45];
 ECHOES.forEach((e) => {
   const g = document.createElement('div');
   g.className = 'ghost';
@@ -216,21 +233,23 @@ ECHOES.forEach((e) => {
   e.el = g;
 });
 setInterval(() => ECHOES.forEach((e) => {
-  if (e.el.classList.contains('talking') || Math.random() < .3) return;
+  if (e.el.classList.contains('front') || Math.random() < .3) return;
   const [x, y] = spot(); e.el.style.left = x + '%'; e.el.style.top = y + '%';
 }), 2500);
 
+function quiet() {
+  document.querySelectorAll('.ghost').forEach((n) => n.classList.remove('front'));
+  floor.classList.remove('focus');
+}
 function listen(e, g) {
   clearTimeout(speechTimer);
-  document.querySelectorAll('.ghost').forEach((n) => n.classList.remove('talking'));
-  g.classList.add('talking');
+  quiet();
+  g.classList.add('front'); floor.classList.add('focus');
   const s = $('#speech');
   s.className = 'speech';
   s.innerHTML = `${sigil(e.tag)} “${e.name}. ${e.says}”`;
-  // Words fade: roughly reading time plus a little.
-  speechTimer = setTimeout(() => {
-    s.classList.add('gone'); g.classList.remove('talking');
-  }, 2500 + e.says.length * 45);
+  // Words fade after roughly reading time; the echo drifts back.
+  speechTimer = setTimeout(() => { s.classList.add('gone'); quiet(); }, 3000 + e.says.length * 45);
 }
 
 $('#droid').onclick = () => {
@@ -249,36 +268,43 @@ function paintPods() {
   });
 }
 
-/* keypad */
+/* console: four patches, a digit under each; keypad as on Kashyyyk */
 const say = (t, bad) => { const m = $('#msg'); m.textContent = t; m.className = 'msg' + (bad ? ' bad' : ''); };
-const paintScreen = () => {
-  $('#screen').innerHTML = [0, 1, 2, 3].map((i) => (entered[i] ? sigil(entered[i]) : '<span>_</span>')).join('');
-};
-[...Object.keys(SIGILS), 'C', '⏎'].forEach((k) => {
-  const b = document.createElement('button');
-  if (SIGILS[k]) { b.innerHTML = sigil(k); b.title = SIGILS[k].label; }
-  else { b.textContent = k === 'C' ? 'Clear' : 'Enter'; b.className = 'wide'; }
+function paintSlots() {
+  $('#slots').innerHTML = ASK.map((id, i) =>
+    `<div class="slot">${sigil(id)}<div class="digit${i === entered.length && !solved ? ' next' : ''}">${entered[i] || ''}</div></div>`).join('');
+}
+['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '↵'].forEach((k) => {
+  const b = document.createElement('button'); b.textContent = k;
+  b.setAttribute('aria-label', k === '↵' ? 'Enter' : k === 'C' ? 'Clear' : k);
   b.onclick = () => press(k);
   $('#keys').appendChild(b);
 });
 function press(k) {
   if (solved) return;
-  $('#screen').classList.remove('bad');
-  if (k === 'C') entered = [];
-  else if (k === '⏎') return submit();
-  else if (entered.length < 4) entered.push(k);
-  paintScreen();
+  $('#slots').classList.remove('bad');
+  if (k === 'C') entered = '';
+  else if (k === '↵') return submit();
+  else if (entered.length < 4) entered += k;
+  paintSlots();
 }
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key === 'Enter') press('↵');
+  else if (e.key === 'Backspace') { entered = entered.slice(0, -1); paintSlots(); }
+  else if (e.key === 'Escape') press('C');
+});
 function submit() {
-  if (entered.length < 4) return say('Four berths, four patches.', true);
-  if (entered.join() === CODE.join()) {
-    solved = true; paintPods(); say('The console accepts it. The berths light up.');
+  if (entered.length < 4) return say('Four workers. Four records.', true);
+  if (entered === CODE) {
+    solved = true; paintPods(); paintSlots(); say('The console takes it. The berths light up.');
     setTimeout(() => $('#end').classList.add('on'), 1400);
     return;
   }
-  const scr = $('#screen'); void scr.offsetWidth; scr.classList.add('bad');
-  say('The console rejects it. The echoes go on wandering.', true);
-  entered = []; setTimeout(paintScreen, 500);
+  const sl = $('#slots'); void sl.offsetWidth; sl.classList.add('bad');
+  say('RECORDS DO NOT MATCH. The echoes go on wandering.', true);
+  entered = ''; setTimeout(paintSlots, 600);
 }
 
 $('#hint').onclick = () => {
@@ -288,19 +314,18 @@ $('#hint').onclick = () => {
 
 $('#close').onclick = () => $('#end').classList.remove('on');
 $('#reset').onclick = () => {
-  entered = []; hintsUsed = 0; solved = false; clearTimeout(speechTimer);
+  entered = ''; hintsUsed = 0; solved = false; clearTimeout(speechTimer); quiet();
   $('#hints').innerHTML = ''; $('#log').classList.add('gone'); say('');
   $('#speech').className = 'speech idle'; $('#speech').textContent = 'The echoes murmur to themselves. Pick one to listen to.';
-  $('#end').classList.remove('on'); paintPods(); paintScreen();
+  $('#end').classList.remove('on'); paintPods(); paintSlots();
 };
+
 // Designer notes: the solution table, drawn from the same data.
-const SEATS = { Tilla: '1|1, first', Oren: '1|1, second', Sefa: '5|0, first', Brask: '5|0, second',
-  Dace: '0|5, first', Mira: '0|5, second', Juna: '2|2, first', Kel: '2|2, second' };
 ECHOES.forEach((e) => {
   $('#soltable').insertAdjacentHTML('beforeend',
-    `<tr><td>${sigil(e.tag)} ${SIGILS[e.tag].label}</td><td>${e.name}</td><td>${SEATS[e.name]}</td></tr>`);
+    `<tr><td>${sigil(e.tag)} ${SIGILS[e.tag].label}</td><td>${e.name}</td><td>${e.quiet}</td><td>${e.years}</td><td>${ASK.includes(e.tag) ? 'yes' : ''}</td></tr>`);
 });
-paintPods(); paintScreen();
+paintPods(); paintSlots();
 </script>
 </body>
 </html>

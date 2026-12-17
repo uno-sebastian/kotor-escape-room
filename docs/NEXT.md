@@ -172,8 +172,17 @@ players), and the keypad has the eight patches instead of digits. Code:
 **blue circle, yellow star, purple diamond, orange hexagon** (Tilla, Sefa,
 Dace, Juna). Brask is the red triangle (Oren's line and the droid's log name
 him by it). The user's other idea, Aurebesh letters, would need a font file
-from outside the project (the fan fonts' licences vary); not done. Waiting
-on feedback.
+from outside the project (the fan fonts' licences vary); not done.
+
+**Revised a third time (user): numeric code, like Kashyyyk; fix weak spots;
+the clicked echo comes to the centre front.** The console says its berth
+records are lost and shows four patches, one from each pod (green square,
+red triangle, white crescent, teal cross); players key in the years each was
+held on a Kashyyyk-style keypad (keyboard works too). **Code 1052.** This
+dropped the "first berth = questioned first" leap and Mira's spatial clue.
+The murder now matters more: Brask lies about Sefa *and* about Kel, so
+believing him gives 1552 or 1055. Juna's "two years" anchors the numbers as
+years. Waiting on feedback.
 
 Ending: light runs along the hull, "something heavy rolls out of the dark.
 Then another. It does not stop." The Jedi Student just smiles. (User:
