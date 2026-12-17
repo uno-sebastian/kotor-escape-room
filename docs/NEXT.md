@@ -1,6 +1,7 @@
 # Next steps
 
-Updated 2026-12-17. **Feedback round 5 is done** (below); nothing new queued.
+Updated 2026-12-17. **Feedback round 5 is done** (below). **Next: the cutscene
+letterbox (just below).**
 Everything up to `91d44c0` is pushed; the forge build and round 5 are not. After each step:
 `npm run build`, `npm test`, check it in the browser, and commit. Don't push
 without asking.
@@ -13,6 +14,40 @@ The local server caches hard: after editing, fetch changed files with
 
 Answers for every room: `docs/SOLUTIONS.md`. Keep it up to date when a
 puzzle changes.
+
+## Next: forge cutscene as a KOTOR letterbox (asked 2026-12-17)
+
+The user's words: "the final conversation needs to have the black bars at the
+top and bottom come in (top shifts down into place, bottom shifts up into
+place). then, have the player character slide into frame from the right. the
+text is all encapsulated in the bottom."
+
+They pasted a description of KOTOR 1's dialogue UI. Points from it that apply:
+- Entering the conversation hides the HUD (timer, hints, room name).
+- Solid black letterbox bars top and bottom, like a widescreen film. The
+  middle of the screen stays clear (the lit forge scene shows through).
+- The NPC's spoken line appears centred in a clean sans-serif font. The user
+  wants **all text in the bottom bar**, so the Jedi Student's line and the
+  numbered replies both go in the bottom bar (line on top, replies under it).
+- Replies are a vertical numbered list of the exact words you say. Bracketed
+  tags like `[Take the empty seat.]` are fine.
+- Replies are muted cyan/teal, turning bright yellow or white on hover/focus.
+- No light/dark markers on the choices.
+- Click or number keys 1–9; click/Enter/Space skips a line. This already works.
+
+What to build in `js/finale.js` and `css/styles.css` (the `.cutscene` styles):
+1. After the power-up, the top bar slides down from above and the bottom bar
+   slides up from below into place (CSS transforms; respect reduced motion).
+2. Then the player character (the masked figure, `figureMasked()` in
+   `js/art/forge.js`) slides into frame from the right. Decide with the user
+   whether the Jedi Student also appears (e.g. from the left) or whether the
+   framed portrait box goes away. The current middle `.cs-frame` with corner
+   brackets is probably replaced by figures standing in the scene.
+3. Move `.cs-top` text into the bottom bar; the top bar is empty black.
+4. Hide the HUD while the cutscene is on; restore it afterwards.
+5. Update the cutscene checks in `tests/playthrough.mjs`,
+   `tests/dist-playthrough.mjs` and `tests/edges.mjs` if class names change.
+   Then build, test, back up the save, check in the browser, restore, commit.
 
 ## Feedback round 5 (done 2026-12-17, not pushed)
 
