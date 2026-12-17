@@ -38,8 +38,8 @@ floor → command seat.
 - README table + screenshots (`title.jpg`, `forge.jpg`; `room1.jpg` was the
   Addams gallery and is gone), SOLUTIONS.md room 6.
 
-**Open:** delete `docs/forge-wireframe.html` and `docs/settler-prototype.html`?
-Asked the user; not deleted yet.
+**Design pages deleted** (user, 2026-12-16): `docs/forge-wireframe.html` and
+`docs/settler-prototype.html` are gone; they are still in git at `3b1614e` if needed. Mentions of them below are history.
 
 ## Waiting on the user
 
