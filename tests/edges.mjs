@@ -240,7 +240,7 @@ const heldAt = S.get().secondsLeft;
 await sleep(1100);
 check('the clock stops with the last puzzle', !S.get().running && S.get().secondsLeft === heldAt);
 check('the station powers up in the scene', $$('#scene .forge-conduit.is-waking').length === 4);
-key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5);
+key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5);
 check('he hangs back first', csLine().includes('meant it to stay shut') && jediSpeaks());
 key('1'); await sleep(5);
 check('no reply while he is still speaking', !S.puzzleState('forge').sat && $$('#cutscene .cs-reply').length === 0);
@@ -259,7 +259,7 @@ check('answered thoughts are saved once each', S.puzzleState('forge').gone.lengt
 Finale.endFinale(); await sleep(320);
 S.load(); Game.paint(); await sleep(5);
 check('reload plays the last scene again', !!$('#cutscene'));
-key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5);
+key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5);
 check('…without sitting down twice', csLine().includes('only weight in the room'));
 key('Enter'); await sleep(5);
 check('…with only the dark thought fresh', $$('#cutscene .cs-reply').length === 3 && $$('#cutscene .cs-reply.is-used').length === 2);
@@ -267,7 +267,7 @@ check('…with only the dark thought fresh', $$('#cutscene .cs-reply').length ==
 Finale.endFinale();
 S.puzzleState('forge', { done: 3, seated: true, gone: [], sat: undefined });
 Game.paint(); await sleep(5);
-key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5);
+key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5); key('Enter'); await sleep(5);
 check('an old seated save goes straight to the thoughts', csLine().includes('barely stirring'));
 key('Enter'); await sleep(5);
 check('…all three of them, none faded', $$('#cutscene .cs-reply').length === 3 && !$('#cutscene .cs-reply.is-used'));

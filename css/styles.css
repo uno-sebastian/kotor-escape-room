@@ -942,6 +942,11 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 @keyframes forge-flicker { 0% { opacity: .2; } 40% { opacity: 0; } 100% { opacity: 1; } }
 .forge-wake-glow { opacity: 0; animation: forge-glow 2s ease-in 2.6s forwards; }
 @keyframes forge-glow { to { opacity: .08; } }
+/* then the shutter over the window slides down behind the floor, and sunlight comes in */
+.forge-shutter { transition: transform 3.4s cubic-bezier(.5,0,.3,1); }
+.forge-sunspill { opacity: 0; transition: opacity 2.4s ease-in 1s; }
+.forge-shutter.is-open, body.is-window-open .forge-shutter { transform: translateY(270px); }
+.forge-sunspill.is-open, body.is-window-open .forge-sunspill { opacity: 1; }
 
 /* the seat dialogue over the room scene (js/finale.js), letterboxed like the
    old games: the HUD goes, black bars slide in top and bottom, the two of you
@@ -1007,6 +1012,7 @@ body.is-cutscene #scene .forge-jedi, body.is-cutscene .hotspots { visibility: hi
 @media (prefers-reduced-motion: reduce) {
   .forge-ghost-body, .forge-conduit { animation: none !important; }
   .forge-conduit.is-waking { stroke-dashoffset: 0; }
+  .forge-shutter, .forge-sunspill { transition: none; }
   .forge-screen-on, .forge-wake-glow { animation: none !important; opacity: 1; }
   .forge-wake-glow { opacity: .08; }
 }

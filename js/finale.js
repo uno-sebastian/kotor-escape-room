@@ -1,6 +1,7 @@
 /**
  * The forge's last scene: once its three stages are online the puzzle closes,
- * the station powers up in the room scene, and then a dialogue with the Jedi
+ * the station powers up in the room scene, the shutter over the window slides
+ * down on the sun outside, and then a dialogue with the Jedi
  * Student plays over it, letterboxed like a dialogue in the old games: the
  * HUD goes, black bars slide in from the top and bottom, and the two of you
  * come into frame chest up, you on the left, him on the right. Whoever isn't
@@ -27,7 +28,7 @@ export const finaleIsOn = () => !!document.getElementById('cutscene');
 /** Take it down (the run ended some other way, e.g. the clock ran out). */
 export function endFinale() {
   document.getElementById('cutscene')?.remove();
-  document.body.classList.remove('is-cutscene');
+  document.body.classList.remove('is-cutscene', 'is-window-open');
 }
 
 /**
@@ -102,9 +103,15 @@ export function playFinale({ saved, save, sfx, done, still = false }) {
   const alive = () => root.isConnected;
 
   (async () => {
-    // the station powers up in the room behind; the bars close in, you both step in
-    await wait(3400);
+    // the station powers up in the room behind
+    await wait(3600);
     if (!alive()) return;
+    // the shutter slides down (3.4s in the CSS), and there's a moment to look
+    document.body.classList.add('is-window-open');
+    sfx.shutter();
+    await wait(5600);
+    if (!alive()) return;
+    // the bars close in, you both step in
     root.classList.remove('is-powering');
     sfx.open();
     await wait(800);

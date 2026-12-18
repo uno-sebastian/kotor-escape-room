@@ -116,8 +116,8 @@ Believing Brask gives 1552 (Sefa talked) or 1055 (Kel kept quiet).
 <details>
 <summary>The seat dialogue</summary>
 
-Not a stage: the puzzle closes, the station powers up, and the scene plays
-over the room. Take the empty seat (reply 1). Light (1) and neutral (2) get an
+Not a stage: the puzzle closes, the station powers up, the window opens on the
+sun, and the scene plays over the room. Take the empty seat (reply 1). Light (1) and neutral (2) get an
 answer and stay in the list, faded, at no cost (they can be picked again).
 "Imagine what I could build with it." (3) wakes the station. Click, Enter or
 Space skips a wait; 1–3 pick a reply.

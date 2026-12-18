@@ -105,23 +105,75 @@ export function figureMasked() {
   </g>`;
 }
 
-/** The chamber. `lit` is how many stages are online (0–3); `waking` plays the station powering up. */
-export function forgeChamber({ lit = 0, waking = false } = {}) {
+/* The innermost archway is a window. A shutter in the colours of the hull fills
+   it until the station has power, then slides down (body.is-window-open, set by
+   js/finale.js) and shows the stars and the sun the station feeds on. */
+const ARCH = 'M280 300 Q320 132 500 132 Q680 132 720 300 L750 620 L250 620 Z';
+
+/* the same sky every time: a small seeded scatter, thicker up the middle */
+const STARS = (() => {
+  let s = 11;
+  const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  return Array.from({ length: 130 }, (_, i) => {
+    const x = i % 3 ? 275 + rnd() * 450 : 500 + (rnd() - rnd()) * 90;
+    const r = 0.35 + rnd() ** 4 * 1.1;
+    return `<circle cx="${x.toFixed(1)}" cy="${(134 + rnd() * 185).toFixed(1)}" r="${r.toFixed(2)}" fill="${['#fff', '#cfdcff', '#ffe6c4'][i % 3]}" opacity="${(0.35 + rnd() * 0.6).toFixed(2)}"/>`;
+  }).join('');
+})();
+
+function forgeWindow({ waking, open }) {
+  const shutter = `<g class="forge-shutter${open ? ' is-open' : ''}">
+      <path d="${ARCH}" fill="url(#forge-hull)"/>
+      ${waking ? `<path class="forge-wake-glow" d="${ARCH}" fill="#ff7a2a"/>` : ''}
+      ${[182, 232, 282, 332].map((y) => `<path d="M230 ${y} H770" stroke="#05060a" stroke-width="2.5"/><path d="M230 ${y + 2.5} H770" stroke="#1a1f29" stroke-width="1"/>`).join('')}
+      <path d="${ARCH}" fill="none" stroke="#232936" stroke-width="10"/>
+    </g>`;
+  // the sun: a circle of radius 1100 whose top just clears the floor
+  return `<g clip-path="url(#forge-arch)">
+      ${waking || open ? `<rect x="250" y="120" width="500" height="340" fill="#010103"/>
+      ${STARS}
+      <circle cx="500" cy="1424" r="1260" fill="url(#forge-sunglow)"/>
+      <circle cx="500" cy="1424" r="1100" fill="url(#forge-sunface)"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M300 352 Q380 337 450 338 M520 333 Q600 333 660 343" stroke="#fff3cf" stroke-width="2" opacity=".6"/>
+        <path d="M350 350 Q420 341 480 344 M560 343 Q640 345 700 358" stroke="#e8501c" stroke-width="2.4" opacity=".5"/>
+        <path d="M290 366 Q360 352 430 353 M590 354 Q660 358 712 370" stroke="#ffd98a" stroke-width="3" opacity=".5"/>
+      </g>
+      <path d="M330 120 L400 120 L300 460 L230 460 Z M418 120 L434 120 L334 460 L318 460 Z" fill="#bcd0ff" opacity=".035"/>` : ''}
+      ${shutter}
+    </g>`;
+}
+
+/** The chamber. `lit` is how many stages are online (0–3); `waking` plays the station powering up; `open` leaves the window uncovered. */
+export function forgeChamber({ lit = 0, waking = false, open = false } = {}) {
   const ON = '#ff9a3c';
   if (waking) lit = 4;
   const conduit = (i, d) => `<path d="${d}" fill="none" stroke="${i < lit ? ON : '#1a1d24'}" stroke-width="${i < lit ? 5 : 4}"${i < lit ? ` class="forge-conduit${waking ? ' is-waking' : ''}" pathLength="1" style="--i:${i}"` : ''}/>`;
   return `
     <defs>
-      <linearGradient id="forge-hull" x1="0" y1="0" x2="0" y2="1">
+      <linearGradient id="forge-hull" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="620">
         <stop offset="0" stop-color="#0d1016"/><stop offset=".6" stop-color="#090b10"/><stop offset="1" stop-color="#040508"/>
       </linearGradient>
       <radialGradient id="forge-pool" cx="50%" cy="50%" r="50%">
         <stop offset="0" stop-color="${lit ? '#ff7a2a' : '#7a8aa8'}" stop-opacity="${lit ? 0.12 + lit * 0.04 : 0.08}"/>
         <stop offset="1" stop-color="#000" stop-opacity="0"/>
       </radialGradient>
+      <clipPath id="forge-arch"><path d="M280 300 Q320 132 500 132 Q680 132 720 300 L734 450 L266 450 Z"/></clipPath>
+      <radialGradient id="forge-sunglow" gradientUnits="userSpaceOnUse" cx="500" cy="1424" r="1260">
+        <stop offset=".873" stop-color="#ff9a30" stop-opacity=".95"/><stop offset=".895" stop-color="#f07a1c" stop-opacity=".55"/>
+        <stop offset=".935" stop-color="#b8560f" stop-opacity=".2"/><stop offset="1" stop-color="#5a2a08" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="forge-sunface" gradientUnits="userSpaceOnUse" cx="500" cy="1424" r="1100">
+        <stop offset=".95" stop-color="#ff6a1c"/><stop offset=".975" stop-color="#ff8f2c"/><stop offset=".992" stop-color="#ffc46a"/><stop offset="1" stop-color="#fff0c8"/>
+      </radialGradient>
+      <radialGradient id="forge-sunspill" cx="50%" cy="0%" r="90%">
+        <stop offset="0" stop-color="#ff9a3c" stop-opacity=".42"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/>
+      </radialGradient>
     </defs>
     <rect x="-1000" width="3000" height="620" fill="url(#forge-hull)"/>
     ${waking ? '<rect class="forge-wake-glow" x="-1000" width="3000" height="620" fill="#ff7a2a"/>' : ''}
+
+    ${forgeWindow({ waking, open })}
 
     <!-- hull ribs, curving in overhead -->
     ${[-3, -2, -1, 0, 1, 2, 3].map((k) => {
@@ -141,6 +193,7 @@ export function forgeChamber({ lit = 0, waking = false } = {}) {
     <rect y="470" x="-1000" width="3000" height="150" fill="#06070a" opacity=".6"/>
     <ellipse cx="500" cy="450" rx="330" ry="96" fill="#0c0e13" stroke="#1c2029" stroke-width="3"/>
     <ellipse cx="500" cy="450" rx="330" ry="96" fill="url(#forge-pool)"/>
+    ${waking || open ? `<ellipse class="forge-sunspill${open ? ' is-open' : ''}" cx="500" cy="450" rx="330" ry="96" fill="url(#forge-sunspill)"/>` : ''}
 
     ${seats(false)}
 

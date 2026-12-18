@@ -269,6 +269,7 @@ export const sfx = {
   thud:    () => { noise({ decay: 0.16, peak: 0.32, freq: 320 }); tone(72, { type: 'sine', peak: 0.28, decay: 0.22, glide: 40 }); },
   tick:    () => tone(1200, { type: 'square', peak: 0.03, decay: 0.03 }),
   thunder: () => { noise({ decay: 2.4, peak: 0.5, freq: 260 }); tone(48, { type: 'sawtooth', peak: 0.3, decay: 2.2 }); },
+  shutter: () => { noise({ decay: 3.2, peak: 0.35, freq: 190 }); tone(58, { type: 'sawtooth', peak: 0.16, decay: 3, glide: 36 }); },
   victory: () => { [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => tone(f, { type: 'triangle', peak: 0.18, decay: 1.4 }), i * 150)); },
   doom:    () => { [220, 207.65, 196, 164.81].forEach((f, i) => setTimeout(() => tone(f, { type: 'sawtooth', peak: 0.2, decay: 1.2 }), i * 260)); },
 };

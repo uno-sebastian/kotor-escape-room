@@ -267,6 +267,9 @@ const used = () => $$('#cutscene .cs-reply.is-used').length;
 check('the puzzle closes after three stages', $('#overlay').hidden && !!cs());
 check('the station powers up in the scene', $$('#scene .forge-conduit.is-waking').length === 4);
 check('the HUD is hidden', document.body.classList.contains('is-cutscene'));
+check('the window is still shuttered', !!$('#scene .forge-shutter') && !document.body.classList.contains('is-window-open'));
+press('Enter'); await sleep(5);
+check('the shutter opens before the dialogue', document.body.classList.contains('is-window-open') && cs().classList.contains('is-powering'));
 press('Enter'); await sleep(5);
 check('the letterbox bars close in', !cs().classList.contains('is-powering'));
 press('Enter'); await sleep(5);
@@ -299,6 +302,7 @@ check('the station answers the dark thought', csLine().includes('station answers
 await sleep(2800);
 check('the scene is gone', !cs());
 check('the HUD is back', !document.body.classList.contains('is-cutscene'));
+check('the window stays open afterwards', !!$('#scene .forge-shutter.is-open') && !document.body.classList.contains('is-window-open'));
 check('ending screen shown', $('#screen-end').classList.contains('is-active'));
 check('escaped ending', txt($('#end-title')) === 'The station wakes' && txt($('#end-blurb')).includes('smiles'));
 const stats = $$('#end-stats dd').map(txt);
