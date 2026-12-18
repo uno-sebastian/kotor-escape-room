@@ -360,6 +360,7 @@ export function finish(how) {
   $('#end-burst').replaceChildren(...(escaped ? Array.from({ length: 18 }, (_, i) =>
     el('span', { style: `--a:${i * 20}deg; --d:${(i % 3) * 0.12}s` })) : []));
 
+  $('#end-thanks').hidden = !escaped;
   $('#end-story').hidden = false;
   $('#end-results').hidden = true;
   $('#end-results').classList.toggle('is-escaped', escaped);

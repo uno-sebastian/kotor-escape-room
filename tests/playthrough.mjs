@@ -304,6 +304,7 @@ check('the scene is gone', !cs());
 check('the HUD is back', !document.body.classList.contains('is-cutscene'));
 check('the window stays open afterwards', !!$('#scene .forge-shutter.is-open') && !document.body.classList.contains('is-window-open'));
 check('ending screen shown', $('#screen-end').classList.contains('is-active'));
+check('the thank-you shows after a win', !$('#end-thanks').hidden && txt($('#end-thanks')).includes('BioWare'));
 check('escaped ending', txt($('#end-title')) === 'The station wakes' && txt($('#end-blurb')).includes('smiles'));
 const stats = $$('#end-stats dd').map(txt);
 check('stats populated', stats.length === 4 && /^\d\d:\d\d$/.test(stats[0]), stats.join(' | '));

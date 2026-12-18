@@ -125,6 +125,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .title-actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
 .title-foot { margin: 1.5rem 0 0; font-size: var(--step--1); color: var(--faint); font-style: italic; }
 
+.title-fan { max-width: 30rem; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid var(--edge); font-size: var(--step--1); color: var(--bone-dim); }
+
 .link-quiet {
   margin-top: .75rem; background: none; border: 0; cursor: pointer;
   color: var(--faint); font-family: inherit; font-size: var(--step--1);
@@ -1081,6 +1083,7 @@ body.is-cutscene #scene .forge-jedi, body.is-cutscene .hotspots { visibility: hi
 .is-escaped .end-worlds li:nth-child(6) { animation-delay: .5s; }
 .end-rank dd { color: #ffd23a; }
 .end-rank-note { color: var(--bone-dim); font-size: var(--step--1); margin: -1rem 0 1.6rem; }
+.end-thanks { max-width: 32rem; margin: 1.8rem auto 0; padding-top: 1.2rem; border-top: 1px solid var(--edge); color: var(--bone); }
 .end-burst { position: absolute; left: 50%; top: 3.2rem; width: 0; height: 0; pointer-events: none; }
 .end-burst span {
   position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
