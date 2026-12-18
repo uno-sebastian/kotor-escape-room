@@ -589,8 +589,12 @@ button.dune-fig:disabled { cursor: default; opacity: .8; }
 .holo-list li + li { margin-top: .2rem; }
 .holo-table { border-collapse: collapse; width: 100%; margin-top: .35rem; }
 .holo-table th, .holo-table td { border: 1px solid #2f5a5e; padding: .25rem .4rem; text-align: center; }
-.holo-table td { font-family: Consolas, 'Lucida Console', monospace; color: #cfe6e2; }
-.holo-card b { font-family: Consolas, 'Lucida Console', monospace; color: #9eeefc; }
+/* the numbers that matter: glowing orange, so the eye lands on them */
+.holo-table td, .holo-card b {
+  font-family: 'Oxanium', 'Arial Narrow', sans-serif; font-weight: 700; font-variant-numeric: tabular-nums;
+  color: #ffb03a; text-shadow: 0 0 10px rgba(255,150,40,.55);
+}
+.holo-table td { font-size: 1.15em; }
 .holo-table th { font-weight: 600; color: #9eeefc; }
 .holo-entry { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
 .holo-readout { display: grid; gap: .5rem; align-content: start; justify-items: start; }

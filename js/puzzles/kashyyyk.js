@@ -45,9 +45,9 @@ export const QUESTIONS = [
     say: 'At war, you crack the enemy’s code. Knowledge kept is a weapon kept. Reveal that you know, and they change everything.',
     card: `<div class="holo-label">Intercepts</div>
       <ul class="holo-list">
-        <li>Day 5: they bomb your city, Telos.</li>
+        <li><b>Day 5</b>: they bomb your city, Telos.</li>
         <li>Telos can be evacuated with <b>2 days’</b> warning.</li>
-        <li>Day 10: their eastern line is unguarded, for one day only.</li>
+        <li><b>Day 10</b>: their eastern line is unguarded, for one day only.</li>
         <li>Your fleet takes <b>3 days</b> to reach any target. It must arrive the day the line opens, not before.</li>
       </ul>`,
     ask: 'On which day does your fleet leave?',
