@@ -6,8 +6,8 @@ and three hints: using the Force costs one, and three minutes.
 
 **[Play it in your browser →](https://uno-sebastian.github.io/kotor-escape-room/)**
 
-> This is a fan project. It isn’t official, and it isn’t affiliated with Knights of
-> the Old Republic, Star Wars, or the companies behind them.
+> This is a free and non-commercial fan project. It isn’t official, and it isn’t
+> affiliated with Knights of the Old Republic, Star Wars, or the companies behind them.
 
 This started life as a countdown timer I built to run a real escape room event
 (originally an Addams Family one). The rooms have since been rebuilt around the
@@ -157,6 +157,12 @@ Two suites:
 
 Puzzle design adapted from an Addams Family escape room I ran as a live event.
 Built with no dependencies; jsdom is used only by the tests.
+
+### License
+
+The [MIT license](LICENSE) covers only the code and original work in this repo. It
+doesn’t cover anything belonging to Star Wars, including its names, characters and
+settings.
 
 ### Source project
 
